@@ -284,3 +284,13 @@ between one and three CPU threads, permit 1–3 intra-op threads for that unchan
 FP32 representation as other inference processes finish. Record thread count in
 new extraction shards. This changes CPU scheduling, not carriers, dimensions,
 precision, labels, thresholds or either absolute tier deadline.
+
+## Primary-cell scheduling, 2026-12-01 23:30 UTC
+
+Before opening WSD final labels, prioritize the locked seed-0 50k transfer
+comparison after completing the three-seed 1k/5k pools needed for prototype
+selection. Complete seed-0 10k/25k/50k in that order, then resume the remaining
+three-seed 10k/25k/50k unions. Nested observation identities, methods, thresholds,
+multiplicity families and both absolute deadlines remain unchanged. Other
+seeds retain their planned cells and cannot inherit seed-0 results. This is a
+compute-order amendment motivated by measured CPU throughput, not final scores.

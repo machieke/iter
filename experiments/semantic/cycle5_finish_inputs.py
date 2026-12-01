@@ -19,7 +19,11 @@ def run(root):
         rss = sum(p["rss_kib"] for p in running) * 1024
         end = deadline(root, 0)
         active = any(p["module"].endswith("cycle5_extract") for p in running)
-        markers = sorted(p.name for p in root.glob("full-*-n*.json"))
+        markers = sorted(
+            p.name
+            for pattern in ("full-*-n*.json", "seed0-*-n*.json")
+            for p in root.glob(pattern)
+        )
         finished = all((root / f"full-{m}-n50000.json").exists() for m in range(3)) or (
             time.time() >= end and not active
         )

@@ -458,25 +458,39 @@ def full(root, old_root, model):
             old_root,
             backend,
         )
-    for n in (1000, 5000, 10000, 25000, 50000):
-        ids = sorted({int(i) for seed in range(3) for i in data.order(seed)[:n]})
+    # Finish the locked 50k/seed-0 comparison before spending the remaining tier
+    # on cross-seed scaling. Every exact nested sample stays unchanged.
+    schedule = [
+        (1000, None),
+        (5000, None),
+        (10000, 0),
+        (25000, 0),
+        (50000, 0),
+        (10000, None),
+        (25000, None),
+        (50000, None),
+    ]
+    for n, priority_seed in schedule:
+        seeds = list(range(3)) if priority_seed is None else [priority_seed]
+        ids = sorted({int(i) for seed in seeds for i in data.order(seed)[:n]})
         backend = extract(
             data, [selected], ids, "query", deadline(root, model), old_root, backend
         )
         save(
-            data.root / f"full-{model}-n{n}.json",
+            data.root
+            / f"{'full' if priority_seed is None else 'seed0'}-{model}-n{n}.json",
             dict(
                 model=model,
                 mode=mode,
                 n=n,
-                seeds=[0, 1, 2],
+                seeds=seeds,
                 union_observations=len(ids),
                 identity=selected.identity,
                 training_hashes={
                     str(seed): digest(
                         [data.rows[i]["id"] for i in data.order(seed)[:n]]
                     )
-                    for seed in range(3)
+                    for seed in seeds
                 },
             ),
         )
