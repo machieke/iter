@@ -269,10 +269,12 @@ class PerceptionPipeline:
                                 ).tolist(),
                                 context.context_id,
                                 {
+                                    **embedding.provenance,
                                     "native_embedding_id": embedding.embedding_id,
                                     "native_space_id": embedding.space.space_id,
                                     "transformation_ids": [transform.transformation_id],
                                     "aligned": True,
+                                    "independent_evidence": False,
                                 },
                             )
                             current_embeddings[embedding.span_id].append(aligned)

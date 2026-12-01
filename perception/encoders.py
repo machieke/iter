@@ -80,6 +80,8 @@ class TransformerEncoder:
         device="cpu",
         local_files_only=True,
         max_tokens=512,
+        normalization="l2",
+        preprocessing="unaltered-text-v1",
     ):
         if not re.fullmatch(r"[0-9a-f]{40}", revision):
             raise ValueError(
@@ -87,9 +89,12 @@ class TransformerEncoder:
             )
         if pooling not in {"mean", "first-token"}:
             raise ValueError("Configured native pooling must be mean or first-token")
+        if normalization not in {"l2", "none"} or not preprocessing:
+            raise ValueError("Explicit valid normalization and preprocessing required")
         self.model_id, self.revision = model_id, revision
         self.layer, self.pooling, self.device = str(layer), pooling, device
         self.local_files_only, self.max_tokens = local_files_only, max_tokens
+        self.normalization, self.preprocessing = normalization, preprocessing
         self.tokenizer = self.model = None
         self.forward_passes = 0
 
@@ -154,7 +159,13 @@ class TransformerEncoder:
         )
         vectors = hidden[0].detach().cpu().float().numpy()
         space = SemanticSpace(
-            self.model_id, self.revision, self.layer, self.pooling, vectors.shape[1]
+            self.model_id,
+            self.revision,
+            self.layer,
+            self.pooling,
+            vectors.shape[1],
+            normalization=self.normalization,
+            preprocessing=self.preprocessing,
         )
         return EncodedContext(context, offsets, vectors, space)
 
