@@ -173,6 +173,8 @@ class TargetReadoutEncoder:
             raise ValueError("Readout views cannot differ from the declared space")
         if self.backend.max_tokens != self.access.context_tokens:
             raise ValueError("Context budget changed without changing semantic space")
+        if self.backend.contract != self.contract:
+            raise ValueError("Backend representation changed without changing readout space")
         eos = None
         if self.access.mode == "eos":
             self.backend._load()

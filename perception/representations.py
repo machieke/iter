@@ -216,6 +216,7 @@ class LocalEmbeddingEncoder:
             if self.model.config.model_type not in {
                 "bert",
                 "roberta",
+                "xlm-roberta",
                 "mpnet",
                 "qwen3",
             }:
