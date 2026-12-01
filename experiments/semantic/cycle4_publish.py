@@ -348,6 +348,7 @@ def run(root, output):
     copies = {
         "calibration-lock": "calibration-lock",
         "primary-fit-audit": "primary-fit-audit",
+        "highwidth-fit-audit": "highwidth-fit-audit",
         "evaluation-start": "evaluation-start",
         "leakage-audit": "leakage-audit",
         "gates": "gates",
