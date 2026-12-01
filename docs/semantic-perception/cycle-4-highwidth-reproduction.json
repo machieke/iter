@@ -1,0 +1,50 @@
+{
+  "revision": "a64da12ef68711b1442e3d2821f0ae45e2c1073e",
+  "checkout": "/tmp/iter-cycle4-fresh-5fh5snyy",
+  "source_tree_clean": true,
+  "reused_environment": true,
+  "reused_cached_training_vectors": true,
+  "final_labels_used": false,
+  "fits": {
+    "highwidth-3-0-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.0659743398427963
+    },
+    "highwidth-0-3-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.1858886927366257
+    },
+    "highwidth-3-1-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.0147306509315968
+    },
+    "highwidth-1-3-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.2372936718165874
+    },
+    "highwidth-3-2-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.022951040416956
+    },
+    "highwidth-2-3-5000-0": {
+      "max_absolute_error": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "seconds": 3.230495410040021
+    }
+  },
+  "native_2560_array_sha256": "6c7ba5e52ea5ac1a0eeaa975aa81a84d5b27cd14f41502d66fab9232d154b2f2",
+  "passed": true,
+  "reproduction_script": "import hashlib,json,subprocess,time\nfrom pathlib import Path\nimport numpy as np\nfrom experiments.semantic.cycle4_fit import Data\nfrom perception.transfer import PairedMoments,fit_moments\nroot=Path('.semantic/cycle-4'); data=Data(root); ids=data.order(0)[:5000]\nreport=dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),checkout=str(Path.cwd()),source_tree_clean=not bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()),reused_environment=True,reused_cached_training_vectors=True,final_labels_used=False,fits={})\nmeta=data.meta[3]\nwith Path(meta['array']).open('rb') as h: actual=hashlib.file_digest(h,'sha256').hexdigest()\nassert actual==meta['array_sha256']\nreport['native_2560_array_sha256']=actual\nfor m in range(3):\n for a,b in [(3,m),(m,3)]:\n  name=f'highwidth-{a}-{b}-5000-0'; stored=np.load(data.registry[name]['file']); start=time.monotonic()\n  linear,offset,_=fit_moments(PairedMoments.from_arrays(data.value(a,ids),data.value(b,ids)),diagnostics=False)\n  error=max(float(np.max(abs(linear-stored['linear']))),float(np.max(abs(offset-stored['offset']))))\n  report['fits'][name]=dict(max_absolute_error=error,tolerance=1e-8,passed=error<=1e-8,seconds=time.monotonic()-start)\n  print(name,error,flush=True)\n  assert error<=1e-8\nreport['passed']=True\nscript=(root/'reproduce-highwidth.py').read_text(); report['reproduction_script']=script; report['script_sha256']=hashlib.sha256(script.encode()).hexdigest()\n(root/'highwidth-reproduction.json').write_text(json.dumps(report,indent=2)+'\\n')\n",
+  "script_sha256": "0ce2d85be6af23931dac2dcab408ae49f269d38a1a0ba61f53bd3290edd4453c"
+}

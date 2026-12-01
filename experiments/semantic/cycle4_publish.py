@@ -349,6 +349,7 @@ def run(root, output):
         "calibration-lock": "calibration-lock",
         "primary-fit-audit": "primary-fit-audit",
         "highwidth-fit-audit": "highwidth-fit-audit",
+        "highwidth-reproduction": "highwidth-reproduction",
         "evaluation-start": "evaluation-start",
         "leakage-audit": "leakage-audit",
         "gates": "gates",

@@ -311,3 +311,11 @@ running, retaining previously completed shards. The deadline-enforcement report
 records actual termination, if any; partial caches are not scored as completed
 representations. Fitting, calibration, final scoring and documentation continue
 without additional encoder inference after these extraction cutoffs.
+
+The bounded high-width maps also have a separate clean-checkout reproduction:
+[cycle-4-highwidth-reproduction.json](cycle-4-highwidth-reproduction.json). It
+records the executed script, its hash, checkout revision, native 2560D array
+checksum and all six 5k bidirectional map errors. Execute the recorded script
+from a clean checkout with the same ignored asset links and one BLAS thread.
+It reads cached training vectors, does not open final labels, and applies the
+same float64 absolute tolerance of `1e-8`. It does not repeat model inference.
