@@ -1,0 +1,18 @@
+{
+  "model": 1,
+  "mode": "native-layer12-first",
+  "unicode_multiword_and_escaped_data_encoded": true,
+  "occurrence_difference_l2": 10.672539710998535,
+  "left_padding_max_abs": 5.409121513366699e-06,
+  "batch_vs_single_max_abs": 4.947185516357422e-06,
+  "batch_vs_single_max_cosine_distance": 2.384185791015625e-07,
+  "over_budget_rejected": true,
+  "early_exit": {
+    "model_type": "xlm-roberta",
+    "layer": 12,
+    "max_abs_error": 0.0,
+    "tolerance": 1e-06,
+    "validated": true
+  },
+  "passed": true
+}

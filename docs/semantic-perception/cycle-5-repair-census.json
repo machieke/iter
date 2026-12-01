@@ -1,0 +1,5 @@
+{
+  "development_objective": "Preserved invalid BGE global-sense selection; fixed macro-within-expression aggregation before any WSD final labels. Corrected selection remained layer12-first.",
+  "pln_output_parser": "Initial parser missed ANSI-prefixed retained-state output lines; raw logs retained. Stripping ANSI recovers every retained/rebuild/withdrawal query. Identical program rerun passes 32 cycles.",
+  "channel_fixture": "Worker lifecycle passed. Initial channel fixture was outside a channels directory and was not recognized by the existing ingress hook; moved only the fixture into channels and reran channel/publication checks."
+}

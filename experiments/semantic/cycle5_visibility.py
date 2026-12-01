@@ -259,6 +259,8 @@ def make_encoder(old_root, model, mode, threads=1, batch_size=16, backend=None):
         old_view = selected.get(
             "selected_view", selected.get("selected_views", {}).get("3", [4, "first"])
         )
+    elif model >= 4:
+        old_view = (spec["layers"], "first")
     else:
         old_view = selected["selected_views"][str(model)]
     native = mode.startswith("native")
