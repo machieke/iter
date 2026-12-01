@@ -329,6 +329,14 @@ def build(root, old_root):
     save(root / "sealed-final-labels.json", sealed)
     save(root / "wic-rows.json", wic_rows)
     save(root / "sealed-wic-labels.json", wic_labels)
+    save(
+        root / "wic-selection-labels.json",
+        {
+            key: value
+            for key, value in wic_labels.items()
+            if not key.startswith("wic:test:")
+        },
+    )
     manifests = [{k: v for k, v in r.items() if k != "text"} for r in rows]
     summary = dict(
         source_hashes={**SOURCES, "wic": WIC_SHA, "wsd": WSD_SHA},

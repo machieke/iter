@@ -13,7 +13,7 @@ from perception.transfer import PairedMoments, fit_moments
 from .cycle3_corpus import nested_order
 from .cycle4 import SIZES, scores, training_prototypes, vectors
 from .cycle4_corpus import load, save
-from .cycle4_fit import Data
+from .cycle4_fit import Data, basis
 from .cycle4_metrics import summary
 
 
@@ -117,10 +117,22 @@ def fit(root):
     data = Data(root)
     if 3 not in data.meta:
         raise ValueError("Complete native 2560D cache required")
+    attempts = []
     for seed in range(3):
         order = data.order(seed)
         for n in SIZES if seed == 0 else (50000,):
             ids = order[:n]
+            if not set(ids) <= set(data.meta[3]["ids"]):
+                attempts.append(
+                    dict(
+                        seed=seed,
+                        n=n,
+                        status="DEFERRED",
+                        reason="Native 2560D cache covers seed-0 tier only; additional seed contexts exceed the prioritized extraction tier",
+                    )
+                )
+                save(data.root / "highwidth-attempts.json", attempts)
+                continue
             x = {m: data.value(m, ids) for m in range(4)}
             for a, b in [(a, b) for m in range(3) for a, b in ((3, m), (m, 3))]:
                 name = f"highwidth-{a}-{b}-{n}-{seed}"
@@ -164,6 +176,58 @@ def fit(root):
                         source_query_passes=1,
                         target_query_passes=0,
                     )
+    # Native high-width compression, retaining rectangular rather than invented
+    # equal-width coordinates for the 1024D partner.
+    ids = data.order(0)[:50000]
+    x = {m: data.value(m, ids) for m in (1, 3)}
+    means = {m: x[m].mean(0, dtype=np.float64) for m in x}
+    high_cov = PairedMoments.from_arrays(x[3], x[3]).xx
+    pc, energy = basis(high_cov)
+    random_basis = np.linalg.qr(np.random.default_rng(0).normal(size=(2560, 2560)))[0]
+    for kind in ("pca", "random_projection"):
+        for dimension in (1536, 2048, 2560):
+            projection = {
+                1: np.eye(1024),
+                3: (pc if kind == "pca" else random_basis)[:, :dimension],
+            }
+            z = {m: (x[m] - means[m]) @ projection[m] for m in x}
+            for a, b in ((3, 1), (1, 3)):
+                name = f"high-{kind}-{a}-{b}-{dimension}-0"
+                if name in data.registry:
+                    continue
+                linear, offset, info = fit_moments(
+                    PairedMoments.from_arrays(z[a], z[b])
+                )
+                lifted = projection[a] @ linear @ projection[b].T
+                translation = means[b] - means[a] @ lifted + offset @ projection[b].T
+                info["high_width_training_energy"] = float(
+                    energy[:dimension].sum() / energy.sum()
+                )
+                data.save_map(
+                    name,
+                    lifted,
+                    translation,
+                    info,
+                    source=a,
+                    target=b,
+                    kind=kind,
+                    dimension=dimension,
+                    seed=0,
+                    n=50000,
+                    representation="absolute",
+                    native_inventory=True,
+                    source_query_passes=1,
+                    target_query_passes=0,
+                )
+                np.savez(
+                    data.root / "maps" / (name + "-projection.npz"),
+                    source=projection[a],
+                    target=projection[b],
+                    source_mean=means[a],
+                    target_mean=means[b],
+                    linear=linear,
+                    offset=offset,
+                )
 
 
 if __name__ == "__main__":

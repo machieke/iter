@@ -77,7 +77,9 @@ def references(root, model):
         str(model)
     ]
     contract = contract_for(root, model, *selected)
-    encoder = LocalEmbeddingEncoder(str(root / "models" / str(model)), contract)
+    encoder = LocalEmbeddingEncoder(
+        str(root / "models" / str(model)), contract, threads=2, batch_size=16
+    )
     # Query strings only determine which deterministic lexical references to
     # request. No labels, frequencies or final population statistics enter them.
     expressions = sorted({r["expression"] for r in rows + inventory})
@@ -132,7 +134,9 @@ def outputs(root, model):
             representation,
             instruction(model),
         )
-        encoder = LocalEmbeddingEncoder(str(root / "models" / str(model)), contract)
+        encoder = LocalEmbeddingEncoder(
+            str(root / "models" / str(model)), contract, threads=2, batch_size=16
+        )
         values, times = cached(
             encoder,
             [rows[i] for i in ids],
@@ -171,7 +175,10 @@ def wic(root, model):
         str(model)
     ]
     encoder = LocalEmbeddingEncoder(
-        str(root / "models" / str(model)), contract_for(root, model, *selected)
+        str(root / "models" / str(model)),
+        contract_for(root, model, *selected),
+        threads=2,
+        batch_size=16,
     )
     values, times = cached(encoder, rows, root / "extras" / f"wic-{model}")
     np.save(root / "extras" / f"wic-{model}.npy", values)
@@ -200,6 +207,8 @@ def diagnostic(root, model):
         encoder = LocalEmbeddingEncoder(
             str(root / "models" / str(model)),
             contract_for(root, model, spec["layers"], pool, representation),
+            threads=2,
+            batch_size=16,
         )
         start = time.monotonic()
         batched = encoder.encode_records(rows)[0]

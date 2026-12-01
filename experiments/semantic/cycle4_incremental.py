@@ -286,12 +286,18 @@ def replay(rows, examples, fitted, mode):
                     obs,
                     "speaker-A",
                     "2026-12-01T00:00:00Z",
-                    fitted.likelihoods(example["candidates"]),
+                    {c: 1.0 for c in example["candidates"]}
+                    if example.get("zero_delta")
+                    else fitted.likelihoods(example["candidates"]),
                     fitted.calibration_id,
                     group,
                     likelihood_confidence=0.5,
                     source_reliability=0.5,
-                    kind="snapshot" if mode == "snapshot" else "clue",
+                    kind="snapshot"
+                    if mode == "snapshot"
+                    else "displacement"
+                    if mode == "displacement"
+                    else "clue",
                     polarity=annotations["polarity"]
                     if mode == "automatic"
                     else row["polarity"],
@@ -348,7 +354,18 @@ def replay(rows, examples, fitted, mode):
                 )
             ),
         )
+    trials = [
+        dict(
+            id=r["id"],
+            expression=r["expression"],
+            stage=r["stage"],
+            correct=max(p, key=p.get) == r["target"],
+        )
+        for r, p in zip(rows, outputs)
+        if r["split"] == "evaluation" and r["target"] is not None
+    ]
     return dict(
+        evaluation_trials=trials,
         stages=result,
         replay_drift=max(drift, default=0),
         latency_p50=float(np.quantile(latency, 0.5)),
@@ -371,7 +388,10 @@ def run(root, model):
         str(model)
     ]
     encoder = LocalEmbeddingEncoder(
-        str(root / "models" / str(model)), contract_for(root, model, *selected)
+        str(root / "models" / str(model)),
+        contract_for(root, model, *selected),
+        threads=2,
+        batch_size=16,
     )
     prototype, _ = cached(
         encoder, inventory, root / "incremental-cache" / f"prototypes-{model}"
@@ -383,6 +403,8 @@ def run(root, model):
         model=model,
         methods={},
     )
+    track_scores = {}
+    snapshot_values = None
     for kind in ("snapshot", "clue"):
         items = (
             rows
@@ -392,11 +414,14 @@ def run(root, model):
         values, times = cached(
             encoder, items, root / "incremental-cache" / f"{kind}-{model}"
         )
+        track_scores[kind] = scores(values, prototype)
+        if kind == "snapshot":
+            snapshot_values = values
         examples = examples_from_scores(
-            rows, inventory, [scores(values, prototype)], "legacy-v1"
+            rows, inventory, [track_scores[kind]], "legacy-v1"
         )
         calibration = [
-            e
+            e | {"target": {r["target"]: 1.0}}
             for e, r in zip(examples, rows)
             if r["split"] == "calibration"
             and r["target"] is not None
@@ -418,9 +443,99 @@ def run(root, model):
         result["methods"][kind]["encoding_seconds"] = sum(times)
         if kind == "clue":
             result["methods"]["automatic"] = replay(rows, examples, fitted, "automatic")
+    words = sorted({r["expression"] for r in rows})
+    reference, _ = cached(
+        encoder,
+        [dict(text=w, start=0, end=len(w)) for w in words],
+        root / "incremental-cache" / f"reference-{model}",
+    )
+    reference = dict(zip(words, reference))
+    delta = np.zeros_like(snapshot_values)
+    for i, row in enumerate(rows):
+        if row["stage"] == "repeat":
+            delta[i] = delta[i - 1]
+        elif row["step"]:
+            delta[i] = snapshot_values[i] - snapshot_values[i - 1]
+    residual_prototype = prototype - np.array(
+        [reference[p["expression"]] for p in inventory]
+    )
+    numerical_floor = 1e-4 * np.maximum(np.linalg.norm(snapshot_values, axis=1), 1)
+    valid = np.linalg.norm(delta, axis=1) > numerical_floor
+    delta[~valid] = 0
+    track_scores["displacement"] = scores(delta, residual_prototype)
+    track_scores["hybrid"] = (
+        0.5 * track_scores["clue"] + 0.5 * track_scores["displacement"]
+    )
+    result["displacement_zero_tolerance"] = (
+        "1e-4 times max(current vector norm, 1); replay reuses the original transition"
+    )
+    result["displacement_zero_fraction"] = float((~valid).mean())
+    for kind in ("displacement", "hybrid"):
+        if kind == "displacement" and not valid.any():
+            result["methods"][kind] = dict(
+                status="BLOCKED",
+                reason="Every progressive target displacement is zero; no likelihood calibration can be fitted",
+            )
+            continue
+        examples = examples_from_scores(
+            rows, inventory, [track_scores[kind]], "legacy-v1"
+        )
+        if kind == "displacement":
+            for i, example in enumerate(examples):
+                example["zero_delta"] = not valid[i]
+        calibration = [
+            e | {"target": {r["target"]: 1.0}}
+            for i, (e, r) in enumerate(zip(examples, rows))
+            if r["split"] == "calibration"
+            and r["target"] is not None
+            and r["stage"] not in {"repeat", "conflict"}
+            and (kind != "displacement" or valid[i])
+        ]
+        fitted = fit_regularized_calibrator(
+            calibration,
+            ["lexical", "score", "unknown"],
+            [],
+            "cycle4-fresh-authored-clues",
+            0.1,
+            feature_schema="legacy-v1",
+        )
+        fitted.fit_metadata["representation"] = digest(
+            [encoder.contract.space.space_id, kind, digest(inventory)]
+        )
+        result["methods"][kind] = replay(rows, examples, fitted, kind)
+        result["methods"][kind]["calibration"] = record(fitted)
+        result["methods"][kind]["hybrid_weight"] = 0.5 if kind == "hybrid" else None
     result["correction_gain"] = (
         result["methods"]["clue"]["stages"]["correction"]["accuracy"]
         - result["methods"]["snapshot"]["stages"]["correction"]["accuracy"]
+    )
+    before = [
+        r
+        for r in result["methods"]["snapshot"]["evaluation_trials"]
+        if r["stage"] == "correction"
+    ]
+    after = {r["id"]: r for r in result["methods"]["clue"]["evaluation_trials"]}
+    differences = {
+        word: np.mean(
+            [
+                float(after[r["id"]]["correct"]) - float(r["correct"])
+                for r in before
+                if r["expression"] == word
+            ]
+        )
+        for word in sorted({r["expression"] for r in before})
+    }
+    samples = (
+        np.random.default_rng(0)
+        .choice(list(differences.values()), size=(1000, len(differences)))
+        .mean(1)
+    )
+    result["correction_gain_interval"] = dict(
+        low=float(np.quantile(samples, 0.025)),
+        high=float(np.quantile(samples, 0.975)),
+        groups=len(differences),
+        group="expression",
+        repetitions=1000,
     )
     result["limitations"] = [
         "Authored eight-expression diagnostic with four held-out expressions; no natural conversation benchmark.",

@@ -7,12 +7,13 @@ All target prototypes are independent definitions or training-only examples.
 import argparse
 import json
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 
 import numpy as np
 
 from perception.contracts import UNKNOWN, digest
 
+from .cycle3_corpus import bucket
 from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_fit import Data
@@ -62,6 +63,19 @@ class Scorer:
             target_query_passes=0,
             supervision="50k training sense counts",
         )
+        if 3 in self.data.meta:
+            for dimension in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
+                self.methods[f"unprompted-final-MRL-3-{dimension}"] = dict(
+                    kind="native_mrl",
+                    source=3,
+                    target=3,
+                    view=1,
+                    dimension=dimension,
+                    source_query_passes=1,
+                    target_query_passes=0,
+                    correctly_instructed=False,
+                    mrl_on_final_output=True,
+                )
         self.methods["native-fusion"] = dict(
             kind="fusion",
             members=[f"native-{m}" for m in range(3)],
@@ -87,6 +101,16 @@ class Scorer:
                     target_query_passes=0,
                 )
         for name, method in list(self.methods.items()):
+            if method["kind"] in {"pca", "random_projection"}:
+                self.methods[name + "-projected"] = dict(
+                    method, kind="projected", parent=name
+                )
+                self.methods[name + "-native"] = dict(
+                    method,
+                    kind="native_projected",
+                    target=method["source"],
+                    parent=name,
+                )
             if method["kind"] == "residual":
                 a, b = method["source"], method["target"]
                 absolute = f"absolute-{a}-{b}-50000-0"
@@ -103,6 +127,34 @@ class Scorer:
                     source=a,
                     target=b,
                     source_query_passes=1,
+                    target_query_passes=0,
+                )
+        for model in self.data.meta:
+            for reference in ("centroid", "isolated", "neutral"):
+                if not (self.root / "references" / f"{reference}-{model}.npz").exists():
+                    continue
+                for normalization in (
+                    "none",
+                    "before-subtraction",
+                    "after-subtraction",
+                ):
+                    self.methods[
+                        f"native-residual-{reference}-{normalization}-{model}"
+                    ] = dict(
+                        kind="native_residual",
+                        source=model,
+                        target=model,
+                        reference=reference,
+                        subtraction=normalization,
+                        source_query_passes=1,
+                        target_query_passes=0,
+                    )
+                self.methods[f"no-context-{reference}-{model}"] = dict(
+                    kind="reference",
+                    source=model,
+                    target=model,
+                    reference=reference,
+                    source_query_passes=0,
                     target_query_passes=0,
                 )
         # These paths use independently estimated maps. Canonical alignment is a
@@ -141,6 +193,18 @@ class Scorer:
                     target_query_passes=0,
                 )
         self.hybrids = {}
+        inventory_id = "inventory:" + digest(self.data.inventory)
+        for method in self.methods.values():
+            method["inventory_id"] = inventory_id
+            for role in ("source", "target"):
+                model = method.get(role)
+                if model is not None:
+                    meta = self.data.meta[model]
+                    method[role + "_representation"] = dict(
+                        contract=meta["contracts"][method.get("view", 0)],
+                        cache_key=meta.get("cache_key"),
+                        array_sha256=meta.get("array_sha256"),
+                    )
         lock = self.root / "calibration-lock.json"
         if lock.exists():
             self.hybrids = json.loads(lock.read_text())["hybrids"]
@@ -167,7 +231,29 @@ class Scorer:
         p = self.data.prototypes(b, method.get("view", 0))
         if method.get("prototypes") == "training":
             p = np.load(self.root / "references" / f"training-prototypes-{b}.npy")
-        if kind == "path":
+        if kind == "native_mrl":
+            q, p = q[:, : method["dimension"]], p[:, : method["dimension"]]
+        elif kind in {"projected", "native_projected"}:
+            projection = np.load(
+                self.root / "maps" / (method["parent"] + "-projection.npz")
+            )
+            q = (q - projection["source_mean"]) @ projection["source"]
+            if kind == "native_projected":
+                p = (p - projection["source_mean"]) @ projection["source"]
+            else:
+                q = q @ projection["linear"] + projection["offset"]
+                p = (p - projection["target_mean"]) @ projection["target"]
+        elif kind == "native_residual":
+            q = self.data.subtract(
+                a, q, rows, method["reference"], method["subtraction"]
+            )
+            p = self.data.subtract(
+                b, p, self.data.inventory, method["reference"], method["subtraction"]
+            )
+        elif kind == "reference":
+            reference, fallback = self.data.reference(a, method["reference"])
+            q = np.array([reference.get(r["expression"], fallback) for r in rows])
+        elif kind == "path":
             family = method["family"]
             if family != "absolute":
                 q = self.data.subtract(a, q, rows, "centroid", "none")
@@ -397,6 +483,22 @@ def evaluate(root):
     final_rows, _ = load(root, final=True)
     ids = np.array([i for i in data.queries if data.rows[i]["split"] == "evaluation"])
     rows = [final_rows[i] for i in ids]
+    training_expressions = {data.rows[i]["expression"] for i in data.train}
+
+    def unknown_kind(row):
+        if row["target"] != UNKNOWN:
+            return "known"
+        if bucket(row["expression"], 37) == 0:
+            return "withheld-expression"
+        if any(bucket(s, 7) == 0 for s in row.get("senses", [])):
+            return "withheld-sense"
+        if row["expression"] not in training_expressions:
+            return "unseen-expression"
+        return "outside-selected-inventory"
+
+    strata = defaultdict(list)
+    for i, row in enumerate(rows):
+        strata[unknown_kind(row)].append(i)
     tracks = {
         "all": np.arange(len(ids)),
         "source_disjoint": np.array(
@@ -518,6 +620,8 @@ def evaluate(root):
     comparisons = []
     for a, b in PAIRS:
         absolute = f"absolute-{a}-{b}-50000-0"
+        if absolute not in scorer.methods:
+            continue
         comparisons.append(
             (absolute, f"native-{b}", "mrr", "mean", "transfer_noninferiority")
         )
@@ -565,6 +669,8 @@ def evaluate(root):
         expressions=len({r["expression"] for r in rows}),
         unknown=int(sum(r["target"] == UNKNOWN for r in rows)),
         pretraining_exposure="unknown",
+        unknown_strata={key: len(value) for key, value in strata.items()},
+        unknown_stratum_priority="withheld expression, then any withheld acceptable sense, then unseen expression, then outside selected inventory",
     )
     save(path, report)
 

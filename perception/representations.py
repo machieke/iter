@@ -235,7 +235,7 @@ class LocalEmbeddingEncoder:
             # Keep token positions invariant when callers choose left padding.
             # XLM-R numbers real tokens above its padding index; BERT and Qwen
             # number them from zero. Do not shift actual token positions with pads.
-            if self.model.config.model_type in {"xlm-roberta", "roberta"}:
+            if self.model.config.model_type in {"xlm-roberta", "roberta", "mpnet"}:
                 inputs["position_ids"] = (
                     mask.cumsum(-1) * mask + self.model.config.pad_token_id
                 )

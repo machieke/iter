@@ -273,3 +273,28 @@ selection or final score is available at this amendment.
   re-inference. The explicit truth-to-likelihood conversion is fitted on a
   separately identified synthetic Bernoulli diagnostic. This validates conversion
   plumbing, not natural-language truth calibration or autonomous grounding.
+
+## Numerical and resource clarification before final scoring, 2026-12-01
+
+The 2560D extraction first covers the complete seed-0 nested grid through 50k,
+all calibration/development/final inputs, and the unchanged inventory. Extracting
+the union of three seeds would add many new contexts. Additional high-width seeds
+remain conditional on the four-hour high-width tier and are explicitly marked
+deferred if their observations are absent; three primary 1024D seeds are retained.
+High-width 1536/2048/2560 PCA/random-projection controls keep the 1024D partner's
+actual width and use rectangular maps. Unprompted high-width final-output MRL is
+labeled separately from correctly instructed retrieval.
+
+Padding/single-batch parity checks observed float32 differences below 1e-4. The
+authored progressive displacement diagnostic therefore treats changes below
+1e-4 times max(current vector norm, 1) as numerical zero. Replays reuse the
+original transition rather than treating a duplicate as a new zero displacement.
+The general float64 difference contract retains its explicit caller-supplied
+tolerance. Primary sense-balanced grouping uses the first acceptable in-inventory
+gold sense, avoiding a withheld first annotation when another annotation is known;
+this changes none of the development rows or locked selection choices.
+
+The additional WiC five-shingle audit found zero near-duplicate pairs after the
+original exact/context/expression exclusions: 2580 development, 557 calibration
+and 773 evaluation pairs remain. WiC selection labels are written to a separate
+development/calibration-only file. No final WiC labels enter threshold selection.

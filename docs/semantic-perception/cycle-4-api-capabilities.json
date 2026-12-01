@@ -1,0 +1,276 @@
+{
+  "text-embedding-3-small": {
+    "capability": {
+      "provider": "openai",
+      "model": "text-embedding-3-small",
+      "maximum_width": 1536,
+      "dimensions": [],
+      "endpoint": "https://api.openai.com/v1/embeddings",
+      "key_environment": "OPENAI_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 8192,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://developers.openai.com/api/docs/guides/embeddings",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "text-embedding-3-small",
+      "dimension": 1536,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "text-embedding-3-large": {
+    "capability": {
+      "provider": "openai",
+      "model": "text-embedding-3-large",
+      "maximum_width": 3072,
+      "dimensions": [],
+      "endpoint": "https://api.openai.com/v1/embeddings",
+      "key_environment": "OPENAI_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 8192,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://developers.openai.com/api/docs/guides/embeddings",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "text-embedding-3-large",
+      "dimension": 3072,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "gemini-embedding-2": {
+    "capability": {
+      "provider": "google",
+      "model": "gemini-embedding-2",
+      "maximum_width": 3072,
+      "dimensions": [
+        768,
+        1536,
+        3072
+      ],
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent",
+      "key_environment": "GEMINI_API_KEY",
+      "max_batch": 1,
+      "max_input_tokens": 8192,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://aistudio.google.com/docs/embeddings",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "gemini-embedding-2",
+      "dimension": 3072,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "embed-v5.0-pro": {
+    "capability": {
+      "provider": "cohere",
+      "model": "embed-v5.0-pro",
+      "maximum_width": 2048,
+      "dimensions": [
+        256,
+        512,
+        768,
+        1024,
+        1536,
+        2048
+      ],
+      "endpoint": "https://api.cohere.com/v2/embed",
+      "key_environment": "COHERE_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 128000,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://docs.cohere.com/docs/cohere-embed",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "embed-v5.0-pro",
+      "dimension": 2048,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "embed-v5.0-fast": {
+    "capability": {
+      "provider": "cohere",
+      "model": "embed-v5.0-fast",
+      "maximum_width": 2048,
+      "dimensions": [
+        256,
+        512,
+        768,
+        1024,
+        1536,
+        2048
+      ],
+      "endpoint": "https://api.cohere.com/v2/embed",
+      "key_environment": "COHERE_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 128000,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://docs.cohere.com/docs/cohere-embed",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "embed-v5.0-fast",
+      "dimension": 2048,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "voyage-4": {
+    "capability": {
+      "provider": "voyage",
+      "model": "voyage-4",
+      "maximum_width": 2048,
+      "dimensions": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "endpoint": "https://api.voyageai.com/v1/embeddings",
+      "key_environment": "VOYAGE_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 32000,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://docs.voyageai.com/docs/embeddings",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "voyage-4",
+      "dimension": 2048,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "voyage-context-4": {
+    "capability": {
+      "provider": "voyage",
+      "model": "voyage-context-4",
+      "maximum_width": 2048,
+      "dimensions": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "endpoint": "https://api.voyageai.com/v1/contextualizedembeddings",
+      "key_environment": "VOYAGE_API_KEY",
+      "max_batch": 1,
+      "max_input_tokens": 32000,
+      "contextual_chunks": true,
+      "aliases_immutable": false,
+      "documentation": "https://docs.voyageai.com/docs/contextualized-chunk-embeddings",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "voyage-context-4",
+      "dimension": 2048,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  },
+  "jina-embeddings-v4": {
+    "capability": {
+      "provider": "jina",
+      "model": "jina-embeddings-v4",
+      "maximum_width": 2048,
+      "dimensions": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "endpoint": "https://api.jina.ai/v1/embeddings",
+      "key_environment": "JINA_API_KEY",
+      "max_batch": 32,
+      "max_input_tokens": 32768,
+      "contextual_chunks": false,
+      "aliases_immutable": false,
+      "documentation": "https://jina.ai/embeddings/",
+      "verified_date": "2026-12-01"
+    },
+    "dry_run": {
+      "model": "jina-embeddings-v4",
+      "dimension": 2048,
+      "items": 1,
+      "maximum_requests": 3,
+      "conservative_token_units": 104,
+      "estimate_usd": null,
+      "transmitted": false,
+      "empirical_status": "NOT RUN",
+      "aliases_immutable": false
+    },
+    "actual_api_spend_usd": 0,
+    "empirical_status": "NOT RUN",
+    "live_authorized": false
+  }
+}

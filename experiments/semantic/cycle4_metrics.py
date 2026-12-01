@@ -60,7 +60,9 @@ def balanced_weights(rows, known):
     cells = defaultdict(lambda: defaultdict(list))
     for i, (row, valid) in enumerate(zip(rows, known)):
         if valid:
-            cells[row["expression"]][row.get("concept", row["target"])].append(i)
+            # Canonical acceptable known sense, never a withheld first annotation
+            # when a later acceptable annotation is the known target.
+            cells[row["expression"]][row["target"]].append(i)
     cells = {e: senses for e, senses in cells.items() if len(senses) >= 2}
     weights = np.zeros(len(rows))
     for senses in cells.values():

@@ -521,3 +521,66 @@ def test_fresh_authored_incremental_templates_keep_labels_out_of_encoding():
                 row["text"] == previous["text"]
                 and row["observation"] == previous["observation"]
             )
+
+
+def test_experiment_calibration_cannot_read_sealed_final_labels(tmp_path):
+    from experiments.semantic.cycle4_corpus import save
+    from experiments.semantic.cycle4_evaluate import calibrate, evaluate
+    from experiments.semantic.cycle4_fit import Data, centroid_references
+
+    data = []
+    labels = {}
+    for split in ("train", "development", "calibration", "evaluation"):
+        for i in range(12):
+            target = ("a", "b", UNKNOWN)[i % 3]
+            row = dict(
+                id=f"{split}:{i}",
+                split=split,
+                expression="word",
+                document=f"{split}:{i // 3}",
+                source="semeval2013",
+                target=target,
+                concept=target,
+            )
+            if split == "evaluation":
+                labels[row["id"]] = dict(
+                    target=row.pop("target"), concept=row.pop("concept")
+                )
+            data.append(row)
+    (tmp_path / "rows.jsonl").write_text("\n".join(json.dumps(r) for r in data) + "\n")
+    save(
+        tmp_path / "inventory.json",
+        [
+            dict(id="a", expression="word", aliases=["word"]),
+            dict(id="b", expression="word", aliases=["word"]),
+        ],
+    )
+    save(
+        tmp_path / "selection-lock.json",
+        dict(
+            selection_id="fixture-only",
+            selected_views={str(m): [1, "mean"] for m in range(3)},
+        ),
+    )
+    vectors = (
+        np.random.default_rng(42).normal(size=(2, len(data) + 2, 4)).astype(np.float32)
+    )
+    for model in range(3):
+        path = tmp_path / f"array-{model}.npy"
+        np.save(path, vectors)
+        save(
+            tmp_path / f"full-{model}.json",
+            dict(array=str(path), views=[[1, "mean"], [1, "cls"]], contracts=[{}, {}]),
+        )
+    centroid_references(Data(tmp_path))
+    counts = np.array([4.0, 4.0])
+    np.save(tmp_path / "references" / "lexical-counts.npy", counts)
+    (tmp_path / "sealed-final-labels.json").write_text("DO NOT OPEN DURING CALIBRATION")
+    calibrate(tmp_path)
+    lock = json.loads((tmp_path / "calibration-lock.json").read_text())
+    assert lock["final_labels_opened"] is False
+    save(tmp_path / "sealed-final-labels.json", labels)
+    evaluate(tmp_path)
+    result = json.loads((tmp_path / "results.json").read_text())
+    assert result["tracks"]["source_disjoint"] == 12
+    assert result["methods"]["native-0"]["method"]["target_query_passes"] == 0

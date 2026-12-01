@@ -88,6 +88,14 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
         lock = json.loads((root / lock_name).read_text())
         selected = lock["selected_views"][str(model)]
         ids, views = list(range(len(items))), [tuple(selected), all_views[-1]]
+        if model == 3:
+            # The high-width tier prioritizes every size through 50k in both
+            # directions. Additional seeds require a separately budgeted cache.
+            ids = sorted(
+                [train_ids[i] for i in order[:50000]]
+                + [i for i, r in enumerate(rows) if r["split"] != "train"]
+                + list(range(len(rows), len(items)))
+            )
     contracts = [
         contract_for(
             root,
@@ -136,7 +144,9 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
             else pilot["ids"]
         )
         for i in range(len(views)):
-            array[i, pilot["ids"]] = old[old_views.index(tuple(views[i])), old_ids]
+            array[i, [positions[j] for j in pilot["ids"]]] = old[
+                old_views.index(tuple(views[i])), old_ids
+            ]
         completed.update(pilot["ids"])
         del old
     grouped = defaultdict(list)
