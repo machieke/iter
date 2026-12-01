@@ -42,7 +42,26 @@ def run(root, output):
         raise ValueError("Complete scoring and gate evaluation before publication")
     fits = read(root / "fit-manifest.json", {})
     auxiliary = read(root / "auxiliary-lock.json", {})
+    auxiliary_results = read(root / "auxiliary-results.json", {})
+    if (
+        not auxiliary
+        or auxiliary_results.get("lock_id") != auxiliary.get("lock_id")
+        or set(auxiliary_results.get("methods", {}))
+        != set(auxiliary.get("methods", {}))
+        or set(auxiliary_results.get("wic", {})) != set(auxiliary.get("wic", {}))
+    ):
+        raise ValueError(
+            "Every locked auxiliary method must finish final scoring before publication"
+        )
     legacy = read(root / "legacy-fit-manifest.json", {})
+    expected_legacy = {f"native-{m}" for m in range(3)} | {
+        f"transfer-{a}-{b}{suffix}" for a, b in PAIRS for suffix in ("", "-5000")
+    }
+    if (
+        set(read(root / "legacy-results.json", {}).get("methods", {}))
+        != expected_legacy
+    ):
+        raise ValueError("Complete the matched 768D control scoring before publication")
     cells = []
 
     def add(name, status, evidence, reason=None, **details):
