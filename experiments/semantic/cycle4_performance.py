@@ -8,6 +8,7 @@ import os
 import pickle
 import platform
 import resource
+import shutil
 import subprocess
 import time
 from importlib.metadata import distributions, version
@@ -59,9 +60,11 @@ def run(root):
             ),
             numpy_build=numpy_build.getvalue(),
             logical_cpus=os.cpu_count(),
-            swi_prolog=subprocess.check_output(
-                ["swipl", "--version"], text=True
-            ).strip(),
+            swi_prolog=(
+                subprocess.check_output(["swipl", "--version"], text=True).strip()
+                if shutil.which("swipl")
+                else None
+            ),
             dependency_reinstall_verified=False,
         ),
         maps={},
