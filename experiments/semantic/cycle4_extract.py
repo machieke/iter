@@ -1,0 +1,217 @@
+"""Resumable, shared-context extraction; no final labels are loaded here."""
+
+import argparse
+import hashlib
+import json
+import resource
+import time
+from collections import defaultdict
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+
+from perception.contracts import digest
+from perception.representations import LocalEmbeddingEncoder, RepresentationContract
+
+from .cycle3_corpus import nested_order
+from .cycle4_corpus import load, save
+
+
+def specs():
+    return json.loads(Path(__file__).with_name("cycle4-models.json").read_text())
+
+
+def views_for(spec):
+    depths = sorted(
+        {max(1, round(spec["layers"] * f)) for f in (0.1, 0.25, 0.5, 0.75, 1)}
+    )
+    return [(layer, pool) for layer in depths for pool in ("mean", "first", "last")] + [
+        (spec["layers"], spec["pooling"])
+    ]
+
+
+def contract_for(
+    root,
+    model,
+    layer,
+    pool,
+    representation="native-span",
+    instruction="",
+    normalization="none",
+):
+    spec = specs()[model]
+    lock = json.loads(
+        (Path(root) / "models" / str(model) / "asset-lock.json").read_text()
+    )
+    tokenizer_hash = digest(
+        [
+            f
+            for f in lock["files"]
+            if "token" in f["name"] or "vocab" in f["name"] or "merges" in f["name"]
+        ]
+    )
+    return RepresentationContract(
+        spec["model_id"],
+        spec["revision"],
+        tokenizer_hash,
+        spec["hidden_width"],
+        spec["output_width"],
+        layer,
+        pool,
+        representation=representation,
+        instruction=instruction,
+        normalization=normalization,
+        causal=spec["causal"],
+    )
+
+
+def extract(root, model, phase="pilot", max_seconds=14400):
+    root = Path(root)
+    spec = specs()[model]
+    rows, inventory = load(root)
+    items = rows + [r | {"context_id": "inventory:" + r["id"]} for r in inventory]
+    train_ids = [i for i, r in enumerate(rows) if r["split"] == "train"]
+    order = nested_order([rows[i] for i in train_ids], 0)
+    pilot_ids = (
+        [train_ids[i] for i in order[:25000]]
+        + [i for i, r in enumerate(rows) if r["split"] == "development"]
+        + list(range(len(rows), len(items)))
+    )
+    all_views = views_for(spec)
+    if phase == "pilot":
+        ids, views = sorted(pilot_ids), all_views
+    else:
+        lock = json.loads((root / "selection-lock.json").read_text())
+        selected = lock["selected_views"][str(model)]
+        ids, views = list(range(len(items))), [tuple(selected), all_views[-1]]
+    contracts = [
+        contract_for(
+            root,
+            model,
+            layer,
+            pool,
+            "native-span" if pool in {"mean", "first", "last"} else "intended-output",
+        )
+        for layer, pool in views
+    ]
+    key = digest(
+        [digest(items), [asdict(c) for c in contracts], ids, phase, "float32-cache-v2"]
+    )
+    out = root / "representations" / key
+    out.mkdir(parents=True, exist_ok=True)
+    summary_path = root / f"{phase}-{model}.json"
+    if (out / "complete.json").exists():
+        summary_path.write_text((out / "complete.json").read_text())
+        print("Already complete", phase, model)
+        return
+    array_path = out / "vectors.npy"
+    positions = {identifier: index for index, identifier in enumerate(ids)}
+    fresh = not array_path.exists()
+    array = np.lib.format.open_memmap(
+        array_path,
+        mode="w+" if fresh else "r+",
+        dtype=np.float32,
+        shape=(len(views), len(ids), spec["output_width"]),
+    )
+    if fresh:
+        array[:] = np.nan
+    completed = set()
+    for path in out.glob("shard-*.json"):
+        meta = json.loads(path.read_text())
+        subset = array[:, [positions[i] for i in meta["ids"]]]
+        if hashlib.sha256(subset.tobytes()).hexdigest() != meta["sha256"]:
+            raise ValueError("Corrupt completed extraction shard")
+        completed.update(meta["ids"])
+    if phase == "full" and (root / f"pilot-{model}.json").exists():
+        pilot = json.loads((root / f"pilot-{model}.json").read_text())
+        old = np.load(pilot["array"], mmap_mode="r")
+        old_views = [tuple(x) for x in pilot["views"]]
+        old_ids = list(range(len(pilot["ids"]))) if pilot.get("compact", False) else pilot["ids"]
+        for i in range(len(views)):
+            array[i, pilot["ids"]] = old[old_views.index(tuple(views[i])), old_ids]
+        completed.update(pilot["ids"])
+        del old
+    grouped = defaultdict(list)
+    for i in ids:
+        if i not in completed:
+            grouped[items[i]["text"]].append(i)
+    groups = sorted(
+        grouped.values(), key=lambda g: (len(items[g[0]]["text"]), items[g[0]]["id"])
+    )
+    encoder = LocalEmbeddingEncoder(str(root / "models" / str(model)), contracts[0])
+    start = time.monotonic()
+    encoder._load()
+    cold = time.monotonic() - start
+    print("Loaded", model, cold, "contexts", len(groups), flush=True)
+    for chunk_number, offset in enumerate(range(0, len(groups), 128)):
+        if time.monotonic() - start > max_seconds:
+            raise TimeoutError("Extraction resource tier exhausted; shards retained")
+        chunk = [i for group in groups[offset : offset + 128] for i in group]
+        begin = time.monotonic()
+        tokens_before, passes_before = encoder.tokens, encoder.forward_passes
+        values = encoder.encode_records([items[i] for i in chunk], views)
+        array[:, [positions[i] for i in chunk]] = values
+        array.flush()
+        meta = dict(
+            ids=chunk,
+            sha256=hashlib.sha256(values.tobytes()).hexdigest(),
+            seconds=time.monotonic() - begin,
+            tokens=encoder.tokens - tokens_before,
+            forward_batches=encoder.forward_passes - passes_before,
+            contexts=len(groups[offset : offset + 128]),
+        )
+        # IDs, rather than a loop index, make a resumed shard name immutable.
+        save(out / ("shard-" + digest(chunk)[:20] + ".json"), meta)
+        print(
+            json.dumps(
+                dict(
+                    model=model,
+                    phase=phase,
+                    contexts_done=offset + meta["contexts"],
+                    contexts_total=len(groups),
+                    seconds=meta["seconds"],
+                )
+            ),
+            flush=True,
+        )
+    for offset in range(0, len(ids), 1024):
+        if not np.isfinite(array[:, offset:offset+1024]).all():
+            raise ValueError("Incomplete extraction")
+    metas = [json.loads(p.read_text()) for p in out.glob("shard-*.json")]
+    with array_path.open("rb") as handle:
+        checksum = hashlib.file_digest(handle, "sha256").hexdigest()
+    summary = dict(
+        model=model,
+        spec=spec,
+        phase=phase,
+        cache_key=key,
+        array=str(array_path),
+        array_sha256=checksum,
+        array_bytes=array_path.stat().st_size,
+        views=views,
+        contracts=[asdict(c) for c in contracts],
+        ids=ids,
+        compact=True,
+        rows=len(rows),
+        inventory=len(inventory),
+        cold_load_seconds=cold,
+        seconds=sum(x["seconds"] for x in metas),
+        tokens=sum(x["tokens"] for x in metas),
+        forward_batches=sum(x["forward_batches"] for x in metas),
+        peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        reused_pilot_rows=len(pilot_ids) if phase == "full" else 0,
+    )
+    save(out / "complete.json", summary)
+    save(summary_path, summary)
+    print("Complete", phase, model, summary["seconds"], flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", default=".semantic/cycle-4")
+    p.add_argument("--model", type=int, required=True)
+    p.add_argument("--phase", choices=["pilot", "full"], default="pilot")
+    p.add_argument("--max-seconds", type=int, default=14400)
+    args = p.parse_args()
+    extract(args.root, args.model, args.phase, args.max_seconds)

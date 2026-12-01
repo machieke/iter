@@ -45,6 +45,10 @@ def build_pipeline(config):
             if key_env:
                 item["api_key"] = os.getenv(key_env, "")
             encoders.append(MarkedTargetEncoder(**item))
+        elif kind == "local-embedding":
+            from .representations import LocalEmbeddingEncoder
+
+            encoders.append(LocalEmbeddingEncoder(**item))
         else:
             raise ValueError("Unknown encoder kind: " + kind)
     calibration_path = config_path(config, "calibration")
@@ -78,6 +82,7 @@ def build_pipeline(config):
         context_messages=config.get("context_messages", 8),
         max_spans=config.get("max_spans", 64),
         calibration_confidence=config.get("calibration_confidence", 0.0),
+        packet_mode=config.get("packet_mode", False),
         semantic_spaces=[
             SemanticSpace(**space) for space in config.get("semantic_spaces", [])
         ],

@@ -34,6 +34,7 @@ class PerceptionPipeline:
         runner=None,
         calibration_confidence=0.0,
         semantic_spaces=(),
+        packet_mode=False,
     ):
         self.extractor, self.concepts = extractor, concepts
         self.encoders, self.calibrator, self.reasoner = (
@@ -51,6 +52,9 @@ class PerceptionPipeline:
         if not 0 <= calibration_confidence <= 1:
             raise ValueError("Calibration evidence confidence must be in [0,1]")
         self.calibration_confidence = calibration_confidence
+        self.packet_mode = packet_mode
+        if packet_mode and calibrator is None:
+            raise ValueError("Packet mode requires an explicit likelihood calibrator")
         self.runner = runner or ProcessRunner()
         self.memory, self.spans, self.embeddings, self.unknowns = (
             WorkingMemory(
@@ -85,14 +89,30 @@ class PerceptionPipeline:
                     (observation["observation_id"], observation["space_id"])
                 ] = observation
 
+        if self.packet_mode:
+            from .evidence import EvidenceLedger
+
+            self.packet_ledger = (
+                EvidenceLedger.restore(self.memory, state["packet_ledger"])
+                if state and state.get("packet_ledger")
+                else EvidenceLedger(self.memory, [self.calibrator.calibration_id])
+            )
+            if self.packet_ledger.calibration_ids != {self.calibrator.calibration_id}:
+                raise ValueError(
+                    "Stored packet calibration differs from worker configuration"
+                )
+
     def snapshot(self):
-        return {
+        state = {
             "schema_version": 1,
             "memory": self.memory.snapshot(),
             "spans": [record(s) for s in self.spans.values()],
             "embeddings": [record(e) for e in self.embeddings.values()],
             "unknowns": list(self.unknowns.observations.values()),
         }
+        if self.packet_mode and hasattr(self, "packet_ledger"):
+            state["packet_ledger"] = self.packet_ledger.snapshot()
+        return state
 
     def _update(self, message, stage, affected, **diagnostics):
         return PerceptionUpdate(
@@ -110,6 +130,15 @@ class PerceptionPipeline:
         )
 
     def _activate(self, target, embeddings, context):
+        if self.packet_mode and (
+            not hasattr(self, "packet_ledger")
+            or self.packet_ledger.memory is not self.memory
+        ):
+            from .evidence import EvidenceLedger
+
+            self.packet_ledger = EvidenceLedger(
+                self.memory, [self.calibrator.calibration_id]
+            )
         candidates = self.concepts.retrieve(
             target.surface_form,
             embeddings,
@@ -160,9 +189,30 @@ class PerceptionPipeline:
                     "method": "joint-log-linear",
                 },
             )
-            self.memory.replace_evidence(evidence, candidates)
+            if self.packet_mode:
+                from .evidence import EvidencePacket
+
+                packet = EvidencePacket(
+                    target.span_id,
+                    evidence.observation_ids,
+                    target.provenance.get("source_id", "unspecified"),
+                    target.provenance.get("timestamp", "unspecified"),
+                    likelihoods,
+                    evidence.calibration_id,
+                    evidence.correlation_group,
+                    likelihood_confidence=evidence.confidence,
+                    kind="snapshot",
+                    scope={"context_id": context.context_id},
+                    transformation_path=transformation_ids,
+                )
+                self.packet_ledger.apply(packet, candidates)
+            else:
+                self.memory.replace_evidence(evidence, candidates)
         else:
-            self.memory.activate(target.span_id, candidates)
+            if self.packet_mode:
+                self.packet_ledger.activate(target.span_id, candidates)
+            else:
+                self.memory.activate(target.span_id, candidates)
         return candidates
 
     async def perceive(self, message, recent, budget):
@@ -181,6 +231,9 @@ class PerceptionPipeline:
                     != span.surface_form
                 ):
                     raise ValueError("Extractor returned incorrect source offsets")
+                if self.packet_mode:
+                    span.provenance.setdefault("source_id", message.source_id)
+                    span.provenance.setdefault("timestamp", message.timestamp)
                 self.spans[span.span_id] = span
             # Re-encode preceding mentions while they are still in bounded context.
             eligible = [

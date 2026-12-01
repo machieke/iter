@@ -209,3 +209,24 @@ fresh checkout with float64 tolerance 1e-8, float32 inference tolerance 1e-4;
 bootstrap summaries tolerance 1e-10 when using identical vectors. Reuse pinned
 weights/environment transparently. Commit coherent packages and push only to the
 authorized fork, without force; verify Git and available GitHub API SHAs.
+
+## Pre-selection implementation amendment, 2026-12-01
+
+The two-view shortlist has only eight common assignments. Enumerate all eight
+instead of choosing a single coordinate-ascent starting point; the objective,
+shortlist and tie-breaking remain fixed. This amendment precedes any selection
+scores and final-label access. Pilot caches after the initial Qwen cache use
+compact observation indexing to avoid allocating unextracted rows. This changes
+storage only. The first Qwen cache remains readable with its explicit index format.
+
+The pinned WSD mirror is the `raganato-v0.1.0.zip` release from
+`alvations/pywsd-datasets`, SHA256
+`94cdba10b04cc420d36dcf747e0562be8b5e3173c2d5d6febe6441d0ca2e5f62`.
+It contains the original Raganato evaluation README and task citations. The
+author distribution expressly offers these datasets for research evaluation and
+requests citation; it does not supply a blanket redistribution license. Use is
+local research only, preserving original task terms; no raw WSD text is published.
+WiC v1.0 is CC BY-NC 4.0, SHA256
+`f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2`.
+The constructed strict-source subset has 2,660 mentions; the separate combined
+collection has 6,791. Do not report the combined count as the strict-source count.

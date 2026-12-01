@@ -1,0 +1,64 @@
+{
+  "source_hashes": {
+    "semcor": "126fa2e829ab63edd5b3fd9de45ef1d60d6880e01e25abc55b5ac7918a824655",
+    "wordnet": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "wic": "f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2",
+    "wsd": "94cdba10b04cc420d36dcf747e0562be8b5e3173c2d5d6febe6441d0ca2e5f62"
+  },
+  "inventory_hash": "46a79cc0a549ccd4b15a6bf02cef0ae9761da250ccfc84e61efafc6298056c08",
+  "rows_hash": "a8cce9b249297dda08db911a66ffde7aa8dee208577f8ce78158c89816e55c8f",
+  "manifest_hash": "19abf75cadc2a8f53fa310aa9bf1d19fbddb0bece6f228f8963a23b43b2c9dd4",
+  "sealed_label_hash": "0cc5199db9b064f0086d1320099228cade73e87ea28491a994e9b3c74f4cd0ba",
+  "inventory_size": 6578,
+  "selected_training_expressions": 1000,
+  "exclusions": {
+    "unmapped_semcor": 621,
+    "semcor_empty_or_long": 937,
+    "exact_duplicate": 7330,
+    "withheld_training_target": 26951,
+    "near_duplicate": 3,
+    "final_context_excluded": 7,
+    "wic_context_overlap": 2929,
+    "wic_expression_overlap": 627
+  },
+  "final_coverage": {
+    "semeval2013": 1644,
+    "unknown": 3607,
+    "multiword": 322,
+    "semeval2015": 1016,
+    "senseval2": 2282,
+    "senseval3": 1849
+  },
+  "partitions": {
+    "train": {
+      "mentions": 108456,
+      "contexts": 20766,
+      "documents": 210,
+      "expressions": 13073
+    },
+    "development": {
+      "mentions": 2400,
+      "contexts": 1623,
+      "documents": 42,
+      "expressions": 908
+    },
+    "calibration": {
+      "mentions": 2400,
+      "contexts": 1450,
+      "documents": 31,
+      "expressions": 828
+    },
+    "evaluation": {
+      "mentions": 6791,
+      "contexts": 622,
+      "documents": 23,
+      "expressions": 2520
+    }
+  },
+  "wic": {
+    "development": 5160,
+    "calibration": 1114,
+    "evaluation": 1546
+  },
+  "final_labels_opened_by_selection": false
+}

@@ -1,0 +1,284 @@
+"""Opt-in exact encoder contracts and mathematically distinct context changes."""
+
+from collections import defaultdict
+from dataclasses import asdict, dataclass
+
+import numpy as np
+
+from .contracts import ContextualEmbedding, SemanticSpace, digest
+
+
+@dataclass(frozen=True)
+class RepresentationContract:
+    model_id: str
+    revision: str
+    tokenizer_hash: str
+    hidden_width: int
+    output_width: int
+    layer: int
+    pooling: str
+    representation: str = "native-span"
+    instruction: str = ""
+    precision: str = "float32"
+    normalization: str = "none"
+    projection: str = "identity"
+    causal: bool = False
+    reference_id: str = "none"
+
+    def __post_init__(self):
+        if (
+            not self.revision
+            or not self.tokenizer_hash
+            or min(self.hidden_width, self.output_width, self.layer) < 1
+        ):
+            raise ValueError("An exact versioned representation is required")
+        if self.pooling not in {
+            "mean",
+            "first",
+            "last",
+            "cls",
+            "sentence-mean",
+            "last-token",
+        }:
+            raise ValueError("Unsupported pooling")
+        if self.representation not in {
+            "native-span",
+            "intended-output",
+            "marked-target",
+            "residual",
+            "displacement",
+            "contextual-chunk",
+        }:
+            raise ValueError("Unsupported representation type")
+        if self.normalization not in {
+            "none",
+            "l2",
+            "before-subtraction",
+            "after-subtraction",
+        }:
+            raise ValueError("Unsupported normalization")
+        if (
+            self.representation in {"residual", "displacement"}
+            and self.reference_id == "none"
+        ):
+            raise ValueError("Differences require a reference/transition contract")
+
+    @property
+    def space(self):
+        return SemanticSpace(
+            self.model_id,
+            self.revision,
+            str(self.layer),
+            self.pooling,
+            self.output_width,
+            self.normalization,
+            "contract-v2:" + digest(asdict(self)),
+        )
+
+
+def unit(x):
+    x = np.asarray(x)
+    return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12)
+
+
+def context_difference(current, reference, normalization="none", zero_tolerance=1e-8):
+    a, b = np.asarray(current), np.asarray(reference)
+    if a.shape != b.shape or not np.isfinite(a).all() or not np.isfinite(b).all():
+        raise ValueError("Paired finite representations are required")
+    if normalization == "before-subtraction":
+        a, b = unit(a), unit(b)
+    elif normalization not in {"none", "after-subtraction"}:
+        raise ValueError("Unknown subtraction normalization")
+    delta = a - b
+    valid = np.linalg.norm(delta, axis=-1) > zero_tolerance
+    if normalization == "after-subtraction":
+        delta = unit(delta)
+    return np.where(np.expand_dims(valid, -1), delta, 0), valid
+
+
+def apply_difference(transform, delta, source_space_id):
+    if transform.source_space_id != source_space_id:
+        raise ValueError("Difference source space mismatch")
+    value = np.asarray(delta)
+    if value.shape[-1] != transform.source_dimension or not np.isfinite(value).all():
+        raise ValueError("Invalid difference vector")
+    linear, _ = transform.affine()
+    return value @ linear
+
+
+class LocalEmbeddingEncoder:
+    """Native library model, explicit local assets, no downloads or remote code."""
+
+    def __init__(self, path, contract, threads=4, max_tokens=512, batch_size=8):
+        self.path = path
+        self.contract = (
+            RepresentationContract(**contract)
+            if isinstance(contract, dict)
+            else contract
+        )
+        if self.contract.representation not in {
+            "native-span",
+            "intended-output",
+            "marked-target",
+        }:
+            raise ValueError("This adapter encodes absolute local representations only")
+        if self.contract.normalization not in {"none", "l2"}:
+            raise ValueError(
+                "Subtraction normalization belongs to a difference representation"
+            )
+        self.threads, self.max_tokens, self.batch_size = threads, max_tokens, batch_size
+        self.model, self.tokenizer = None, None
+        self.forward_passes, self.tokens = 0, 0
+
+    def capabilities(self):
+        return {
+            "backend": "local-embedding",
+            "space_id": self.contract.space.space_id,
+            "representation": self.contract.representation,
+            "causal": self.contract.causal,
+            "downloads": False,
+            "remote_code": False,
+            "precision": self.contract.precision,
+        }
+
+    def _load(self):
+        if self.model is not None:
+            return
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+
+        if self.contract.precision != "float32":
+            raise ValueError("Only the validated float32 path is supported")
+        torch.set_num_threads(self.threads)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            self.path, local_files_only=True, trust_remote_code=False, use_fast=True
+        )
+        if not self.tokenizer.is_fast:
+            raise ValueError("Exact offsets require a fast tokenizer")
+        self.model = AutoModel.from_pretrained(
+            self.path,
+            local_files_only=True,
+            trust_remote_code=False,
+            weights_only=True,
+            torch_dtype=torch.float32,
+            attn_implementation="sdpa",
+        ).eval()
+        if self.model.config.hidden_size != self.contract.hidden_width:
+            raise ValueError("Checkpoint hidden width differs from contract")
+        if (
+            self.contract.output_width != self.contract.hidden_width
+            or self.contract.projection != "identity"
+        ):
+            raise ValueError("An output projection requires its own validated adapter")
+
+    def encode_records(self, records, views=None, role="query"):
+        """Return [view, observation, width], preserving input ordering and offsets."""
+        import torch
+
+        self._load()
+        views = views or [(self.contract.layer, self.contract.pooling)]
+        result = np.empty(
+            (len(views), len(records), self.contract.output_width), dtype=np.float32
+        )
+        grouped = defaultdict(list)
+        for index, row in enumerate(records):
+            text, left, right = row["text"], row["start"], row["end"]
+            if not 0 <= left < right <= len(text):
+                raise ValueError("Invalid source character span")
+            if self.contract.representation == "marked-target":
+                text = text + "\nTarget: <target>" + text[left:right] + "</target>"
+                left = text.rfind("<target>") + len("<target>")
+                right = text.rfind("</target>")
+            prefix = self.contract.instruction if role == "query" else ""
+            grouped[prefix + text].append(
+                (index, left + len(prefix), right + len(prefix))
+            )
+        ordered = sorted(grouped, key=lambda text: (len(text), text))
+        for start in range(0, len(ordered), self.batch_size):
+            texts = ordered[start : start + self.batch_size]
+            inputs = self.tokenizer(
+                texts,
+                padding=True,
+                truncation=False,
+                return_offsets_mapping=True,
+                return_tensors="pt",
+            )
+            offsets = inputs.pop("offset_mapping").numpy()
+            mask = inputs["attention_mask"]
+            if inputs["input_ids"].shape[1] > self.max_tokens:
+                raise ValueError("Context exceeds token budget; no implicit truncation")
+            self.tokens += int(mask.sum())
+            self.forward_passes += 1
+            with torch.inference_mode():
+                output = self.model(
+                    **inputs, output_hidden_states=True, use_cache=False
+                )
+            for b, text in enumerate(texts):
+                for index, left, right in grouped[text]:
+                    selected = [
+                        i
+                        for i, (a, z) in enumerate(offsets[b])
+                        if z > a and a < right and z > left and mask[b, i]
+                    ]
+                    if not selected or any(
+                        not text[p].isspace()
+                        and not any(
+                            offsets[b, i, 0] <= p < offsets[b, i, 1] for i in selected
+                        )
+                        for p in range(left, right)
+                    ):
+                        raise ValueError(
+                            "Tokenizer does not cover the complete target span"
+                        )
+                    for v, (layer, pool) in enumerate(views):
+                        hidden = output.hidden_states[layer][b]
+                        if pool == "mean":
+                            vector = hidden[selected].mean(0)
+                        elif pool == "first":
+                            vector = hidden[selected[0]]
+                        elif pool == "last":
+                            vector = hidden[selected[-1]]
+                        elif pool == "cls":
+                            vector = hidden[0]
+                        elif pool == "last-token":
+                            vector = hidden[
+                                torch.nonzero(mask[b], as_tuple=True)[0][-1]
+                            ]
+                        elif pool == "sentence-mean":
+                            vector = hidden[mask[b].bool()].mean(0)
+                        else:
+                            raise ValueError("Unknown pooling")
+                        result[v, index] = vector.float().numpy()
+        if self.contract.normalization == "l2":
+            result = unit(result)
+        if not np.isfinite(result).all():
+            raise ValueError("Non-finite model output")
+        return result
+
+    def encode_spans(self, context, spans):
+        rows = []
+        for span in spans:
+            start, end = context.locate(
+                span.message_id, span.start_offset, span.end_offset
+            )
+            rows.append(dict(text=context.text, start=start, end=end))
+        vectors = self.encode_records(rows)[0]
+        observations = context.provenance.get("observation_ids", context.message_ids)
+        return [
+            ContextualEmbedding(
+                "embedding:"
+                + digest(
+                    [self.contract.space.space_id, context.context_id, span.span_id]
+                ),
+                span.span_id,
+                self.contract.space,
+                vector.tolist(),
+                context.context_id,
+                {
+                    "observation_ids": observations,
+                    "representation_contract": asdict(self.contract),
+                    "independent_evidence": False,
+                },
+            )
+            for span, vector in zip(spans, vectors)
+        ]
