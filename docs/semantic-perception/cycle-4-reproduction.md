@@ -303,3 +303,11 @@ the available GitHub branch API.
 The recorded bounded Qwen 4B full extraction uses `--threads 2 --batch-size 64`;
 its preceding 5k pilot uses batch size 32. The dated protocol amendment records
 this batching change before high-width selection and final scoring.
+
+The recorded run also used a process watchdog for the absolute tier deadlines.
+Chunk-level checks alone can overshoot while a long shard is in flight. At each
+deadline the watchdog stopped only the identified extraction processes still
+running, retaining previously completed shards. The deadline-enforcement report
+records actual termination, if any; partial caches are not scored as completed
+representations. Fitting, calibration, final scoring and documentation continue
+without additional encoder inference after these extraction cutoffs.

@@ -372,6 +372,7 @@ def run(root, output):
         "highwidth-bounded-forecast": "highwidth-bounded-forecast",
         "highwidth-resource-amendment": "highwidth-resource-amendment",
         "high-final-output-attempt": "high-final-output-attempt",
+        "deadline-enforcement": "deadline-enforcement",
     }
     for source, destination in copies.items():
         if (root / (source + ".json")).exists():
