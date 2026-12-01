@@ -105,6 +105,52 @@ def contract(**kwargs):
     )
 
 
+def test_qwen_early_exit_preserves_intermediate_states_and_restores_final_norm():
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    from perception.representations import LocalEmbeddingEncoder
+
+    torch.manual_seed(7)
+    config = transformers.Qwen3Config(
+        vocab_size=16,
+        hidden_size=16,
+        intermediate_size=24,
+        num_hidden_layers=3,
+        num_attention_heads=2,
+        num_key_value_heads=1,
+        head_dim=8,
+        pad_token_id=0,
+    )
+    encoder = LocalEmbeddingEncoder(
+        "unused-local-fixture", replace(contract(), hidden_width=16, output_width=16)
+    )
+    encoder.model = transformers.Qwen3Model(config).eval()
+
+    def tokenizer(texts, **kwargs):
+        assert texts == ["a b c"]
+        return dict(
+            input_ids=torch.tensor([[1, 2, 3]]),
+            attention_mask=torch.tensor([[1, 1, 1]]),
+            offset_mapping=torch.tensor([[[0, 1], [2, 3], [4, 5]]]),
+        )
+
+    encoder.tokenizer = tokenizer
+    rows = [dict(text="a b c", start=2, end=3)]
+    complete = encoder.encode_records(rows, [(1, "mean"), (2, "mean"), (3, "mean")])
+    original_norm = encoder.model.norm
+    encoder.early_exit = True
+    partial = encoder.encode_records(rows, [(1, "mean"), (2, "mean")])
+    np.testing.assert_allclose(partial, complete[:2], atol=1e-7, rtol=0)
+    final = encoder.encode_records(rows, [(3, "mean")])
+    np.testing.assert_allclose(final, complete[2:], atol=1e-7, rtol=0)
+    assert encoder.model.norm is original_norm
+    encoder.encode_records(rows, [(1, "mean")])
+    encoder.early_exit = False
+    restored = encoder.encode_records(rows, [(3, "mean")])
+    np.testing.assert_allclose(restored, complete[2:], atol=1e-7, rtol=0)
+    assert len(encoder.model.layers) == 3 and encoder.model.norm is original_norm
+
+
 @pytest.mark.parametrize(
     "field,value",
     [

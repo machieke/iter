@@ -134,6 +134,7 @@ class LocalEmbeddingEncoder:
         self.threads, self.max_tokens, self.batch_size = threads, max_tokens, batch_size
         self.early_exit = early_exit
         self._complete_layers = None
+        self._complete_norm = None
         self.model, self.tokenizer = None, None
         self.forward_passes, self.tokens = 0, 0
 
@@ -232,6 +233,16 @@ class LocalEmbeddingEncoder:
             if not 1 <= needed <= len(self._complete_layers):
                 raise ValueError("Requested layer is outside the checkpoint")
             setattr(owner, attribute, self._complete_layers[:needed])
+            if self.model.config.model_type == "qwen3":
+                if self._complete_norm is None:
+                    self._complete_norm = self.model.norm
+                # Full-forward intermediate states precede the final RMSNorm.
+                # Truncating the layer list alone would normalize the wrong layer.
+                self.model.norm = (
+                    torch.nn.Identity()
+                    if needed < len(self._complete_layers)
+                    else self._complete_norm
+                )
         elif self._complete_layers is not None:
             owner, attribute = (
                 (self.model, "layers")
@@ -239,6 +250,8 @@ class LocalEmbeddingEncoder:
                 else (self.model.encoder, "layer")
             )
             setattr(owner, attribute, self._complete_layers)
+            if self._complete_norm is not None:
+                self.model.norm = self._complete_norm
         result = np.empty(
             (len(views), len(records), self.contract.output_width), dtype=np.float32
         )

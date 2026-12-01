@@ -119,6 +119,53 @@ def run(root, output):
     )
     save("cycle-4-dimensions", fig)
 
+    fits = json.loads((root / "fit-manifest.json").read_text())
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    for a, b in PAIRS:
+        info = fits[f"absolute-{a}-{b}-50000-0"]["diagnostics"]["cross_covariance"]
+        spectrum = np.asarray(info["spectrum"])
+        ax.semilogy(
+            np.arange(1, len(spectrum) + 1),
+            np.maximum(spectrum / spectrum[0], 1e-18),
+            label=f"{LABELS[a]} → {LABELS[b]} (rank {info['rank']})",
+        )
+    ax.set_xlabel("Singular component")
+    ax.set_ylabel("Cross-covariance singular value / largest")
+    ax.set_title("50k native 1024D fits: width does not imply full effective rank")
+    ax.grid(alpha=0.2)
+    ax.legend(fontsize=8)
+    save("cycle-4-spectra", fig)
+
+    high = [m for m in fits.values() if m["kind"] == "highwidth"]
+    if high:
+        n = max(m["n"] for m in high)
+        dimensions = [1536, 2048, 2560]
+        fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+        for ax, (a, b) in zip(axes, [(3, 1), (1, 3)]):
+            for kind, color in zip(["pca", "random_projection"], COLORS):
+                ax.plot(
+                    dimensions,
+                    [metric(f"high-{kind}-{a}-{b}-{d}-{n}-0") for d in dimensions],
+                    marker="o",
+                    color=color,
+                    label=kind.replace("_", " "),
+                )
+            ax.axhline(
+                metric(f"highwidth-{a}-{b}-{n}-0"),
+                color="black",
+                linestyle="--",
+                label="native rectangular map",
+            )
+            ax.set_title(f"{LABELS[a]} → {LABELS[b]}")
+            ax.set_ylim(0, 1)
+            ax.set_xticks(dimensions)
+            ax.set_xlabel("Qwen 4B projection width; BGE retains 1024D")
+            ax.grid(alpha=0.2)
+        axes[0].set_ylabel("Strict-source ungated MRR")
+        axes[1].legend(fontsize=8)
+        fig.suptitle(f"Bounded native 2560D track • {n:,} paired mentions • one seed")
+        save("cycle-4-highwidth", fig)
+
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.7), layout="constrained")
     for ax, key, policy, title in zip(
         axes,

@@ -52,8 +52,17 @@ def run(root):
         live_api_calls=0,
         latency_conditions="Shared CPU during local research; not a controlled isolated-device speed comparison",
     )
-    for a, b in PAIRS:
-        name = f"absolute-{a}-{b}-50000-0"
+    selected = [f"absolute-{a}-{b}-50000-0" for a, b in PAIRS]
+    high = [
+        (name, method)
+        for name, method in data.registry.items()
+        if method["kind"] == "highwidth" and method["seed"] == 0
+    ]
+    if high:
+        largest = max(method["n"] for _, method in high)
+        selected.extend(name for name, method in high if method["n"] == largest)
+    for name in selected:
+        a, b = data.registry[name]["source"], data.registry[name]["target"]
         fit = np.load(data.registry[name]["file"])
         x = data.value(a, dev)
         a64, b64 = fit["linear"], fit["offset"]
@@ -63,6 +72,8 @@ def run(root):
         p = data.prototypes(b)
         sr, sf = scores(reference, p), scores(fast, p)
         report["maps"][name] = dict(
+            source_width=a64.shape[0],
+            target_width=a64.shape[1],
             fp64_matrix_bytes=a64.nbytes,
             fp32_matrix_bytes=a32.nbytes,
             multiply_accumulates_per_vector=a64.size,

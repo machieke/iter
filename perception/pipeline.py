@@ -269,6 +269,14 @@ class PerceptionPipeline:
                 else "parser",
             )
             current_embeddings = {s.span_id: [] for s in eligible}
+            # A native-width map contains millions of scalar values. Hash its
+            # immutable record once per perception call, not twice per span.
+            # Recompute on the next call so an explicitly changed map cannot
+            # inherit a stale provenance identifier.
+            prepared_transformations = [
+                (transform, transform.transformation_id)
+                for transform in self.transformations
+            ]
             for encoder in self.encoders:
                 budget.check()
                 try:
@@ -289,6 +297,7 @@ class PerceptionPipeline:
                         "Encoder must return exactly one embedding for each requested span"
                     )
                 for embedding in embeddings:
+                    budget.check()
                     self.semantic_spaces[embedding.space.space_id] = embedding.space
                     if (
                         embedding.span_id not in current_embeddings
@@ -301,7 +310,7 @@ class PerceptionPipeline:
                         embedding
                     )
                     current_embeddings[embedding.span_id].append(embedding)
-                    for transform in self.transformations:
+                    for transform, transformation_id in prepared_transformations:
                         if embedding.space.space_id != transform.source_space_id:
                             continue
                         # Target metadata is registered separately; align for retrieval without falsifying native provenance.
@@ -312,7 +321,7 @@ class PerceptionPipeline:
                                 + digest(
                                     [
                                         embedding.embedding_id,
-                                        transform.transformation_id,
+                                        transformation_id,
                                     ]
                                 ),
                                 embedding.span_id,
@@ -325,7 +334,7 @@ class PerceptionPipeline:
                                     **embedding.provenance,
                                     "native_embedding_id": embedding.embedding_id,
                                     "native_space_id": embedding.space.space_id,
-                                    "transformation_ids": [transform.transformation_id],
+                                    "transformation_ids": [transformation_id],
                                     "aligned": True,
                                     "independent_evidence": False,
                                 },
