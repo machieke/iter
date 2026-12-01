@@ -261,9 +261,13 @@ def make_encoder(old_root, model, mode, threads=1, batch_size=16, backend=None):
         )
     else:
         old_view = selected["selected_views"][str(model)]
+    native = mode.startswith("native")
+    if mode.startswith("native-layer"):
+        layer_name, pool_name = mode.removeprefix("native-layer").split("-")
+        old_view = (int(layer_name), pool_name)
     layer, pool = (
         old_view
-        if mode == "native"
+        if native
         else (
             spec["layers"],
             "last"
@@ -278,7 +282,7 @@ def make_encoder(old_root, model, mode, threads=1, batch_size=16, backend=None):
         model,
         layer,
         pool,
-        instruction="" if mode == "native" else instruction(model),
+        instruction="" if native else instruction(model),
     )
     if backend is None:
         backend = LocalEmbeddingEncoder(
@@ -290,7 +294,81 @@ def make_encoder(old_root, model, mode, threads=1, batch_size=16, backend=None):
         )
     else:
         backend.contract = contract
-    return TargetReadoutEncoder(backend, mode=mode, cache_entries=0)
+    return TargetReadoutEncoder(
+        backend, mode="native" if native else mode, cache_entries=0
+    )
+
+
+def assess(rows, queries, protos, suffix_access):
+    scores = unit(queries) @ unit(protos).T
+    results, margins, changes = {}, {}, {}
+    for kind in sorted({r["kind"] for r in rows}):
+        ids = [i for i, r in enumerate(rows) if r["kind"] == kind]
+        correct, margin = [], []
+        for i in ids:
+            pair = next(j for j, p in enumerate(PAIRS) if p[0] == rows[i]["expression"])
+            gold = rows[i]["gold"]
+            if gold < 0:
+                continue
+            s = scores[i, 2 * pair : 2 * pair + 2]
+            correct.append(float(s[gold] > s[1 - gold]))
+            margin.append(float(s[gold] - s[1 - gold]))
+        results[kind] = dict(
+            n=len(correct),
+            accuracy=float(np.mean(correct)) if correct else None,
+            margin=float(np.mean(margin)) if margin else None,
+        )
+        margins[kind] = margin
+    useful, irrelevant, relative, cosine, neutral_correct = [], [], [], [], []
+    for expression, *_ in PAIRS:
+        ids = {
+            k: [
+                i
+                for i, r in enumerate(rows)
+                if r["expression"] == expression and r["kind"] == k
+            ]
+            for k in ("suffix", "neutral", "irrelevant")
+        }
+        n, i = ids["neutral"][0], ids["irrelevant"][0]
+        pair = next(j for j, p in enumerate(PAIRS) if p[0] == expression)
+        sl = slice(2 * pair, 2 * pair + 2)
+        baseline = scores[n, sl]
+        irr = scores[i, sl]
+        irrelevant.append(abs(float((irr[0] - irr[1]) - (baseline[0] - baseline[1]))))
+        for q in ids["suffix"]:
+            gold = rows[q]["gold"]
+            s = scores[q, sl]
+            useful.append(
+                float((s[gold] - s[1 - gold]) - (baseline[gold] - baseline[1 - gold]))
+            )
+            neutral_correct.append(float(baseline[gold] > baseline[1 - gold]))
+            relative.append(
+                float(
+                    np.linalg.norm(queries[q] - queries[n])
+                    / max(np.linalg.norm(queries[n]), 1e-12)
+                )
+            )
+            cosine.append(float(1 - unit(queries[q]) @ unit(queries[n])))
+    checks = dict(
+        structural_suffix_access=suffix_access is True,
+        suffix_accuracy=results["suffix"]["accuracy"] >= 0.6,
+        neutral_accuracy_gain=results["suffix"]["accuracy"]
+        - float(np.mean(neutral_correct))
+        >= 0.1,
+        useful_margin_exceeds_irrelevant=float(np.mean(useful))
+        > float(np.mean(irrelevant)),
+        target_switching=results["switch"]["accuracy"] > 0.5,
+    )
+    changes = dict(
+        mean_relative_l2=float(np.mean(relative)),
+        mean_cosine_distance=float(np.mean(cosine)),
+        mean_useful_margin_gain=float(np.mean(useful)),
+        mean_absolute_irrelevant_margin_change=float(np.mean(irrelevant)),
+        neutral_pair_accuracy=float(np.mean(neutral_correct)),
+    )
+    return dict(
+        eligible=all(checks.values()), checks=checks, metrics=results, changes=changes
+    )
 
 
 def run(root, old_root, model, threads=1, batch_size=16):
@@ -328,84 +406,10 @@ def run(root, old_root, model, threads=1, batch_size=16):
                 raise
             report["views"][mode] = dict(status="UNSUPPORTED", reason=str(error))
             continue
-        scores = unit(queries) @ unit(protos).T
-        results, margins, changes = {}, {}, {}
-        for kind in sorted({r["kind"] for r in rows}):
-            ids = [i for i, r in enumerate(rows) if r["kind"] == kind]
-            correct, margin = [], []
-            for i in ids:
-                pair = next(
-                    j for j, p in enumerate(PAIRS) if p[0] == rows[i]["expression"]
-                )
-                gold = rows[i]["gold"]
-                if gold < 0:
-                    continue
-                s = scores[i, 2 * pair : 2 * pair + 2]
-                correct.append(float(s[gold] > s[1 - gold]))
-                margin.append(float(s[gold] - s[1 - gold]))
-            results[kind] = dict(
-                n=len(correct),
-                accuracy=float(np.mean(correct)) if correct else None,
-                margin=float(np.mean(margin)) if margin else None,
-            )
-            margins[kind] = margin
-        useful, irrelevant, relative, cosine, neutral_correct = [], [], [], [], []
-        for expression, *_ in PAIRS:
-            ids = {
-                k: [
-                    i
-                    for i, r in enumerate(rows)
-                    if r["expression"] == expression and r["kind"] == k
-                ]
-                for k in ("suffix", "neutral", "irrelevant")
-            }
-            n, i = ids["neutral"][0], ids["irrelevant"][0]
-            pair = next(j for j, p in enumerate(PAIRS) if p[0] == expression)
-            sl = slice(2 * pair, 2 * pair + 2)
-            baseline = scores[n, sl]
-            irr = scores[i, sl]
-            irrelevant.append(
-                abs(float((irr[0] - irr[1]) - (baseline[0] - baseline[1])))
-            )
-            for q in ids["suffix"]:
-                gold = rows[q]["gold"]
-                s = scores[q, sl]
-                useful.append(
-                    float(
-                        (s[gold] - s[1 - gold]) - (baseline[gold] - baseline[1 - gold])
-                    )
-                )
-                neutral_correct.append(float(baseline[gold] > baseline[1 - gold]))
-                relative.append(
-                    float(
-                        np.linalg.norm(queries[q] - queries[n])
-                        / max(np.linalg.norm(queries[n]), 1e-12)
-                    )
-                )
-                cosine.append(float(1 - unit(queries[q]) @ unit(queries[n])))
-        checks = dict(
-            structural_suffix_access=encoder.access.suffix_access is True,
-            suffix_accuracy=results["suffix"]["accuracy"] >= 0.6,
-            neutral_accuracy_gain=results["suffix"]["accuracy"]
-            - float(np.mean(neutral_correct))
-            >= 0.1,
-            useful_margin_exceeds_irrelevant=float(np.mean(useful))
-            > float(np.mean(irrelevant)),
-            target_switching=results["switch"]["accuracy"] > 0.5,
-        )
-        changes = dict(
-            mean_relative_l2=float(np.mean(relative)),
-            mean_cosine_distance=float(np.mean(cosine)),
-            mean_useful_margin_gain=float(np.mean(useful)),
-            mean_absolute_irrelevant_margin_change=float(np.mean(irrelevant)),
-            neutral_pair_accuracy=float(np.mean(neutral_correct)),
-        )
+        assessment = assess(rows, queries, protos, encoder.access.suffix_access)
         report["views"][mode] = dict(
             status="COMPLETED",
-            eligible=all(checks.values()),
-            checks=checks,
-            metrics=results,
-            changes=changes,
+            **assessment,
             seconds=time.perf_counter() - start,
             space=asdict(encoder.space),
             contract=asdict(encoder.contract),
@@ -421,9 +425,7 @@ def run(root, old_root, model, threads=1, batch_size=16):
             mode,
             json.dumps(
                 dict(
-                    eligible=all(checks.values()),
-                    checks=checks,
-                    changes=changes,
+                    **assessment,
                     seconds=time.perf_counter() - start,
                 )
             ),

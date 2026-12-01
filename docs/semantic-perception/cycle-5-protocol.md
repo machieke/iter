@@ -228,3 +228,42 @@ fit/prototype/calibration identities, runtime/PLN evidence, resources, figures,
 reproduction commands and fresh-checkout validation. Large assets and raw data
 stay ignored. Commit coherent packages, push without force to the fork and verify
 local HEAD, Git remote and GitHub API SHA equality and a clean working tree.
+
+## Source-integrity clarification, 2026-12-01 21:43 UTC
+
+MASC preparation encounters original source spans that resolve to different text
+in different word/POS exports, and 52 sentence records without original offsets.
+Quarantine all versions of conflicting contexts/observations and exclude records
+without source offsets before sampling. Publish the text-free ID census. No
+arbitrary label winner, invented coordinates or scoring of ambiguous identities
+is allowed. This is a preparation audit before any Cycle 5 final scoring; no
+selection threshold or research gate changes.
+
+Also reject target regions whose surface is neither the declared word nor one
+of its WordNet morphological forms. This catches exported regions pointing at
+another word; ordinary plurals that are also independent lemmas are retained
+through the full morphological candidate set. This uses input annotations, not
+model performance. Record the exclusion count before freezing corpus identities.
+
+## Selection compute clarification, 2026-12-01 21:48 UTC
+
+The first controlled readout batches take about 250–290 seconds for 300 query/
+definition inputs per model under concurrent CPU load. Natural development
+selection therefore uses the first 600 development observation IDs by the
+declared stable hash, equally for every candidate view. Encode only inventory
+aliases for those queries and training examples belonging to those candidates
+from the fixed 5k (and conditional 25k) training pool. This preserves the gated
+selection endpoint and label budget without encoding unused inventory entries
+or unrelated training examples for each candidate. Full final scoring retains
+the complete fixed inventory and all 5,000 final queries. This reduction is
+declared before any natural-development representation scores are computed.
+
+## Development search extension, 2026-12-01 21:55 UTC
+
+All six initial BGE views fail the unchanged target-switching eligibility check.
+Before natural-development selection, extend only BGE's native span search to
+layers 6/12/18/24 with mean/first/last pooling, extracted in a shared full forward
+pass. Apply the same structural and numerical eligibility thresholds. Preserve
+the original failed views. This is an adaptive development search motivated by
+a controlled failure, not an untouched confirmatory candidate set. The natural
+development selection budget and final gates remain unchanged.

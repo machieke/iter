@@ -144,3 +144,50 @@ def test_visibility_fixture_targets_actual_occurrence_not_substring_in_clue():
         ]
         assert switched[0]["text"] == switched[1]["text"]
         assert switched[0]["start"] != switched[1]["start"]
+
+
+def test_source_conflict_quarantine_rejects_all_versions_not_last_label_wins():
+    from experiments.semantic.cycle5_corpus import quarantine_source_conflicts
+
+    row = dict(
+        id="source:x",
+        context_id="source:c",
+        document="source:d",
+        text="bank",
+        start=0,
+        end=4,
+        expression="bank",
+        senses=["a"],
+    )
+    safe = row | dict(id="source:y", context_id="source:other")
+    kept, audit = quarantine_source_conflicts([row, row | {"senses": ["b"]}, safe])
+    assert kept == [safe] and audit["excluded_mentions"] == 2
+    kept, audit = quarantine_source_conflicts(
+        [row, row | {"id": "source:z", "text": "loan"}, safe]
+    )
+    assert kept == [safe] and audit["conflicting_context_ids"] == ["source:c"]
+
+
+def test_fresh_corpus_selection_does_not_read_final_labels(tmp_path):
+    from experiments.semantic.cycle5_corpus import load
+
+    row = dict(
+        id="source:x",
+        context_id="source:c",
+        document="source:d",
+        text="bank",
+        split="evaluation",
+    )
+    (tmp_path / "rows.jsonl").write_text(json.dumps(row) + "\n")
+    (tmp_path / "inventory.json").write_text("[]")
+    (tmp_path / "sealed-final-labels.json").write_text("malformed sealed labels")
+    assert load(tmp_path)[0] == [row]
+    with pytest.raises(ValueError, match="locks"):
+        load(tmp_path, final=True)
+    for name in ("selection-lock.json", "calibration-lock.json"):
+        (tmp_path / name).write_text("{}")
+    (tmp_path / "sealed-final-labels.json").write_text(
+        json.dumps({"wrong-source:x": {"target": "a"}})
+    )
+    with pytest.raises(ValueError, match="exactly cover"):
+        load(tmp_path, final=True)
