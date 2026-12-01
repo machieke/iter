@@ -233,3 +233,10 @@ character offsets. Compare native and fixed primary transfer maps on the common
 eligible subset, without retuning. This is a context-distribution diagnostic on
 existing held-out observations, not an additional independent test set or a
 change to the primary sentence-based experiment.
+
+Post-primary exploratory control: after inspecting the completed width sweep,
+add a stronger alias-gated frequency prior using only the seed-0 50k alignment
+labels. Score each candidate with log(1 + training count for expression/sense),
+fit the same calibration-only temperature/intercept, and retain unknown. Report
+this separately as a zero-encoder gated diagnostic; it is not preregistered
+confirmatory evidence and does not change primary comparisons or selection.
