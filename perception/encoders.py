@@ -65,7 +65,9 @@ def pool_span(encoded, span, weights=None):
         {
             "method": "native-token-pooling",
             "token_indices": indices,
-            "observation_ids": encoded.context.message_ids,
+            "observation_ids": encoded.context.provenance.get(
+                "observation_ids", encoded.context.message_ids
+            ),
         },
     )
 
@@ -254,7 +256,9 @@ class MarkedTargetEncoder:
                 {
                     "method": "marked-target-api",
                     "late_chunking": False,
-                    "observation_ids": context.message_ids,
+                    "observation_ids": context.provenance.get(
+                        "observation_ids", context.message_ids
+                    ),
                 },
             )
             for s, row in zip(spans, rows)

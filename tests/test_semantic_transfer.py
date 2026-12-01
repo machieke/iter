@@ -375,3 +375,26 @@ def test_incremental_diagnostic_preserves_replay_with_separate_calibration():
             )
             assert predictions[i] == predictions[previous]
     assert all(p["conditioning_alias_is_evidence"] is False for p in packets)
+
+
+def test_pooled_vector_provenance_uses_canonical_observations_on_replay():
+    from perception.context import assemble_context, span
+    from perception.contracts import Message
+    from perception.encoders import EncodedContext, pool_span
+
+    original = Message("original", "test", "source", "now", "bank", "conversation")
+    replay = Message(
+        "replay",
+        "test",
+        "source",
+        "later",
+        "bank",
+        "conversation",
+        {"repeats_message_id": "original"},
+    )
+    context = assemble_context(replay, [original])
+    space = SemanticSpace("test", "revision", "1", "mean", 2)
+    encoded = EncodedContext(context, [(0, 4)], np.array([[1.0, 0.0]]), space)
+    value = pool_span(encoded, span(replay, 0, 4))
+    assert value.provenance["observation_ids"] == ["original"]
+    assert value.vector == [1.0, 0.0]
