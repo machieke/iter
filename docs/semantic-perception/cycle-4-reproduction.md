@@ -136,7 +136,7 @@ Commit the separate high-width selection lock, then extract the bounded full
 cache with `--model 3 --phase full --training-size 5000 --calibration-size 512
 --bounded-highwidth`. When the selected layer is earlier than the final layer,
 this verifies early-exit parity and omits the optional unprompted output/MRL
-cells to save compute. Native width and the selected representation stay fixed.
+view from that cache to save compute. Native width and the selected representation stay fixed.
 The 512 calibration observations are selected by stable ID hash; all final and
 development queries are retained. The other models use 2,400 calibration cases,
 so this bounded high-width comparison does not match calibration sample size.
@@ -145,6 +145,33 @@ tier seconds as `--max-seconds`; restarting a process does not reset the tier.
 Models above 2048 dimensions retain their native width throughout this track.
 Qwen 8B/4096D, additional model families and larger high-width sample cells are
 explicitly listed as unexecuted/resource-blocked in the package matrix.
+
+After the selected cache completed, a separate final-output attempt used only
+the remaining high-width tier. It retained the selected layer-4/first view and
+added final-layer last-token pooling. It reused verified pilot observations and
+encoded final query contexts without calibration observations. The main 512-case
+calibration cache stayed unchanged. Create a separate root and link only the
+non-final-label inputs and pinned assets:
+
+```bash
+mkdir -p .semantic/cycle-4/high-output
+for input in rows.jsonl inventory.json models pilot-3.json highwidth-selection-lock.json; do
+  ln -s "../$input" ".semantic/cycle-4/high-output/$input"
+done
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 .venv-semantic/bin/python \
+  -m experiments.semantic.cycle4_extract --root .semantic/cycle-4/high-output \
+  --model 3 --phase full --training-size 5000 --calibration-size 0 \
+  --threads 2 --batch-size 64 --max-seconds "$remaining_highwidth_seconds"
+```
+
+Compute `remaining_highwidth_seconds` from the declared absolute deadline; do
+not restart the four-hour tier. Only on successful completion, copy
+`high-output/full-3.json` to `high-final-output.json` in the main root. The scorer
+verifies its array checksum and representation contract. These nine unprompted
+final-output MRL curves have no open-set calibration and are separate from
+correctly instructed query/document output. The attempt report preserves an
+initial CLI validation error and the actual retry outcome. Finalize this attempt
+before freezing the method manifest and calibration locks.
 
 ## Fitting, calibration, sealing and evaluation
 
