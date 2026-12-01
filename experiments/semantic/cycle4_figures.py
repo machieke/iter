@@ -275,26 +275,39 @@ def run(root, output):
     save("cycle-4-residuals", fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), layout="constrained")
-    for m in range(3):
+    no_unknown_predictions = []
+    for m in range(4):
+        if f"native-{m}" not in methods:
+            continue
         branch = methods[f"native-{m}"]["metrics"]["source_disjoint"]["gated"]
         value = branch["open_set"]
+        label = LABELS[m] + (" (512 calibration cases)" if m == 3 else "")
         if value["unknown_precision"] is not None:
             axes[0].scatter(
                 value["unknown_recall"],
                 value["unknown_precision"],
                 s=65,
                 color=COLORS[m],
-                label=LABELS[m],
+                label=label,
             )
+        else:
+            no_unknown_predictions.append(LABELS[m])
         points = sorted(
             (r["known_commitment_coverage"], r["selective_error"])
             for r in value["risk_coverage"]
             if r["selective_error"] is not None
         )
         if points:
-            axes[1].plot(
-                *np.array(points).T, marker="o", color=COLORS[m], label=LABELS[m]
-            )
+            axes[1].plot(*np.array(points).T, marker="o", color=COLORS[m], label=label)
+    if no_unknown_predictions:
+        axes[0].text(
+            0.04,
+            0.08,
+            "No unknown predictions (precision undefined):\n"
+            + ", ".join(no_unknown_predictions),
+            transform=axes[0].transAxes,
+            fontsize=8,
+        )
     axes[0].axhline(0.8, color="black", linestyle="--")
     axes[0].axvline(0.7, color="black", linestyle="--")
     axes[0].set_xlabel("Unknown recall")

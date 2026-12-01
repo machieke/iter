@@ -1,0 +1,42 @@
+{
+  "scope": "Post-scoring descriptive coverage audit; no parameter, threshold or gate changes",
+  "strata": {
+    "development": {
+      "observations": 2400,
+      "unknown": 176,
+      "unknown_prevalence": 0.07333333333333333,
+      "alias_empty": 0,
+      "unknown_with_aliases": 176,
+      "empty_alias_counting_precision": null,
+      "empty_alias_counting_unknown_recall": 0.0
+    },
+    "calibration": {
+      "observations": 2400,
+      "unknown": 184,
+      "unknown_prevalence": 0.07666666666666666,
+      "alias_empty": 0,
+      "unknown_with_aliases": 184,
+      "empty_alias_counting_precision": null,
+      "empty_alias_counting_unknown_recall": 0.0
+    },
+    "all-final": {
+      "observations": 6791,
+      "unknown": 3607,
+      "unknown_prevalence": 0.5311441613900751,
+      "alias_empty": 2737,
+      "unknown_with_aliases": 870,
+      "empty_alias_counting_precision": 1.0,
+      "empty_alias_counting_unknown_recall": 0.7588023288051012
+    },
+    "strict-final": {
+      "observations": 2660,
+      "unknown": 1526,
+      "unknown_prevalence": 0.5736842105263158,
+      "alias_empty": 1171,
+      "unknown_with_aliases": 355,
+      "empty_alias_counting_precision": 1.0,
+      "empty_alias_counting_unknown_recall": 0.7673656618610747
+    }
+  },
+  "interpretation": "Development/calibration select training-chosen expressions, leaving zero empty-alias examples. Final empty-alias unknowns are a different stratum; counting them is not semantic withheld-sense recognition. This descriptive count is not a newly selected decision threshold."
+}
