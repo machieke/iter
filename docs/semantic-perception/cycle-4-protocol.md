@@ -369,3 +369,14 @@ Qwen 4B full extraction uses batch size 64 rather than 32. The 5k pilot retains
 batch size 32. This is a compute mitigation within the same 18:41:58 UTC deadline;
 it does not change selected views, native width, query IDs, calibration size or
 gates. Full-forward/early-exit parity remains required before extraction.
+
+2026-12-01 17:57 UTC, after the high-width development selection lock and before
+final scoring: layer 4/first allows the selected native-span cache to finish
+well within the original high-width tier. Attempt the already-planned unprompted
+final-output MRL curves in a separate `high-output` cache, reusing the completed
+pilot's training/development/definition vectors and encoding every final query.
+This auxiliary cache has zero calibration cases: its MRL curves are raw retrieval
+and sense metrics, with no fitted open-set probabilities or new selection. The
+main high-width cache retains its 512 calibration cases. Evaluate this optional
+cache only if it completes before the same 18:41:58 UTC deadline. No high-width
+50k gate is replaced by these bounded results.
