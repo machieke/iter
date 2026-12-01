@@ -204,3 +204,36 @@ def test_selection_macro_balances_senses_within_ambiguous_expressions():
     queries = prototypes[[0, 1, 2, 2, 2]]
     value = macro(queries, prototypes, rows, inventory, {"a": [0, 1], "b": [2, 3, 4]})
     assert abs(value - (1 + 1 / 3) / 2) < 1e-12
+
+
+def test_natural_tracker_uses_packet_posterior_and_retires_correction():
+    from experiments.semantic.cycle5_dialogue import Parser, Tracker
+
+    parser = Parser(
+        {
+            "entries": [
+                dict(surface=v, slot="hotel-area", value=v) for v in ["north", "south"]
+            ]
+        }
+    )
+    calibration = dict(calibration_id="cal", smoothed_event_precision=0.9)
+    tracker = Tracker("dialogue", parser, calibration)
+    turns = [
+        dict(id=str(i), turn_id=str(i), text=text)
+        for i, text in enumerate(["hotel in the north", "actually the south"])
+    ]
+    tracker.update(turns[0])
+    old = set(tracker.ledger.packets)
+    tracker.update(turns[1])
+    assert tracker.state == {"hotel-area": "south"}
+    assert old <= tracker.ledger.retired
+    rebuilt = Tracker("dialogue", parser, calibration)
+    for turn in turns:
+        rebuilt.update(turn)
+    assert rebuilt.state == tracker.state
+    assert tracker.max_drift == 0
+    uncertain = Tracker(
+        "uncertain", parser, calibration | dict(smoothed_event_precision=0.001)
+    )
+    uncertain.update(turns[0])
+    assert uncertain.state == {}

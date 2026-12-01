@@ -1,0 +1,19 @@
+{
+  "parser_hash": "7402ec8f3cbfdaf7174e6835cb029f022429fac9d4c8fe67aa8c88e3b0495d76",
+  "corpus_hash": "43e898bf5b5e23401a10e458f33226824310e1661e423782bb9261f41b63e61b",
+  "calibration_events": 1865,
+  "calibration_correct": 968,
+  "smoothed_event_precision": 0.5190144617032673,
+  "final_labels_opened": false,
+  "methods": [
+    "full-prefix-snapshot",
+    "automatic-incremental",
+    "gold-incremental",
+    "hybrid-full-prefix-fallback"
+  ],
+  "primary_comparison": "automatic-incremental minus full-prefix-snapshot on changed nonempty gold slot sets",
+  "source": "MultiWOZ 2.2 official test; first 200 dialogue hashes",
+  "multiplicity_family": 3,
+  "likelihood_usage": "One pooled event precision; descriptive calibration only, not conditional correctness",
+  "calibration_id": "dialogue-calibration:f5c0fed24a8ecd624898d6f4747e3f7fd761e16e01f4e2940b2fb25dd3b0ace0"
+}
