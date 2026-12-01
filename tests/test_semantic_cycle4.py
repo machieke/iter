@@ -53,6 +53,25 @@ def test_density_feature_averages_only_available_candidates():
     assert features[1, 2] == 0
 
 
+def test_sense_balanced_expression_bootstrap_preserves_draw_multiplicity():
+    from experiments.semantic.cycle4_metrics import interval
+
+    values = np.array([0, 0.2, 0.4, 0.7, 1.0])
+    rows = [
+        dict(expression=str(expression), target=str(sense))
+        for expression in range(5)
+        for sense in range(2)
+    ]
+    actual = interval(
+        np.repeat(values, 2), np.zeros(10), rows, "sense-balanced", "expression"
+    )
+    draws = np.random.default_rng(0).integers(5, size=(1000, 5))
+    expected = values[draws].mean(1)
+    assert actual["low"] == pytest.approx(np.quantile(expected, 0.025))
+    assert actual["high"] == pytest.approx(np.quantile(expected, 0.975))
+    assert actual["family6_low"] == pytest.approx(np.quantile(expected, 0.05 / 12))
+
+
 def contract(**kwargs):
     return RepresentationContract(
         "model", "revision", "tokenizer", 3, 3, 2, "mean", **kwargs

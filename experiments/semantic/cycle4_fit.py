@@ -60,6 +60,7 @@ class Data:
         )
         (self.root / "maps").mkdir(exist_ok=True)
         self._references = {}
+        self._orders = {}
 
     def value(self, model, ids, view=0):
         return vectors(self.meta[model], self.arrays[model], view, ids)
@@ -70,7 +71,11 @@ class Data:
         )
 
     def order(self, seed):
-        return self.train[nested_order([self.rows[i] for i in self.train], seed)]
+        if seed not in self._orders:
+            self._orders[seed] = self.train[
+                nested_order([self.rows[i] for i in self.train], seed)
+            ]
+        return self._orders[seed]
 
     def reference(self, model, kind):
         key = (model, kind)
@@ -89,6 +94,13 @@ class Data:
         return context_difference(values, references, normalization)[0]
 
     def save_map(self, name, linear, offset, info, **extra):
+        if "training_hash" not in extra:
+            base_n = (
+                50000 if extra.get("representation") == "displacement" else extra["n"]
+            )
+            extra["training_hash"] = digest(
+                [self.rows[i]["id"] for i in self.order(extra.get("seed", 0))[:base_n]]
+            )
         path = self.root / "maps" / (name + ".npz")
         np.savez(path, linear=linear, offset=offset)
         with path.open("rb") as handle:
@@ -266,10 +278,10 @@ def dimensions(data):
                     info.update(
                         fit_seconds=time.monotonic() - start,
                         training_energy_source=float(
-                            eigen[a][:dimension].sum() / eigen[a].sum()
+                            np.einsum("ij,ij->", z[a], z[a]) / eigen[a].sum()
                         ),
                         training_energy_target=float(
-                            eigen[b][:dimension].sum() / eigen[b].sum()
+                            np.einsum("ij,ij->", z[b], z[b]) / eigen[b].sum()
                         ),
                     )
                     data.save_map(
@@ -411,6 +423,9 @@ def displacement(data):
                 n=len(before),
                 seed=0,
                 transition_hash=digest(transitions),
+                transition_observation_hash=digest(
+                    [[data.rows[a]["id"], data.rows[b]["id"]] for a, b in transitions]
+                ),
                 transition_semantics="same-lexeme independent contexts, not progressive evidence",
                 source_query_passes=1,
                 target_query_passes=0,
@@ -539,6 +554,12 @@ def canonical(data):
                 target_query_passes=0,
                 reference="centroid" if family != "absolute" else None,
                 subtraction="none",
+                training_hash=digest([row["id"] for row in rows]),
+                transition_observation_hash=digest(
+                    [[rows[a]["id"], rows[b]["id"]] for a, b in transitions]
+                )
+                if family == "displacement"
+                else None,
             )
 
 

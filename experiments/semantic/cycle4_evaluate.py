@@ -5,6 +5,7 @@ All target prototypes are independent definitions or training-only examples.
 """
 
 import argparse
+import hashlib
 import json
 import time
 from collections import Counter, OrderedDict, defaultdict
@@ -200,8 +201,30 @@ class Scorer:
                 )
         self.hybrids = {}
         inventory_id = "inventory:" + digest(self.data.inventory)
+        hashes = {}
+
+        def artifact_hash(path):
+            path = str(path)
+            if path not in hashes:
+                with open(path, "rb") as handle:
+                    hashes[path] = hashlib.file_digest(handle, "sha256").hexdigest()
+            return hashes[path]
+
         for method in self.methods.values():
             method["inventory_id"] = inventory_id
+            if method.get("file"):
+                checksum = artifact_hash(method["file"])
+                if method.get("sha256") and checksum != method["sha256"]:
+                    raise ValueError("Fitted map checksum mismatch")
+                method["sha256"] = checksum
+            if method["kind"] in {"projected", "native_projected"}:
+                method["projection_sha256"] = artifact_hash(
+                    self.root / "maps" / (method["parent"] + "-projection.npz")
+                )
+            if method["kind"] == "lexical":
+                method["counts_sha256"] = artifact_hash(
+                    self.root / "references" / "lexical-counts.npy"
+                )
             if method.get("family", method.get("representation")) == "displacement":
                 method["functional_application"] = (
                     "Exploratory application of a context-transition linear map to centroid residuals; distinct from its typed displacement registry validation"
@@ -215,6 +238,31 @@ class Scorer:
                         cache_key=meta.get("cache_key"),
                         array_sha256=meta.get("array_sha256"),
                     )
+                    reference = method.get("reference")
+                    if not reference and method.get(
+                        "family", method.get("representation")
+                    ) in {"residual", "displacement"}:
+                        reference = "centroid"
+                    if reference:
+                        method[role + "_reference_sha256"] = artifact_hash(
+                            self.root / "references" / f"{reference}-{model}.npz"
+                        )
+                    if role == "target" and method.get("prototypes") == "training":
+                        method["training_prototypes_sha256"] = artifact_hash(
+                            self.root
+                            / "references"
+                            / f"training-prototypes-{model}.npy"
+                        )
+        for method in self.methods.values():
+            members = list(method.get("members", [])) + [
+                method[key]
+                for key in ("parent", "absolute", "residual")
+                if key in method
+            ]
+            if members:
+                method["member_contract_hashes"] = {
+                    name: digest(self.methods[name]) for name in members
+                }
         lock = self.root / "calibration-lock.json"
         if lock.exists():
             self.hybrids = json.loads(lock.read_text())["hybrids"]
@@ -394,7 +442,7 @@ def calibrate(root):
     data = scorer.data
     dev = np.array([i for i in data.queries if data.rows[i]["split"] == "development"])
     cal = np.array([i for i in data.queries if data.rows[i]["split"] == "calibration"])
-    dr, cr = [data.rows[i] for i in dev], [data.rows[i] for i in cal]
+    dr = [data.rows[i] for i in dev]
     checkpoint = data.root / "calibration-attempts.json"
     report = (
         json.loads(checkpoint.read_text())
@@ -427,6 +475,12 @@ def calibrate(root):
         report["hybrids"][name] = scorer.hybrids[name] = weight
         save(checkpoint, report)
     for name in calibration_names(scorer):
+        method = scorer.methods[name]
+        method_cal = cal
+        if 3 in (method.get("source"), method.get("target")):
+            available = set(data.meta[3]["ids"])
+            method_cal = np.array([i for i in cal if i in available])
+        method_cr = [data.rows[i] for i in method_cal]
         for gated in (True, False):
             key = name + (":gated" if gated else ":ungated")
             if key in report["methods"]:
@@ -442,14 +496,22 @@ def calibrate(root):
                 ]
             )
             fit = fit_calibration(
-                scorer.prediction(name, cal), cr, data.inventory, gated, identity
+                scorer.prediction(name, method_cal),
+                method_cr,
+                data.inventory,
+                gated,
+                identity,
             )
             p = probabilities(
                 scorer.prediction(name, dev), dr, data.inventory, fit, identity
             )
             thresholds = decision_thresholds(p, dr, data.inventory)
             report["methods"][key] = dict(
-                calibrator=fit, thresholds=thresholds, seconds=time.monotonic() - start
+                calibrator=fit,
+                thresholds=thresholds,
+                seconds=time.monotonic() - start,
+                calibration_observations=len(method_cr),
+                calibration_documents=len({r["document"] for r in method_cr}),
             )
             method = scorer.methods[name]
             if (
@@ -460,8 +522,8 @@ def calibrate(root):
                     scorer.prediction(name, dev), dr, data.inventory, gated
                 )
                 report["methods"][key]["calibration_unknown_prior"] = sum(
-                    r["target"] == UNKNOWN for r in cr
-                ) / len(cr)
+                    r["target"] == UNKNOWN for r in method_cr
+                ) / len(method_cr)
             save(checkpoint, report)
             print("Calibrated", key, flush=True)
     report["method_manifest_hash"] = digest(scorer.methods)

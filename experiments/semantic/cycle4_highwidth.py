@@ -214,7 +214,7 @@ def fit(root):
                 lifted = projection[a] @ linear @ projection[b].T
                 translation = means[b] - means[a] @ lifted + offset @ projection[b].T
                 info["high_width_training_energy"] = float(
-                    energy[:dimension].sum() / energy.sum()
+                    np.einsum("ij,ij->", z[3], z[3]) / energy.sum()
                 )
                 data.save_map(
                     name,

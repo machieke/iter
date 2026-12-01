@@ -140,10 +140,24 @@ def interval(a, b, rows, metric="mean", group="document", repetitions=1000):
     estimate_value = estimate(indices)
     rng = np.random.default_rng(0)
     samples = []
+    # Repeated expression draws are separate bootstrap units. Grouping a
+    # concatenated sample by the original expression ID would collapse duplicate
+    # draws and underweight their multiplicity in the macro statistic.
+    expression_values = (
+        np.array([estimate(np.array(groups[label])) for label in labels])
+        if metric == "sense-balanced" and group == "expression"
+        else None
+    )
     for _ in range(repetitions):
         selected = rng.integers(len(labels), size=len(labels))
-        ids = np.concatenate([groups[labels[j]] for j in selected])
-        samples.append(estimate(ids))
+        if expression_values is not None:
+            values = expression_values[selected]
+            samples.append(
+                float(np.nanmean(values)) if np.isfinite(values).any() else np.nan
+            )
+        else:
+            ids = np.concatenate([groups[labels[j]] for j in selected])
+            samples.append(estimate(ids))
     samples = np.asarray(samples)
     samples = samples[np.isfinite(samples)]
     if not len(samples):

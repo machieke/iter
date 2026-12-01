@@ -116,6 +116,32 @@ def run(root):
         )
         print("Geometry", name, flush=True)
     save(Path(root) / "geometry-results.json", report)
+    energy = {}
+    cached_energy = {}
+    for name, method in scorer.methods.items():
+        if method["kind"] not in {"pca", "random_projection"}:
+            continue
+        projection = np.load(data.root / "maps" / (name + "-projection.npz"))
+        energy[name] = {}
+        for role in ("source", "target"):
+            model = method[role]
+            key = (
+                method["kind"],
+                model,
+                method["dimension"],
+                method["seed"],
+                method.get("n", 50000),
+            )
+            if key not in cached_energy:
+                centered = data.value(model, ids) - projection[role + "_mean"]
+                projected = centered @ projection[role]
+                cached_energy[key] = float(
+                    np.einsum("ij,ij->", projected, projected)
+                    / max(np.einsum("ij,ij->", centered, centered), 1e-300)
+                )
+            energy[name][role + "_held_out_energy"] = cached_energy[key]
+        energy[name]["fitted_on_final_data"] = False
+    save(Path(root) / "projection-energy-results.json", energy)
 
 
 if __name__ == "__main__":

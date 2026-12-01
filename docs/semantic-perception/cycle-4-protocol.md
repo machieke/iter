@@ -319,7 +319,24 @@ unless their exact predefined samples actually finish within the tier. A 5k
 result cannot pass the original 50k high-width gate. The three-model primary
 1024D grid and its committed representation choices are unchanged.
 
+A second forecast at 16:13 UTC projects 10,207 seconds to finish the 5k pilot
+plus all final/calibration queries, against 8,905 remaining tier seconds. Keep
+all final queries and development cases, but bound high-width calibration to
+512 observations selected by the stable hash of their IDs. This uses no labels
+for subsampling. Primary 1024D calibration remains 2,400 observations. Report
+the different calibration sample sizes explicitly; high-width open-set results
+are exploratory and are not a matched-calibration superiority claim. No new
+threshold or representation is chosen using final results.
+
 The frozen inventory audit also found 200 hash-reserved expression aliases in
 WordNet synonym lists, affecting 66 final mentions. Preserve the frozen inventory
 and label this exposure; this benchmark cannot establish entirely unseen-lexeme
 generalization. No final scores or labels motivated either amendment.
+
+Before final scoring, the implementation review corrected two diagnostics:
+random-projection retained energy is measured from its own projected training
+vectors, and expression bootstrap replicates preserve repeated cluster draws
+as separate units in the macro statistic. Document-bootstrap replicates retain
+within-expression sense reweighting. These corrections change neither the
+development selection objective nor the locked thresholds/gates. Artifact hashes
+for maps, references, projections and auxiliary caches enter calibration identity.

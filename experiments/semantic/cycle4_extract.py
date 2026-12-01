@@ -3,10 +3,12 @@
 import argparse
 import hashlib
 import json
+import os
 import resource
 import time
 from collections import defaultdict
 from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -75,6 +77,7 @@ def extract(
     batch_size=8,
     training_size=50000,
     reuse_partial=None,
+    calibration_size=2400,
 ):
     root = Path(root)
     spec = specs()[model]
@@ -103,9 +106,18 @@ def extract(
         if model == 3:
             # The high-width tier prioritizes every size through 50k in both
             # directions. Additional seeds require a separately budgeted cache.
+            calibration = sorted(
+                (i for i, r in enumerate(rows) if r["split"] == "calibration"),
+                key=lambda i: digest(rows[i]["id"]),
+            )[:calibration_size]
             ids = sorted(
                 [train_ids[i] for i in order[:training_size]]
-                + [i for i, r in enumerate(rows) if r["split"] != "train"]
+                + [
+                    i
+                    for i, r in enumerate(rows)
+                    if r["split"] not in {"train", "calibration"}
+                ]
+                + calibration
                 + list(range(len(rows), len(items)))
             )
     contracts = [
@@ -256,11 +268,15 @@ def extract(
         batch_size=batch_size,
     )
     start = time.monotonic()
+    deadline = os.environ.get("ITER_CYCLE4_EXTRACTION_DEADLINE")
+    deadline = (
+        datetime.fromisoformat(deadline).timestamp() if deadline else float("inf")
+    )
     encoder._load()
     cold = time.monotonic() - start
     print("Loaded", model, cold, "contexts", len(groups), flush=True)
     for chunk_number, offset in enumerate(range(0, len(groups), 128)):
-        if time.monotonic() - start > max_seconds:
+        if time.monotonic() - start > max_seconds or time.time() >= deadline:
             raise TimeoutError("Extraction resource tier exhausted; shards retained")
         chunk = [i for group in groups[offset : offset + 128] for i in group]
         begin = time.monotonic()
@@ -318,6 +334,7 @@ def extract(
         reused_pilot_rows=len(pilot_ids) if phase == "full" else 0,
         reused_previous_full_rows=len(common) if previous_full else 0,
         reused_partial_rows=reused_partial_rows,
+        highwidth_calibration_size=calibration_size if model == 3 else None,
         threads=threads,
         batch_size=batch_size,
         highwidth_training_size=training_size if model == 3 else None,
@@ -339,6 +356,7 @@ if __name__ == "__main__":
         "--training-size", type=int, choices=[5000, 25000, 50000], default=50000
     )
     p.add_argument("--reuse-partial")
+    p.add_argument("--calibration-size", type=int, choices=[512, 2400], default=2400)
     args = p.parse_args()
     extract(
         args.root,
@@ -349,4 +367,5 @@ if __name__ == "__main__":
         args.batch_size,
         args.training_size,
         args.reuse_partial,
+        args.calibration_size,
     )

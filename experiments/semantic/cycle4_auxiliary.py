@@ -1,6 +1,7 @@
 """Locked intended-output, marked-target, documented MRL and separate WiC tasks."""
 
 import argparse
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -15,6 +16,11 @@ from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_evaluate import decision_thresholds
 from .cycle4_metrics import fit_calibration, probabilities, probability_summary, summary
+
+
+def sha256(path):
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def output_methods(root):
@@ -95,6 +101,22 @@ def output_methods(root):
             else:
                 method.pop("linear")
                 method.pop("offset")
+    hashes = {}
+    for method in methods.values():
+        method["inventory_hash"] = digest(inventory)
+        method["source_query_passes"] = 1
+        method["target_query_passes"] = 0
+        method["artifacts"] = {}
+        for role in ("source", "target"):
+            path = root / "extras" / f"{method['representation']}-{method[role]}.npz"
+            if str(path) not in hashes:
+                hashes[str(path)] = sha256(path)
+            method["artifacts"][str(path)] = hashes[str(path)]
+            method[role + "_contract"] = json.loads(
+                path.with_suffix(".json").read_text()
+            )["contract"]
+        if "file" in method:
+            method["artifacts"][method["file"]] = sha256(method["file"])
     return methods
 
 
@@ -186,6 +208,11 @@ def calibrate(root):
         )
         print("Auxiliary calibrated", name, flush=True)
     wr, ws = wic_scores(root)
+    report["wic_artifacts"] = {
+        str(path): sha256(path)
+        for path in [root / "extras" / f"wic-{m}.npy" for m in range(3)]
+        + [root / "maps" / f"absolute-{a}-{b}-50000-0.npz" for a, b in PAIRS]
+    }
     labels = json.loads((root / "wic-selection-labels.json").read_text())
     dev = np.array([i for i, r in enumerate(wr) if r["split"] == "development"])
     cal = np.array([i for i, r in enumerate(wr) if r["split"] == "calibration"])
@@ -222,7 +249,18 @@ def calibrate(root):
 def evaluate(root):
     root = Path(root)
     lock = json.loads((root / "auxiliary-lock.json").read_text())
+    artifacts = dict(lock["wic_artifacts"])
+    for method in lock["methods"].values():
+        artifacts.update(method["artifacts"])
+    for path, checksum in artifacts.items():
+        if sha256(path) != checksum:
+            raise ValueError("Auxiliary artifact changed after calibration lock")
     rows, inventory = load(root, final=True)
+    if any(
+        method["inventory_hash"] != digest(inventory)
+        for method in lock["methods"].values()
+    ):
+        raise ValueError("Auxiliary inventory changed after calibration lock")
     ids = np.array([i for i, r in enumerate(rows) if r["split"] == "evaluation"])
     rr = [rows[i] for i in ids]
     tracks = {
