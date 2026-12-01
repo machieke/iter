@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from perception.contracts import digest
 from perception.transfer import PairedMoments, fit_moments
 
 from .cycle4_corpus import save
@@ -74,6 +75,41 @@ def run(root, output):
                 all_completed_shard_hashes_verified=True,
             )
     registry = json.loads((root / "fit-registry.json").read_text())
+    verified = []
+    training_hashes = {}
+    for name, fit in registry.items():
+        identity = fit["identity"]
+        source = caches[identity["source"], identity["source_mode"]]
+        target = caches[identity["target"], identity["target_mode"]]
+        assert identity["source_space"] == source.identity["space_id"]
+        assert identity["target_space"] == target.identity["space_id"]
+        key = (identity["n"], identity["seed"])
+        if key not in training_hashes:
+            training_hashes[key] = digest(
+                [data.rows[i]["id"] for i in data.order(key[1])[: key[0]]]
+            )
+        assert identity["training_ids_hash"] == training_hashes[key]
+        assert sha(fit["path"]) == fit["sha256"]
+        arrays = np.load(fit["path"])
+        assert arrays["linear"].shape == (source.array.shape[1], target.array.shape[1])
+        assert arrays["offset"].shape == (target.array.shape[1],)
+        assert (
+            np.isfinite(arrays["linear"]).all() and np.isfinite(arrays["offset"]).all()
+        )
+        assert fit["source_only_target_query_encodings"] == 0
+        verified.append(name)
+    report["all_fit_audit"] = dict(
+        verified=len(verified),
+        cells=verified,
+        checks=[
+            "checksum",
+            "finite arrays",
+            "native dimensions",
+            "exact nested training hash",
+            "source/target space contract",
+            "zero target query encodings",
+        ],
+    )
     for source in range(3):
         for target in range(3):
             if source == target:
