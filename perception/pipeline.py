@@ -36,6 +36,7 @@ class PerceptionPipeline:
         semantic_spaces=(),
         packet_mode=False,
         ledger_kind="reference",
+        reasoner_snapshot_owner=None,
     ):
         self.extractor, self.concepts = extractor, concepts
         self.encoders, self.calibrator, self.reasoner = (
@@ -57,6 +58,9 @@ class PerceptionPipeline:
         if ledger_kind not in {"reference", "indexed"}:
             raise ValueError("Unknown packet ledger implementation")
         self.ledger_kind = ledger_kind
+        self.reasoner_snapshot_owner = reasoner_snapshot_owner
+        if reasoner_snapshot_owner and reasoner is None:
+            raise ValueError("An authoritative reasoner owner requires a reasoner")
         if packet_mode and calibrator is None:
             raise ValueError("Packet mode requires an explicit likelihood calibrator")
         self.runner = runner or ProcessRunner()
@@ -71,6 +75,10 @@ class PerceptionPipeline:
 
     def restore(self, state):
         if state:
+            if state.get("reasoner_snapshot_owner") != self.reasoner_snapshot_owner:
+                raise ValueError(
+                    "Stored authoritative reasoner owner differs from configuration"
+                )
             self.memory = WorkingMemory.restore(state["memory"])
             if (
                 self.calibrator
@@ -115,6 +123,8 @@ class PerceptionPipeline:
         }
         if self.packet_mode and hasattr(self, "packet_ledger"):
             state["packet_ledger"] = self.packet_ledger.snapshot()
+        if self.reasoner_snapshot_owner:
+            state["reasoner_snapshot_owner"] = self.reasoner_snapshot_owner
         return state
 
     def _ledger_class(self):
@@ -376,12 +386,16 @@ class PerceptionPipeline:
                     operations=budget.operations,
                     remaining_seconds=budget.remaining,
                 )
-                if affected and all(
-                    any(
-                        h.status == "PROVISIONALLY_GROUNDED"
-                        for h in self.memory.hypotheses[s]
+                if (
+                    affected
+                    and not self.reasoner_snapshot_owner
+                    and all(
+                        any(
+                            h.status == "PROVISIONALLY_GROUNDED"
+                            for h in self.memory.hypotheses[s]
+                        )
+                        for s in affected
                     )
-                    for s in affected
                 ):
                     yield self._update(
                         message,
@@ -405,8 +419,19 @@ class PerceptionPipeline:
                     timeout=budget.remaining,
                 )
                 budget.check()
-                for item in evidence:
-                    self.memory.add_evidence(item)
+                if self.reasoner_snapshot_owner:
+                    from .derived import reconcile_reasoner_snapshot
+
+                    reconcile_reasoner_snapshot(
+                        self.memory,
+                        evidence,
+                        affected,
+                        self.reasoner_snapshot_owner,
+                        getattr(self, "packet_ledger", None),
+                    )
+                else:
+                    for item in evidence:
+                        self.memory.add_evidence(item)
                 yield self._update(message, "reasoned", affected)
             yield self._update(
                 message,

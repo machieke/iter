@@ -90,6 +90,7 @@ def build_pipeline(config):
         calibration_confidence=config.get("calibration_confidence", 0.0),
         packet_mode=config.get("packet_mode", False),
         ledger_kind=config.get("ledger_kind", "reference"),
+        reasoner_snapshot_owner=config.get("reasoner_snapshot_owner"),
         semantic_spaces=[
             SemanticSpace(**space) for space in config.get("semantic_spaces", [])
         ],

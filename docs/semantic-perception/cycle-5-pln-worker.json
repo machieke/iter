@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "processed": {
+    "done": 16
+  },
+  "cycles": 16,
+  "restarts": 4,
+  "max_posterior_rebuild_drift": 0.0,
+  "max_restart_drift": 0.0,
+  "actual_pln": true,
+  "actual_persistent_worker": true,
+  "query_encoders": 0,
+  "source_annotation": "gold authored assumptions",
+  "automatic_annotation_arm": "DEFERRED: no automatic natural-language truth calibration",
+  "no_reasoning_prior": {
+    "finance": 0.4,
+    "riverbank": 0.4,
+    "__unknown__": 0.2
+  },
+  "calibration": {
+    "domain": "authored Bernoulli strength diagnostic only",
+    "training": 160,
+    "held_out": 80,
+    "held_out_brier": 0.1741729905804679,
+    "natural_language_calibrated": false,
+    "confidence_is_separate": true
+  },
+  "normalized_posterior_is_pln_truth": false,
+  "defaults_changed": false,
+  "hosted_llm_invoked": false,
+  "scope": "Bridge issues fresh PLN queries per authoritative snapshot; separate retained-state PLN fixture verifies long-running inference. Rebuild uses accepted evidence and tests memory equivalence, not independent truth calibration.",
+  "results": [
+    {
+      "cycle": 0,
+      "cue": "river",
+      "seconds": 0.9072364941239357,
+      "posterior": {
+        "finance": 0.21661415714060983,
+        "riverbank": 0.6750787642890854,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 1,
+      "retired_evidence": 0
+    },
+    {
+      "cycle": 1,
+      "cue": null,
+      "seconds": 0.8275726288557053,
+      "posterior": {
+        "finance": 0.4,
+        "riverbank": 0.4,
+        "__unknown__": 0.2
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 0,
+      "retired_evidence": 1
+    },
+    {
+      "cycle": 2,
+      "cue": "cash",
+      "seconds": 0.8010657280683517,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 3,
+      "retired_evidence": 1
+    },
+    {
+      "cycle": 3,
+      "cue": "cash",
+      "seconds": 0.8455515913665295,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 4,
+      "retired_evidence": 1
+    },
+    {
+      "cycle": 4,
+      "cue": "river",
+      "seconds": 0.5384589191526175,
+      "posterior": {
+        "finance": 0.21661415714060983,
+        "riverbank": 0.6750787642890854,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 5,
+      "retired_evidence": 5
+    },
+    {
+      "cycle": 5,
+      "cue": null,
+      "seconds": 0.8122061099857092,
+      "posterior": {
+        "finance": 0.4,
+        "riverbank": 0.4,
+        "__unknown__": 0.2
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 0,
+      "retired_evidence": 10
+    },
+    {
+      "cycle": 6,
+      "cue": "cash",
+      "seconds": 0.861627945676446,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 7,
+      "retired_evidence": 10
+    },
+    {
+      "cycle": 7,
+      "cue": "cash",
+      "seconds": 0.8961216695606709,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 10
+    },
+    {
+      "cycle": 8,
+      "cue": "river",
+      "seconds": 0.8424249887466431,
+      "posterior": {
+        "finance": 0.21661415714060983,
+        "riverbank": 0.6750787642890854,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 17
+    },
+    {
+      "cycle": 9,
+      "cue": null,
+      "seconds": 0.8216887041926384,
+      "posterior": {
+        "finance": 0.4,
+        "riverbank": 0.4,
+        "__unknown__": 0.2
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 0,
+      "retired_evidence": 24
+    },
+    {
+      "cycle": 10,
+      "cue": "cash",
+      "seconds": 0.9249730855226517,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 24
+    },
+    {
+      "cycle": 11,
+      "cue": "cash",
+      "seconds": 0.8952393122017384,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 24
+    },
+    {
+      "cycle": 12,
+      "cue": "river",
+      "seconds": 0.8831154871731997,
+      "posterior": {
+        "finance": 0.21661415714060983,
+        "riverbank": 0.6750787642890854,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 31
+    },
+    {
+      "cycle": 13,
+      "cue": null,
+      "seconds": 0.853157889097929,
+      "posterior": {
+        "finance": 0.4,
+        "riverbank": 0.4,
+        "__unknown__": 0.2
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 0,
+      "retired_evidence": 38
+    },
+    {
+      "cycle": 14,
+      "cue": "cash",
+      "seconds": 0.8207887914031744,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 38
+    },
+    {
+      "cycle": 15,
+      "cue": "cash",
+      "seconds": 0.8949397783726454,
+      "posterior": {
+        "finance": 0.6750787642890854,
+        "riverbank": 0.21661415714060983,
+        "__unknown__": 0.10830707857030492
+      },
+      "rebuild_drift": 0.0,
+      "active_evidence": 8,
+      "retired_evidence": 38
+    }
+  ]
+}
