@@ -232,5 +232,48 @@
   "final_independent_sense_groups": {
     "expressions_with_two_observed_senses": 149,
     "expressions_with_two_senses_at_least_two_contexts_each": 123
-  }
+  },
+  "annotated_coverage": {
+    "train": {
+      "noun": 25153,
+      "proper_noun_mentions": 3396,
+      "multiword_mentions": 5526,
+      "negation_context_mentions": 12817,
+      "modality_context_mentions": 11904,
+      "adjective": 8502,
+      "verb": 37946,
+      "adverb": 5831
+    },
+    "development": {
+      "noun": 459,
+      "proper_noun_mentions": 88,
+      "multiword_mentions": 55,
+      "negation_context_mentions": 380,
+      "modality_context_mentions": 462,
+      "verb": 1444,
+      "adverb": 288,
+      "adjective": 209
+    },
+    "calibration": {
+      "noun": 535,
+      "proper_noun_mentions": 99,
+      "multiword_mentions": 59,
+      "negation_context_mentions": 454,
+      "modality_context_mentions": 379,
+      "verb": 1246,
+      "adverb": 339,
+      "adjective": 280
+    },
+    "evaluation": {
+      "noun": 962,
+      "proper_noun_mentions": 23,
+      "multiword_mentions": 13,
+      "negation_context_mentions": 476,
+      "modality_context_mentions": 374,
+      "verb": 778,
+      "adverb": 253,
+      "adjective": 407
+    }
+  },
+  "authentic_cross_sentence_windows": 0
 }

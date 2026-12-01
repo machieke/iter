@@ -223,3 +223,13 @@ Replay contributes no new packet. Explicit correction annotations retract all
 superseded clue records in one atomic replacement. Compare the three native
 single-encoder incremental streams with their full-context snapshot results;
 do not accumulate multiple encoders or mapped copies as independent evidence.
+
+Secondary context-window supplement, specified after the primary selection lock
+but before running this supplement: on the same hashed 240-query control subset,
+prepend the preceding complete SemCor sentence from the same held-out document.
+Skip unavailable or overlong predecessors and tokenizer-overflow windows with
+explicit counts. Preserve spaced-word reconstruction, native width and target
+character offsets. Compare native and fixed primary transfer maps on the common
+eligible subset, without retuning. This is a context-distribution diagnostic on
+existing held-out observations, not an additional independent test set or a
+change to the primary sentence-based experiment.

@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -225,6 +227,108 @@ def run(root):
                 "cross_model_map_applied": False,
             }
         print("Preprocessing controls", model, flush=True)
+    # Authentic preceding-sentence context from the same held-out documents.
+    predecessors = {}
+    with zipfile.ZipFile(root / "sources" / "semcor.zip") as archive:
+        for path in archive.namelist():
+            if not path.endswith(".xml"):
+                continue
+            previous = None
+            for sentence in ET.fromstring(archive.read(path)).iter("s"):
+                text = " ".join(
+                    "".join(token.itertext()).replace("_", " ") for token in sentence
+                )
+                predecessors[Path(path).stem + ":" + sentence.get("snum")] = previous
+                previous = text
+    extended = []
+    extended_rows = []
+    excluded = 0
+    for row in subset_rows:
+        prefix = predecessors.get(row["context_id"])
+        if not prefix or len(prefix.split()) > 100:
+            excluded += 1
+            continue
+        extended.append(
+            {
+                "text": prefix + "\n" + row["text"],
+                "start": len(prefix) + 1 + row["start"],
+                "end": len(prefix) + 1 + row["end"],
+            }
+        )
+        extended_rows.append(row)
+    from transformers import AutoTokenizer
+
+    common = np.ones(len(extended), dtype=bool)
+    for spec in specs:
+        tokenizer = AutoTokenizer.from_pretrained(
+            spec["local_path"],
+            local_files_only=True,
+            use_fast=True,
+            trust_remote_code=False,
+        )
+        common &= np.array(
+            [
+                len(ids) <= 512
+                for ids in tokenizer([r["text"] for r in extended], truncation=False)[
+                    "input_ids"
+                ]
+            ]
+        )
+    excluded += int((~common).sum())
+    extended = [r for r, k in zip(extended, common) if k]
+    extended_rows = [r for r, k in zip(extended_rows, common) if k]
+    extended_vectors = []
+    for spec, view in zip(specs, lock["selected_views"]):
+        values, _ = encode_items(
+            root, spec, view, extended, "semcor-spaced-words-preceding-sentence-window"
+        )
+        extended_vectors.append(values)
+    registry = TransformationRegistry(root / "transforms")
+    result["authentic_cross_sentence"] = {
+        "queries": len(extended_rows),
+        "excluded": excluded,
+        "methods": {},
+    }
+    index_by_id = {r["id"]: i for i, r in enumerate(rows)}
+    reference_ids = [index_by_id[r["id"]] for r in extended_rows]
+    for model, view in enumerate(lock["selected_views"]):
+        prototypes = normalize(arrays[model][view, len(rows) :])
+        result["authentic_cross_sentence"]["methods"][f"native-{model}"] = {
+            "single_sentence": rank_summary(
+                normalize(arrays[model][view, reference_ids]) @ prototypes.T,
+                extended_rows,
+                inventory,
+            ),
+            "preceding_sentence": rank_summary(
+                normalize(extended_vectors[model]) @ prototypes.T,
+                extended_rows,
+                inventory,
+            ),
+        }
+    for a, b in PAIRS:
+        transform = registry.get(primary["transform_ids"][f"{a}->{b}"])
+        prototypes = normalize(arrays[b][lock["selected_views"][b], len(rows) :])
+        result["authentic_cross_sentence"]["methods"][f"transfer-{a}-{b}"] = {
+            "single_sentence": rank_summary(
+                normalize(
+                    transform.apply(
+                        arrays[a][lock["selected_views"][a], reference_ids],
+                        transform.source_space_id,
+                    )
+                )
+                @ prototypes.T,
+                extended_rows,
+                inventory,
+            ),
+            "preceding_sentence": rank_summary(
+                normalize(
+                    transform.apply(extended_vectors[a], transform.source_space_id)
+                )
+                @ prototypes.T,
+                extended_rows,
+                inventory,
+            ),
+        }
     aliases = sorted({a for item in inventory for a in item["aliases"]})
     extractor = ConservativeExtractor(aliases)
     matched = 0
