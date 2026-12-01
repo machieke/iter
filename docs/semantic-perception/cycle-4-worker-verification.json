@@ -1,0 +1,31 @@
+{
+  "source_model": "Qwen/Qwen3-Embedding-0.6B",
+  "target_model": "mixedbread-ai/mxbai-embed-large-v1",
+  "source_width": 1024,
+  "target_width": 1024,
+  "target_query_encoder_count": 0,
+  "configured_query_encoders": 1,
+  "transformation_id": "transform:9897f3897c81de05cbf29ab50997b83031690841b028af35d4124903730daad8",
+  "calibration_id": "calibration:43108ebe5e7276c781c7f49cc5cec9444f14b74d4f439c066db19fa56f8a4a57",
+  "calibration_examples": 4,
+  "inventory_concepts": 2,
+  "target_expression": "well",
+  "interpretation": "Restricted inventory lifecycle diagnostic; the few fitted calibration examples exercise wiring only, not calibration quality or held-out semantic accuracy",
+  "processed": {
+    "done": 4
+  },
+  "cold_message_seconds": 22.91844672523439,
+  "warm_message_seconds": [
+    5.1970656886696815,
+    6.235569542273879
+  ],
+  "restart_message_seconds": 26.42397990077734,
+  "replay_drift": 0.0,
+  "replay_compared_hypotheses": 3,
+  "packets_before_restart": 4,
+  "packets_after_restart": 7,
+  "worker_cancelled_cleanly": true,
+  "output_probability_fields_separate_from_evidence_confidence": true,
+  "memory_bytes": 1540733,
+  "raw_messages_published": false
+}
