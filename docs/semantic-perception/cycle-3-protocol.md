@@ -249,3 +249,13 @@ seed-0 50k training data and calibration-only confidence models; compare on the
 same final observations without changing selection or the primary endpoint.
 Report these as exploratory because their exact implementation was specified
 after primary width results were available.
+
+Post-audit exploratory sensitivity: the primary manifest excludes reserved
+annotated targets, but SemCor's partly unannotated contexts can still contain
+their surface forms. Audit and report these occurrences. Remove every training
+context containing an English Snowball-stem sequence matching one of the four
+reserved final expressions, select a new grouped seed-0 50k prefix from the
+remaining frozen manifest, and refit the six full-width maps. Retain the original
+locked representations; report paired retrieval changes on the same final
+observations and four-expression subset. Do not reuse confidence/routing models
+with the new maps or claim fresh confirmatory labels or zero pretraining exposure.
