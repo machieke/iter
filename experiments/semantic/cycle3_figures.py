@@ -36,7 +36,14 @@ def figures(root, destination):
 
     def finish(fig, name):
         fig.tight_layout()
-        fig.savefig(destination / ("cycle-3-" + name + ".svg"), metadata={"Date": None})
+        fig.savefig(
+            destination / ("cycle-3-" + name + ".svg"),
+            metadata={"Date": None},
+            bbox_inches="tight",
+        )
+        preview = root / "figure-previews"
+        preview.mkdir(exist_ok=True)
+        fig.savefig(preview / (name + ".png"), dpi=120, bbox_inches="tight")
         plt.close(fig)
 
     fig, axes = plt.subplots(2, 3, figsize=(12, 7))
