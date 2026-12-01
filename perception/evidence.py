@@ -115,7 +115,7 @@ class EvidenceLedger:
         if set(packet.dependencies) & retired:
             raise ValueError("A correction cannot depend on the evidence it retracts")
         affected = {packet.span_id}
-        for key in retired:
+        for key in sorted(retired):
             item = transaction.evidence[key]
             item.active = False
             affected.add(item.span_id)
@@ -156,7 +156,7 @@ class EvidenceLedger:
             retired.update(extra)
         transaction = WorkingMemory.restore(copy.deepcopy(self.memory.snapshot()))
         affected = {span_id}
-        for key in retired:
+        for key in sorted(retired):
             transaction.evidence[key].active = False
             affected.add(transaction.evidence[key].span_id)
         transaction.candidates[span_id] = selected

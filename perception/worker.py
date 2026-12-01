@@ -89,6 +89,7 @@ def build_pipeline(config):
         max_spans=config.get("max_spans", 64),
         calibration_confidence=config.get("calibration_confidence", 0.0),
         packet_mode=config.get("packet_mode", False),
+        ledger_kind=config.get("ledger_kind", "reference"),
         semantic_spaces=[
             SemanticSpace(**space) for space in config.get("semantic_spaces", [])
         ],

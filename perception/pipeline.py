@@ -35,6 +35,7 @@ class PerceptionPipeline:
         calibration_confidence=0.0,
         semantic_spaces=(),
         packet_mode=False,
+        ledger_kind="reference",
     ):
         self.extractor, self.concepts = extractor, concepts
         self.encoders, self.calibrator, self.reasoner = (
@@ -53,6 +54,9 @@ class PerceptionPipeline:
             raise ValueError("Calibration evidence confidence must be in [0,1]")
         self.calibration_confidence = calibration_confidence
         self.packet_mode = packet_mode
+        if ledger_kind not in {"reference", "indexed"}:
+            raise ValueError("Unknown packet ledger implementation")
+        self.ledger_kind = ledger_kind
         if packet_mode and calibrator is None:
             raise ValueError("Packet mode requires an explicit likelihood calibrator")
         self.runner = runner or ProcessRunner()
@@ -90,12 +94,11 @@ class PerceptionPipeline:
                 ] = observation
 
         if self.packet_mode:
-            from .evidence import EvidenceLedger
-
+            ledger = self._ledger_class()
             self.packet_ledger = (
-                EvidenceLedger.restore(self.memory, state["packet_ledger"])
+                ledger.restore(self.memory, state["packet_ledger"])
                 if state and state.get("packet_ledger")
-                else EvidenceLedger(self.memory, [self.calibrator.calibration_id])
+                else ledger(self.memory, [self.calibrator.calibration_id])
             )
             if self.packet_ledger.calibration_ids != {self.calibrator.calibration_id}:
                 raise ValueError(
@@ -113,6 +116,14 @@ class PerceptionPipeline:
         if self.packet_mode and hasattr(self, "packet_ledger"):
             state["packet_ledger"] = self.packet_ledger.snapshot()
         return state
+
+    def _ledger_class(self):
+        from .evidence import EvidenceLedger
+        from .indexed_ledger import IndexedEvidenceLedger
+
+        return (
+            IndexedEvidenceLedger if self.ledger_kind == "indexed" else EvidenceLedger
+        )
 
     def _update(self, message, stage, affected, **diagnostics):
         return PerceptionUpdate(
@@ -134,9 +145,7 @@ class PerceptionPipeline:
             not hasattr(self, "packet_ledger")
             or self.packet_ledger.memory is not self.memory
         ):
-            from .evidence import EvidenceLedger
-
-            self.packet_ledger = EvidenceLedger(
+            self.packet_ledger = self._ledger_class()(
                 self.memory, [self.calibrator.calibration_id]
             )
         candidates = self.concepts.retrieve(
