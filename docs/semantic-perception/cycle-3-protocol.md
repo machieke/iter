@@ -240,3 +240,12 @@ labels. Score each candidate with log(1 + training count for expression/sense),
 fit the same calibration-only temperature/intercept, and retain unknown. Report
 this separately as a zero-encoder gated diagnostic; it is not preregistered
 confirmatory evidence and does not change primary comparisons or selection.
+
+Post-primary exploratory scoring controls: report full-width centered cosine
+for native and transferred queries, and 16D mapped queries lifted through the
+target PCA basis and training mean into the unchanged native target inventory.
+These distinguish the PCA-space centering change from compression. Fit the same
+seed-0 50k training data and calibration-only confidence models; compare on the
+same final observations without changing selection or the primary endpoint.
+Report these as exploratory because their exact implementation was specified
+after primary width results were available.
