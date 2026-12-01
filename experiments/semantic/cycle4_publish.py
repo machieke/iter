@@ -7,6 +7,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from perception.contracts import digest
+
 from .cycle4 import PAIRS, SIZES
 from .cycle4_corpus import save
 
@@ -40,6 +42,16 @@ def run(root, output):
     result = read(root / "results.json")
     if not result or not (root / "gates.json").exists():
         raise ValueError("Complete scoring and gate evaluation before publication")
+    calibration = read(root / "calibration-lock.json", {})
+    scored_manifest = {
+        name: entry["method"] for name, entry in result["methods"].items()
+    }
+    if result.get("calibration_lock_id") != calibration.get(
+        "calibration_lock_id"
+    ) or digest(scored_manifest) != calibration.get("method_manifest_hash"):
+        raise ValueError(
+            "Every locked primary method must finish scoring before publication"
+        )
     fits = read(root / "fit-manifest.json", {})
     auxiliary = read(root / "auxiliary-lock.json", {})
     auxiliary_results = read(root / "auxiliary-results.json", {})
