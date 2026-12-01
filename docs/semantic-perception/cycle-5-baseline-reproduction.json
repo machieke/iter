@@ -1,0 +1,120 @@
+{
+  "revision": "84d73bacec7b3dff5584234b49eefdfb165ae321",
+  "checkout": "/tmp/iter-cycle5-baseline-pjubf91o",
+  "source_tree_clean": true,
+  "reused_environment": true,
+  "reused_pinned_weights_and_vector_caches": true,
+  "all_forward_passes_repeated": false,
+  "final_labels_used_for_selection": false,
+  "corpus": {
+    "inventory_hash": {
+      "expected": "46a79cc0a549ccd4b15a6bf02cef0ae9761da250ccfc84e61efafc6298056c08",
+      "actual": "46a79cc0a549ccd4b15a6bf02cef0ae9761da250ccfc84e61efafc6298056c08",
+      "exact": true
+    },
+    "rows_hash": {
+      "expected": "a975e06c47cb8c265157b8895cbe36d84f6e0ea8ca7c4045a45f382a61c39a4d",
+      "actual": "a975e06c47cb8c265157b8895cbe36d84f6e0ea8ca7c4045a45f382a61c39a4d",
+      "exact": true
+    },
+    "manifest_hash": {
+      "expected": "1c6586389df80a07a1c16b8a574e67e1488649989593e3ee5f794cc68df306d3",
+      "actual": "1c6586389df80a07a1c16b8a574e67e1488649989593e3ee5f794cc68df306d3",
+      "exact": true
+    },
+    "sealed_label_hash": {
+      "expected": "985008cca92512914a50144109d1999982209133098790172eb1541083afe796",
+      "actual": "985008cca92512914a50144109d1999982209133098790172eb1541083afe796",
+      "exact": true
+    },
+    "manifest.json.gz": {
+      "expected": "5f77cfb7ec0ab97c2788fb9a703de17df5e20371d3590aae4ffaed60b1b849bd",
+      "actual": "5f77cfb7ec0ab97c2788fb9a703de17df5e20371d3590aae4ffaed60b1b849bd",
+      "exact": true
+    },
+    "wic-rows.json": {
+      "expected": "e2ee3922312b57fadabd82261cb47457ded7ee039bb835740c399cc8b4693589",
+      "actual": "e2ee3922312b57fadabd82261cb47457ded7ee039bb835740c399cc8b4693589",
+      "exact": true
+    },
+    "wic-selection-labels.json": {
+      "expected": "94134f84b46eab0c11260b371cb3f32b3b4ad9d4ca6100fb5ce7912c092e1c28",
+      "actual": "94134f84b46eab0c11260b371cb3f32b3b4ad9d4ca6100fb5ce7912c092e1c28",
+      "exact": true
+    },
+    "sealed-wic-labels.json": {
+      "expected": "b680e717486a3edb3d17d252575781f7dca19a733641880183c79b74f0de390a",
+      "actual": "b680e717486a3edb3d17d252575781f7dca19a733641880183c79b74f0de390a",
+      "exact": true
+    }
+  },
+  "fits": {
+    "absolute-0-1-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "16237a898bf8503c5ad67dd8b36e3dcb1c9fd8da50bbc18f0b3a5def3c5e1610"
+    },
+    "absolute-0-2-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "416be2a18685acf1d3eb4a32c0722b935481f3e3d9b0b99f5103afed3bc6a84c"
+    },
+    "absolute-1-0-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "b2d159e4f15bd92e81546df99221416305983bb57747c693d02a6f87fe43fa5b"
+    },
+    "absolute-1-2-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "208f71e3784b7dad475de9653d4a493829f2aede0a42f86a77e507f271d89408"
+    },
+    "absolute-2-0-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "61ba903fc1f865782227027b5173f31de28e9925c3e525096c021f1de30b49df"
+    },
+    "absolute-2-1-50000-0": {
+      "linear_max_absolute": 0.0,
+      "offset_max_absolute": 0.0,
+      "tolerance": 1e-08,
+      "passed": true,
+      "observations": 50000,
+      "map_sha256": "da26c961c9bf70d61062a3bb2601b3ccbb6cbbdd870e79d4501a1e0142ece83c"
+    }
+  },
+  "arrays": {
+    "0": {
+      "sha256": "f1575c0a855ff1bfd5a05d18821d3c1157a8b16b72963833bfc05344345d2261",
+      "exact": true
+    },
+    "1": {
+      "sha256": "c23182f0cec1b00f23e6cdc791ddb33e19b5341e2d4400999fed8ab57d9ffe49",
+      "exact": true
+    },
+    "2": {
+      "sha256": "525eb4b10151b3fc36d92dc4e48c09746c89198ecaa0f57a75f0eeb1477b3de0",
+      "exact": true
+    },
+    "3": {
+      "sha256": "6c7ba5e52ea5ac1a0eeaa975aa81a84d5b27cd14f41502d66fab9232d154b2f2",
+      "exact": true
+    }
+  },
+  "passed": true
+}
