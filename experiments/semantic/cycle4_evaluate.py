@@ -737,6 +737,13 @@ def evaluate(root):
         )
     )
     report["reference_coverage"] = {}
+    report["task_contract"] = dict(
+        query_spans="Provided corpus annotations; not an end-to-end span-extraction evaluation",
+        alias_gate="Uses the corpus expression/lemma, not an independently inferred runtime lemma",
+        rare_sense_subgroup="At most five occurrences in the 50k seed-0 alignment sample, fixed across methods",
+        unseen_expression_subgroup="Absent from the union of all three primary training samples; not a per-method or pretraining novelty claim",
+        highwidth_exposure="Bounded 5k high-width training has less exposure than the shared primary-corpus subgroup definition",
+    )
     if report["calibration_lock_id"] != lock["calibration_lock_id"]:
         raise ValueError("Result checkpoint belongs to a different calibration lock")
     for model in data.meta:

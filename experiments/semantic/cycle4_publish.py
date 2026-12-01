@@ -431,6 +431,7 @@ def run(root, output):
         and v["method"]["seed"] == 0
     }
     summary = dict(
+        task_contract=result["task_contract"],
         coverage=result["coverage"],
         selection_id=result["selection_id"],
         calibration_lock_id=result["calibration_lock_id"],
