@@ -29,9 +29,14 @@ def output_methods(root):
     methods = {}
     for representation in ("intended-output", "marked-target"):
         caches = {
-            m: np.load(root / "extras" / f"{representation}-{m}.npz") for m in range(3)
+            m: np.load(root / "extras" / f"{representation}-{m}.npz")
+            for m in range(3)
+            if (root / "extras" / f"{representation}-{m}.npz").exists()
+            and (root / "extras" / f"{representation}-{m}.json").exists()
         }
-        ids = caches[0]["ids"]
+        if not caches:
+            continue
+        ids = next(iter(caches.values()))["ids"]
         if not all(np.array_equal(ids, cache["ids"]) for cache in caches.values()):
             raise ValueError("Output representation pairs differ")
         train = np.array(
@@ -47,6 +52,8 @@ def output_methods(root):
                 offset=None,
             )
         for a, b in PAIRS:
+            if a not in caches or b not in caches:
+                continue
             linear, offset, info = fit_moments(
                 PairedMoments.from_arrays(
                     caches[a]["vectors"][train], caches[b]["vectors"][train]
@@ -63,6 +70,8 @@ def output_methods(root):
             )
         if representation == "intended-output":
             for m, dimensions in ((0, (64, 128, 256, 512, 768)), (2, (512,))):
+                if m not in caches:
+                    continue
                 for d in dimensions:
                     methods[f"native-MRL-{m}-{d}"] = dict(
                         source=m,
@@ -74,6 +83,8 @@ def output_methods(root):
                         mrl=True,
                     )
             for a, b in ((0, 2), (2, 0)):
+                if a not in caches or b not in caches:
+                    continue
                 for d in (512, 1024):
                     linear, offset, info = fit_moments(
                         PairedMoments.from_arrays(
@@ -160,6 +171,11 @@ def wic_scores(root):
     )
     methods = {}
     for m in range(3):
+        if (
+            not (root / "extras" / f"wic-{m}.npy").exists()
+            or not (root / "extras" / f"wic-{m}.json").exists()
+        ):
+            continue
         x = np.load(root / "extras" / f"wic-{m}.npy")
         methods[f"native-{m}"] = np.sum(
             unit(x[indices[:, 0]]) * unit(x[indices[:, 1]]), axis=1
@@ -202,9 +218,13 @@ def calibrate(root):
     for name, method in methods.items():
         identity = "cycle4-auxiliary:" + digest([name, method, report["selection_id"]])
         fit = fit_calibration(predict(root, method, cal), cr, inventory, True, identity)
-        p = probabilities(predict(root, method, dev), dr, inventory, fit, identity)
+        dev_scores = predict(root, method, dev)
+        p = probabilities(dev_scores, dr, inventory, fit, identity)
         report["calibration"][name] = dict(
-            calibrator=fit, thresholds=decision_thresholds(p, dr, inventory)
+            calibrator=fit,
+            thresholds=decision_thresholds(
+                p, dr, inventory, np.any(dev_scores != 0, axis=1)
+            ),
         )
         print("Auxiliary calibrated", name, flush=True)
     wr, ws = wic_scores(root)
@@ -212,6 +232,12 @@ def calibrate(root):
         str(path): sha256(path)
         for path in [root / "extras" / f"wic-{m}.npy" for m in range(3)]
         + [root / "maps" / f"absolute-{a}-{b}-50000-0.npz" for a, b in PAIRS]
+        + [
+            root / "wic-rows.json",
+            root / "wic-selection-labels.json",
+            root / "wic-near-exclusions.json",
+        ]
+        if path.exists()
     }
     labels = json.loads((root / "wic-selection-labels.json").read_text())
     dev = np.array([i for i, r in enumerate(wr) if r["split"] == "development"])
@@ -249,6 +275,10 @@ def calibrate(root):
 def evaluate(root):
     root = Path(root)
     lock = json.loads((root / "auxiliary-lock.json").read_text())
+    if lock["lock_id"] != "cycle4-auxiliary-lock:" + digest(
+        {k: v for k, v in lock.items() if k != "lock_id"}
+    ):
+        raise ValueError("Auxiliary calibration lock integrity mismatch")
     artifacts = dict(lock["wic_artifacts"])
     for method in lock["methods"].values():
         artifacts.update(method["artifacts"])
@@ -287,7 +317,12 @@ def evaluate(root):
                 gated=summary(value[subset], r, inventory, True),
                 ungated=summary(value[subset], r, inventory, False),
                 open_set=probability_summary(
-                    p, r, inventory, thresholds["known"], thresholds["unknown"]
+                    p,
+                    r,
+                    inventory,
+                    thresholds["known"],
+                    thresholds["unknown"],
+                    decision_eligible=np.any(value[subset] != 0, axis=1),
                 ),
             )
     wr, ws = wic_scores(root)
@@ -295,6 +330,8 @@ def evaluate(root):
     test = np.array([i for i, r in enumerate(wr) if r["split"] == "evaluation"])
     y = np.array([labels[wr[i]["id"]] for i in test], bool)
     for name, value in ws.items():
+        if name not in lock["wic"]:
+            continue
         correct = (value[test] >= lock["wic"][name]["threshold"]) == y
         p = 1 / (
             1

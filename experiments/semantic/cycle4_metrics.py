@@ -30,17 +30,18 @@ def rank_rows(scores, rows, inventory, gated=False):
     mask = mask_for(rows, inventory, gated)
     visible = np.where(mask, scores, -np.inf)
     known = np.array([r["target"] != UNKNOWN for r in rows])
+    nonzero = np.any(scores != 0, axis=1)
     ranks, correct = np.full(len(rows), np.nan), np.full(len(rows), np.nan)
     margins = np.full(len(rows), np.nan)
     best = np.argmax(visible, axis=1)
-    best = np.where(mask.any(1), best, len(inventory))
+    best = np.where(mask.any(1) & nonzero, best, len(inventory))
     for i, row in enumerate(rows):
         if not known[i]:
             continue
         gold = [lookup[g] for g in row.get("targets", [row["target"]]) if g in lookup]
         if not gold:
             raise ValueError("Known label missing from inventory")
-        candidates = [g for g in gold if mask[i, g]]
+        candidates = [g for g in gold if mask[i, g]] if nonzero[i] else []
         alternatives = visible[i].copy()
         alternatives[gold] = -np.inf
         if candidates and np.isfinite(alternatives).any():
@@ -244,6 +245,9 @@ def fit_calibration(scores, rows, inventory, gated, identity):
         feature_scale=scale.tolist(),
         open_weights=w.tolist(),
         training_hash=digest([r["id"] for r in rows]),
+        calibration_labels_hash=digest(
+            [[r["id"], r["target"], r.get("targets")] for r in rows]
+        ),
         unknown_count=int((~known).sum()),
         features=[
             "maximum",
@@ -261,6 +265,10 @@ def fit_calibration(scores, rows, inventory, gated, identity):
 def probabilities(scores, rows, inventory, calibrator, identity):
     if calibrator["identity"] != identity:
         raise ValueError("Calibration identity mismatch")
+    if calibrator["calibration_id"] != "cycle4-calibration:" + digest(
+        {k: v for k, v in calibrator.items() if k != "calibration_id"}
+    ):
+        raise ValueError("Calibration content integrity mismatch")
     mask = mask_for(rows, inventory, calibrator["gated"])
     x = (open_features(scores, mask) - calibrator["feature_mean"]) / calibrator[
         "feature_scale"
@@ -275,7 +283,9 @@ def probabilities(scores, rows, inventory, calibrator, identity):
     return np.column_stack([p * (1 - unknown[:, None]), unknown])
 
 
-def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=None):
+def probability_summary(
+    p, rows, inventory, threshold=0.8, unknown_threshold=None, decision_eligible=None
+):
     lookup = {r["id"]: i for i, r in enumerate(inventory)}
     y = np.array([lookup.get(r["target"], len(inventory)) for r in rows])
     unknown = y == len(inventory)
@@ -291,7 +301,12 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
         if row.get("targets") and not unknown[i]:
             correct[i] = pred[i] in {lookup[t] for t in row["targets"] if t in lookup}
     pu = pred == len(inventory)
-    accepted = (~pu) & (confidence >= threshold)
+    eligible = (
+        np.ones(len(rows), bool)
+        if decision_eligible is None
+        else np.asarray(decision_eligible, bool)
+    )
+    accepted = (~pu) & (confidence >= threshold) & eligible
     ece = 0.0
     edges = np.linspace(0, 1, 11)
     for i, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
@@ -300,7 +315,7 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
             ece += use.mean() * abs(confidence[use].mean() - correct[use].mean())
     risks = []
     for t in (0.0, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99, threshold):
-        take = (~pu) & (confidence >= t)
+        take = (~pu) & (confidence >= t) & eligible
         risks.append(
             dict(
                 threshold=t,
@@ -318,6 +333,7 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
         f1.append(2 * tp / denominator)
     return dict(
         samples=len(rows),
+        zero_compatibility_abstentions=int((~eligible).sum()),
         accuracy=float(correct.mean()),
         macro_f1_canonical_label=float(np.mean(f1)),
         proper_score_target="first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",

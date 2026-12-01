@@ -74,7 +74,10 @@ def cached(encoder, rows, path, role="query"):
             before = time.monotonic()
             values = encoder.encode_records([rows[i] for i in ids], role=role)[0]
             times.append(time.monotonic() - before)
-            np.savez(shard, ids=np.asarray(ids), vectors=values)
+            temporary = shard.with_suffix(".npz.tmp")
+            with temporary.open("wb") as handle:
+                np.savez(handle, ids=np.asarray(ids), vectors=values)
+            temporary.replace(shard)
         output[ids] = values
         if start % 1024 == 0:
             print(str(path), start, len(groups), flush=True)
@@ -127,6 +130,8 @@ def references(root, model):
 
 
 def outputs(root, model):
+    from .cycle4 import vectors
+
     root = Path(root)
     rows, inventory = load(root)
     train = [i for i, r in enumerate(rows) if r["split"] == "train"]
@@ -136,6 +141,8 @@ def outputs(root, model):
         + [i for i, r in enumerate(rows) if r["split"] != "train"]
     )
     spec = specs()[model]
+    full = json.loads((root / f"full-{model}.json").read_text())
+    full_array = np.load(full["array"], mmap_mode="r")
     for representation in ("intended-output", "marked-target"):
         contract = contract_for(
             root,
@@ -148,19 +155,38 @@ def outputs(root, model):
         encoder = LocalEmbeddingEncoder(
             str(root / "models" / str(model)), contract, threads=2, batch_size=16
         )
-        values, times = cached(
-            encoder,
-            [rows[i] for i in ids],
-            root / "extras" / f"{representation}-{model}" / "query",
+        compatible_final = (
+            representation == "intended-output"
+            and (asdict(contract) | {"instruction": ""}) == full["contracts"][1]
         )
+        reused_query = compatible_final and not contract.instruction
+        if reused_query:
+            values, times = vectors(full, full_array, 1, np.array(ids)), []
+        else:
+            values, times = cached(
+                encoder,
+                [rows[i] for i in ids],
+                root / "extras" / f"{representation}-{model}" / "query",
+            )
         # Document prototypes use no query instruction. Marked-target documents
         # retain target markers, so the complete asymmetric task is explicit.
-        prototype, doc_times = cached(
-            encoder,
-            inventory,
-            root / "extras" / f"{representation}-{model}" / "document",
-            "document",
-        )
+        if compatible_final:
+            prototype, doc_times = (
+                vectors(
+                    full,
+                    full_array,
+                    1,
+                    np.arange(len(rows), len(rows) + len(inventory)),
+                ),
+                [],
+            )
+        else:
+            prototype, doc_times = cached(
+                encoder,
+                inventory,
+                root / "extras" / f"{representation}-{model}" / "document",
+                "document",
+            )
         output = root / "extras" / f"{representation}-{model}.npz"
         np.savez(output, ids=np.asarray(ids), vectors=values, prototypes=prototype)
         save(
@@ -175,6 +201,11 @@ def outputs(root, model):
                 tokens=encoder.tokens,
                 peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 true_late_chunking=False,
+                reused_full_query=reused_query,
+                reused_full_document_prototypes=compatible_final,
+                reused_full_cache_sha256=full["array_sha256"]
+                if compatible_final
+                else None,
             ),
         )
 

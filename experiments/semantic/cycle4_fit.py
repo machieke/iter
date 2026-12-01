@@ -473,6 +473,51 @@ def supervised(data):
         )
 
 
+def context_shuffle(data):
+    ids = data.order(0)[:50000]
+    rows = [data.rows[i] for i in ids]
+    groups = defaultdict(list)
+    for i, row in enumerate(rows):
+        groups[row["expression"]].append(i)
+    permutation = np.arange(len(ids))
+    rng = np.random.default_rng(0)
+    for expression in sorted(groups):
+        group = groups[expression]
+        permutation[group] = rng.permutation(group)
+    for family in ("absolute", "residual"):
+        x = {m: data.value(m, ids) for m in range(3)}
+        if family == "residual":
+            x = {m: data.subtract(m, x[m], rows, "centroid", "none") for m in range(3)}
+        for a, b in PAIRS:
+            name = f"context-shuffled-{family}-{a}-{b}"
+            if name in data.registry:
+                continue
+            linear, offset, info = fit_moments(
+                paired(x[a], x[b][permutation]), centered=family == "absolute"
+            )
+            info["shuffled_observation_fraction"] = float(
+                np.mean(permutation != np.arange(len(ids)))
+            )
+            data.save_map(
+                name,
+                linear,
+                offset,
+                info,
+                source=a,
+                target=b,
+                kind="context_shuffled",
+                representation=family,
+                reference="centroid" if family == "residual" else None,
+                subtraction="none",
+                n=len(ids),
+                seed=0,
+                target_training_hash=digest([rows[i]["id"] for i in permutation]),
+                shuffle_policy="Within the same expression; preserves lexical pairing and changes contextual pairing",
+                source_query_passes=1,
+                target_query_passes=0,
+            )
+
+
 def canonical(data):
     ids = data.order(0)[:50000]
     rows = [data.rows[i] for i in ids]
@@ -580,6 +625,7 @@ def run(root, stage):
         ]
         residuals(data, kinds)
         displacement(data)
+        context_shuffle(data)
         supervised(data)
     if stage in ("canonical", "all"):
         canonical(data)

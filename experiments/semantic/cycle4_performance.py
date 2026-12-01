@@ -107,6 +107,47 @@ def run(root):
             tokens_per_second=sum(s["tokens"] for s in shards) / max(sum(times), 1e-12),
         )
     physical = 0
+    report["all_representation_caches"] = {}
+    for folder in sorted((root / "representations").iterdir()):
+        if not folder.is_dir():
+            continue
+        shards = [json.loads(p.read_text()) for p in folder.glob("shard-*.json")]
+        original = [s for s in shards if not s.get("reused_from")]
+        if not original:
+            continue
+        report["all_representation_caches"][folder.name] = dict(
+            completed=(folder / "complete.json").exists(),
+            original_shards=len(original),
+            reused_shards=len(shards) - len(original),
+            original_forward_seconds=sum(s["seconds"] for s in original),
+            original_tokens=sum(s["tokens"] for s in original),
+            original_forward_batches=sum(s["forward_batches"] for s in original),
+        )
+    report["extraction_accounting"] = (
+        "All representation caches include interrupted original pilot shards; reused shard entries count zero additional inference. Uncheckpointed interrupted work is absent, so recorded forward seconds are a lower bound, not total elapsed wall time."
+    )
+    report["auxiliary_extraction"] = {}
+    for folder in ("extras", "references", "legacy-cache"):
+        for path in sorted((root / folder).glob("*.json")):
+            meta = json.loads(path.read_text())
+            if "seconds" in meta:
+                report["auxiliary_extraction"][folder + "/" + path.name] = {
+                    key: meta[key]
+                    for key in (
+                        "seconds",
+                        "tokens",
+                        "forward_batches",
+                        "peak_rss_kib",
+                        "rows",
+                        "n",
+                        "reused_full_query",
+                        "reused_full_document_prototypes",
+                    )
+                    if key in meta
+                }
+    report["auxiliary_timing_scope"] = (
+        "Auxiliary seconds/counts cover newly encoded cache misses in the last invocation; earlier reused shards lacked persisted timings. Zero after a resume is not a zero total extraction cost. Tier deadlines and sampled process runtimes bound the run; no exact total CPU bill is inferred."
+    )
     apparent = 0
     for directory, _, files in os.walk(root):
         for filename in files:

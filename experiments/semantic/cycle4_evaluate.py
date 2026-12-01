@@ -20,6 +20,7 @@ from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_fit import Data
 from .cycle4_metrics import (
+    balanced_weights,
     fit_calibration,
     interval,
     mask_for,
@@ -53,22 +54,23 @@ class Scorer:
                 source_query_passes=1,
                 target_query_passes=0,
             )
-            self.methods[f"unprompted-output-{m}"] = dict(
-                kind="native",
-                source=m,
-                target=m,
-                view=1,
-                source_query_passes=1,
-                target_query_passes=0,
-                correctly_instructed=False,
-            )
+            if len(self.data.meta[m]["views"]) > 1:
+                self.methods[f"unprompted-output-{m}"] = dict(
+                    kind="native",
+                    source=m,
+                    target=m,
+                    view=1,
+                    source_query_passes=1,
+                    target_query_passes=0,
+                    correctly_instructed=False,
+                )
         self.methods["lexical-prior"] = dict(
             kind="lexical",
             source_query_passes=0,
             target_query_passes=0,
             supervision="50k training sense counts",
         )
-        if 3 in self.data.meta:
+        if 3 in self.data.meta and len(self.data.meta[3]["views"]) > 1:
             for dimension in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
                 self.methods[f"unprompted-final-MRL-3-{dimension}"] = dict(
                     kind="native_mrl",
@@ -106,6 +108,17 @@ class Scorer:
                     target_query_passes=0,
                 )
         for name, method in list(self.methods.items()):
+            if method["kind"] == "random":
+                self.methods[
+                    f"residual-random-{method['source']}-{method['target']}"
+                ] = dict(
+                    method,
+                    kind="residual_random",
+                    representation="residual",
+                    reference="centroid",
+                    subtraction="none",
+                    offset_application="linear part only",
+                )
             if method["kind"] in {"pca", "random_projection"}:
                 self.methods[name + "-projected"] = dict(
                     method, kind="projected", parent=name
@@ -199,6 +212,43 @@ class Scorer:
                     source_query_passes=1,
                     target_query_passes=0,
                 )
+        if 3 in self.data.meta:
+            high_n = max(
+                (m["n"] for m in self.methods.values() if m["kind"] == "highwidth"),
+                default=0,
+            )
+            for a, b in PAIRS:
+                members = [f"highwidth-{a}-3-{high_n}-0", f"highwidth-3-{b}-{high_n}-0"]
+                if all(n in self.methods for n in members):
+                    self.methods[f"path-highwidth-{a}-3-{b}"] = dict(
+                        kind="path",
+                        source=a,
+                        target=b,
+                        family="absolute",
+                        members=members,
+                        n=high_n,
+                        direct_comparison=f"absolute-{a}-{b}-{high_n}-0",
+                        source_query_passes=1,
+                        target_query_passes=0,
+                    )
+            for model in range(3):
+                for a, b in ((3, model), (model, 3)):
+                    members = [
+                        f"highwidth-{a}-{b}-{high_n}-0",
+                        f"highwidth-{b}-{a}-{high_n}-0",
+                    ]
+                    if all(n in self.methods for n in members):
+                        self.methods[f"cycle-highwidth-{a}-{b}-{a}"] = dict(
+                            kind="path",
+                            source=a,
+                            target=a,
+                            family="absolute",
+                            members=members,
+                            n=high_n,
+                            source_query_passes=1,
+                            target_query_passes=0,
+                            algebraic_pair_constraint="Reverse maps share paired data; low-width return can be identity by construction, high-width return loses rank",
+                        )
         self.hybrids = {}
         inventory_id = "inventory:" + digest(self.data.inventory)
         hashes = {}
@@ -247,6 +297,13 @@ class Scorer:
                         method[role + "_reference_sha256"] = artifact_hash(
                             self.root / "references" / f"{reference}-{model}.npz"
                         )
+                        if reference in {"isolated", "neutral"}:
+                            method["reference_cost_policy"] = (
+                                "Warm cached lexical references; a new source expression requires one additional source-only lexical reference encoding, not target-query encoding"
+                            )
+                            method[
+                                "cold_source_reference_passes_per_unseen_expression"
+                            ] = 1
                     if role == "target" and method.get("prototypes") == "training":
                         method["training_prototypes_sha256"] = artifact_hash(
                             self.root
@@ -351,10 +408,15 @@ class Scorer:
         return scores(q, p)
 
 
-def decision_thresholds(p, rows, inventory):
+def decision_thresholds(p, rows, inventory, decision_eligible=None):
     lookup = {p["id"]: i for i, p in enumerate(inventory)}
     unknown = np.array([r["target"] == UNKNOWN for r in rows])
     best = None
+    eligible = (
+        np.ones(len(rows), bool)
+        if decision_eligible is None
+        else np.asarray(decision_eligible, bool)
+    )
     # A finite, fixed grid is selected on development only.
     for t in np.linspace(0, 1, 101):
         selected = p[:, -1] >= t
@@ -374,7 +436,7 @@ def decision_thresholds(p, rows, inventory):
     confidence = p[np.arange(len(p)), pred]
     best = None
     for t in np.linspace(0, 1, 101):
-        selected = (p[:, -1] < ut) & (confidence >= t)
+        selected = (p[:, -1] < ut) & (confidence >= t) & eligible
         coverage = selected[~unknown].mean() if (~unknown).any() else 0
         error = (~correct[selected]).mean() if selected.any() else 1
         if error <= 0.05 and (best is None or coverage > best[0]):
@@ -454,6 +516,14 @@ def calibrate(root):
             final_labels_opened=False,
         )
     )
+    input_hash = digest(
+        [scorer.methods, [r for r in data.rows if r["split"] != "evaluation"]]
+    )
+    if report.get("input_hash", input_hash) != input_hash:
+        raise ValueError(
+            "Calibration inputs changed since checkpoint; preserve the old run"
+        )
+    report["input_hash"] = input_hash
     scorer.hybrids.update(report["hybrids"])
     for name, method in scorer.methods.items():
         if method["kind"] != "hybrid" or name in report["hybrids"]:
@@ -483,8 +553,6 @@ def calibrate(root):
         method_cr = [data.rows[i] for i in method_cal]
         for gated in (True, False):
             key = name + (":gated" if gated else ":ungated")
-            if key in report["methods"]:
-                continue
             start = time.monotonic()
             identity = "cycle4-method:" + digest(
                 [
@@ -495,6 +563,10 @@ def calibrate(root):
                     report["hybrids"].get(name),
                 ]
             )
+            if key in report["methods"]:
+                if report["methods"][key]["calibrator"]["identity"] != identity:
+                    raise ValueError("Checkpoint calibration identity changed")
+                continue
             fit = fit_calibration(
                 scorer.prediction(name, method_cal),
                 method_cr,
@@ -505,7 +577,9 @@ def calibrate(root):
             p = probabilities(
                 scorer.prediction(name, dev), dr, data.inventory, fit, identity
             )
-            thresholds = decision_thresholds(p, dr, data.inventory)
+            thresholds = decision_thresholds(
+                p, dr, data.inventory, np.any(scorer.prediction(name, dev) != 0, axis=1)
+            )
             report["methods"][key] = dict(
                 calibrator=fit,
                 thresholds=thresholds,
@@ -531,7 +605,9 @@ def calibrate(root):
     save(data.root / "calibration-lock.json", report)
 
 
-def probability_intervals(p, rows, inventory, thresholds, repetitions=1000):
+def probability_intervals(
+    p, rows, inventory, thresholds, repetitions=1000, decision_eligible=None
+):
     lookup = {r["id"]: i for i, r in enumerate(inventory)}
     unknown = np.array([r["target"] == UNKNOWN for r in rows])
     pred = p[:, :-1].argmax(1)
@@ -543,7 +619,12 @@ def probability_intervals(p, rows, inventory, thresholds, repetitions=1000):
         ]
     )
     pu = p[:, -1] >= thresholds["unknown"]
-    accepted = (~pu) & (p[np.arange(len(p)), pred] >= thresholds["known"])
+    eligible = (
+        np.ones(len(rows), bool)
+        if decision_eligible is None
+        else np.asarray(decision_eligible, bool)
+    )
+    accepted = (~pu) & (p[np.arange(len(p)), pred] >= thresholds["known"]) & eligible
     outputs = {}
     for group in ("document", "expression"):
         labels = sorted({r[group] for r in rows})
@@ -604,6 +685,10 @@ def evaluate(root):
     scorer = Scorer(root)
     data = scorer.data
     lock = json.loads((data.root / "calibration-lock.json").read_text())
+    if lock["calibration_lock_id"] != "cycle4-calibration-lock:" + digest(
+        {k: v for k, v in lock.items() if k != "calibration_lock_id"}
+    ):
+        raise ValueError("Calibration lock content integrity mismatch")
     if lock["method_manifest_hash"] != digest(scorer.methods):
         raise ValueError("Method manifest changed after calibration lock")
     # The only final-label read in the primary experiment happens after locks.
@@ -651,6 +736,29 @@ def evaluate(root):
             tracks={k: len(v) for k, v in tracks.items()},
         )
     )
+    report["reference_coverage"] = {}
+    if report["calibration_lock_id"] != lock["calibration_lock_id"]:
+        raise ValueError("Result checkpoint belongs to a different calibration lock")
+    for model in data.meta:
+        for reference in ("centroid", "isolated", "neutral"):
+            if not (data.root / "references" / f"{reference}-{model}.npz").exists():
+                continue
+            mapping, _ = data.reference(model, reference)
+            report["reference_coverage"][f"{model}:{reference}"] = dict(
+                final={
+                    track: dict(
+                        observations=len(subset),
+                        fallback=sum(
+                            rows[i]["expression"] not in mapping for i in subset
+                        ),
+                    )
+                    for track, subset in tracks.items()
+                },
+                inventory_fallback=sum(
+                    p["expression"] not in mapping for p in data.inventory
+                ),
+                fallback_policy="global training mean for unseen training-centroid expressions",
+            )
     rank_dir = data.root / "ranks"
     rank_dir.mkdir(exist_ok=True)
     for name, method in scorer.methods.items():
@@ -680,6 +788,19 @@ def evaluate(root):
                 if key in lock["methods"]:
                     entry = lock["methods"][key]
                     calibrator, thresholds = entry["calibrator"], entry["thresholds"]
+                    expected_identity = "cycle4-method:" + digest(
+                        [
+                            data.lock["selection_id"],
+                            name,
+                            method,
+                            use_gate,
+                            lock["hybrids"].get(name),
+                        ]
+                    )
+                    if calibrator["identity"] != expected_identity:
+                        raise ValueError(
+                            "Final scorer does not match the calibrated method"
+                        )
                     p = probabilities(
                         ss, rr, data.inventory, calibrator, calibrator["identity"]
                     )
@@ -690,8 +811,15 @@ def evaluate(root):
                         data.inventory,
                         thresholds["known"],
                         thresholds["unknown"],
+                        decision_eligible=np.any(ss != 0, axis=1),
                     )
-                    branch["fixed_08"] = probability_summary(p, rr, data.inventory, 0.8)
+                    branch["fixed_08"] = probability_summary(
+                        p,
+                        rr,
+                        data.inventory,
+                        0.8,
+                        decision_eligible=np.any(ss != 0, axis=1),
+                    )
                     if "simple_unknown_rules" in entry:
                         features = open_features(
                             ss, mask_for(rr, data.inventory, use_gate)
@@ -742,8 +870,25 @@ def evaluate(root):
                         )
                     ):
                         branch["open_set_intervals"] = probability_intervals(
-                            p, rr, data.inventory, thresholds
+                            p,
+                            rr,
+                            data.inventory,
+                            thresholds,
+                            decision_eligible=np.any(ss != 0, axis=1),
                         )
+                        balanced, _ = balanced_weights(
+                            rr, np.array([r["target"] != UNKNOWN for r in rr])
+                        )
+                        ambiguous = np.flatnonzero(balanced)
+                        if len(ambiguous):
+                            branch["ambiguous_known_commitments"] = probability_summary(
+                                p[ambiguous],
+                                [rr[i] for i in ambiguous],
+                                data.inventory,
+                                thresholds["known"],
+                                thresholds["unknown"],
+                                decision_eligible=np.any(ss[ambiguous] != 0, axis=1),
+                            )
                     if use_gate and (
                         method["kind"] in {"native", "lexical", "highwidth"}
                         or method["kind"] == "primary"
@@ -766,6 +911,7 @@ def evaluate(root):
                                     data.inventory,
                                     thresholds["known"],
                                     thresholds["unknown"],
+                                    decision_eligible=np.any(ss[select] != 0, axis=1),
                                 )
         np.savez(
             rank_dir / (name + ".npz"),

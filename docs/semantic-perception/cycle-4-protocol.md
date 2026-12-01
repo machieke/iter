@@ -340,3 +340,26 @@ as separate units in the macro statistic. Document-bootstrap replicates retain
 within-expression sense reweighting. These corrections change neither the
 development selection objective nor the locked thresholds/gates. Artifact hashes
 for maps, references, projections and auxiliary caches enter calibration identity.
+
+For the bounded high-width final extraction, if the development-selected layer
+precedes the final layer, verify full-forward versus early-exit vectors on three
+real inputs within `1e-5` and stop after that selected layer. This preserves the
+native 2560D representation while omitting the optional unprompted final-output
+MRL cells, which must be marked resource-blocked. If selection chooses the final
+layer, retain both pools at no additional transformer cost. The selection rule
+does not reward a shallower layer or use final results to choose this mitigation.
+
+Rectangular SVD maps maximize cross-covariance trace under the stated one-sided
+orthogonality constraint. For a wider source than target, this is not in general
+the least-squares minimizer of paired reconstruction error when source covariance
+is anisotropic; report the actual reconstruction error and compare ridge/shared
+projections. Square and expanding maps retain the usual orthogonal least-squares
+interpretation. Reverse rectangular fits on the same pairs can enforce a low-width
+identity return algebraically, while the high-width return loses rank; neither
+property establishes semantic grounding.
+
+Zero compatibility rows abstain from known commitments and receive zero
+closed-set retrieval credit, avoiding arbitrary first-candidate tie credit for
+zero differences. Their calibrated posterior is retained rather than replaced
+by categorical unknown certainty. This decision eligibility rule is fixed before
+calibration/final scoring; the reported zero-row count makes it inspectable.

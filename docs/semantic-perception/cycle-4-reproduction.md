@@ -133,7 +133,10 @@ OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
 ```
 
 Commit the separate high-width selection lock, then extract the bounded full
-cache with `--model 3 --phase full --training-size 5000 --calibration-size 512`.
+cache with `--model 3 --phase full --training-size 5000 --calibration-size 512
+--bounded-highwidth`. When the selected layer is earlier than the final layer,
+this verifies early-exit parity and omits the optional unprompted output/MRL
+cells to save compute. Native width and the selected representation stay fixed.
 The 512 calibration observations are selected by stable ID hash; all final and
 development queries are retained. The other models use 2,400 calibration cases,
 so this bounded high-width comparison does not match calibration sample size.

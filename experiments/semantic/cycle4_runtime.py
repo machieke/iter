@@ -101,7 +101,8 @@ def prepare(root):
     eligible = {
         word: ids
         for word, ids in groups.items()
-        if len({data.rows[i]["target"] for i in ids}) >= 2 and len(ids) >= 6
+        if len({data.rows[i]["target"] for i in ids}) >= 2
+        and len({data.rows[i]["context_id"] for i in ids}) >= 3
     }
     word = max(eligible, key=lambda w: (len(eligible[w]), w))
     labels = [
@@ -165,7 +166,9 @@ def prepare(root):
         calibration_confidence=0.5,
         budget_seconds=120,
         max_operations=2,
-        max_spans=8,
+        # Keep the original target in the affected set after two short messages.
+        # A tiny production-style cap can omit it, making a replay comparison empty.
+        max_spans=256,
         context_messages=3,
         context_chars=2500,
         transformation_registry="transforms",
@@ -230,7 +233,8 @@ def prepare(root):
             calibration_id=fitted.calibration_id,
             calibration_examples=len(examples),
             inventory_concepts=len(concepts),
-            interpretation="Restricted calibrated-inventory lifecycle diagnostic; not a new held-out semantic quality result",
+            target_expression=word,
+            interpretation="Restricted inventory lifecycle diagnostic; the few fitted calibration examples exercise wiring only, not calibration quality or held-out semantic accuracy",
         ),
     )
 
@@ -293,6 +297,7 @@ async def execute(root):
             s["span_id"]
             for s in output["spans"]
             if s["message_id"] == messages[0].message_id
+            and s["surface_form"].casefold() == report["target_expression"]
         }
         return {
             (h["span_id"], h["candidate_concept_id"]): h["probability"]
@@ -319,6 +324,7 @@ async def execute(root):
         raw_messages_published=False,
     )
     store.close()
+    save(Path(root) / "worker-verification-attempt.json", report)
     if drift > 1e-10 or not report["replay_compared_hypotheses"]:
         raise AssertionError("Source-only runtime replay failed")
     save(Path(root) / "worker-results.json", report)

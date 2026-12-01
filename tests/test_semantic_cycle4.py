@@ -72,6 +72,33 @@ def test_sense_balanced_expression_bootstrap_preserves_draw_multiplicity():
     assert actual["family6_low"] == pytest.approx(np.quantile(expected, 0.05 / 12))
 
 
+def test_ridge_diagnostics_do_not_claim_isometry():
+    from perception.transfer import PairedMoments, fit_moments
+
+    x = np.random.default_rng(42).normal(size=(30, 4))
+    linear, _, info = fit_moments(
+        PairedMoments.from_arrays(x, x @ np.diag([1, 2, 3, 4])), ridge=0.1
+    )
+    assert not np.allclose(linear.T @ linear, np.eye(4))
+    assert info["norm_preservation"] == "not constrained by ridge"
+    assert info["orthogonality_error"] is None
+
+
+def test_zero_compatibility_abstains_without_asserting_unknown_certainty():
+    from experiments.semantic.cycle4_metrics import probability_summary
+
+    inventory = [dict(id="a", aliases=["word"])]
+    rows = [dict(target="a", expression="word")]
+    ranked = rank_rows(np.zeros((1, 1)), rows, inventory, True)
+    assert ranked["correct"][0] == 0
+    assert ranked["mrr"][0] == 0
+    posterior = np.array([[0.99, 0.01]])
+    result = probability_summary(posterior, rows, inventory, decision_eligible=[False])
+    assert result["known_commitment_coverage"] == 0
+    assert result["zero_compatibility_abstentions"] == 1
+    assert np.array_equal(posterior, [[0.99, 0.01]])
+
+
 def contract(**kwargs):
     return RepresentationContract(
         "model", "revision", "tokenizer", 3, 3, 2, "mean", **kwargs
@@ -185,6 +212,9 @@ def test_calibration_identity_and_empty_candidates_conserve_probability():
     assert p[-1, -1] == 1
     with pytest.raises(ValueError):
         probabilities(scores, data, inventory(), fitted, "changed-inventory")
+    tampered = dict(fitted, temperature=fitted["temperature"] + 1)
+    with pytest.raises(ValueError, match="integrity"):
+        probabilities(scores, data, inventory(), tampered, "exact-policy")
 
 
 def test_selection_loader_cannot_open_sealed_labels_without_lock(tmp_path):
@@ -649,3 +679,7 @@ def test_experiment_calibration_cannot_read_sealed_final_labels(tmp_path):
     result = json.loads((tmp_path / "results.json").read_text())
     assert result["tracks"]["source_disjoint"] == 12
     assert result["methods"]["native-0"]["method"]["target_query_passes"] == 0
+    lock["methods"]["native-0:gated"]["thresholds"]["known"] = 0.123
+    save(tmp_path / "calibration-lock.json", lock)
+    with pytest.raises(ValueError, match="integrity"):
+        evaluate(tmp_path)

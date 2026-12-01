@@ -133,12 +133,22 @@ def fit_moments(
         "scaling": scaling,
         "scale": scale,
         "ridge": ridge,
+        "optimization_objective": "regularized least squares"
+        if ridge is not None
+        else "maximum cross-covariance trace with column orthogonality; not general least-squares optimality for anisotropic wide sources"
+        if d > e
+        else "orthogonal least squares (unscaled factor)",
         "training_rmse": float(np.sqrt(residual / (stats.n * e))),
-        "norm_preservation": "both"
+        "norm_preservation": "not constrained by ridge"
+        if ridge is not None
+        else "both"
         if d == e
         else "source"
         if d < e
         else "target; source loses null-space components",
+        "norm_preservation_scope": "unscaled orthogonal factor on centered differences; affine translation and positive scale are separate"
+        if ridge is None
+        else "unconstrained linear ridge map",
         "orthogonality_error": float(
             np.linalg.norm((r.T @ r - np.eye(e)) if d >= e else (r @ r.T - np.eye(d)))
         )

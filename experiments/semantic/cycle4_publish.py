@@ -115,6 +115,20 @@ def run(root, output):
     for kind in ("displacement", "shuffled_delta"):
         for a, b in PAIRS:
             fit_cell(f"{kind}-{a}-{b}", "displacement")
+    for family in ("absolute", "residual"):
+        for a, b in PAIRS:
+            fit_cell(
+                f"context-shuffled-{family}-{a}-{b}",
+                "within-expression-context-control",
+            )
+    for a, b in PAIRS:
+        name = f"residual-random-{a}-{b}"
+        add(
+            name,
+            "COMPLETED" if name in result["methods"] else "BLOCKED_RESOURCE",
+            "cycle-4-results-complete.json.gz",
+            group="residual-random-control",
+        )
     for family in ("absolute", "residual", "displacement"):
         for a, b in PAIRS:
             fit_cell(f"canonical-{family}-{a}-{b}", "canonical")
@@ -182,23 +196,62 @@ def run(root, output):
                 group="output-transfer",
                 n=5000,
             )
-    for name, method in auxiliary.get("methods", {}).items():
-        if "MRL" in name:
-            add(
-                name,
-                "COMPLETED",
-                "cycle-4-auxiliary-results.json",
-                group="documented-MRL",
-                dimension=method["dimension"],
-            )
+    mrl_cells = {
+        **{f"native-MRL-0-{d}": d for d in (64, 128, 256, 512, 768)},
+        "native-MRL-2-512": 512,
+        **{
+            f"transfer-MRL-{a}-{b}-{d}": d
+            for a, b in ((0, 2), (2, 0))
+            for d in (512, 1024)
+        },
+    }
+    for name, dimension in mrl_cells.items():
+        add(
+            name,
+            "COMPLETED" if name in auxiliary.get("methods", {}) else "BLOCKED_RESOURCE",
+            "cycle-4-auxiliary-results.json",
+            group="documented-MRL",
+            dimension=dimension,
+        )
+    for name in [f"native-{m}" for m in range(3)] + [
+        f"transfer-{a}-{b}" for a, b in PAIRS
+    ]:
+        add(
+            "WiC-" + name,
+            "COMPLETED" if name in auxiliary.get("wic", {}) else "BLOCKED_RESOURCE",
+            "cycle-4-auxiliary-results.json",
+            group="natural-word-in-context-pairs",
+            controlled_minimal_pairs=False,
+        )
     for name, method in result["methods"].items():
         if method["method"]["kind"] in {
-            "native_mrl",
             "path",
             "fusion",
             "native_residual",
             "reference",
         }:
+            add(
+                name,
+                "COMPLETED",
+                "cycle-4-results-complete.json.gz",
+                group=method["method"]["kind"],
+            )
+    for dimension in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
+        name = f"unprompted-final-MRL-3-{dimension}"
+        completed = name in result["methods"]
+        add(
+            name,
+            "COMPLETED" if completed else "BLOCKED_RESOURCE",
+            "cycle-4-results-complete.json.gz",
+            None
+            if completed
+            else "Bounded native-span extraction did not complete the optional final-output cache; native span truncation is not substituted for MRL",
+            group="highwidth-final-output-MRL",
+            dimension=dimension,
+        )
+    recorded = {cell["id"] for cell in cells}
+    for name, method in result["methods"].items():
+        if name not in recorded:
             add(
                 name,
                 "COMPLETED",
@@ -246,6 +299,7 @@ def run(root, output):
         "syntactic-head-pooling": "No syntactic-head annotation; mean/first/last pools are separate executed views",
         "natural-progressive-corrections": "Authored fixtures do not establish natural dialogue correction",
         "natural-source-reliability": "Metadata separation implemented; no naturally calibrated source-reliability dataset",
+        "prototype-dispersion-open-set-feature": "Open-set classifier uses maximum, margin, neighborhood mean and candidate count; residual compatibility is a separate calibrated method, not a fitted prototype-covariance feature",
         "natural-negation-modality-scope": "Optional heuristic adapter and authored diagnostics; no calibrated natural scope inference",
         "100k-alignment-grid": "Optional tier deferred after mandatory 50k primary grid",
     }.items():

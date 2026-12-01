@@ -212,18 +212,33 @@ class LocalEmbeddingEncoder:
             raise ValueError("Embedding role must be query or document")
         views = views or [(self.contract.layer, self.contract.pooling)]
         if self.early_exit:
-            if self.model.config.model_type not in {"bert", "roberta", "mpnet"}:
+            if self.model.config.model_type not in {
+                "bert",
+                "roberta",
+                "mpnet",
+                "qwen3",
+            }:
                 raise ValueError(
-                    "Early exit is only validated for the frozen encoder controls"
+                    "Early exit requires a supported checkpoint family and explicit parity verification"
                 )
+            owner, attribute = (
+                (self.model, "layers")
+                if self.model.config.model_type == "qwen3"
+                else (self.model.encoder, "layer")
+            )
             if self._complete_layers is None:
-                self._complete_layers = self.model.encoder.layer
+                self._complete_layers = getattr(owner, attribute)
             needed = max(layer for layer, _ in views)
             if not 1 <= needed <= len(self._complete_layers):
                 raise ValueError("Requested layer is outside the checkpoint")
-            self.model.encoder.layer = self._complete_layers[:needed]
+            setattr(owner, attribute, self._complete_layers[:needed])
         elif self._complete_layers is not None:
-            self.model.encoder.layer = self._complete_layers
+            owner, attribute = (
+                (self.model, "layers")
+                if self.model.config.model_type == "qwen3"
+                else (self.model.encoder, "layer")
+            )
+            setattr(owner, attribute, self._complete_layers)
         result = np.empty(
             (len(views), len(records), self.contract.output_width), dtype=np.float32
         )
