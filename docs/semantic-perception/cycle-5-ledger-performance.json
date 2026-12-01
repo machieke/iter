@@ -5,20 +5,20 @@
       "methods": {
         "reference": {
           "n": 16,
-          "p50_seconds": 0.008803517557680607,
-          "p95_seconds": 0.020253485068678856,
-          "throughput_per_second": 93.99764537935353,
-          "restore_seconds": 0.02389092557132244,
-          "replay_seconds": 5.3826719522476196e-05,
+          "p50_seconds": 0.020246965810656548,
+          "p95_seconds": 0.025657998397946358,
+          "throughput_per_second": 47.840259500018696,
+          "restore_seconds": 0.023504698649048805,
+          "replay_seconds": 0.00010906718671321869,
           "work": {}
         },
         "indexed": {
           "n": 16,
-          "p50_seconds": 0.00028894562274217606,
-          "p95_seconds": 0.0003720829263329506,
-          "throughput_per_second": 3318.7079549533155,
-          "restore_seconds": 0.010732388123869896,
-          "replay_seconds": 4.1248276829719543e-05,
+          "p50_seconds": 0.0006224717944860458,
+          "p95_seconds": 0.0007611624896526337,
+          "throughput_per_second": 1568.2435013247102,
+          "restore_seconds": 0.025340380147099495,
+          "replay_seconds": 9.130313992500305e-05,
           "work": {
             "affected_spans": 1,
             "inspected_span_history": 2,
@@ -32,35 +32,35 @@
       },
       "incremental_last32": {
         "n": 32,
-        "p50_seconds": 0.0006304001435637474,
-        "p95_seconds": 0.0007667466066777706,
-        "throughput_per_second": 1535.2753359445724
+        "p50_seconds": 0.0006327060982584953,
+        "p95_seconds": 0.0007500343024730682,
+        "throughput_per_second": 1508.0805099914166
       },
-      "serialization_seconds": 0.016840621829032898,
+      "serialization_seconds": 0.01718301884829998,
       "snapshot_bytes": 264906,
       "posterior_drift": 0.0,
       "history_events": 160,
       "packets": 64,
-      "peak_rss_kib": 40572
+      "peak_rss_kib": 40628
     },
     "256": {
       "methods": {
         "reference": {
           "n": 16,
-          "p50_seconds": 0.031805410981178284,
-          "p95_seconds": 0.04949343716725707,
-          "throughput_per_second": 28.782760524449614,
-          "restore_seconds": 0.04026011936366558,
-          "replay_seconds": 8.274242281913757e-05,
+          "p50_seconds": 0.07033456396311522,
+          "p95_seconds": 0.09490155940875411,
+          "throughput_per_second": 13.602072435770825,
+          "restore_seconds": 0.09560865350067616,
+          "replay_seconds": 0.00010880269110202789,
           "work": {}
         },
         "indexed": {
           "n": 16,
-          "p50_seconds": 0.0005739377811551094,
-          "p95_seconds": 0.0007099183276295662,
-          "throughput_per_second": 1683.154375235379,
-          "restore_seconds": 0.07517189532518387,
-          "replay_seconds": 7.68415629863739e-05,
+          "p50_seconds": 0.0006008557975292206,
+          "p95_seconds": 0.000702892430126667,
+          "throughput_per_second": 1745.4980624620773,
+          "restore_seconds": 0.09042371064424515,
+          "replay_seconds": 6.833858788013458e-05,
           "work": {
             "affected_spans": 1,
             "inspected_span_history": 8,
@@ -74,35 +74,35 @@
       },
       "incremental_last32": {
         "n": 32,
-        "p50_seconds": 0.0002910364419221878,
-        "p95_seconds": 0.00035772817209362985,
-        "throughput_per_second": 3157.1530245866543
+        "p50_seconds": 0.0007067108526825905,
+        "p95_seconds": 0.0009660283103585243,
+        "throughput_per_second": 1276.1951966558975
       },
-      "serialization_seconds": 0.028682325035333633,
+      "serialization_seconds": 0.062454383820295334,
       "snapshot_bytes": 1080476,
       "posterior_drift": 0.0,
       "history_events": 736,
       "packets": 256,
-      "peak_rss_kib": 49808
+      "peak_rss_kib": 49816
     },
     "1024": {
       "methods": {
         "reference": {
           "n": 16,
-          "p50_seconds": 0.1854326305910945,
-          "p95_seconds": 0.27567321714013815,
-          "throughput_per_second": 5.038883342099141,
-          "restore_seconds": 0.1629191730171442,
-          "replay_seconds": 8.072331547737122e-05,
+          "p50_seconds": 0.23952407669276,
+          "p95_seconds": 0.3291617068462074,
+          "throughput_per_second": 3.852668529712051,
+          "restore_seconds": 0.27689510583877563,
+          "replay_seconds": 8.453801274299622e-05,
           "work": {}
         },
         "indexed": {
           "n": 16,
-          "p50_seconds": 0.0003101089969277382,
-          "p95_seconds": 0.0004480532370507717,
-          "throughput_per_second": 3025.2799785869124,
-          "restore_seconds": 0.17500391229987144,
-          "replay_seconds": 4.0961429476737976e-05,
+          "p50_seconds": 0.0003778412938117981,
+          "p95_seconds": 0.000628078356385231,
+          "throughput_per_second": 2420.0400540808414,
+          "restore_seconds": 0.21967117302119732,
+          "replay_seconds": 7.048249244689941e-05,
           "work": {
             "affected_spans": 1,
             "inspected_span_history": 32,
@@ -116,35 +116,35 @@
       },
       "incremental_last32": {
         "n": 32,
-        "p50_seconds": 0.00030378997325897217,
-        "p95_seconds": 0.000338451936841011,
-        "throughput_per_second": 3245.0984443431157
+        "p50_seconds": 0.000622207298874855,
+        "p95_seconds": 0.0007754151709377765,
+        "throughput_per_second": 1590.009149008222
       },
-      "serialization_seconds": 0.1128106452524662,
+      "serialization_seconds": 0.2837003543972969,
       "snapshot_bytes": 4343758,
       "posterior_drift": 0.0,
       "history_events": 3040,
       "packets": 1024,
-      "peak_rss_kib": 84848
+      "peak_rss_kib": 84836
     },
     "4096": {
       "methods": {
         "reference": {
           "n": 16,
-          "p50_seconds": 1.2254981733858585,
-          "p95_seconds": 1.3996115205809474,
-          "throughput_per_second": 0.8117956929263733,
-          "restore_seconds": 0.947431480512023,
-          "replay_seconds": 0.00011954084038734436,
+          "p50_seconds": 1.9520155396312475,
+          "p95_seconds": 2.1920684250071645,
+          "throughput_per_second": 0.5464252064596407,
+          "restore_seconds": 1.049294488504529,
+          "replay_seconds": 0.00011907517910003662,
           "work": {}
         },
         "indexed": {
           "n": 16,
-          "p50_seconds": 0.0003474848344922066,
-          "p95_seconds": 0.0006066500209271908,
-          "throughput_per_second": 2495.080845882417,
-          "restore_seconds": 0.9997232481837273,
-          "replay_seconds": 4.088506102561951e-05,
+          "p50_seconds": 0.0003554774448275566,
+          "p95_seconds": 0.0006486969068646431,
+          "throughput_per_second": 2331.324938690301,
+          "restore_seconds": 0.916951559484005,
+          "replay_seconds": 3.810971975326538e-05,
           "work": {
             "affected_spans": 1,
             "inspected_span_history": 128,
@@ -158,35 +158,35 @@
       },
       "incremental_last32": {
         "n": 32,
-        "p50_seconds": 0.000394587405025959,
-        "p95_seconds": 0.00044489866122603415,
-        "throughput_per_second": 2492.8455924326036
+        "p50_seconds": 0.00038262270390987396,
+        "p95_seconds": 0.00042317472398281094,
+        "throughput_per_second": 2609.6833637039194
       },
-      "serialization_seconds": 0.5322249140590429,
+      "serialization_seconds": 0.5385953802615404,
       "snapshot_bytes": 17414734,
       "posterior_drift": 0.0,
       "history_events": 12256,
       "packets": 4096,
-      "peak_rss_kib": 222888
+      "peak_rss_kib": 222696
     },
     "16384": {
       "methods": {
         "reference": {
           "n": 16,
-          "p50_seconds": 12.242775567807257,
-          "p95_seconds": 13.287370442878455,
-          "throughput_per_second": 0.08104188077972742,
-          "restore_seconds": 4.737443340942264,
-          "replay_seconds": 0.00012788549065589905,
+          "p50_seconds": 11.143663140013814,
+          "p95_seconds": 13.58311622031033,
+          "throughput_per_second": 0.08615197937308354,
+          "restore_seconds": 4.035992166027427,
+          "replay_seconds": 8.472613990306854e-05,
           "work": {}
         },
         "indexed": {
           "n": 16,
-          "p50_seconds": 0.0005602296441793442,
-          "p95_seconds": 0.001058962196111679,
-          "throughput_per_second": 1508.1419377787515,
-          "restore_seconds": 5.521247984841466,
-          "replay_seconds": 4.577077925205231e-05,
+          "p50_seconds": 0.0005384264513850212,
+          "p95_seconds": 0.0009996695443987846,
+          "throughput_per_second": 1582.4296636896868,
+          "restore_seconds": 5.601828057318926,
+          "replay_seconds": 4.494190216064453e-05,
           "work": {
             "affected_spans": 1,
             "inspected_span_history": 512,
@@ -200,16 +200,16 @@
       },
       "incremental_last32": {
         "n": 32,
-        "p50_seconds": 0.0007250821217894554,
-        "p95_seconds": 0.000806670542806387,
-        "throughput_per_second": 1363.7819297677124
+        "p50_seconds": 0.0006879568099975586,
+        "p95_seconds": 0.0007640130817890167,
+        "throughput_per_second": 1436.4129255405694
       },
-      "serialization_seconds": 2.386035216972232,
+      "serialization_seconds": 2.1871375907212496,
       "snapshot_bytes": 69736944,
       "posterior_drift": 0.0,
       "history_events": 49120,
       "packets": 16384,
-      "peak_rss_kib": 773144
+      "peak_rss_kib": 772736
     }
   },
   "randomized_oracle_test": "tests/test_semantic_indexed.py: 500 operations plus restarts",
@@ -219,9 +219,9 @@
   "active_clue_1024": {
     "last32": {
       "n": 32,
-      "p50_seconds": 0.0014434438198804855,
-      "p95_seconds": 0.00243796007707715,
-      "throughput_per_second": 617.1548507914407
+      "p50_seconds": 0.002722524106502533,
+      "p95_seconds": 0.0036643143743276593,
+      "throughput_per_second": 353.61561097606517
     },
     "work": {
       "affected_spans": 1,
@@ -233,5 +233,7 @@
       "packet_edges_visited": 0
     },
     "larger_active_clue_sizes": "DEFERRED: main 16k profile uses replacing snapshots; not a claim about arbitrary active-history fanout"
-  }
+  },
+  "revision": "582f450d2d980b5a37c91539612b337bbbf975b7",
+  "repeat_reason": "Re-profile after candidate-change guard for external reasoner evidence; prior timing receipt preserved"
 }

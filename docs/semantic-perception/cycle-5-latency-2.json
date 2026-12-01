@@ -1,0 +1,31 @@
+{
+  "model": 2,
+  "mode": "native",
+  "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+  "sample_hash": "ab55b561fd97ccac013001d58813d8ade350c64c7c9e67ae384b2c8fcd4da54d",
+  "rows": 4,
+  "cold_object_seconds": 10.685688719153404,
+  "cold_scope": "First model use in a fresh process; operating-system file cache not cleared",
+  "warm_samples": 5,
+  "warm_p50": 0.8421962093561888,
+  "warm_p95": 0.8505733527243138,
+  "warm_vectors_per_second": 4.985759693583291,
+  "uncached_backend_forwards": 6,
+  "cache_prime_and_hits_backend_forwards": 1,
+  "cache_hit_p50": 0.0006442982703447342,
+  "cache_hit_p95": 0.0007237656041979791,
+  "cache_returns_equal_vectors": true,
+  "batching_scope": "Target-conditioned occurrences remain separate inputs; native spans can share one context forward",
+  "threads": 1,
+  "batch_size": 4,
+  "ipc": {
+    "cold_spawn_seconds": 0.25108059495687485,
+    "warm_p50": 0.010785283520817757,
+    "warm_p95": 0.010935623291879892,
+    "payload_bytes": 131072,
+    "scope": "Echo transfer through actual persistent ProcessRunner; no model compute"
+  },
+  "neutral_definition_hash": "4756c67aba99f8b3163fc0b5d6a67788daa6fc477075d5c211177a0aa07d603a",
+  "neutral_definition_contract": "Same exact occurrence offsets, carrier and document role as definitions; semantic suffix replaced, token length is not fixed",
+  "competing_workloads": "Primary extraction and bounded high-width screen run concurrently; not isolated peak-throughput measurements"
+}

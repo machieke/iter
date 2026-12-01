@@ -4,14 +4,14 @@
     "64": {
       "last64_including_checkpoints": {
         "n": 64,
-        "p50_seconds": 0.0038550719618797302,
-        "p95_seconds": 0.01074737366288899,
-        "throughput_per_second": 204.61945252028798
+        "p50_seconds": 0.0028871335089206696,
+        "p95_seconds": 0.006259081326425075,
+        "throughput_per_second": 296.1506344610225
       },
-      "all_update_p50": 0.0038550719618797302,
-      "all_update_p95": 0.01074737366288899,
-      "max_update_seconds": 0.023990431800484657,
-      "restart_seconds": 0.058761751279234886,
+      "all_update_p50": 0.0028871335089206696,
+      "all_update_p95": 0.006259081326425075,
+      "max_update_seconds": 0.007198778912425041,
+      "restart_seconds": 0.04530872404575348,
       "replayed_events": 64,
       "posterior_drift": 0.0,
       "checkpoint_sequence": 0,
@@ -21,14 +21,14 @@
     "256": {
       "last64_including_checkpoints": {
         "n": 64,
-        "p50_seconds": 0.0037201913073658943,
-        "p95_seconds": 0.004887060634791846,
-        "throughput_per_second": 180.023844475986
+        "p50_seconds": 0.003415251150727272,
+        "p95_seconds": 0.005000014789402484,
+        "throughput_per_second": 210.09627905283423
       },
-      "all_update_p50": 0.003771275281906128,
-      "all_update_p95": 0.006334108300507069,
-      "max_update_seconds": 0.11997230164706707,
-      "restart_seconds": 0.12359021045267582,
+      "all_update_p50": 0.003486150875687599,
+      "all_update_p95": 0.005005803890526295,
+      "max_update_seconds": 0.08013697527348995,
+      "restart_seconds": 0.1219112928956747,
       "replayed_events": 0,
       "posterior_drift": 0.0,
       "checkpoint_sequence": 256,
@@ -38,14 +38,14 @@
     "1024": {
       "last64_including_checkpoints": {
         "n": 64,
-        "p50_seconds": 0.0038075782358646393,
-        "p95_seconds": 0.004312238655984401,
-        "throughput_per_second": 90.85408431035535
+        "p50_seconds": 0.0031132670119404793,
+        "p95_seconds": 0.0035545374266803256,
+        "throughput_per_second": 118.44079546808975
       },
-      "all_update_p50": 0.003755594603717327,
-      "all_update_p95": 0.006811718642711632,
-      "max_update_seconds": 0.465940248221159,
-      "restart_seconds": 0.40524551644921303,
+      "all_update_p50": 0.0034994743764400482,
+      "all_update_p95": 0.004496426880359625,
+      "max_update_seconds": 0.3549855127930641,
+      "restart_seconds": 0.16696125082671642,
       "replayed_events": 0,
       "posterior_drift": 0.0,
       "checkpoint_sequence": 1024,
@@ -55,14 +55,14 @@
     "4096": {
       "last64_including_checkpoints": {
         "n": 64,
-        "p50_seconds": 0.0038103898987174034,
-        "p95_seconds": 0.009520227834582312,
-        "throughput_per_second": 33.612895394771506
+        "p50_seconds": 0.003030126914381981,
+        "p95_seconds": 0.003398362733423709,
+        "throughput_per_second": 70.0070764286622
       },
-      "all_update_p50": 0.0037778541445732117,
-      "all_update_p95": 0.007211050949990749,
-      "max_update_seconds": 1.6482252050191164,
-      "restart_seconds": 2.050530131906271,
+      "all_update_p50": 0.0034867404028773308,
+      "all_update_p95": 0.004244612529873848,
+      "max_update_seconds": 0.7768523339182138,
+      "restart_seconds": 0.9228028487414122,
       "replayed_events": 0,
       "posterior_drift": 0.0,
       "checkpoint_sequence": 4096,
@@ -72,14 +72,14 @@
     "16384": {
       "last64_including_checkpoints": {
         "n": 64,
-        "p50_seconds": 0.004505176097154617,
-        "p95_seconds": 0.004974560905247926,
-        "throughput_per_second": 8.68068271823762
+        "p50_seconds": 0.00415415596216917,
+        "p95_seconds": 0.004542518686503171,
+        "throughput_per_second": 16.030897975278204
       },
-      "all_update_p50": 0.003907409496605396,
-      "all_update_p95": 0.006202318146824833,
-      "max_update_seconds": 7.089232888072729,
-      "restart_seconds": 5.169869504868984,
+      "all_update_p50": 0.0036498382687568665,
+      "all_update_p95": 0.004448002949357028,
+      "max_update_seconds": 5.838242096826434,
+      "restart_seconds": 4.221663178876042,
       "replayed_events": 0,
       "posterior_drift": 0.0,
       "checkpoint_sequence": 16384,
@@ -88,5 +88,7 @@
     }
   },
   "scope": "Packet-only API; worker full snapshots unchanged",
-  "complexity": "Replay has at most 255 journal events after a successful checkpoint. Full checkpoint serialization, retained history, index rebuild and restore remain O(total history)."
+  "complexity": "Replay has at most 255 journal events after a successful checkpoint. Full checkpoint serialization, retained history, index rebuild and restore remain O(total history).",
+  "revision": "0aa8f8aaea2d16c41b54a1de864c403901f47fc4",
+  "repeat_reason": "Re-profile after candidate-change guard for external reasoner evidence; prior timing receipt preserved"
 }
