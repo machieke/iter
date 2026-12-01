@@ -1,0 +1,211 @@
+# Cycle 4 preregistration
+
+Frozen on 2026-12-01 before fresh final labels or scores are inspected. Baseline:
+`22ad7e194683483b33b6f5c9d53d533df4f4ac30`. The user authorized execution and
+publication to the configured fork of `machieke/iter`, research branch only.
+Earlier final results are development/regression evidence, never fresh holdout.
+
+## Questions, endpoints and gates
+
+The primary endpoint is macro sense-balanced top-1 accuracy: average within each
+known sense, then within each expression having at least two observed known
+senses, then across expressions. Report the eligible expression/sense counts.
+The candidates for this endpoint are the independently constructed inventory's
+aliases for the expression. Ungated MRR/Recall@K, all-known accuracy, same-token
+pair margins and improvement over isolated input are secondary. No final label
+may construct an inventory, reference, map, threshold or selected representation.
+
+Six directed 1024D transfer comparisons form one primary family; residual versus
+absolute comparisons form a second. Use 1,000 paired document and expression
+cluster bootstrap replicates, seed 0. Report nominal 95% intervals and conservative
+Bonferroni 99.167% intervals for each six-comparison family. Other comparisons are
+explicitly exploratory. Report absolute values as well as native-retention ratios.
+
+Lock these research targets without later relaxation: native high-width improvement
+over matched compressed/768D controls; transfer MRR noninferiority margin .05;
+positive residual-minus-absolute sense-balanced interval; incremental correction
+gain with replay drift <=1e-10; unknown recall >=.70 at precision >=.80; known
+commitment coverage >=.20 with selective error <=.05. Confidence .8 is also
+reported for continuity. Zero coverage is not success. Gates do not authorize
+autonomous grounding, ontology expansion or default routing.
+
+## Models, precision and resources
+
+The exact initial revisions and dimensions are in
+[cycle4-models.json](../../experiments/semantic/cycle4-models.json). Primary models
+are Qwen3-Embedding-0.6B, BGE-M3 and mxbai-embed-large-v1, all hidden/output 1024.
+The high-width attempt is Qwen3-Embedding-4B, native 2560. Qwen 8B is native 4096
+and a conditional second high-width tier. Qwen variants share family lineage;
+Mixedbread uses BERT ancestry and BGE uses XLM-R. Independent checkpoints do not
+imply disjoint pretraining corpora. Retain all three Cycle 3 768D controls.
+
+Local CPU inference uses float32, four physical cores, no quantization. Assets
+are revision-pinned and hashed. Safetensors is preferred; BGE publishes PyTorch
+weights and will use the restricted `weights_only=True` loader, never arbitrary
+pickle execution. No remote model code, automatic download, paid API, corpus
+upload, service deployment or credential changes. Provider documentation and
+public model downloads are read-only research access. All raw text, weights and
+vectors remain under ignored `.semantic/cycle-4/`.
+
+Observed resources: Xeon W-2225, 4 physical/8 logical cores, 78 GiB RAM (about
+61 GiB initially available), 166 GiB free disk, no working NVIDIA driver. Keep
+peak RSS below 48 GiB and additional artifacts below 80 GiB. Measure warm batch
+throughput before estimating full extraction. Primary three-model extraction
+tier allows four CPU wall-hours; high-width tier allows four additional hours.
+If extrapolated cost exceeds a tier, first reduce redundant views/batching and
+stream caches; record a bounded native-width pilot separately and mark the full
+cell blocked, never passed. A smaller pilot cannot replace a 50k result. Qwen 8B,
+100k and additional model families are deferred if these tiers consume the budget.
+Model downloads total approximately 12 GB for the first four checkpoints.
+
+## Corpus and sealing
+
+Rebuild SemCor from its previously pinned public archive with a new Cycle 4
+document hash split: modulo 10, 0--7 training, 8 development, 9 calibration.
+Select nested document-grouped 1k/5k/10k/25k/50k mentions, seeds 0/1/2. Keep the
+union required by those samples. Cap natural context length at 100 whitespace
+tokens before tokenizer checks; never silently truncate a target. Select up to
+2,400 development and 2,400 calibration mentions by stable hash and expression/
+sense round-robin. New final sources must not contribute to any of these choices.
+
+Build the definition inventory from the 800 most frequent training expressions
+having multiple WordNet senses plus up to 200 training multiword expressions,
+with deterministic hash tie-breaking. Use all WordNet 3.0 senses for these
+expressions except senses hash-modulo-7 equal to zero; expression modulo 37 zero
+is an unknown-expression track. Exclude these annotated withheld targets from
+alignment/prototype training; audit incidental words, stems and aliases in the
+remaining context. Definitions, training-example centroids and supervised
+frequency/probe references are separate tracks. No final-statistics centroid.
+
+Attempt the standard all-words WSD collection from the author distribution and
+a checksum-pinned mirror if the original host remains unavailable. SemEval
+2013/2015 are the strict new-source primary track (Wikipedia/biomedical sources
+versus SemCor/Brown); Senseval2/3 are a separately labeled supplementary track,
+subject to document and source-overlap auditing. Do not silently call all these
+sources disjoint. The requested 5k final mentions/200 ambiguous expressions/
+200 multiword/500 unknown counts are targets; report actual gaps after deduplication.
+Use the licensed WiC v1.0 package as a separate same-token same/different-sense
+benchmark, preserving test labels as sealed and grouping repeated expressions
+and contexts. WiC pairs are not labeled WordNet concept retrieval observations
+and are not necessarily minimal edits. Target at least 500 such paired examples.
+
+The original WSD host currently returns a TLS hostname mismatch/HTTP 503. Record
+source availability and licenses before use; unavailable licensed data is a
+data block, not permission to fabricate natural examples. Authored progressive,
+negation, modality and correction fixtures remain explicitly synthetic diagnostics.
+
+Deduplicate normalized exact text and cross-split 5-shingle Jaccard >=.8; remove
+fresh-query collisions with training, calibration, definitions and older inspected
+fixtures. Freeze text-free IDs, split assignments, offsets, labels and hashes.
+Data-preparation code can read labels for deterministic packaging and aggregate
+coverage; development/selection code cannot load sealed final labels. Commit a
+selection lock before the evaluator opens the final label file. Pretraining
+exposure remains unknown.
+
+## Representation selection and extraction
+
+Exact identities include model/revision/tokenizer hash, hidden and output widths,
+layer, pooling, projection, normalization, precision, instruction and representation
+type. Preserve original vectors. Track A pools native target token states; Qwen
+states are causal and must not be called bidirectional late chunking. Track B
+uses the model's intended final pooling and query/document instructions. Track C
+places an explicitly marked target at the end of a full-context query. Track D
+requires a documented contextual-chunk API and is NOT RUN without authorization.
+
+Compare depths 10/25/50/75/100% (nearest layer, deduplicate) and mean/first/last
+span pools. No syntactic-head claim without a head annotation. At each of 5k and
+25k, rank the 15 views by development sense-balanced retrieval against matched
+training-example prototypes and independent definitions, equally weighted.
+Take the two best views per model per size; evaluate all retained source/target
+pairs with functional transfer on development. Choose one common view per model
+by deterministic coordinate ascent, maximizing mean directed sense accuracy at
+25k; report the 5k choice separately. Ties: shallower layer, mean, first, last.
+Geometric selection is only a secondary control. No all-layer Cartesian sweep.
+
+Cache pilot vectors for 25k plus development/prototypes; after locking extract
+only selected views for remaining training and final data. Reuse shared-context
+forward passes across spans. Compare native final outputs and marked-target
+outputs separately, with explicit instructions. Verify suffix evidence, target
+position/length/case, left/right padding, EOS/last token, complete offsets,
+multiword spans, context windows, isolated words and neutral matched-position
+carriers on a fixed hash-selected diagnostic subset, never to reselect on final.
+
+## Alignment and controls
+
+Primary absolute maps: all six 1024D directions, all five sizes, three grouped
+seeds (90 fits), centered orthogonal row-vector Procrustes without PCA. At 50k
+seed 0 compare uncentered, proper, positive norm/least-squares scale, ridge
+(lambda .01 of covariance trace/width), identity, random and shuffled fits.
+Use float64 accumulated moments/SVD, report full singular spectrum, rank,
+effective rank, condition, residuals and seed stability; benchmark float32 apply.
+
+High-width: both directions between 2560D Qwen and each 1024D model, same five
+sizes at seed 0, with 50k seeds 1/2 if feasible. Rectangular maps obey the correct
+one-sided orthogonality and are never called invertible rotations. Compare ridge
+and shared-space projection. Report the 4096D tier as completed/blocked/deferred.
+
+Representative dimension sweep: Qwen0.6B/BGE in both directions at 50k, three
+seeds, valid 16/64/128/256/512/768/1024 widths, training-only PCA and fixed random
+projection. Compare supported MRL only for intended final Qwen/Mixedbread output;
+never truncate arbitrary span states and call it MRL. At high width include valid
+1536/2048/2560 (and 3072/4096 only if 8B runs). Preserve centered-scoring and lifted
+query/native-inventory controls, energy and rank diagnostics. List every planned
+cell/status and reason for omissions rather than quietly reducing the grid.
+
+Each transfer query is encoded only by A against fixed B-native inventory.
+B-query encodings are offline oracles, never transfer features. Compare A/B native,
+matched-count native/aligned fusion, independent projection, lexical-frequency
+prior, training-supervised linear probe and both candidate policies.
+
+## Residuals, displacement and paths
+
+Compare isolated lexical, neutral matched-position carrier, and training-only
+lexeme centroid references. Explicitly distinguish raw subtraction, normalized
+before subtraction and normalized after subtraction; zero vectors abstain.
+Fit absolute maps applied to differences, independent residual maps and independent
+paired-displacement maps. Deltas use only the linear part, never an affine offset.
+Construct target residual prototypes with the same reference policy from independent
+definitions/training examples. Choose hybrid weights from {0,.25,.5,.75,1} on
+development only. Include no-context/shuffled-context/shuffled-delta/random controls,
+lexical identity probes, direction cosine and same-token functional margins.
+Residual primary contrasts are six 50k seed-0 directions; seed/normalization/
+reference variants and displacement diagnostics are exploratory.
+
+For all three representation types test independently fitted direct/two-hop paths,
+return cycles, exact-space registry, complete development-validated paths and
+canonical joint alignment. Include unequal-width rank loss. Routing stays disabled
+without positive held-out utility, noninferior risk and measured cost.
+
+## Calibration, evidence and actual runtime
+
+Fit likelihood and open-set models only on calibration data. Select regularization
+and thresholds only on development, with exact inventory/candidate/space/map IDs.
+Compare absolute score, margin, prototype dispersion, residual compatibility and
+density against simple thresholds/priors. Report precision/recall, AUROC/AUPRC,
+NLL/Brier/ECE, risk/coverage, .8 continuity results and clustered intervals.
+
+Evidence packets carry stable observation/source IDs, hypotheses, polarity,
+modality/scope/time, dependencies/correlation groups, calibration/path IDs and
+retractions. Test replay/idempotence, confidence-only invalidation, atomic and
+transitive retraction, persistence and candidate changes. Use conservative pooling
+for dependent observations; no cosine/delta-as-probability conversion. Compare
+snapshots, disjoint clues, deltas, hybrids and gold oracle; label automatic
+coreference/qualifier errors separately. Measure affected-only revisions, encoder
+passes, memory growth, long histories and accuracy/compute tradeoffs.
+
+Exercise the existing persistent worker, budgets, cancellation, restart, original
+channel delivery on failure and source-only transfer. Inspect the existing local
+PeTTa installation and run real PLN compatibility/coreference/retraction examples
+if usable, with calibrated conversion distinct from posterior and truth confidence.
+Mocked bridge tests alone cannot pass actual PLN. No external service installation.
+
+## Publication
+
+Record cold/warm loads, batch token throughput, p50/p95 latency, transfer/retrieval/
+IPC cost, RSS and disk, actual API cost (zero without authorization). Publish exact
+commands, hashes, capability/plan status matrices, all positive/negative outcomes,
+curves and failure census. Reproduce manifests and selected primary fits from a
+fresh checkout with float64 tolerance 1e-8, float32 inference tolerance 1e-4;
+bootstrap summaries tolerance 1e-10 when using identical vectors. Reuse pinned
+weights/environment transparently. Commit coherent packages and push only to the
+authorized fork, without force; verify Git and available GitHub API SHAs.
