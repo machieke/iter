@@ -119,6 +119,42 @@ def run(root, output):
     )
     save("cycle-4-dimensions", fig)
 
+    auxiliary = json.loads((root / "auxiliary-results.json").read_text())["methods"]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4), layout="constrained", sharey=True)
+    for ax, model in zip(axes, (0, 2, 3)):
+        points = []
+        if model == 3:
+            for d in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
+                name = f"unprompted-final-MRL-3-{d}"
+                if name in methods:
+                    points.append((d, metric(name)))
+        else:
+            dimensions = (64, 128, 256, 512, 768, 1024) if model == 0 else (512, 1024)
+            for d in dimensions:
+                name = (
+                    f"native-intended-output-{model}"
+                    if d == 1024
+                    else f"native-MRL-{model}-{d}"
+                )
+                if name in auxiliary:
+                    points.append(
+                        (d, auxiliary[name]["source_disjoint"]["ungated"]["known_mrr"])
+                    )
+        if points:
+            ax.plot(*np.array(points).T, marker="o", color=COLORS[model])
+        else:
+            ax.text(0.5, 0.5, "Not completed", transform=ax.transAxes, ha="center")
+        ax.set_title(
+            LABELS[model] + (" • unprompted" if model == 3 else " • instructed")
+        )
+        ax.set_xlabel("Documented final-output MRL width")
+        ax.set_xscale("log", base=2)
+        ax.set_ylim(0, 1)
+        ax.grid(alpha=0.2)
+    axes[0].set_ylabel("Strict-source ungated known-sense MRR")
+    fig.suptitle("Native final-output curves • separate from contextual token pooling")
+    save("cycle-4-mrl", fig)
+
     fits = json.loads((root / "fit-manifest.json").read_text())
     fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
     for a, b in PAIRS:
