@@ -371,7 +371,7 @@ def assess(rows, queries, protos, suffix_access):
     )
 
 
-def run(root, old_root, model, threads=1, batch_size=16):
+def run(root, old_root, model, threads=1, batch_size=16, modes=None):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     clock_path = root / ("highwidth-tier.json" if model >= 3 else "primary-tier.json")
@@ -389,7 +389,11 @@ def run(root, old_root, model, threads=1, batch_size=16):
         views={},
     )
     backend = None
-    for mode in MODES:
+    if modes and (model < 3 or not set(modes) <= set(MODES)):
+        raise ValueError(
+            "Restricted candidate runs are reserved for bounded high-width tiers"
+        )
+    for mode in modes or MODES:
         if time.time() >= deadline:
             report["views"][mode] = dict(
                 status="BLOCKED_RESOURCE", reason="Absolute inference deadline"
@@ -442,5 +446,6 @@ if __name__ == "__main__":
     p.add_argument("--model", type=int, required=True)
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--modes", nargs="+")
     a = p.parse_args()
-    run(a.root, a.old_root, a.model, a.threads, a.batch_size)
+    run(a.root, a.old_root, a.model, a.threads, a.batch_size, a.modes)

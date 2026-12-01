@@ -267,3 +267,12 @@ pass. Apply the same structural and numerical eligibility thresholds. Preserve
 the original failed views. This is an adaptive development search motivated by
 a controlled failure, not an untouched confirmatory candidate set. The natural
 development selection budget and final gates remain unchanged.
+
+## High-width resource ordering, 2026-12-01 22:13 UTC
+
+Start the fixed two-hour tier after the three primary visibility decisions.
+Prioritize 2560D final-token and marked-context modes, which qualified on the
+smaller related Qwen checkpoint, but require independent eligibility here.
+The original causal span is structurally ineligible. Other high-width views and
+4096D extraction depend on measured throughput and the unchanged aggregate
+resource ceiling; incomplete 5k/10k/25k/50k cells remain blocked.
