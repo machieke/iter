@@ -373,6 +373,7 @@ def run(root, output):
         "highwidth-resource-amendment": "highwidth-resource-amendment",
         "high-final-output-attempt": "high-final-output-attempt",
         "deadline-enforcement": "deadline-enforcement",
+        "auxiliary-extraction-status": "auxiliary-extraction-status",
     }
     for source, destination in copies.items():
         if (root / (source + ".json")).exists():
