@@ -357,6 +357,7 @@ class PerceptionPipeline:
                             target_span.provenance.get("source_id", "unknown"),
                             target_span.surface_form,
                         )
+                budget.check()
                 yield self._update(
                     message,
                     "encoded",

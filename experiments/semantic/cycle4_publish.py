@@ -334,6 +334,7 @@ def run(root, output):
         "auxiliary-results": "auxiliary-results",
         "legacy-results": "legacy-results",
         "worker-results": "worker-verification",
+        "worker-before-hash-optimization": "worker-before-hash-optimization",
         "latency-results": "latency",
         "registry-results": "registry",
         "ledger-benchmark": "ledger-benchmark",

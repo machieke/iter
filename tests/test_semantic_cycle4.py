@@ -151,6 +151,69 @@ def test_qwen_early_exit_preserves_intermediate_states_and_restores_final_norm()
     assert len(encoder.model.layers) == 3 and encoder.model.norm is original_norm
 
 
+def test_worker_deadline_covers_post_encoding_span_revision(monkeypatch):
+    import asyncio
+
+    from perception.context import ConservativeExtractor
+    from perception.contracts import ContextualEmbedding, Message, SemanticSpace
+    from perception.memory import ConceptMemory
+    from perception.pipeline import PerceptionPipeline
+    from perception.scheduling import Budget
+
+    source = SemanticSpace("source", "fixture", "1", "mean", 2)
+    target = replace(source, model_id="target")
+    budget = Budget(30, 2)
+    transform = Transformation(
+        source.space_id, target.space_id, [[1, 0], [0, 1]], [0, 0], [0, 0], 1, "fixture"
+    )
+    original_apply = transform.apply
+
+    def expiry_during_mapping(vectors, space):
+        budget.started -= 100
+        return original_apply(vectors, space)
+
+    monkeypatch.setattr(transform, "apply", expiry_during_mapping)
+
+    class Encoder:
+        def encode_spans(self, context, spans):
+            return [
+                ContextualEmbedding(
+                    s.span_id, s.span_id, source, [1, 0], context.context_id
+                )
+                for s in spans
+            ]
+
+    class Runner:
+        async def call(self, component, method, args, current_budget):
+            current_budget.reserve()
+            return getattr(component, method)(*args)
+
+        def close(self):
+            pass
+
+    async def scenario():
+        pipeline = PerceptionPipeline(
+            ConservativeExtractor(["bank", "river"]),
+            ConceptMemory(),
+            encoders=[Encoder()],
+            transformations=[transform],
+            semantic_spaces=[target],
+            runner=Runner(),
+            max_spans=2,
+        )
+        updates = [
+            u
+            async for u in pipeline.perceive(
+                Message("m", "test", "source", "now", "bank river", "c"), [], budget
+            )
+        ]
+        assert [u.stage for u in updates] == ["provisional", "suspended"]
+        assert updates[-1].diagnostics["stop_reason"] == "deadline"
+        assert len(pipeline.embeddings) == 1
+
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize(
     "field,value",
     [
