@@ -7,7 +7,7 @@ import re
 import resource
 import time
 from collections import defaultdict
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -233,6 +233,10 @@ def wic(root, model):
 def diagnostic(root, model):
     root = Path(root)
     spec = specs()[model]
+    deadline = os.environ.get("ITER_CYCLE4_EXTRACTION_DEADLINE")
+    deadline = (
+        datetime.fromisoformat(deadline).timestamp() if deadline else float("inf")
+    )
     texts = [
         "The bank held the deposits for the customers.",
         "The bank bordered the river beside the water.",
@@ -252,11 +256,19 @@ def diagnostic(root, model):
             threads=2,
             batch_size=16,
         )
+
+        def encode(records, *, current_encoder=encoder):
+            if time.time() >= deadline:
+                raise TimeoutError(
+                    "Primary extraction deadline during encoding diagnostics"
+                )
+            return current_encoder.encode_records(records)[0]
+
         start = time.monotonic()
-        batched = encoder.encode_records(rows)[0]
-        singles = np.concatenate([encoder.encode_records([r])[0] for r in rows])
+        batched = encode(rows)
+        singles = np.concatenate([encode([r]) for r in rows])
         encoder.tokenizer.padding_side = "left"
-        left = encoder.encode_records(rows)[0]
+        left = encode(rows)
         result[representation] = dict(
             contract=asdict(encoder.contract),
             seconds=time.monotonic() - start,
@@ -268,6 +280,35 @@ def diagnostic(root, model):
             right_padding_batch_max_error=float(np.max(abs(batched - singles))),
             left_padding_max_error=float(np.max(abs(batched - left))),
         )
+        result[representation]["padding_parity"] = dict(
+            tolerance=1e-4,
+            passed=bool(
+                max(np.max(abs(batched - singles)), np.max(abs(batched - left))) <= 1e-4
+            ),
+        )
+        base_contract = encoder.contract
+        prefix = instruction(model)
+        if prefix:
+            encoder.contract = replace(base_contract, instruction=prefix)
+            instructed = encode(rows)
+            result[representation]["instruction_control"] = dict(
+                instruction=prefix,
+                contract=asdict(encoder.contract),
+                same_text_offsets_and_target=True,
+                absolute_position_changes_with_prefix=True,
+                per_row_cosine=np.sum(
+                    unit(batched) * unit(instructed), axis=1
+                ).tolist(),
+                suffix_cosine=float(np.sum(unit(instructed[0]) * unit(instructed[1]))),
+                target_at_end_cosine=float(
+                    np.sum(unit(instructed[2]) * unit(instructed[3]))
+                ),
+            )
+            encoder.contract = base_contract
+        else:
+            result[representation]["instruction_control"] = dict(
+                applicable=False, reason="Provider contract has no query instruction"
+            )
         if representation == "native-span":
             corpus, _ = load(root)
             selected = sorted(
@@ -278,7 +319,7 @@ def diagnostic(root, model):
                 ),
                 key=lambda r: digest(r["id"]),
             )[:24]
-            full = encoder.encode_records(selected)[0]
+            full = encode(selected)
             controls = {
                 "lowercase": [r | {"text": r["text"].lower()} for r in selected]
             }
@@ -313,8 +354,7 @@ def diagnostic(root, model):
                         mean_cosine=float(
                             np.mean(
                                 np.sum(
-                                    unit(full)
-                                    * unit(encoder.encode_records(records)[0]),
+                                    unit(full) * unit(encode(records)),
                                     axis=1,
                                 )
                             )
@@ -324,7 +364,7 @@ def diagnostic(root, model):
                 },
                 multiword_count=sum(" " in row["expression"] for row in selected),
             )
-        del encoder
+        del encode, encoder
     save(
         root / "extras" / f"diagnostic-{model}.json",
         dict(authored_fixture=True, rows=rows, representations=result),

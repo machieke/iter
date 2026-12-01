@@ -357,6 +357,9 @@ def run(root, output):
             read(root / f"incremental-{model}.json"),
         )
         path = root / "extras" / f"diagnostic-{model}.json"
+        preserved = root / "encoding-control-results" / path.name
+        if preserved.exists():
+            path = preserved
         if path.exists():
             save(output / f"cycle-4-encoding-diagnostic-{model}.json", read(path))
     resources = read(root / "performance-results.json", {})
