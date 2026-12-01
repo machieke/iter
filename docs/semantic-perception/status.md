@@ -4,6 +4,15 @@ This is the initial experimental Iter extension. It is not completion of all
 acceptance criteria in the Omega specification. The source specification remains
 unchanged.
 
+Cycle 2 prioritizes contextual evidence, calibration and alignment quality;
+ontology-discovery expansion remains deferred. See the
+[cycle report](cycle-2-results.md) and [fixed protocol](cycle-2-protocol.md).
+Atomic context replacement, explicit replay handling, version-2 calibrated
+feature preprocessing and paired expression-level evaluation are now implemented.
+The cycle adds 180 progressive contexts (60 calibration, 120 fresh evaluation)
+and native/PCA/aligned comparisons. Unknown-sense detection and correction remain
+weak; this does not close the original research acceptance criteria below.
+
 | Work package | Implemented and checked | Still open |
 | --- | --- | --- |
 | WP01 | Inspected actual Iter runtime, plugin lifetimes, memory and channels; recorded integration decisions | Validate against an actual Omega deployment if that becomes the target |

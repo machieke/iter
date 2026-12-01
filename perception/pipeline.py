@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 
+from .calibration import relative_features
 from .context import assemble_context
 from .contracts import (
     ContextualEmbedding,
@@ -52,7 +53,9 @@ class PerceptionPipeline:
         self.calibration_confidence = calibration_confidence
         self.runner = runner or ProcessRunner()
         self.memory, self.spans, self.embeddings, self.unknowns = (
-            WorkingMemory(),
+            WorkingMemory(
+                unknown_prior=calibrator.unknown_prior if calibrator else 0.2
+            ),
             {},
             {},
             UnknownBuffer(),
@@ -61,6 +64,11 @@ class PerceptionPipeline:
     def restore(self, state):
         if state:
             self.memory = WorkingMemory.restore(state["memory"])
+            if (
+                self.calibrator
+                and self.memory.unknown_prior != self.calibrator.unknown_prior
+            ):
+                raise ValueError("Stored prior differs from the calibration contract")
             self.spans = {s["span_id"]: SemanticSpan(**s) for s in state["spans"]}
             self.embeddings = {}
             for value in state.get("embeddings", []):
@@ -108,9 +116,17 @@ class PerceptionPipeline:
             alias_gate=self.calibrator is not None
             and self.calibrator.candidate_policy == "alias-gated-v1",
         )
-        self.memory.activate(target.span_id, candidates)
+        if self.calibrator and self.calibrator.feature_schema == "relative-v1":
+            candidates = relative_features(candidates)
+        transformation_ids = sorted(
+            {
+                identifier
+                for e in embeddings
+                for identifier in e.provenance.get("transformation_ids", [])
+            }
+        )
         if self.calibrator and self.calibrator.supports(
-            candidates, [e.space.space_id for e in embeddings]
+            candidates, [e.space.space_id for e in embeddings], transformation_ids
         ):
             likelihoods = self.calibrator.likelihoods(candidates)
             evidence = Evidence(
@@ -129,7 +145,7 @@ class PerceptionPipeline:
                 self.calibration_confidence,
                 "perception:" + target.span_id,
                 self.calibrator.calibration_id,
-                context.message_ids,
+                context.provenance.get("observation_ids", context.message_ids),
                 {
                     "context_id": context.context_id,
                     "spaces": [e.space.space_id for e in embeddings],
@@ -144,17 +160,9 @@ class PerceptionPipeline:
                     "method": "joint-log-linear",
                 },
             )
-            if evidence.evidence_id not in self.memory.evidence:
-                for old in list(self.memory.evidence.values()):
-                    if (
-                        old.span_id == target.span_id
-                        and old.kind == "retrieval"
-                        and old.active
-                    ):
-                        self.memory.retract(
-                            old.evidence_id, "replaced by updated contextual retrieval"
-                        )
-                self.memory.add_evidence(evidence)
+            self.memory.replace_evidence(evidence, candidates)
+        else:
+            self.memory.activate(target.span_id, candidates)
         return candidates
 
     async def perceive(self, message, recent, budget):
@@ -273,7 +281,9 @@ class PerceptionPipeline:
                         target_span, current_embeddings[embedding.span_id], context
                     )
                     hypotheses = self.memory.hypotheses[embedding.span_id]
-                    if not any(
+                    if target_span.message_id not in context.provenance.get(
+                        "replay_aliases", {}
+                    ) and not any(
                         h.status in {"PROVISIONALLY_GROUNDED", "GROUNDED"}
                         for h in hypotheses
                     ):

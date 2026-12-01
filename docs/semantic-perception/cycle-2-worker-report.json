@@ -1,0 +1,87 @@
+{
+  "scope": "native worker integration verification using already evaluated fixtures",
+  "configuration": ".semantic/cycle-2/runtime.json",
+  "updates": [
+    {
+      "message_id": "palm:1:mention",
+      "probabilities": {
+        "palm:hand": 0.48922737535245314,
+        "palm:tree": 0.44732627153926213,
+        "__unknown__": 0.06344635310828474
+      },
+      "evidence_confidence": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "diagnostics": {
+        "discovery_proposals": [],
+        "operations": 4,
+        "remaining_seconds": 51.44619354605675,
+        "stop_reason": "available evidence exhausted",
+        "unresolved": true
+      }
+    },
+    {
+      "message_id": "palm:1:clue-1",
+      "probabilities": {
+        "palm:hand": 0.46491754620951015,
+        "palm:tree": 0.4720875819173623,
+        "__unknown__": 0.06299487187312756
+      },
+      "evidence_confidence": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "diagnostics": {
+        "discovery_proposals": [],
+        "operations": 4,
+        "remaining_seconds": 59.49615137092769,
+        "stop_reason": "available evidence exhausted",
+        "unresolved": true
+      }
+    },
+    {
+      "message_id": "palm:1:clue-2",
+      "probabilities": {
+        "palm:hand": 0.46067228118143483,
+        "palm:tree": 0.47753780841115845,
+        "__unknown__": 0.06178991040740681
+      },
+      "evidence_confidence": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "diagnostics": {
+        "discovery_proposals": [],
+        "operations": 4,
+        "remaining_seconds": 59.29137249849737,
+        "stop_reason": "available evidence exhausted",
+        "unresolved": true
+      }
+    },
+    {
+      "message_id": "palm:1:repeat",
+      "probabilities": {
+        "palm:hand": 0.46067228118143483,
+        "palm:tree": 0.47753780841115845,
+        "__unknown__": 0.06178991040740681
+      },
+      "evidence_confidence": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "diagnostics": {
+        "discovery_proposals": [],
+        "operations": 4,
+        "remaining_seconds": 59.14262889325619,
+        "stop_reason": "available evidence exhausted",
+        "unresolved": true
+      }
+    }
+  ],
+  "maximum_replay_drift": 0.0
+}

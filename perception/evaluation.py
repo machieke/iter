@@ -124,3 +124,84 @@ def bootstrap_accuracy(probabilities, labels, seed=0, repetitions=500):
         "repetitions": repetitions,
         "method": "example bootstrap; not domain generalization",
     }
+
+
+def soft_target_metrics(probabilities, targets):
+    if not probabilities or len(probabilities) != len(targets):
+        raise ValueError("Expected paired probability and target distributions")
+    cross_entropy, brier = [], []
+    for prediction, target in zip(probabilities, targets):
+        for distribution in (prediction, target):
+            if (
+                not distribution
+                or any(not np.isfinite(v) or v < 0 for v in distribution.values())
+                or not np.isclose(sum(distribution.values()), 1)
+            ):
+                raise ValueError("Expected normalized finite distributions")
+        cross_entropy.append(
+            -sum(
+                value * np.log(max(prediction.get(c, 0), 1e-12))
+                for c, value in target.items()
+            )
+        )
+        brier.append(
+            sum(
+                (prediction.get(c, 0) - target.get(c, 0)) ** 2
+                for c in set(prediction) | set(target)
+            )
+        )
+    return {
+        "samples": len(targets),
+        "cross_entropy": float(np.mean(cross_entropy)),
+        "brier_to_target": float(np.mean(brier)),
+    }
+
+
+def paired_group_interval(first, second, groups, seed=0, repetitions=1000):
+    """Mean paired loss difference with whole expressions resampled together."""
+    if not first or not (len(first) == len(second) == len(groups)):
+        raise ValueError("Expected paired losses and group IDs")
+    differences = np.asarray(first) - np.asarray(second)
+    unique = sorted(set(groups))
+    indices = {g: np.where(np.array(groups) == g)[0] for g in unique}
+    rng = np.random.default_rng(seed)
+    samples = [
+        float(
+            differences[
+                np.concatenate(
+                    [indices[g] for g in rng.choice(unique, len(unique), replace=True)]
+                )
+            ].mean()
+        )
+        for _ in range(repetitions)
+    ]
+    return {
+        "mean_difference": float(differences.mean()),
+        "low": float(np.quantile(samples, 0.025)),
+        "high": float(np.quantile(samples, 0.975)),
+        "groups": len(unique),
+        "seed": seed,
+        "repetitions": repetitions,
+        "method": "paired expression bootstrap; all stages retained",
+    }
+
+
+def selective_risk(probabilities, labels, thresholds=(0.5, 0.6, 0.7, 0.8, 0.9, 0.95)):
+    if not probabilities or len(probabilities) != len(labels):
+        raise ValueError("Expected paired predictions and labels")
+    results = []
+    for threshold in thresholds:
+        accepted = []
+        for p, label in zip(probabilities, labels):
+            winner = sorted(p, key=lambda c: (-p[c], c))[0]
+            if winner != UNKNOWN and p[winner] >= threshold:
+                accepted.append(winner == label)
+        results.append(
+            {
+                "threshold": threshold,
+                "known_coverage": len(accepted) / len(labels),
+                "known_risk": 1 - float(np.mean(accepted)) if accepted else None,
+                "accepted": len(accepted),
+            }
+        )
+    return results

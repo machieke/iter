@@ -119,7 +119,11 @@ async def run_worker(config_file, once=False):
                 continue
             message, token = claimed
             # Reset per-conversation state even when no snapshot exists.
-            pipeline.memory = WorkingMemory()
+            pipeline.memory = WorkingMemory(
+                unknown_prior=pipeline.calibrator.unknown_prior
+                if pipeline.calibrator
+                else 0.2
+            )
             pipeline.spans, pipeline.embeddings = {}, {}
             pipeline.unknowns = UnknownBuffer()
             pipeline.restore(store.load_state(message.conversation_id))

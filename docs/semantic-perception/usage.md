@@ -182,3 +182,59 @@ the worker currently selects recent same-conversation messages only. The first
 agent response may occur before perception completes. Budgeted work returns
 partial results; automatic rescheduling of suspended messages and learned
 information-gain prioritization remain future work.
+
+## Research cycle 2
+
+The [cycle-2 protocol](cycle-2-protocol.md) specifies contextual evidence,
+calibration and alignment experiments. It uses the same pinned models and the
+cycle-1 vectors as development/alignment data. Reproduce the new run with:
+
+```bash
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-semantic/bin/python \
+  -m experiments.semantic.research_cycle
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-semantic/bin/python \
+  -m experiments.semantic.verify_cycle_worker
+```
+
+Model loading is local-only unless `--allow-downloads` is explicitly supplied.
+Results, calibration folds, model caches, native prototypes and immutable maps
+are written to `.semantic/cycle-2/`. The generated `runtime.json` exercises the
+standardized raw-score calibration with the fixed research inventory; it is not
+activated automatically. The native worker demonstration uses already evaluated
+fixtures to verify integration, not to supply an additional held-out score.
+
+Version-2 calibration records fitted feature means/scales, the unknown prior,
+solver convergence, feature schema and exact model/transformation requirements.
+Version-1 artifact IDs remain stable. Both the new and legacy fitters accept a
+`target` probability distribution instead of a hard `label`, so unresolved known
+senses need not be mislabeled as an unknown concept. A calibrated posterior is
+still distinct from evidence confidence and source reliability.
+
+```bash
+.venv-semantic/bin/python -m perception calibrate calibration-examples.json \
+  --features lexical score unknown --domain my-evaluation-domain \
+  --standardize --regularization 0.1 --training-ids training-ids.json \
+  --output .semantic/calibration-v2.json
+```
+
+The research runner chooses regularization using calibration-only expression
+folds. The CLI fits the supplied value; it does not select it or certify out-of-
+domain calibration. `--feature-schema relative-v1 --standardize` derives relative
+score features from candidates; supply the matching feature names. Cycle 2 found
+that these richer features could become overconfident, so they are not a default.
+
+Contextual snapshots now replace their predecessor atomically. Their overlapping
+observations are not multiplied into an independent-evidence product, and no
+intermediate reset to priors is exposed. Contradictions and corrections still
+revise the posterior and invalidate dependent conclusions. Separate observations
+can accumulate when their observation IDs and correlation groups declare them
+independent; the runtime cannot infer real-world independence from text alone.
+
+Connectors can attach `provenance={"repeats_message_id": original_message_id}` to
+`capture(...)`; the CLI supports `ingest --repeats-message-id ORIGINAL_ID`. The
+replay text must exactly match an available same-conversation source envelope.
+The original source text is encoded once, while both message IDs retain valid
+offset mappings. Unmarked identical text is preserved, since recurring events
+may be legitimate new observations. Paraphrases and syndicated claims need a
+separate provenance/deduplication policy. Context limits still apply and can evict
+older evidence; this change does not add unbounded episodic recall.

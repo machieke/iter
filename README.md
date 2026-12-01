@@ -23,6 +23,7 @@ available results visible to Iter on subsequent cycles.
 - [Architecture and repository integration decisions](docs/semantic-perception/architecture.md)
 - [Work-package status and remaining acceptance criteria](docs/semantic-perception/status.md)
 - [Initial three-model smoke results and limitations](docs/semantic-perception/results.md)
+- [Cycle 2: contextual evidence, calibration and alignment quality](docs/semantic-perception/cycle-2-results.md)
 
 Run the optional tests in a separate environment:
 

@@ -110,7 +110,84 @@ class WorkingMemory:
     def activate(self, span_id, candidates):
         known = sorted(set(candidates) - {UNKNOWN})
         self.candidates[span_id] = known + [UNKNOWN]
+        # A likelihood vector calibrated for another candidate set cannot be
+        # extended with implicit neutral likelihoods for newly added candidates.
+        for item in self.evidence.values():
+            if (
+                item.span_id == span_id
+                and item.active
+                and set(item.likelihoods) != set(self.candidates[span_id])
+            ):
+                item.active = False
+                self.history.append(
+                    {
+                        "event": "evidence_retracted",
+                        "id": item.evidence_id,
+                        "reason": "candidate set changed",
+                        "timestamp": now(),
+                    }
+                )
         return self._revise(span_id, "candidate activation")
+
+    def replace_evidence(self, evidence, candidates=None):
+        """Atomically replace a contextual snapshot, retaining its evidence history.
+
+        A snapshot already includes its previous context. Multiplying it by the
+        old snapshot double-counts observations; retract-then-add also exposes a
+        spurious intermediate prior. Recompute once after the complete mutation.
+        """
+        selected = sorted(
+            set(
+                candidates
+                if candidates is not None
+                else self.candidates.get(evidence.span_id, [])
+            )
+            - {UNKNOWN}
+        ) + [UNKNOWN]
+        if set(evidence.likelihoods) != set(selected) or not evidence.active:
+            raise ValueError("Replacement evidence must cover the active candidate set")
+        existing = self.evidence.get(evidence.evidence_id)
+        if existing:
+            old, new = record(existing), record(evidence)
+            old.pop("active")
+            new.pop("active")
+            if old != new:
+                raise ValueError("Evidence IDs are immutable")
+        self.candidates[evidence.span_id] = selected
+        for item in self.evidence.values():
+            if (
+                item.span_id != evidence.span_id
+                or not item.active
+                or item.evidence_id == evidence.evidence_id
+            ):
+                continue
+            same_snapshot_family = (
+                item.kind == evidence.kind
+                and item.correlation_group == evidence.correlation_group
+            )
+            incompatible = set(item.likelihoods) != set(selected)
+            if same_snapshot_family or incompatible:
+                item.active = False
+                self.history.append(
+                    {
+                        "event": "evidence_retracted",
+                        "id": item.evidence_id,
+                        "reason": "replaced atomically by " + evidence.evidence_id,
+                        "timestamp": now(),
+                    }
+                )
+        if existing is None or not existing.active:
+            self.evidence[evidence.evidence_id] = evidence
+            self.history.append(
+                {
+                    "event": "evidence_added"
+                    if existing is None
+                    else "evidence_reactivated",
+                    "evidence": record(evidence),
+                    "timestamp": now(),
+                }
+            )
+        return self._revise(evidence.span_id, "contextual evidence replacement")
 
     def add_evidence(self, evidence):
         if evidence.span_id not in self.candidates:
@@ -192,6 +269,26 @@ class WorkingMemory:
         groups = self._groups(span_id)
         confidence_complement = 1.0
         for group in groups:
+            # Reissued copies of one calibrated observation must not overweight
+            # that view when other (possibly contradictory) views share its group.
+            unique = {}
+            for item in group:
+                reference = math.log(item.likelihoods[UNKNOWN])
+                fingerprint = (
+                    item.kind,
+                    item.calibration_id,
+                    tuple(sorted(set(item.observation_ids))),
+                    tuple(
+                        (c, round(math.log(value) - reference, 12))
+                        for c, value in sorted(item.likelihoods.items())
+                    ),
+                )
+                if (
+                    fingerprint not in unique
+                    or item.confidence > unique[fingerprint].confidence
+                ):
+                    unique[fingerprint] = item
+            group = list(unique.values())
             total = sum(e.confidence for e in group)
             if not total:
                 continue
@@ -209,7 +306,10 @@ class WorkingMemory:
         norm = sum(weights.values())
         confidence = 1 - confidence_complement
         previous = self.hypotheses.get(span_id, [])
-        old_distribution = [(h.candidate_concept_id, h.probability) for h in previous]
+        old_distribution = [
+            (h.candidate_concept_id, h.probability, h.evidence_confidence, h.status)
+            for h in previous
+        ]
         updated = []
         for candidate in candidates:
             probability = weights[candidate] / norm
@@ -246,7 +346,8 @@ class WorkingMemory:
             )
         self.hypotheses[span_id] = updated
         if old_distribution != [
-            (h.candidate_concept_id, h.probability) for h in updated
+            (h.candidate_concept_id, h.probability, h.evidence_confidence, h.status)
+            for h in updated
         ]:
             self.version += 1
             self.history.append(

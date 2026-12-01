@@ -1,0 +1,5004 @@
+{
+  "cycle": 2,
+  "protocol": "docs/semantic-perception/cycle-2-protocol.md",
+  "dataset_hash": "77fcde32d5e17cbfd1e010445b8a8b4ecfc77d183a06a29bc5dad9d25cbf2ad7",
+  "alignment_training_hash": "d5a9b2e7b79a93ddfc85215996793f6648ce5f35102a91fe201ca71b3cb686f5",
+  "counts": {
+    "alignment_training_contexts": 60,
+    "calibration_rows": 60,
+    "evaluation_rows": 120,
+    "calibration_expressions": 4,
+    "evaluation_expressions": 8,
+    "alignment_evaluation_pairs": 24
+  },
+  "models": [
+    {
+      "model_id": "google/bert_uncased_L-2_H-128_A-2",
+      "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    },
+    {
+      "model_id": "albert/albert-base-v2",
+      "revision": "8e2f239c5f8a2c0f253781ca60135db913e5c80c",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    },
+    {
+      "model_id": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    }
+  ],
+  "spaces": [
+    {
+      "model_id": "google/bert_uncased_L-2_H-128_A-2",
+      "model_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 128,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    },
+    {
+      "model_id": "albert/albert-base-v2",
+      "model_revision": "8e2f239c5f8a2c0f253781ca60135db913e5c80c",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 768,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    },
+    {
+      "model_id": "FacebookAI/roberta-base",
+      "model_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 768,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    }
+  ],
+  "timings": [
+    {
+      "seconds": 1.2914990689605474,
+      "unique_contexts": 168,
+      "native_forward_passes": 192
+    },
+    {
+      "seconds": 10.612488429993391,
+      "unique_contexts": 168,
+      "native_forward_passes": 192
+    },
+    {
+      "seconds": 10.523525776341558,
+      "unique_contexts": 168,
+      "native_forward_passes": 192
+    }
+  ],
+  "calibrated_disambiguation": {
+    "native_single": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8655310124084915,
+        "brier_to_target": 0.39687103699965304
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.625,
+        "macro_f1": 0.5904042036394977,
+        "negative_log_likelihood": 0.8631439348062138,
+        "brier_score": 0.5116768339482086,
+        "expected_calibration_error": 0.06334609787693495,
+        "mrr": 0.7973484848484848,
+        "coverage": 0.18181818181818182,
+        "selective_accuracy": 0.75,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.8863636363636364,
+          "known_risk": 0.3717948717948718,
+          "accepted": 78
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.5795454545454546,
+          "known_risk": 0.3137254901960784,
+          "accepted": 51
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.38636363636363635,
+          "known_risk": 0.2647058823529411,
+          "accepted": 34
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.18181818181818182,
+          "known_risk": 0.25,
+          "accepted": 16
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.03409090909090909,
+          "known_risk": 0.0,
+          "accepted": 3
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.861725821852501,
+          "brier_to_target": 0.07418760678225596,
+          "mean_entropy": 0.8229317837977127,
+          "mean_unknown_probability": 0.07129486459884987,
+          "known_commitment_rate_at_0.8": 0.125
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.4817029998202252,
+          "brier_to_target": 0.2701407708674464,
+          "mean_entropy": 0.754209625225012,
+          "mean_unknown_probability": 0.06211824234299588,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.4817029998202252,
+            "brier_score": 0.2701407708674464,
+            "expected_calibration_error": 0.22880263708795448,
+            "mrr": 0.90625,
+            "coverage": 0.125,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.41635972718841774,
+          "brier_to_target": 0.215966494961923,
+          "mean_entropy": 0.7317561529524061,
+          "mean_unknown_probability": 0.059566397088293255,
+          "known_commitment_rate_at_0.8": 0.3125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.41635972718841774,
+            "brier_score": 0.215966494961923,
+            "expected_calibration_error": 0.2528130851781287,
+            "mrr": 0.96875,
+            "coverage": 0.3125,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.41635972718841774,
+          "brier_to_target": 0.215966494961923,
+          "mean_entropy": 0.7317561529524061,
+          "mean_unknown_probability": 0.059566397088293255,
+          "known_commitment_rate_at_0.8": 0.3125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.41635972718841774,
+            "brier_score": 0.215966494961923,
+            "expected_calibration_error": 0.2528130851781287,
+            "mrr": 0.96875,
+            "coverage": 0.3125,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8824651297770103,
+          "brier_to_target": 0.08812258399999448,
+          "mean_entropy": 0.7980487283833331,
+          "mean_unknown_probability": 0.06755514017244119,
+          "known_commitment_rate_at_0.8": 0.125
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 1.1054641630690876,
+          "brier_to_target": 0.7665351164518597,
+          "mean_entropy": 0.8127579436487053,
+          "mean_unknown_probability": 0.06973007277177476,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.25,
+            "macro_f1": 0.16666666666666666,
+            "negative_log_likelihood": 1.1054641630690876,
+            "brier_score": 0.7665351164518597,
+            "expected_calibration_error": 0.36829435989810144,
+            "mrr": 0.625,
+            "coverage": 0.125,
+            "selective_accuracy": 0.0,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.9566921698435575,
+          "brier_to_target": 0.6531778374054887,
+          "mean_entropy": 0.7909077287434916,
+          "mean_unknown_probability": 0.06543692185920394,
+          "known_commitment_rate_at_0.8": 0.0625,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.9566921698435575,
+            "brier_score": 0.6531778374054887,
+            "expected_calibration_error": 0.2739325446132797,
+            "mrr": 0.75,
+            "coverage": 0.0625,
+            "selective_accuracy": 0.0,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.741425708648939,
+          "brier_to_target": 1.3848717441330125,
+          "mean_entropy": 0.7995537723908805,
+          "mean_unknown_probability": 0.06757971499157767,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.741425708648939,
+            "brier_score": 1.3848717441330125,
+            "expected_calibration_error": 0.6336590625805723,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.125,
+            "selective_accuracy": 0.0,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.03512032439848742,
+      "correction_mean_probability_change": 0.1077477809482548,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8261992802551777,
+              0.829706653768699,
+              0.9290383154583816,
+              0.8314431091355663
+            ],
+            "mean": 0.8540968396544562
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8186267550714128,
+              0.8191727767232841,
+              0.8885309274901694,
+              0.8383040479190814
+            ],
+            "mean": 0.841158626800987
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8177960769976079,
+              0.8286903359126427,
+              0.858613922753931,
+              0.8604921476972424
+            ],
+            "mean": 0.841398120840356
+          }
+        ],
+        "selected_regularization": 0.1
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 0.1,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8287316328128308,
+        "gradient_max": 8.289664198135593e-09
+      }
+    },
+    "native_fusion": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.9414984305693906,
+        "brier_to_target": 0.423284268824453
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6477272727272727,
+        "macro_f1": 0.5989099136157959,
+        "negative_log_likelihood": 0.8945666981278525,
+        "brier_score": 0.516100115000803,
+        "expected_calibration_error": 0.15378763492471684,
+        "mrr": 0.8087121212121211,
+        "coverage": 0.45454545454545453,
+        "selective_accuracy": 0.825,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.9318181818181818,
+          "known_risk": 0.35365853658536583,
+          "accepted": 82
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.7386363636363636,
+          "known_risk": 0.3384615384615385,
+          "accepted": 65
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.6136363636363636,
+          "known_risk": 0.2962962962962963,
+          "accepted": 54
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.45454545454545453,
+          "known_risk": 0.17500000000000004,
+          "accepted": 40
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.2727272727272727,
+          "known_risk": 0.20833333333333337,
+          "accepted": 24
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.10227272727272728,
+          "known_risk": 0.33333333333333337,
+          "accepted": 9
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 1.0221458516525608,
+          "brier_to_target": 0.15370867302045452,
+          "mean_entropy": 0.6985888073347581,
+          "mean_unknown_probability": 0.06257402924923666,
+          "known_commitment_rate_at_0.8": 0.25
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.35678270360954467,
+          "brier_to_target": 0.2003083723962378,
+          "mean_entropy": 0.5500939854238314,
+          "mean_unknown_probability": 0.044918907624896295,
+          "known_commitment_rate_at_0.8": 0.5625,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.35678270360954467,
+            "brier_score": 0.2003083723962378,
+            "expected_calibration_error": 0.1808719851511048,
+            "mrr": 0.9375,
+            "coverage": 0.5625,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.3119780058509103,
+          "brier_to_target": 0.17192777469182724,
+          "mean_entropy": 0.5041084569462015,
+          "mean_unknown_probability": 0.04069335716757518,
+          "known_commitment_rate_at_0.8": 0.6875,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.3119780058509103,
+            "brier_score": 0.17192777469182724,
+            "expected_calibration_error": 0.09624439587945384,
+            "mrr": 0.9375,
+            "coverage": 0.6875,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.3119780058509103,
+          "brier_to_target": 0.17192777469182724,
+          "mean_entropy": 0.5041084569462015,
+          "mean_unknown_probability": 0.04069335716757518,
+          "known_commitment_rate_at_0.8": 0.6875,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.3119780058509103,
+            "brier_score": 0.17192777469182724,
+            "expected_calibration_error": 0.09624439587945384,
+            "mrr": 0.9375,
+            "coverage": 0.6875,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 1.1189755379146802,
+          "brier_to_target": 0.18237271065852684,
+          "mean_entropy": 0.657108589114147,
+          "mean_unknown_probability": 0.06369488313371224,
+          "known_commitment_rate_at_0.8": 0.4375
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 1.4265703536767953,
+          "brier_to_target": 0.881971387864308,
+          "mean_entropy": 0.6714784700432015,
+          "mean_unknown_probability": 0.06182335084667333,
+          "known_commitment_rate_at_0.8": 0.3125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.375,
+            "negative_log_likelihood": 1.4265703536767953,
+            "brier_score": 0.881971387864308,
+            "expected_calibration_error": 0.5234058694910226,
+            "mrr": 0.75,
+            "coverage": 0.3125,
+            "selective_accuracy": 0.2,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 1.0765176094458557,
+          "brier_to_target": 0.6984452873114089,
+          "mean_entropy": 0.7033601968660921,
+          "mean_unknown_probability": 0.06178410895099494,
+          "known_commitment_rate_at_0.8": 0.1875,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 1.0765176094458557,
+            "brier_score": 0.6984452873114089,
+            "expected_calibration_error": 0.2711443977239825,
+            "mrr": 0.71875,
+            "coverage": 0.1875,
+            "selective_accuracy": 0.3333333333333333,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.8725803225383464,
+          "brier_to_target": 1.4279400710976147,
+          "mean_entropy": 0.7323369949511838,
+          "mean_unknown_probability": 0.07097576349672768,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.8725803225383464,
+            "brier_score": 1.4279400710976147,
+            "expected_calibration_error": 0.6711834825409256,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.125,
+            "selective_accuracy": 0.0,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0287758916018665,
+      "correction_mean_probability_change": 0.17832027998351396,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8975415170364871,
+              0.748167839222427,
+              0.7875645856973716,
+              0.8241085759285796
+            ],
+            "mean": 0.8143456294712164
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.794880370263639,
+              0.7427712103174401,
+              0.7669323318031609,
+              0.8072299635035314
+            ],
+            "mean": 0.777953468971943
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.7756723469318368,
+              0.7696772436161032,
+              0.7773057353343794,
+              0.8294268371365857
+            ],
+            "mean": 0.7880205407547263
+          }
+        ],
+        "selected_regularization": 0.1
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 0.1,
+        "standardized": true,
+        "iterations": 6,
+        "converged": true,
+        "objective": 0.7713772917867152,
+        "gradient_max": 1.1622647289044608e-15
+      },
+      "raw_repeat_ablation": {
+        "soft_targets": {
+          "samples": 120,
+          "cross_entropy": 0.9365740033615274,
+          "brier_to_target": 0.41919208962551924
+        },
+        "hard_targets": {
+          "samples": 88,
+          "accuracy": 0.6477272727272727,
+          "macro_f1": 0.5989099136157959,
+          "negative_log_likelihood": 0.8878515701171299,
+          "brier_score": 0.5105198706386205,
+          "expected_calibration_error": 0.1286758219934677,
+          "mrr": 0.8087121212121211,
+          "coverage": 0.4431818181818182,
+          "selective_accuracy": 0.8205128205128205,
+          "unknown_recall": 0.0
+        },
+        "unknown_precision": null,
+        "selective_risk": [
+          {
+            "threshold": 0.5,
+            "known_coverage": 0.9204545454545454,
+            "known_risk": 0.345679012345679,
+            "accepted": 81
+          },
+          {
+            "threshold": 0.6,
+            "known_coverage": 0.7386363636363636,
+            "known_risk": 0.32307692307692304,
+            "accepted": 65
+          },
+          {
+            "threshold": 0.7,
+            "known_coverage": 0.6136363636363636,
+            "known_risk": 0.2962962962962963,
+            "accepted": 54
+          },
+          {
+            "threshold": 0.8,
+            "known_coverage": 0.4431818181818182,
+            "known_risk": 0.17948717948717952,
+            "accepted": 39
+          },
+          {
+            "threshold": 0.9,
+            "known_coverage": 0.2727272727272727,
+            "known_risk": 0.20833333333333337,
+            "accepted": 24
+          },
+          {
+            "threshold": 0.95,
+            "known_coverage": 0.11363636363636363,
+            "known_risk": 0.30000000000000004,
+            "accepted": 10
+          }
+        ],
+        "per_stage": {
+          "ambiguous": {
+            "samples": 16,
+            "cross_entropy": 1.0221458516525608,
+            "brier_to_target": 0.15370867302045452,
+            "mean_entropy": 0.6985888073347581,
+            "mean_unknown_probability": 0.06257402924923666,
+            "known_commitment_rate_at_0.8": 0.25
+          },
+          "first_clue": {
+            "samples": 16,
+            "cross_entropy": 0.35678270360954467,
+            "brier_to_target": 0.2003083723962378,
+            "mean_entropy": 0.5500939854238314,
+            "mean_unknown_probability": 0.044918907624896295,
+            "known_commitment_rate_at_0.8": 0.5625,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.35678270360954467,
+              "brier_score": 0.2003083723962378,
+              "expected_calibration_error": 0.1808719851511048,
+              "mrr": 0.9375,
+              "coverage": 0.5625,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "additional_clue": {
+            "samples": 16,
+            "cross_entropy": 0.3119780058509103,
+            "brier_to_target": 0.17192777469182724,
+            "mean_entropy": 0.5041084569462015,
+            "mean_unknown_probability": 0.04069335716757518,
+            "known_commitment_rate_at_0.8": 0.6875,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.3119780058509103,
+              "brier_score": 0.17192777469182724,
+              "expected_calibration_error": 0.09624439587945384,
+              "mrr": 0.9375,
+              "coverage": 0.6875,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "repeat": {
+            "samples": 16,
+            "cross_entropy": 0.2750448017919357,
+            "brier_to_target": 0.1412364306998235,
+            "mean_entropy": 0.4961703099581352,
+            "mean_unknown_probability": 0.0409238711712772,
+            "known_commitment_rate_at_0.8": 0.625,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.2750448017919357,
+              "brier_score": 0.1412364306998235,
+              "expected_calibration_error": 0.13758479871395815,
+              "mrr": 0.9375,
+              "coverage": 0.625,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "conflict": {
+            "samples": 16,
+            "cross_entropy": 1.1189755379146802,
+            "brier_to_target": 0.18237271065852684,
+            "mean_entropy": 0.657108589114147,
+            "mean_unknown_probability": 0.06369488313371224,
+            "known_commitment_rate_at_0.8": 0.4375
+          },
+          "correction": {
+            "samples": 16,
+            "cross_entropy": 1.4265703536767953,
+            "brier_to_target": 0.881971387864308,
+            "mean_entropy": 0.6714784700432015,
+            "mean_unknown_probability": 0.06182335084667333,
+            "known_commitment_rate_at_0.8": 0.3125,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.5,
+              "macro_f1": 0.375,
+              "negative_log_likelihood": 1.4265703536767953,
+              "brier_score": 0.881971387864308,
+              "expected_calibration_error": 0.5234058694910226,
+              "mrr": 0.75,
+              "coverage": 0.3125,
+              "selective_accuracy": 0.2,
+              "unknown_recall": null
+            }
+          },
+          "negated_contrast": {
+            "samples": 16,
+            "cross_entropy": 1.0765176094458557,
+            "brier_to_target": 0.6984452873114089,
+            "mean_entropy": 0.7033601968660921,
+            "mean_unknown_probability": 0.06178410895099494,
+            "known_commitment_rate_at_0.8": 0.1875,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.4375,
+              "macro_f1": 0.29166666666666663,
+              "negative_log_likelihood": 1.0765176094458557,
+              "brier_score": 0.6984452873114089,
+              "expected_calibration_error": 0.2711443977239825,
+              "mrr": 0.71875,
+              "coverage": 0.1875,
+              "selective_accuracy": 0.3333333333333333,
+              "unknown_recall": null
+            }
+          },
+          "withheld_sense": {
+            "samples": 8,
+            "cross_entropy": 2.8725803225383464,
+            "brier_to_target": 1.4279400710976147,
+            "mean_entropy": 0.7323369949511838,
+            "mean_unknown_probability": 0.07097576349672768,
+            "known_commitment_rate_at_0.8": 0.125,
+            "classification": {
+              "samples": 8,
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "negative_log_likelihood": 2.8725803225383464,
+              "brier_score": 1.4279400710976147,
+              "expected_calibration_error": 0.6711834825409256,
+              "mrr": 0.3333333333333333,
+              "coverage": 0.125,
+              "selective_accuracy": 0.0,
+              "unknown_recall": 0.0
+            }
+          }
+        },
+        "additional_clue_mean_probability_change": 0.0287758916018665,
+        "correction_mean_probability_change": 0.17832027998351396,
+        "maximum_replay_probability_drift": 0.13028629971361988
+      },
+      "working_memory": {
+        "soft_targets": {
+          "samples": 120,
+          "cross_entropy": 0.9414984305693906,
+          "brier_to_target": 0.423284268824453
+        },
+        "hard_targets": {
+          "samples": 88,
+          "accuracy": 0.6477272727272727,
+          "macro_f1": 0.5989099136157959,
+          "negative_log_likelihood": 0.8945666981278525,
+          "brier_score": 0.516100115000803,
+          "expected_calibration_error": 0.15378763492471684,
+          "mrr": 0.8087121212121211,
+          "coverage": 0.45454545454545453,
+          "selective_accuracy": 0.825,
+          "unknown_recall": 0.0
+        },
+        "unknown_precision": null,
+        "selective_risk": [
+          {
+            "threshold": 0.5,
+            "known_coverage": 0.9318181818181818,
+            "known_risk": 0.35365853658536583,
+            "accepted": 82
+          },
+          {
+            "threshold": 0.6,
+            "known_coverage": 0.7386363636363636,
+            "known_risk": 0.3384615384615385,
+            "accepted": 65
+          },
+          {
+            "threshold": 0.7,
+            "known_coverage": 0.6136363636363636,
+            "known_risk": 0.2962962962962963,
+            "accepted": 54
+          },
+          {
+            "threshold": 0.8,
+            "known_coverage": 0.45454545454545453,
+            "known_risk": 0.17500000000000004,
+            "accepted": 40
+          },
+          {
+            "threshold": 0.9,
+            "known_coverage": 0.2727272727272727,
+            "known_risk": 0.20833333333333337,
+            "accepted": 24
+          },
+          {
+            "threshold": 0.95,
+            "known_coverage": 0.10227272727272728,
+            "known_risk": 0.33333333333333337,
+            "accepted": 9
+          }
+        ],
+        "per_stage": {
+          "ambiguous": {
+            "samples": 16,
+            "cross_entropy": 1.0221458516525608,
+            "brier_to_target": 0.15370867302045452,
+            "mean_entropy": 0.6985888073347581,
+            "mean_unknown_probability": 0.06257402924923666,
+            "known_commitment_rate_at_0.8": 0.25
+          },
+          "first_clue": {
+            "samples": 16,
+            "cross_entropy": 0.35678270360954467,
+            "brier_to_target": 0.2003083723962378,
+            "mean_entropy": 0.5500939854238314,
+            "mean_unknown_probability": 0.044918907624896295,
+            "known_commitment_rate_at_0.8": 0.5625,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.35678270360954467,
+              "brier_score": 0.2003083723962378,
+              "expected_calibration_error": 0.1808719851511048,
+              "mrr": 0.9375,
+              "coverage": 0.5625,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "additional_clue": {
+            "samples": 16,
+            "cross_entropy": 0.3119780058509103,
+            "brier_to_target": 0.17192777469182724,
+            "mean_entropy": 0.5041084569462015,
+            "mean_unknown_probability": 0.04069335716757518,
+            "known_commitment_rate_at_0.8": 0.6875,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.3119780058509103,
+              "brier_score": 0.17192777469182724,
+              "expected_calibration_error": 0.09624439587945384,
+              "mrr": 0.9375,
+              "coverage": 0.6875,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "repeat": {
+            "samples": 16,
+            "cross_entropy": 0.3119780058509103,
+            "brier_to_target": 0.17192777469182724,
+            "mean_entropy": 0.5041084569462015,
+            "mean_unknown_probability": 0.04069335716757518,
+            "known_commitment_rate_at_0.8": 0.6875,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.875,
+              "macro_f1": 0.8333333333333333,
+              "negative_log_likelihood": 0.3119780058509103,
+              "brier_score": 0.17192777469182724,
+              "expected_calibration_error": 0.09624439587945384,
+              "mrr": 0.9375,
+              "coverage": 0.6875,
+              "selective_accuracy": 1.0,
+              "unknown_recall": null
+            }
+          },
+          "conflict": {
+            "samples": 16,
+            "cross_entropy": 1.1189755379146802,
+            "brier_to_target": 0.18237271065852684,
+            "mean_entropy": 0.657108589114147,
+            "mean_unknown_probability": 0.06369488313371224,
+            "known_commitment_rate_at_0.8": 0.4375
+          },
+          "correction": {
+            "samples": 16,
+            "cross_entropy": 1.4265703536767953,
+            "brier_to_target": 0.881971387864308,
+            "mean_entropy": 0.6714784700432015,
+            "mean_unknown_probability": 0.06182335084667333,
+            "known_commitment_rate_at_0.8": 0.3125,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.5,
+              "macro_f1": 0.375,
+              "negative_log_likelihood": 1.4265703536767953,
+              "brier_score": 0.881971387864308,
+              "expected_calibration_error": 0.5234058694910226,
+              "mrr": 0.75,
+              "coverage": 0.3125,
+              "selective_accuracy": 0.2,
+              "unknown_recall": null
+            }
+          },
+          "negated_contrast": {
+            "samples": 16,
+            "cross_entropy": 1.0765176094458557,
+            "brier_to_target": 0.6984452873114089,
+            "mean_entropy": 0.7033601968660921,
+            "mean_unknown_probability": 0.06178410895099494,
+            "known_commitment_rate_at_0.8": 0.1875,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.4375,
+              "macro_f1": 0.29166666666666663,
+              "negative_log_likelihood": 1.0765176094458557,
+              "brier_score": 0.6984452873114089,
+              "expected_calibration_error": 0.2711443977239825,
+              "mrr": 0.71875,
+              "coverage": 0.1875,
+              "selective_accuracy": 0.3333333333333333,
+              "unknown_recall": null
+            }
+          },
+          "withheld_sense": {
+            "samples": 8,
+            "cross_entropy": 2.8725803225383464,
+            "brier_to_target": 1.4279400710976147,
+            "mean_entropy": 0.7323369949511838,
+            "mean_unknown_probability": 0.07097576349672768,
+            "known_commitment_rate_at_0.8": 0.125,
+            "classification": {
+              "samples": 8,
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "negative_log_likelihood": 2.8725803225383464,
+              "brier_score": 1.4279400710976147,
+              "expected_calibration_error": 0.6711834825409256,
+              "mrr": 0.3333333333333333,
+              "coverage": 0.125,
+              "selective_accuracy": 0.0,
+              "unknown_recall": 0.0
+            }
+          }
+        },
+        "additional_clue_mean_probability_change": 0.0287758916018665,
+        "correction_mean_probability_change": 0.17832027998351396,
+        "maximum_replay_probability_drift": 0.0,
+        "sequences": 40,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "pca_fusion_8": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8778697312982494,
+        "brier_to_target": 0.40492199426939285
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6022727272727273,
+        "macro_f1": 0.532455289808231,
+        "negative_log_likelihood": 0.8803594822075305,
+        "brier_score": 0.5278906955051516,
+        "expected_calibration_error": 0.016733424137857965,
+        "mrr": 0.7859848484848484,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.8636363636363636,
+          "known_risk": 0.381578947368421,
+          "accepted": 76
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.4431818181818182,
+          "known_risk": 0.33333333333333337,
+          "accepted": 39
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.14772727272727273,
+          "known_risk": 0.23076923076923073,
+          "accepted": 13
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.8676379884144367,
+          "brier_to_target": 0.0642479470201838,
+          "mean_entropy": 0.8971984510322412,
+          "mean_unknown_probability": 0.1027379876562749,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6303990564344388,
+          "brier_to_target": 0.3665018618413277,
+          "mean_entropy": 0.8800231300384748,
+          "mean_unknown_probability": 0.1005129567239711,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.6303990564344388,
+            "brier_score": 0.3665018618413277,
+            "expected_calibration_error": 0.2014104394374879,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.5949367223546402,
+          "brier_to_target": 0.33968666764663763,
+          "mean_entropy": 0.8672472454881306,
+          "mean_unknown_probability": 0.09857571999733888,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.5949367223546402,
+            "brier_score": 0.33968666764663763,
+            "expected_calibration_error": 0.19744808333824396,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.5949367223546402,
+          "brier_to_target": 0.33968666764663763,
+          "mean_entropy": 0.8672472454881306,
+          "mean_unknown_probability": 0.09857571999733888,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.5949367223546402,
+            "brier_score": 0.33968666764663763,
+            "expected_calibration_error": 0.19744808333824396,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8744078441810168,
+          "brier_to_target": 0.06926818472192833,
+          "mean_entropy": 0.8831207713318636,
+          "mean_unknown_probability": 0.0985985345809446,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.9702614055285558,
+          "brier_to_target": 0.6472078929728362,
+          "mean_entropy": 0.8880025666488836,
+          "mean_unknown_probability": 0.1008425652957525,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.9702614055285558,
+            "brier_score": 0.6472078929728362,
+            "expected_calibration_error": 0.290502467582427,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.8883685176489682,
+          "brier_to_target": 0.5778438616293063,
+          "mean_entropy": 0.8929637039396845,
+          "mean_unknown_probability": 0.10293322525113642,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.8883685176489682,
+            "brier_score": 0.5778438616293063,
+            "expected_calibration_error": 0.12582529251925006,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.32614945564035,
+          "brier_to_target": 1.2649437470831773,
+          "mean_entropy": 0.8941437540880639,
+          "mean_unknown_probability": 0.09808938473579666,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.32614945564035,
+            "brier_score": 1.2649437470831773,
+            "expected_calibration_error": 0.5716746674980261,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0181231347577468,
+      "correction_mean_probability_change": 0.0810187817279478,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8609276865651748,
+              0.8162390371176497,
+              0.9179501351456304,
+              0.9533131054895069
+            ],
+            "mean": 0.8871074910794905
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8635273387072686,
+              0.8144454433605317,
+              0.8835597460606623,
+              0.9311288507061666
+            ],
+            "mean": 0.8731653447086573
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8496247112016329,
+              0.8277298656232791,
+              0.8661922665507521,
+              0.9064753966750156
+            ],
+            "mean": 0.8625055600126699
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8719860782063117,
+        "gradient_max": 8.423817199343375e-14
+      }
+    },
+    "aligned_fusion_8": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.9110460462315698,
+        "brier_to_target": 0.4366961735138895
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.48863636363636365,
+        "macro_f1": 0.3642803275156216,
+        "negative_log_likelihood": 0.9373194358681175,
+        "brier_score": 0.5807796602982322,
+        "expected_calibration_error": 0.049861994938384446,
+        "mrr": 0.7291666666666665,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.6704545454545454,
+          "known_risk": 0.47457627118644063,
+          "accepted": 59
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.125,
+          "known_risk": 0.5454545454545454,
+          "accepted": 11
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.8431131706031147,
+          "brier_to_target": 0.04337688276459174,
+          "mean_entropy": 0.9323421196293042,
+          "mean_unknown_probability": 0.10911902368741766,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7947845870103567,
+          "brier_to_target": 0.5037159940782984,
+          "mean_entropy": 0.9383844201890419,
+          "mean_unknown_probability": 0.10875335990961099,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7947845870103567,
+            "brier_score": 0.5037159940782984,
+            "expected_calibration_error": 0.12238809914554179,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7719463453695345,
+          "brier_to_target": 0.4860886356621311,
+          "mean_entropy": 0.9368038757102783,
+          "mean_unknown_probability": 0.10531505654788746,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.625,
+            "macro_f1": 0.5,
+            "negative_log_likelihood": 0.7719463453695345,
+            "brier_score": 0.4860886356621311,
+            "expected_calibration_error": 0.138416734432711,
+            "mrr": 0.8125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7719463453695345,
+          "brier_to_target": 0.4860886356621311,
+          "mean_entropy": 0.9368038757102783,
+          "mean_unknown_probability": 0.10531505654788746,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.625,
+            "macro_f1": 0.5,
+            "negative_log_likelihood": 0.7719463453695345,
+            "brier_score": 0.4860886356621311,
+            "expected_calibration_error": 0.138416734432711,
+            "mrr": 0.8125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8344752788590113,
+          "brier_to_target": 0.037556286949302006,
+          "mean_entropy": 0.937725216972914,
+          "mean_unknown_probability": 0.1084409689302935,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.8680656574212365,
+          "brier_to_target": 0.56503401249492,
+          "mean_entropy": 0.9396120130879583,
+          "mean_unknown_probability": 0.11053957014865569,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.8680656574212365,
+            "brier_score": 0.56503401249492,
+            "expected_calibration_error": 0.09249848649842167,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.8479711160891701,
+          "brier_to_target": 0.5494547670588443,
+          "mean_entropy": 0.9268099137583556,
+          "mean_unknown_probability": 0.10539072718078706,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.8479711160891701,
+            "brier_score": 0.5494547670588443,
+            "expected_calibration_error": 0.050710847113559596,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.2010856920296273,
+          "brier_to_target": 1.2078121733679046,
+          "mean_entropy": 0.9381464770973934,
+          "mean_unknown_probability": 0.111309071802621,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.2010856920296273,
+            "brier_score": 1.2078121733679046,
+            "expected_calibration_error": 0.5345415519859249,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.00857327318898567,
+      "correction_mean_probability_change": 0.00817360512477015,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              1.0503607695947574,
+              0.9688143285330887,
+              1.0826214183893632,
+              0.9521131061862109
+            ],
+            "mean": 1.013477405675855
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8711213985466252,
+              0.8731465132722105,
+              0.9953461620671065,
+              0.8762370167799671
+            ],
+            "mean": 0.9039627726664774
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8844923724596615,
+              0.8626391019895211,
+              0.9485099145539835,
+              0.8722788809369781
+            ],
+            "mean": 0.891980067485036
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8939586809315343,
+        "gradient_max": 6.700681676186093e-13
+      }
+    },
+    "pca_fusion_16": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8607916236368011,
+        "brier_to_target": 0.39069355251434873
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6136363636363636,
+        "macro_f1": 0.5656314273961334,
+        "negative_log_likelihood": 0.8425262718517189,
+        "brier_score": 0.4992867100363847,
+        "expected_calibration_error": 0.13080097324047532,
+        "mrr": 0.7916666666666665,
+        "coverage": 0.056818181818181816,
+        "selective_accuracy": 1.0,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.8295454545454546,
+          "known_risk": 0.3013698630136986,
+          "accepted": 73
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.625,
+          "known_risk": 0.3090909090909091,
+          "accepted": 55
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.375,
+          "known_risk": 0.303030303030303,
+          "accepted": 33
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.056818181818181816,
+          "known_risk": 0.0,
+          "accepted": 5
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.9036720403114724,
+          "brier_to_target": 0.08926140968944321,
+          "mean_entropy": 0.8604613460314163,
+          "mean_unknown_probability": 0.09896253702060878,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.5049701048344232,
+          "brier_to_target": 0.26901664880719617,
+          "mean_entropy": 0.8154629114270382,
+          "mean_unknown_probability": 0.09257920349426753,
+          "known_commitment_rate_at_0.8": 0.0625,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.5049701048344232,
+            "brier_score": 0.26901664880719617,
+            "expected_calibration_error": 0.27782423730925876,
+            "mrr": 0.9375,
+            "coverage": 0.0625,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.4975499767738523,
+          "brier_to_target": 0.2638352146394632,
+          "mean_entropy": 0.7929084775155382,
+          "mean_unknown_probability": 0.09039800503194817,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.4975499767738523,
+            "brier_score": 0.2638352146394632,
+            "expected_calibration_error": 0.2026746535052753,
+            "mrr": 0.9375,
+            "coverage": 0.125,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.4975499767738523,
+          "brier_to_target": 0.2638352146394632,
+          "mean_entropy": 0.7929084775155382,
+          "mean_unknown_probability": 0.09039800503194817,
+          "known_commitment_rate_at_0.8": 0.125,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.4975499767738523,
+            "brier_score": 0.2638352146394632,
+            "expected_calibration_error": 0.2026746535052753,
+            "mrr": 0.9375,
+            "coverage": 0.125,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.9183706417800814,
+          "brier_to_target": 0.09486332896805702,
+          "mean_entropy": 0.8475578276376852,
+          "mean_unknown_probability": 0.09666116119197896,
+          "known_commitment_rate_at_0.8": 0.125
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 1.045752068133835,
+          "brier_to_target": 0.6984411781845749,
+          "mean_entropy": 0.8559334159153924,
+          "mean_unknown_probability": 0.09768084406636021,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 1.045752068133835,
+            "brier_score": 0.6984411781845749,
+            "expected_calibration_error": 0.35691445632563745,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.9315684040677608,
+          "brier_to_target": 0.6089452912474516,
+          "mean_entropy": 0.87273313873307,
+          "mean_unknown_probability": 0.10213728846568611,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.9315684040677608,
+            "brier_score": 0.6089452912474516,
+            "expected_calibration_error": 0.25849930080487316,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.313007929201461,
+          "brier_to_target": 1.2840067153639334,
+          "mean_entropy": 0.8679130645178754,
+          "mean_unknown_probability": 0.09978791794934849,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.313007929201461,
+            "brier_score": 1.2840067153639334,
+            "expected_calibration_error": 0.6009052782299884,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.010932386935144155,
+      "correction_mean_probability_change": 0.12552247705645542,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.7637994496108196,
+              0.9039643893115288,
+              0.8735248320648613,
+              0.8343059605941175
+            ],
+            "mean": 0.8438986578953318
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.7808702352196597,
+              0.7865606460084142,
+              0.8608508383306638,
+              0.8315096609171573
+            ],
+            "mean": 0.8149478451189738
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.804813882786488,
+              0.7597792081385726,
+              0.8386421364999043,
+              0.8442867694874565
+            ],
+            "mean": 0.8118804992281055
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8356770354582662,
+        "gradient_max": 1.293132267932151e-13
+      }
+    },
+    "aligned_fusion_16": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8913392833869513,
+        "brier_to_target": 0.42073173954044163
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.5681818181818182,
+        "macro_f1": 0.5030165912518854,
+        "negative_log_likelihood": 0.9111193953924105,
+        "brier_score": 0.5587301419102005,
+        "expected_calibration_error": 0.0825949768607459,
+        "mrr": 0.7689393939393938,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.625,
+          "known_risk": 0.4,
+          "accepted": 55
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.125,
+          "known_risk": 0.5454545454545454,
+          "accepted": 11
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.849837833867245,
+          "brier_to_target": 0.04960194922862891,
+          "mean_entropy": 0.9227871005374764,
+          "mean_unknown_probability": 0.10758139632935065,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7302907428182539,
+          "brier_to_target": 0.4513251297655811,
+          "mean_entropy": 0.9330096023815055,
+          "mean_unknown_probability": 0.10306289022293824,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7302907428182539,
+            "brier_score": 0.4513251297655811,
+            "expected_calibration_error": 0.2247981234393628,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7225782573312551,
+          "brier_to_target": 0.44382515313616455,
+          "mean_entropy": 0.9363370317062156,
+          "mean_unknown_probability": 0.10469554416440496,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7225782573312551,
+            "brier_score": 0.44382515313616455,
+            "expected_calibration_error": 0.22406321616709418,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7225782573312551,
+          "brier_to_target": 0.44382515313616455,
+          "mean_entropy": 0.9363370317062156,
+          "mean_unknown_probability": 0.10469554416440496,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7225782573312551,
+            "brier_score": 0.44382515313616455,
+            "expected_calibration_error": 0.22406321616709418,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8240501168766324,
+          "brier_to_target": 0.03287031681858049,
+          "mean_entropy": 0.9347349969618012,
+          "mean_unknown_probability": 0.10343683128720019,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.8711086640675616,
+          "brier_to_target": 0.5736655543920889,
+          "mean_entropy": 0.9356213488000036,
+          "mean_unknown_probability": 0.10376537278395706,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.8711086640675616,
+            "brier_score": 0.5736655543920889,
+            "expected_calibration_error": 0.14810167131600646,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.8471603613614095,
+          "brier_to_target": 0.5531028947870816,
+          "mean_entropy": 0.9243788853378287,
+          "mean_unknown_probability": 0.10139073642241771,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.8471603613614095,
+            "brier_score": 0.5531028947870816,
+            "expected_calibration_error": 0.06831002236383234,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.2348807834970454,
+          "brier_to_target": 1.2145437905780454,
+          "mean_entropy": 0.9371043482010404,
+          "mean_unknown_probability": 0.10753211853584366,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.2348807834970454,
+            "brier_score": 1.2145437905780454,
+            "expected_calibration_error": 0.531557410279248,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0027021437278227506,
+      "correction_mean_probability_change": 0.02465981473092405,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8483224645047217,
+              1.0020101051742445,
+              1.1134618550415711,
+              1.3262931373220719
+            ],
+            "mean": 1.0725218905106522
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8628696708179036,
+              0.8815306517212299,
+              0.9552651848988936,
+              1.0268259657206225
+            ],
+            "mean": 0.9316228682896623
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8802349928568477,
+              0.8545573875328791,
+              0.9222285761947313,
+              0.886083081208638
+            ],
+            "mean": 0.8857760094482741
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8881647182059434,
+        "gradient_max": 7.418371472667218e-13
+      },
+      "raw_repeat_ablation": {
+        "soft_targets": {
+          "samples": 120,
+          "cross_entropy": 0.8891650567827571,
+          "brier_to_target": 0.4189199405956624
+        },
+        "hard_targets": {
+          "samples": 88,
+          "accuracy": 0.5795454545454546,
+          "macro_f1": 0.5188536953242836,
+          "negative_log_likelihood": 0.9081545409321458,
+          "brier_score": 0.5562595069855015,
+          "expected_calibration_error": 0.09374897151812905,
+          "mrr": 0.774621212121212,
+          "coverage": 0.0,
+          "selective_accuracy": null,
+          "unknown_recall": 0.0
+        },
+        "unknown_precision": null,
+        "selective_risk": [
+          {
+            "threshold": 0.5,
+            "known_coverage": 0.625,
+            "known_risk": 0.4,
+            "accepted": 55
+          },
+          {
+            "threshold": 0.6,
+            "known_coverage": 0.125,
+            "known_risk": 0.5454545454545454,
+            "accepted": 11
+          },
+          {
+            "threshold": 0.7,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.8,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.9,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.95,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          }
+        ],
+        "per_stage": {
+          "ambiguous": {
+            "samples": 16,
+            "cross_entropy": 0.849837833867245,
+            "brier_to_target": 0.04960194922862891,
+            "mean_entropy": 0.9227871005374764,
+            "mean_unknown_probability": 0.10758139632935065,
+            "known_commitment_rate_at_0.8": 0.0
+          },
+          "first_clue": {
+            "samples": 16,
+            "cross_entropy": 0.7302907428182539,
+            "brier_to_target": 0.4513251297655811,
+            "mean_entropy": 0.9330096023815055,
+            "mean_unknown_probability": 0.10306289022293824,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.75,
+              "macro_f1": 0.6666666666666666,
+              "negative_log_likelihood": 0.7302907428182539,
+              "brier_score": 0.4513251297655811,
+              "expected_calibration_error": 0.2247981234393628,
+              "mrr": 0.875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "additional_clue": {
+            "samples": 16,
+            "cross_entropy": 0.7225782573312551,
+            "brier_to_target": 0.44382515313616455,
+            "mean_entropy": 0.9363370317062156,
+            "mean_unknown_probability": 0.10469554416440496,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.75,
+              "macro_f1": 0.6666666666666666,
+              "negative_log_likelihood": 0.7225782573312551,
+              "brier_score": 0.44382515313616455,
+              "expected_calibration_error": 0.22406321616709418,
+              "mrr": 0.875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "repeat": {
+            "samples": 16,
+            "cross_entropy": 0.7062715577997994,
+            "brier_to_target": 0.4302366610503197,
+            "mean_entropy": 0.935170182199162,
+            "mean_unknown_probability": 0.10456003105843181,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.8125,
+              "macro_f1": 0.75,
+              "negative_log_likelihood": 0.7062715577997994,
+              "brier_score": 0.4302366610503197,
+              "expected_calibration_error": 0.28489441287653183,
+              "mrr": 0.90625,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "conflict": {
+            "samples": 16,
+            "cross_entropy": 0.8240501168766324,
+            "brier_to_target": 0.03287031681858049,
+            "mean_entropy": 0.9347349969618012,
+            "mean_unknown_probability": 0.10343683128720019,
+            "known_commitment_rate_at_0.8": 0.0
+          },
+          "correction": {
+            "samples": 16,
+            "cross_entropy": 0.8711086640675616,
+            "brier_to_target": 0.5736655543920889,
+            "mean_entropy": 0.9356213488000036,
+            "mean_unknown_probability": 0.10376537278395706,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.375,
+              "macro_f1": 0.29166666666666663,
+              "negative_log_likelihood": 0.8711086640675616,
+              "brier_score": 0.5736655543920889,
+              "expected_calibration_error": 0.14810167131600646,
+              "mrr": 0.6875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "negated_contrast": {
+            "samples": 16,
+            "cross_entropy": 0.8471603613614095,
+            "brier_to_target": 0.5531028947870816,
+            "mean_entropy": 0.9243788853378287,
+            "mean_unknown_probability": 0.10139073642241771,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "negative_log_likelihood": 0.8471603613614095,
+              "brier_score": 0.5531028947870816,
+              "expected_calibration_error": 0.06831002236383234,
+              "mrr": 0.75,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "withheld_sense": {
+            "samples": 8,
+            "cross_entropy": 2.2348807834970454,
+            "brier_to_target": 1.2145437905780454,
+            "mean_entropy": 0.9371043482010404,
+            "mean_unknown_probability": 0.10753211853584366,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 8,
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "negative_log_likelihood": 2.2348807834970454,
+              "brier_score": 1.2145437905780454,
+              "expected_calibration_error": 0.531557410279248,
+              "mrr": 0.3333333333333333,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": 0.0
+            }
+          }
+        },
+        "additional_clue_mean_probability_change": 0.0027021437278227506,
+        "correction_mean_probability_change": 0.02465981473092405,
+        "maximum_replay_probability_drift": 0.03918254005469207
+      },
+      "working_memory": {
+        "soft_targets": {
+          "samples": 120,
+          "cross_entropy": 0.8913392833869513,
+          "brier_to_target": 0.42073173954044163
+        },
+        "hard_targets": {
+          "samples": 88,
+          "accuracy": 0.5681818181818182,
+          "macro_f1": 0.5030165912518854,
+          "negative_log_likelihood": 0.9111193953924105,
+          "brier_score": 0.5587301419102005,
+          "expected_calibration_error": 0.0825949768607459,
+          "mrr": 0.7689393939393938,
+          "coverage": 0.0,
+          "selective_accuracy": null,
+          "unknown_recall": 0.0
+        },
+        "unknown_precision": null,
+        "selective_risk": [
+          {
+            "threshold": 0.5,
+            "known_coverage": 0.625,
+            "known_risk": 0.4,
+            "accepted": 55
+          },
+          {
+            "threshold": 0.6,
+            "known_coverage": 0.125,
+            "known_risk": 0.5454545454545454,
+            "accepted": 11
+          },
+          {
+            "threshold": 0.7,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.8,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.9,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          },
+          {
+            "threshold": 0.95,
+            "known_coverage": 0.0,
+            "known_risk": null,
+            "accepted": 0
+          }
+        ],
+        "per_stage": {
+          "ambiguous": {
+            "samples": 16,
+            "cross_entropy": 0.849837833867245,
+            "brier_to_target": 0.04960194922862891,
+            "mean_entropy": 0.9227871005374764,
+            "mean_unknown_probability": 0.10758139632935065,
+            "known_commitment_rate_at_0.8": 0.0
+          },
+          "first_clue": {
+            "samples": 16,
+            "cross_entropy": 0.7302907428182539,
+            "brier_to_target": 0.4513251297655811,
+            "mean_entropy": 0.9330096023815055,
+            "mean_unknown_probability": 0.10306289022293824,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.75,
+              "macro_f1": 0.6666666666666666,
+              "negative_log_likelihood": 0.7302907428182539,
+              "brier_score": 0.4513251297655811,
+              "expected_calibration_error": 0.2247981234393628,
+              "mrr": 0.875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "additional_clue": {
+            "samples": 16,
+            "cross_entropy": 0.7225782573312551,
+            "brier_to_target": 0.44382515313616455,
+            "mean_entropy": 0.9363370317062156,
+            "mean_unknown_probability": 0.10469554416440496,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.75,
+              "macro_f1": 0.6666666666666666,
+              "negative_log_likelihood": 0.7225782573312551,
+              "brier_score": 0.44382515313616455,
+              "expected_calibration_error": 0.22406321616709418,
+              "mrr": 0.875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "repeat": {
+            "samples": 16,
+            "cross_entropy": 0.7225782573312551,
+            "brier_to_target": 0.44382515313616455,
+            "mean_entropy": 0.9363370317062156,
+            "mean_unknown_probability": 0.10469554416440496,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.75,
+              "macro_f1": 0.6666666666666666,
+              "negative_log_likelihood": 0.7225782573312551,
+              "brier_score": 0.44382515313616455,
+              "expected_calibration_error": 0.22406321616709418,
+              "mrr": 0.875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "conflict": {
+            "samples": 16,
+            "cross_entropy": 0.8240501168766324,
+            "brier_to_target": 0.03287031681858049,
+            "mean_entropy": 0.9347349969618012,
+            "mean_unknown_probability": 0.10343683128720019,
+            "known_commitment_rate_at_0.8": 0.0
+          },
+          "correction": {
+            "samples": 16,
+            "cross_entropy": 0.8711086640675616,
+            "brier_to_target": 0.5736655543920889,
+            "mean_entropy": 0.9356213488000036,
+            "mean_unknown_probability": 0.10376537278395706,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.375,
+              "macro_f1": 0.29166666666666663,
+              "negative_log_likelihood": 0.8711086640675616,
+              "brier_score": 0.5736655543920889,
+              "expected_calibration_error": 0.14810167131600646,
+              "mrr": 0.6875,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "negated_contrast": {
+            "samples": 16,
+            "cross_entropy": 0.8471603613614095,
+            "brier_to_target": 0.5531028947870816,
+            "mean_entropy": 0.9243788853378287,
+            "mean_unknown_probability": 0.10139073642241771,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 16,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "negative_log_likelihood": 0.8471603613614095,
+              "brier_score": 0.5531028947870816,
+              "expected_calibration_error": 0.06831002236383234,
+              "mrr": 0.75,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": null
+            }
+          },
+          "withheld_sense": {
+            "samples": 8,
+            "cross_entropy": 2.2348807834970454,
+            "brier_to_target": 1.2145437905780454,
+            "mean_entropy": 0.9371043482010404,
+            "mean_unknown_probability": 0.10753211853584366,
+            "known_commitment_rate_at_0.8": 0.0,
+            "classification": {
+              "samples": 8,
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "negative_log_likelihood": 2.2348807834970454,
+              "brier_score": 1.2145437905780454,
+              "expected_calibration_error": 0.531557410279248,
+              "mrr": 0.3333333333333333,
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "unknown_recall": 0.0
+            }
+          }
+        },
+        "additional_clue_mean_probability_change": 0.0027021437278227506,
+        "correction_mean_probability_change": 0.02465981473092405,
+        "maximum_replay_probability_drift": 0.0,
+        "sequences": 40,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "ridge_fusion_16": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8981724331256227,
+        "brier_to_target": 0.4239410870213683
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.5340909090909091,
+        "macro_f1": 0.446078431372549,
+        "negative_log_likelihood": 0.9238625919507613,
+        "brier_score": 0.5662679162450298,
+        "expected_calibration_error": 0.026454617464294148,
+        "mrr": 0.7518939393939393,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.4659090909090909,
+          "known_risk": 0.41463414634146345,
+          "accepted": 41
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.045454545454545456,
+          "known_risk": 0.25,
+          "accepted": 4
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.8328005589750647,
+          "brier_to_target": 0.03611342915915857,
+          "mean_entropy": 0.9429823371963191,
+          "mean_unknown_probability": 0.11023175705140385,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7669499039256868,
+          "brier_to_target": 0.479489138634018,
+          "mean_entropy": 0.9506381073338181,
+          "mean_unknown_probability": 0.10990076883760598,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.625,
+            "macro_f1": 0.5,
+            "negative_log_likelihood": 0.7669499039256868,
+            "brier_score": 0.479489138634018,
+            "expected_calibration_error": 0.15113092075194856,
+            "mrr": 0.8125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7537370315247854,
+          "brier_to_target": 0.4675624638732891,
+          "mean_entropy": 0.9528340843204621,
+          "mean_unknown_probability": 0.11064920395730295,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7537370315247854,
+            "brier_score": 0.4675624638732891,
+            "expected_calibration_error": 0.24833668640887535,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7537370315247854,
+          "brier_to_target": 0.4675624638732891,
+          "mean_entropy": 0.9528340843204621,
+          "mean_unknown_probability": 0.11064920395730295,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7537370315247854,
+            "brier_score": 0.4675624638732891,
+            "expected_calibration_error": 0.24833668640887535,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8222484337379194,
+          "brier_to_target": 0.02897118415344061,
+          "mean_entropy": 0.9483635711919933,
+          "mean_unknown_probability": 0.10868906531202499,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.8519905970555373,
+          "brier_to_target": 0.5548691454805936,
+          "mean_entropy": 0.9496028977555655,
+          "mean_unknown_probability": 0.10907879345988772,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 0.8519905970555373,
+            "brier_score": 0.5548691454805936,
+            "expected_calibration_error": 0.12770659685909247,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.8325373848038035,
+          "brier_to_target": 0.53924638085655,
+          "mean_entropy": 0.940230465561338,
+          "mean_unknown_probability": 0.10610143723589253,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.8325373848038035,
+            "brier_score": 0.53924638085655,
+            "expected_calibration_error": 0.08339373882677109,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.2445846137891765,
+          "brier_to_target": 1.211487893259847,
+          "mean_entropy": 0.9419666556376722,
+          "mean_unknown_probability": 0.10669359404746016,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.2445846137891765,
+            "brier_score": 1.211487893259847,
+            "expected_calibration_error": 0.5215753724950817,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.005223581023428681,
+      "correction_mean_probability_change": 0.01783774828267584,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.956880086566472,
+              0.9982677269251906,
+              0.9869098387226699,
+              1.3174321082258489
+            ],
+            "mean": 1.0648724401100453
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.898465997154039,
+              0.8883957232677839,
+              0.9555825589550319,
+              1.0068955955103935
+            ],
+            "mean": 0.9373349687218121
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8889778281063727,
+              0.8723078752910587,
+              0.9277276398269068,
+              0.8915038570812289
+            ],
+            "mean": 0.8951293000763917
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8975976148061692,
+        "gradient_max": 8.392314621019636e-13
+      }
+    },
+    "pca_fusion_24": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8422052405993601,
+        "brier_to_target": 0.3800054032836667
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.625,
+        "macro_f1": 0.5762100644453586,
+        "negative_log_likelihood": 0.8283728109497255,
+        "brier_score": 0.4907331902870736,
+        "expected_calibration_error": 0.03594217948997602,
+        "mrr": 0.7973484848484848,
+        "coverage": 0.022727272727272728,
+        "selective_accuracy": 1.0,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.875,
+          "known_risk": 0.35064935064935066,
+          "accepted": 77
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.6022727272727273,
+          "known_risk": 0.30188679245283023,
+          "accepted": 53
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.25,
+          "known_risk": 0.18181818181818177,
+          "accepted": 22
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.022727272727272728,
+          "known_risk": 0.0,
+          "accepted": 2
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.8741813501265052,
+          "brier_to_target": 0.07148162219438516,
+          "mean_entropy": 0.8835980218630268,
+          "mean_unknown_probability": 0.09979530759798819,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.5056410441820631,
+          "brier_to_target": 0.26842567344517776,
+          "mean_entropy": 0.8319116951860701,
+          "mean_unknown_probability": 0.09075126093086755,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.5056410441820631,
+            "brier_score": 0.26842567344517776,
+            "expected_calibration_error": 0.2296915053668414,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.4916792045041514,
+          "brier_to_target": 0.25973722903765867,
+          "mean_entropy": 0.8111181539783678,
+          "mean_unknown_probability": 0.08780364271739619,
+          "known_commitment_rate_at_0.8": 0.0625,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.4916792045041514,
+            "brier_score": 0.25973722903765867,
+            "expected_calibration_error": 0.21336745158750106,
+            "mrr": 0.9375,
+            "coverage": 0.0625,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.4916792045041514,
+          "brier_to_target": 0.25973722903765867,
+          "mean_entropy": 0.8111181539783678,
+          "mean_unknown_probability": 0.08780364271739619,
+          "known_commitment_rate_at_0.8": 0.0625,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.4916792045041514,
+            "brier_score": 0.25973722903765867,
+            "expected_calibration_error": 0.21336745158750106,
+            "mrr": 0.9375,
+            "coverage": 0.0625,
+            "selective_accuracy": 1.0,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8863074941452047,
+          "brier_to_target": 0.07952635585421032,
+          "mean_entropy": 0.8672920319495673,
+          "mean_unknown_probability": 0.09672600110973377,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 1.017282195155833,
+          "brier_to_target": 0.6884445262595362,
+          "mean_entropy": 0.8722463665279421,
+          "mean_unknown_probability": 0.09750006545652484,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 1.017282195155833,
+            "brier_score": 0.6884445262595362,
+            "expected_calibration_error": 0.2416322985204601,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.9018862046496479,
+          "brier_to_target": 0.5930959735258639,
+          "mean_entropy": 0.8947570834431107,
+          "mean_unknown_probability": 0.10277111683818044,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.9018862046496479,
+            "brier_score": 0.5930959735258639,
+            "expected_calibration_error": 0.14997377685722438,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.295765214455288,
+          "brier_to_target": 1.2591838305460192,
+          "mean_entropy": 0.8944380503780449,
+          "mean_unknown_probability": 0.10190565521522468,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.295765214455288,
+            "brier_score": 1.2591838305460192,
+            "expected_calibration_error": 0.5777194606950373,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.01197715001057175,
+      "correction_mean_probability_change": 0.11583946775641407,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.7966806536405092,
+              0.8490273806605116,
+              0.8247694613383157,
+              0.9387617232645327
+            ],
+            "mean": 0.8523098047259673
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.7830766072642785,
+              0.8197414971454691,
+              0.8641569904816255,
+              0.880701873560167
+            ],
+            "mean": 0.836919242112885
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.801375603669366,
+              0.821971166833857,
+              0.8568823095268826,
+              0.8595151967382788
+            ],
+            "mean": 0.8349360691920962
+          }
+        ],
+        "selected_regularization": 1.0
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 1.0,
+        "standardized": true,
+        "iterations": 5,
+        "converged": true,
+        "objective": 0.8501233556959003,
+        "gradient_max": 2.401828735898448e-13
+      }
+    },
+    "aligned_fusion_24": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.9415589396397679,
+        "brier_to_target": 0.4608733723266428
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.4659090909090909,
+        "macro_f1": 0.3393790849673203,
+        "negative_log_likelihood": 0.9632163895830057,
+        "brier_score": 0.5973690370351302,
+        "expected_calibration_error": 0.14152850716407728,
+        "mrr": 0.7178030303030303,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.7386363636363636,
+          "known_risk": 0.49230769230769234,
+          "accepted": 65
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.5909090909090909,
+          "known_risk": 0.4423076923076923,
+          "accepted": 52
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.19318181818181818,
+          "known_risk": 0.5294117647058824,
+          "accepted": 17
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.9148056528274291,
+          "brier_to_target": 0.10175977083042047,
+          "mean_entropy": 0.788007765061348,
+          "mean_unknown_probability": 0.07210862747624125,
+          "known_commitment_rate_at_0.8": 0.25
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7184845268554196,
+          "brier_to_target": 0.460121908725588,
+          "mean_entropy": 0.8392969168615085,
+          "mean_unknown_probability": 0.07690400713776742,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5625,
+            "macro_f1": 0.41666666666666663,
+            "negative_log_likelihood": 0.7184845268554196,
+            "brier_score": 0.460121908725588,
+            "expected_calibration_error": 0.13683321521345568,
+            "mrr": 0.78125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7210310722987108,
+          "brier_to_target": 0.4575104941130109,
+          "mean_entropy": 0.8626629713176655,
+          "mean_unknown_probability": 0.08762219831269862,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7210310722987108,
+            "brier_score": 0.4575104941130109,
+            "expected_calibration_error": 0.15506610256777448,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7210310722987108,
+          "brier_to_target": 0.4575104941130109,
+          "mean_entropy": 0.8626629713176655,
+          "mean_unknown_probability": 0.08762219831269862,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7210310722987108,
+            "brier_score": 0.4575104941130109,
+            "expected_calibration_error": 0.15506610256777448,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.8491962517642988,
+          "brier_to_target": 0.06926081792618469,
+          "mean_entropy": 0.8252665053843867,
+          "mean_unknown_probability": 0.0703233784061836,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.9158477226022372,
+          "brier_to_target": 0.6280122901357421,
+          "mean_entropy": 0.8080646675466309,
+          "mean_unknown_probability": 0.06220625069378392,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.9158477226022372,
+            "brier_score": 0.6280122901357421,
+            "expected_calibration_error": 0.31267907385571303,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.9169593272295504,
+          "brier_to_target": 0.6188491988260494,
+          "mean_entropy": 0.7871000399194803,
+          "mean_unknown_probability": 0.06613320389547758,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.375,
+            "negative_log_likelihood": 0.9169593272295504,
+            "brier_score": 0.6188491988260494,
+            "expected_calibration_error": 0.21338351353128934,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.608672842843805,
+          "brier_to_target": 1.3270506355596299,
+          "mean_entropy": 0.849293605620437,
+          "mean_unknown_probability": 0.0779466099101794,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.608672842843805,
+            "brier_score": 1.3270506355596299,
+            "expected_calibration_error": 0.5785217177521039,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": -0.00495657973462213,
+      "correction_mean_probability_change": 0.03837742485742943,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8598392503859702,
+              1.0844952641992152,
+              0.9531731033438835,
+              0.7614443463590508
+            ],
+            "mean": 0.9147379910720299
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8502419080544091,
+              0.8187137661602626,
+              0.891106152718257,
+              0.8111210982927072
+            ],
+            "mean": 0.842795731306409
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.8631176266727689,
+              0.8175432529043886,
+              0.8850550555948746,
+              0.8652895470060884
+            ],
+            "mean": 0.8577513705445301
+          }
+        ],
+        "selected_regularization": 0.1
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 0.1,
+        "standardized": true,
+        "iterations": 6,
+        "converged": true,
+        "objective": 0.8298632453211242,
+        "gradient_max": 3.7475603208901763e-14
+      }
+    },
+    "native_fusion_legacy": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8865930649785854,
+        "brier_to_target": 0.4218397731004165
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6477272727272727,
+        "macro_f1": 0.5989099136157959,
+        "negative_log_likelihood": 0.9308673268615189,
+        "brier_score": 0.5725987205978614,
+        "expected_calibration_error": 0.17558598354475474,
+        "mrr": 0.8087121212121211,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7652943961802476,
+          "brier_to_target": 0.007328041523664043,
+          "mean_entropy": 0.8972730520231662,
+          "mean_unknown_probability": 0.06952323969732391,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.75059495548416,
+          "brier_to_target": 0.49417444249142606,
+          "mean_entropy": 0.8959137172793514,
+          "mean_unknown_probability": 0.06884877532063965,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.75059495548416,
+            "brier_score": 0.49417444249142606,
+            "expected_calibration_error": 0.40213111408630775,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7485930032745752,
+          "brier_to_target": 0.4922008431659383,
+          "mean_entropy": 0.8961514178262451,
+          "mean_unknown_probability": 0.0689895121317389,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7485930032745752,
+            "brier_score": 0.4922008431659383,
+            "expected_calibration_error": 0.40142819068598956,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7485930032745752,
+          "brier_to_target": 0.4922008431659383,
+          "mean_entropy": 0.8961514178262451,
+          "mean_unknown_probability": 0.0689895121317389,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7485930032745752,
+            "brier_score": 0.4922008431659383,
+            "expected_calibration_error": 0.40142819068598956,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7643832934207881,
+          "brier_to_target": 0.007177293441222115,
+          "mean_entropy": 0.8955561546698029,
+          "mean_unknown_probability": 0.0686399609035252,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7702256896042374,
+          "brier_to_target": 0.5125555804400174,
+          "mean_entropy": 0.8957168596756939,
+          "mean_unknown_probability": 0.06871513874170715,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.375,
+            "negative_log_likelihood": 0.7702256896042374,
+            "brier_score": 0.5125555804400174,
+            "expected_calibration_error": 0.028970715623631127,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7652643362077063,
+          "brier_to_target": 0.5081221393144355,
+          "mean_entropy": 0.8953012126664777,
+          "mean_unknown_probability": 0.06848627857394926,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7652643362077063,
+            "brier_score": 0.5081221393144355,
+            "expected_calibration_error": 0.03331624127798638,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.6729986197862003,
+          "brier_to_target": 1.3000782294209638,
+          "mean_entropy": 0.8963792291659414,
+          "mean_unknown_probability": 0.06904710165019473,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.6729986197862003,
+            "brier_score": 1.3000782294209638,
+            "expected_calibration_error": 0.46983812061556035,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0009453961017077822,
+      "correction_mean_probability_change": 0.005006145650846599,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "legacy-fixed-gradient",
+        "selection": null
+      },
+      "fit": {}
+    },
+    "native_fusion_standardized_score": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8656262672615872,
+        "brier_to_target": 0.40274276198111764
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6477272727272727,
+        "macro_f1": 0.5989099136157959,
+        "negative_log_likelihood": 0.9030502757873502,
+        "brier_score": 0.5458879634994197,
+        "expected_calibration_error": 0.1423483873487797,
+        "mrr": 0.8087121212121211,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.5454545454545454,
+          "known_risk": 0.27083333333333337,
+          "accepted": 48
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7646556940445747,
+          "brier_to_target": 0.009044225340452482,
+          "mean_entropy": 0.8886464752166314,
+          "mean_unknown_probability": 0.06642291793911889,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6846271582795014,
+          "brier_to_target": 0.43737770810893534,
+          "mean_entropy": 0.8789675560339931,
+          "mean_unknown_probability": 0.06268966204552565,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.6846271582795014,
+            "brier_score": 0.43737770810893534,
+            "expected_calibration_error": 0.3655376611252819,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6741573535354952,
+          "brier_to_target": 0.42715383398641704,
+          "mean_entropy": 0.8793676271668598,
+          "mean_unknown_probability": 0.06336381850212346,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.6741573535354952,
+            "brier_score": 0.42715383398641704,
+            "expected_calibration_error": 0.36162336358883107,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.6741573535354952,
+          "brier_to_target": 0.42715383398641704,
+          "mean_entropy": 0.8793676271668598,
+          "mean_unknown_probability": 0.06336381850212346,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.6741573535354952,
+            "brier_score": 0.42715383398641704,
+            "expected_calibration_error": 0.36162336358883107,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.760764793586903,
+          "brier_to_target": 0.009142690271121964,
+          "mean_entropy": 0.8782416218817857,
+          "mean_unknown_probability": 0.06168518880122334,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7929585275899251,
+          "brier_to_target": 0.538775880056179,
+          "mean_entropy": 0.8795785194647929,
+          "mean_unknown_probability": 0.06209038690188123,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.375,
+            "negative_log_likelihood": 0.7929585275899251,
+            "brier_score": 0.538775880056179,
+            "expected_calibration_error": 0.2698279547819131,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.764780783046614,
+          "brier_to_target": 0.513576252624383,
+          "mean_entropy": 0.8779769271954798,
+          "mean_unknown_probability": 0.06096270347887522,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.764780783046614,
+            "brier_score": 0.513576252624383,
+            "expected_calibration_error": 0.07683503763271085,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.7521906816867907,
+          "brier_to_target": 1.3166925809689534,
+          "mean_entropy": 0.8839837698192836,
+          "mean_unknown_probability": 0.06385446411090347,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.7521906816867907,
+            "brier_score": 1.3166925809689534,
+            "expected_calibration_error": 0.49252291437816964,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.005277596488998424,
+      "correction_mean_probability_change": 0.02781313183319829,
+      "maximum_replay_probability_drift": 0.0,
+      "selection": {
+        "method": "leave-one-calibration-expression-out",
+        "fold_expressions": [
+          "club",
+          "cricket",
+          "organ",
+          "trunk"
+        ],
+        "scores": [
+          {
+            "regularization": 0.01,
+            "fold_cross_entropy": [
+              0.8759219430341931,
+              0.8656809947861073,
+              0.8735437802849834,
+              0.8788911711704909
+            ],
+            "mean": 0.8735094723189437
+          },
+          {
+            "regularization": 0.1,
+            "fold_cross_entropy": [
+              0.8880273861919231,
+              0.8849297021862974,
+              0.8874323001930179,
+              0.8885903837267041
+            ],
+            "mean": 0.8872449430744856
+          },
+          {
+            "regularization": 1.0,
+            "fold_cross_entropy": [
+              0.9029155906587453,
+              0.901764864927326,
+              0.9026801858049281,
+              0.9025971119797307
+            ],
+            "mean": 0.9024894383426825
+          }
+        ],
+        "selected_regularization": 0.01
+      },
+      "fit": {
+        "solver": "damped-newton",
+        "regularization": 0.01,
+        "standardized": true,
+        "iterations": 6,
+        "converged": true,
+        "objective": 0.8806722811351168,
+        "gradient_max": 1.533009830190224e-13
+      }
+    }
+  },
+  "paired_cross_entropy_comparisons": {
+    "native_fusion minus native_fusion_legacy": {
+      "mean_difference": 0.05490536559080538,
+      "low": -0.08493327552545446,
+      "high": 0.23318333618188752,
+      "groups": 8,
+      "seed": 0,
+      "repetitions": 1000,
+      "method": "paired expression bootstrap; all stages retained"
+    },
+    "native_fusion_standardized_score minus native_fusion_legacy": {
+      "mean_difference": -0.020966797716998158,
+      "low": -0.02657683347527401,
+      "high": -0.01596739150634315,
+      "groups": 8,
+      "seed": 0,
+      "repetitions": 1000,
+      "method": "paired expression bootstrap; all stages retained"
+    },
+    "aligned_fusion_16 minus native_fusion": {
+      "mean_difference": -0.05015914718243935,
+      "low": -0.21405273507422906,
+      "high": 0.08862346143354027,
+      "groups": 8,
+      "seed": 0,
+      "repetitions": 1000,
+      "method": "paired expression bootstrap; all stages retained"
+    },
+    "aligned_fusion_16 minus pca_fusion_16": {
+      "mean_difference": 0.03054765975015031,
+      "low": -0.04907117760110518,
+      "high": 0.08872590420896119,
+      "groups": 8,
+      "seed": 0,
+      "repetitions": 1000,
+      "method": "paired expression bootstrap; all stages retained"
+    }
+  },
+  "alignment_quality": {
+    "8": {
+      "0->1": {
+        "mean_cosine": 0.575257165907702,
+        "rmse": 0.08735186134678467,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.5416666666666666,
+        "k": 5,
+        "mrr": 0.28192941317941317,
+        "samples": 24,
+        "sense_recall_at_1": 0.08333333333333333,
+        "same_expression_wrong_sense_rate": 0.16666666666666666,
+        "neighborhood_overlap_at_k": 0.2833333333333334,
+        "largest_target_hub_fraction": 0.25,
+        "relative_reconstruction_error": 1.0423393127919438
+      },
+      "0->2": {
+        "mean_cosine": 0.16579067560023944,
+        "rmse": 0.10012929622288956,
+        "recall_at_1": 0.0,
+        "recall_at_k": 0.25,
+        "k": 5,
+        "mrr": 0.1418322344315496,
+        "samples": 24,
+        "sense_recall_at_1": 0.0,
+        "same_expression_wrong_sense_rate": 0.0,
+        "neighborhood_overlap_at_k": 0.2916666666666667,
+        "largest_target_hub_fraction": 0.2916666666666667,
+        "relative_reconstruction_error": 2.4720752938617148
+      },
+      "1->0": {
+        "mean_cosine": 0.5752571659077023,
+        "rmse": 0.08735186134678466,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.4583333333333333,
+        "k": 5,
+        "mrr": 0.26821035378020675,
+        "samples": 24,
+        "sense_recall_at_1": 0.08333333333333333,
+        "same_expression_wrong_sense_rate": 0.125,
+        "neighborhood_overlap_at_k": 0.2833333333333334,
+        "largest_target_hub_fraction": 0.375,
+        "relative_reconstruction_error": 0.8693017023875941
+      },
+      "1->2": {
+        "mean_cosine": 0.3989431317249286,
+        "rmse": 0.07626659758475898,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.3333333333333333,
+        "k": 5,
+        "mrr": 0.293957737523914,
+        "samples": 24,
+        "sense_recall_at_1": 0.16666666666666666,
+        "same_expression_wrong_sense_rate": 0.0,
+        "neighborhood_overlap_at_k": 0.4166666666666667,
+        "largest_target_hub_fraction": 0.16666666666666666,
+        "relative_reconstruction_error": 1.8829331549129247
+      },
+      "2->0": {
+        "mean_cosine": 0.16579067560024055,
+        "rmse": 0.10012929622288957,
+        "recall_at_1": 0.041666666666666664,
+        "recall_at_k": 0.25,
+        "k": 5,
+        "mrr": 0.1788616408101702,
+        "samples": 24,
+        "sense_recall_at_1": 0.041666666666666664,
+        "same_expression_wrong_sense_rate": 0.041666666666666664,
+        "neighborhood_overlap_at_k": 0.2916666666666667,
+        "largest_target_hub_fraction": 0.20833333333333334,
+        "relative_reconstruction_error": 0.9964592204838407
+      },
+      "2->1": {
+        "mean_cosine": 0.3989431317249295,
+        "rmse": 0.07626659758475897,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.4166666666666667,
+        "k": 5,
+        "mrr": 0.2991262587050631,
+        "samples": 24,
+        "sense_recall_at_1": 0.16666666666666666,
+        "same_expression_wrong_sense_rate": 0.041666666666666664,
+        "neighborhood_overlap_at_k": 0.4166666666666667,
+        "largest_target_hub_fraction": 0.20833333333333334,
+        "relative_reconstruction_error": 0.9100627243634979
+      }
+    },
+    "16": {
+      "0->1": {
+        "mean_cosine": 0.4863662513269425,
+        "rmse": 0.08655175627611836,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.625,
+        "k": 5,
+        "mrr": 0.33452172827172827,
+        "samples": 24,
+        "sense_recall_at_1": 0.16666666666666666,
+        "same_expression_wrong_sense_rate": 0.16666666666666666,
+        "neighborhood_overlap_at_k": 0.4916666666666667,
+        "largest_target_hub_fraction": 0.20833333333333334,
+        "relative_reconstruction_error": 1.2372123167106452
+      },
+      "0->2": {
+        "mean_cosine": 0.10987574565107756,
+        "rmse": 0.09840885910261082,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.28511445912761707,
+        "samples": 24,
+        "sense_recall_at_1": 0.16666666666666666,
+        "same_expression_wrong_sense_rate": 0.125,
+        "neighborhood_overlap_at_k": 0.39999999999999997,
+        "largest_target_hub_fraction": 0.375,
+        "relative_reconstruction_error": 2.6626834541410838
+      },
+      "1->0": {
+        "mean_cosine": 0.4863662513269426,
+        "rmse": 0.08655175627611836,
+        "recall_at_1": 0.125,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.322384692513369,
+        "samples": 24,
+        "sense_recall_at_1": 0.125,
+        "same_expression_wrong_sense_rate": 0.16666666666666666,
+        "neighborhood_overlap_at_k": 0.4916666666666667,
+        "largest_target_hub_fraction": 0.20833333333333334,
+        "relative_reconstruction_error": 0.910474119541987
+      },
+      "1->2": {
+        "mean_cosine": 0.2771492421462902,
+        "rmse": 0.06902239106765862,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.4583333333333333,
+        "k": 5,
+        "mrr": 0.30948068135568135,
+        "samples": 24,
+        "sense_recall_at_1": 0.16666666666666666,
+        "same_expression_wrong_sense_rate": 0.0,
+        "neighborhood_overlap_at_k": 0.38333333333333336,
+        "largest_target_hub_fraction": 0.375,
+        "relative_reconstruction_error": 1.8675633508714669
+      },
+      "2->0": {
+        "mean_cosine": 0.10987574565107829,
+        "rmse": 0.0984088591026108,
+        "recall_at_1": 0.041666666666666664,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.2212894318157476,
+        "samples": 24,
+        "sense_recall_at_1": 0.041666666666666664,
+        "same_expression_wrong_sense_rate": 0.20833333333333334,
+        "neighborhood_overlap_at_k": 0.39999999999999997,
+        "largest_target_hub_fraction": 0.3333333333333333,
+        "relative_reconstruction_error": 1.0352039427223432
+      },
+      "2->1": {
+        "mean_cosine": 0.27714924214629094,
+        "rmse": 0.06902239106765864,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "mrr": 0.39815107528923316,
+        "samples": 24,
+        "sense_recall_at_1": 0.25,
+        "same_expression_wrong_sense_rate": 0.041666666666666664,
+        "neighborhood_overlap_at_k": 0.38333333333333336,
+        "largest_target_hub_fraction": 0.16666666666666666,
+        "relative_reconstruction_error": 0.986639162876105
+      }
+    },
+    "24": {
+      "0->1": {
+        "mean_cosine": 0.4399891591640237,
+        "rmse": 0.08149893948862867,
+        "recall_at_1": 0.125,
+        "recall_at_k": 0.75,
+        "k": 5,
+        "mrr": 0.36745961941395383,
+        "samples": 24,
+        "sense_recall_at_1": 0.125,
+        "same_expression_wrong_sense_rate": 0.16666666666666666,
+        "neighborhood_overlap_at_k": 0.5083333333333333,
+        "largest_target_hub_fraction": 0.16666666666666666,
+        "relative_reconstruction_error": 1.3036686294894289
+      },
+      "0->2": {
+        "mean_cosine": 0.12940047981693628,
+        "rmse": 0.08926672651783948,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.4166666666666667,
+        "k": 5,
+        "mrr": 0.37302276971394627,
+        "samples": 24,
+        "sense_recall_at_1": 0.25,
+        "same_expression_wrong_sense_rate": 0.08333333333333333,
+        "neighborhood_overlap_at_k": 0.45,
+        "largest_target_hub_fraction": 0.25,
+        "relative_reconstruction_error": 2.656501310531351
+      },
+      "1->0": {
+        "mean_cosine": 0.439989159164024,
+        "rmse": 0.08149893948862864,
+        "recall_at_1": 0.3333333333333333,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.4784981587613166,
+        "samples": 24,
+        "sense_recall_at_1": 0.3333333333333333,
+        "same_expression_wrong_sense_rate": 0.041666666666666664,
+        "neighborhood_overlap_at_k": 0.5083333333333333,
+        "largest_target_hub_fraction": 0.25,
+        "relative_reconstruction_error": 0.9371757965610588
+      },
+      "1->2": {
+        "mean_cosine": 0.33844388898450134,
+        "rmse": 0.059804474309271737,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.3039096855515199,
+        "samples": 24,
+        "sense_recall_at_1": 0.08333333333333333,
+        "same_expression_wrong_sense_rate": 0.08333333333333333,
+        "neighborhood_overlap_at_k": 0.4166666666666667,
+        "largest_target_hub_fraction": 0.2916666666666667,
+        "relative_reconstruction_error": 1.7797299237411757
+      },
+      "2->0": {
+        "mean_cosine": 0.12940047981693684,
+        "rmse": 0.08926672651783951,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.3771139909926675,
+        "samples": 24,
+        "sense_recall_at_1": 0.25,
+        "same_expression_wrong_sense_rate": 0.125,
+        "neighborhood_overlap_at_k": 0.45,
+        "largest_target_hub_fraction": 0.25,
+        "relative_reconstruction_error": 1.0264994373629501
+      },
+      "2->1": {
+        "mean_cosine": 0.3384438889845011,
+        "rmse": 0.05980447430927178,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.7083333333333334,
+        "k": 5,
+        "mrr": 0.43923826777087643,
+        "samples": 24,
+        "sense_recall_at_1": 0.25,
+        "same_expression_wrong_sense_rate": 0.08333333333333333,
+        "neighborhood_overlap_at_k": 0.4166666666666667,
+        "largest_target_hub_fraction": 0.16666666666666666,
+        "relative_reconstruction_error": 0.956640878388146
+      }
+    }
+  },
+  "alignment_controls": {
+    "0->1": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.01097293691811714,
+          "rmse": 0.11729666389667101,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.15670190065570502,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.4166666666666667,
+          "relative_reconstruction_error": 1.6766947723055328
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": -0.012186888808881186,
+          "rmse": 0.11914922443534375,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.041666666666666664,
+          "k": 5,
+          "mrr": 0.10620626321637561,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.3333333333333333,
+          "relative_reconstruction_error": 1.703176161182103
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.005445985471571685,
+          "rmse": 0.11995234431627311,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.125,
+          "k": 5,
+          "mrr": 0.16589278036709554,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.3333333333333333,
+          "relative_reconstruction_error": 1.7146563419575351
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.05974611862494644,
+          "rmse": 0.12118871316311927,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.11774249744997826,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.7323295912493866
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.23859629823986114,
+          "rmse": 0.10370258510105332,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.12878257643703866,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.25,
+          "relative_reconstruction_error": 1.4823744899230722
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.2508117293261483,
+          "rmse": 0.10265601122176139,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.3333333333333333,
+          "k": 5,
+          "mrr": 0.1606662233700277,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.4674142609281016
+        }
+      }
+    ],
+    "0->2": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.05351344769196665,
+          "rmse": 0.09900122004555162,
+          "recall_at_1": 0.125,
+          "recall_at_k": 0.3333333333333333,
+          "k": 5,
+          "mrr": 0.2549111353780976,
+          "samples": 24,
+          "sense_recall_at_1": 0.125,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.25,
+          "relative_reconstruction_error": 2.678711174572262
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.02159393722039901,
+          "rmse": 0.10087362087008372,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.20110529507908023,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.4583333333333333,
+          "relative_reconstruction_error": 2.7293733887312865
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.06638053884334157,
+          "rmse": 0.10490560540828676,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.13351730989598634,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.3333333333333333,
+          "relative_reconstruction_error": 2.838468226483969
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.057808253825199364,
+          "rmse": 0.10327934293063021,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.08333333333333333,
+          "k": 5,
+          "mrr": 0.10739464473080201,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.0,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 2.7944658650011327
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": -0.12964987398115466,
+          "rmse": 0.10599940293653407,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.12134976372171823,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.4166666666666667,
+          "relative_reconstruction_error": 2.8680634947067993
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": -0.22770583822817003,
+          "rmse": 0.10947904139869317,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.09621003685501768,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.2916666666666667,
+          "relative_reconstruction_error": 2.9622133084946336
+        }
+      }
+    ],
+    "1->0": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": -0.11360565127002815,
+          "rmse": 0.12412778672018093,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.08333333333333333,
+          "k": 5,
+          "mrr": 0.0976852148969022,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.4583333333333333,
+          "relative_reconstruction_error": 1.3057520977877115
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": -0.053211761082175964,
+          "rmse": 0.12176291692769327,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.125,
+          "k": 5,
+          "mrr": 0.10625471562614013,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.2808750434703198
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.07136152765072099,
+          "rmse": 0.11506118087936314,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.12863015932868874,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.25,
+          "relative_reconstruction_error": 1.210376679363874
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.05800771814431693,
+          "rmse": 0.11437128194716273,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.25,
+          "k": 5,
+          "mrr": 0.1457231011900634,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.4166666666666667,
+          "relative_reconstruction_error": 1.2031193439856724
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.24801638211949084,
+          "rmse": 0.102132274024276,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.5416666666666666,
+          "k": 5,
+          "mrr": 0.2497210909217488,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.4166666666666667,
+          "relative_reconstruction_error": 1.0743721013865943
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.015076921354662202,
+          "rmse": 0.11721338172844818,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.1656421264157837,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.4916666666666667,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.23301658012911
+        }
+      }
+    ],
+    "1->2": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.028102207134252103,
+          "rmse": 0.07714688160386492,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.3333333333333333,
+          "k": 5,
+          "mrr": 0.2176143088149667,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 2.0873905770109924
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.04417013490464596,
+          "rmse": 0.07679332495533082,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.16097420476416638,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.5,
+          "relative_reconstruction_error": 2.0778242691934037
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.13849748608601162,
+          "rmse": 0.08391069544206294,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.25,
+          "k": 5,
+          "mrr": 0.15265091143090367,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.0,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.4166666666666667,
+          "relative_reconstruction_error": 2.270401490439848
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.19813055445700264,
+          "rmse": 0.07163503022468892,
+          "recall_at_1": 0.25,
+          "recall_at_k": 0.4166666666666667,
+          "k": 5,
+          "mrr": 0.34246754092502174,
+          "samples": 24,
+          "sense_recall_at_1": 0.25,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.938254456514832
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": -0.1114353110067992,
+          "rmse": 0.08220213624278756,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.18927239728870163,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.5416666666666666,
+          "relative_reconstruction_error": 2.2241723973295673
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.07489531401954704,
+          "rmse": 0.07729979185003659,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.14391352613101838,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.375,
+          "relative_reconstruction_error": 2.0915279238531643
+        }
+      }
+    ],
+    "2->0": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": -0.04594862222647825,
+          "rmse": 0.10240386335349048,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.3333333333333333,
+          "k": 5,
+          "mrr": 0.18225317680261988,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.0772290631171533
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.08535450986521553,
+          "rmse": 0.10078615921506895,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.16252593343407215,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.25,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.0602117567737679
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.2443133290744913,
+          "rmse": 0.0929997805776088,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.1554322212610256,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 0.9783035836831407
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": -0.17230945379750798,
+          "rmse": 0.10773542342119385,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.20833333333333334,
+          "k": 5,
+          "mrr": 0.1310051382226305,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.133313973086414
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.072199671874717,
+          "rmse": 0.09812545986593767,
+          "recall_at_1": 0.16666666666666666,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.28127489591305377,
+          "samples": 24,
+          "sense_recall_at_1": 0.16666666666666666,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.0322227476364145
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": -0.07624359575262803,
+          "rmse": 0.10451604274332084,
+          "recall_at_1": 0.0,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.10928164793296373,
+          "samples": 24,
+          "sense_recall_at_1": 0.0,
+          "same_expression_wrong_sense_rate": 0.041666666666666664,
+          "neighborhood_overlap_at_k": 0.39999999999999997,
+          "largest_target_hub_fraction": 0.375,
+          "relative_reconstruction_error": 1.0994479614158257
+        }
+      }
+    ],
+    "2->1": [
+      {
+        "control": "shuffled_pairs",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": -0.07219325888303273,
+          "rmse": 0.08100862547988913,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.19238170938538587,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.125,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.16666666666666666,
+          "relative_reconstruction_error": 1.157976146477954
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 0,
+        "metrics": {
+          "mean_cosine": 0.061917913660448166,
+          "rmse": 0.07713606894409121,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.25,
+          "k": 5,
+          "mrr": 0.16795987147670585,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.16666666666666666,
+          "relative_reconstruction_error": 1.102619965975243
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.15634888112057832,
+          "rmse": 0.07405872200714836,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.16666666666666666,
+          "k": 5,
+          "mrr": 0.15540364174875043,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.20833333333333334,
+          "relative_reconstruction_error": 1.0586308928820143
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 1,
+        "metrics": {
+          "mean_cosine": 0.05820872708140212,
+          "rmse": 0.07763774322498228,
+          "recall_at_1": 0.041666666666666664,
+          "recall_at_k": 0.2916666666666667,
+          "k": 5,
+          "mrr": 0.16921230262044137,
+          "samples": 24,
+          "sense_recall_at_1": 0.041666666666666664,
+          "same_expression_wrong_sense_rate": 0.16666666666666666,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.3333333333333333,
+          "relative_reconstruction_error": 1.109791138762486
+        }
+      },
+      {
+        "control": "shuffled_pairs",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.007032216279526041,
+          "rmse": 0.07865733516494576,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.3333333333333333,
+          "k": 5,
+          "mrr": 0.2281410857897431,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.08333333333333333,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.375,
+          "relative_reconstruction_error": 1.1243656749754474
+        }
+      },
+      {
+        "control": "random_orthogonal",
+        "seed": 2,
+        "metrics": {
+          "mean_cosine": 0.04559084912751709,
+          "rmse": 0.077619394676947,
+          "recall_at_1": 0.08333333333333333,
+          "recall_at_k": 0.25,
+          "k": 5,
+          "mrr": 0.19561630499130497,
+          "samples": 24,
+          "sense_recall_at_1": 0.08333333333333333,
+          "same_expression_wrong_sense_rate": 0.0,
+          "neighborhood_overlap_at_k": 0.38333333333333336,
+          "largest_target_hub_fraction": 0.2916666666666667,
+          "relative_reconstruction_error": 1.1095288558164231
+        }
+      }
+    ]
+  },
+  "transitivity": {
+    "8:0->1->2->0": {
+      "direct": {
+        "mean_cosine": 0.16579067560023944,
+        "rmse": 0.10012929622288956,
+        "recall_at_1": 0.0,
+        "recall_at_k": 0.25,
+        "k": 5,
+        "mrr": 0.1418322344315496,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.1950632729728443,
+        "rmse": 0.0991502324397909,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.3333333333333333,
+        "k": 5,
+        "mrr": 0.2017009354809277,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.575257165907702,
+        "rmse": 0.08735186134678467,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.5416666666666666,
+        "k": 5,
+        "mrr": 0.28192941317941317,
+        "samples": 24
+      },
+      "composition_rmse": 0.05435726990652784,
+      "cycle_rmse": 0.05435726990652786,
+      "map_ids": [
+        "transform:374ae6a86470fd2e0ed03bcb86223a783fe59c8270b71c77d8f2f125bfae7387",
+        "transform:120d127acedc6a3d0f365f23ec2c71c31e7e78d76b3f95980fc4fe887e64e8b6",
+        "transform:efb0779b6d1fea6440dc48e3f222fba81b341b175a03a258a2b43af6baa717a7",
+        "transform:ba0bd36e092d90a1d13d13dd953c266d74393438667ab6812c938b7ee3fbbdd0"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "8:1->2->0->1": {
+      "direct": {
+        "mean_cosine": 0.5752571659077023,
+        "rmse": 0.08735186134678466,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.4583333333333333,
+        "k": 5,
+        "mrr": 0.26821035378020675,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.5254454265449501,
+        "rmse": 0.09054469387721945,
+        "recall_at_1": 0.0,
+        "recall_at_k": 0.2916666666666667,
+        "k": 5,
+        "mrr": 0.1671152708159287,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.3989431317249286,
+        "rmse": 0.07626659758475898,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.3333333333333333,
+        "k": 5,
+        "mrr": 0.293957737523914,
+        "samples": 24
+      },
+      "composition_rmse": 0.04641235453793552,
+      "cycle_rmse": 0.046412354537935546,
+      "map_ids": [
+        "transform:120d127acedc6a3d0f365f23ec2c71c31e7e78d76b3f95980fc4fe887e64e8b6",
+        "transform:ba0bd36e092d90a1d13d13dd953c266d74393438667ab6812c938b7ee3fbbdd0",
+        "transform:11c2f4fb9b4640698ee0bd759ece67f78821ad8068669a256d66e6bed42ce240",
+        "transform:374ae6a86470fd2e0ed03bcb86223a783fe59c8270b71c77d8f2f125bfae7387"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "8:2->0->1->2": {
+      "direct": {
+        "mean_cosine": 0.3989431317249295,
+        "rmse": 0.07626659758475897,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.4166666666666667,
+        "k": 5,
+        "mrr": 0.2991262587050631,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.37491860869773513,
+        "rmse": 0.07769240592219379,
+        "recall_at_1": 0.041666666666666664,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.22621001683501682,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.16579067560024055,
+        "rmse": 0.10012929622288957,
+        "recall_at_1": 0.041666666666666664,
+        "recall_at_k": 0.25,
+        "k": 5,
+        "mrr": 0.1788616408101702,
+        "samples": 24
+      },
+      "composition_rmse": 0.03284272034517373,
+      "cycle_rmse": 0.032842720345173736,
+      "map_ids": [
+        "transform:ba0bd36e092d90a1d13d13dd953c266d74393438667ab6812c938b7ee3fbbdd0",
+        "transform:374ae6a86470fd2e0ed03bcb86223a783fe59c8270b71c77d8f2f125bfae7387",
+        "transform:f15a697312934e02c24dcc56f614ccf70397f355a3caf315a1a02db16941c664",
+        "transform:120d127acedc6a3d0f365f23ec2c71c31e7e78d76b3f95980fc4fe887e64e8b6"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "16:0->1->2->0": {
+      "direct": {
+        "mean_cosine": 0.10987574565107756,
+        "rmse": 0.09840885910261082,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.28511445912761707,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.18630632330153254,
+        "rmse": 0.09590753245585308,
+        "recall_at_1": 0.20833333333333334,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "mrr": 0.33781195656195656,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.4863662513269425,
+        "rmse": 0.08655175627611836,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.625,
+        "k": 5,
+        "mrr": 0.33452172827172827,
+        "samples": 24
+      },
+      "composition_rmse": 0.04375678249666249,
+      "cycle_rmse": 0.04375678249666249,
+      "map_ids": [
+        "transform:ec2a44bebbd967f83719f72433ff1ef22393c975d5d877f10ed69446f6d48448",
+        "transform:0d5c0d723476e3acb18a0c7b89e46cd51d879042f08d31a4799339d105f10b9e",
+        "transform:7ee5a61e9e4c481308750ffd47910f31ba384b10f0b42061d4f1c1d772c4eebf",
+        "transform:7b55ea7caa8c6690c2d0c03733433add536e0d202da75b223c6f1250deb9eb83"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "16:1->2->0->1": {
+      "direct": {
+        "mean_cosine": 0.4863662513269426,
+        "rmse": 0.08655175627611836,
+        "recall_at_1": 0.125,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.322384692513369,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.448357596514721,
+        "rmse": 0.08931734054373257,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "mrr": 0.2966953349747972,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.2771492421462902,
+        "rmse": 0.06902239106765862,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.4583333333333333,
+        "k": 5,
+        "mrr": 0.30948068135568135,
+        "samples": 24
+      },
+      "composition_rmse": 0.027807983423188833,
+      "cycle_rmse": 0.027807983423188857,
+      "map_ids": [
+        "transform:0d5c0d723476e3acb18a0c7b89e46cd51d879042f08d31a4799339d105f10b9e",
+        "transform:7b55ea7caa8c6690c2d0c03733433add536e0d202da75b223c6f1250deb9eb83",
+        "transform:5900d8bebf364ba883c2c119738f5df117c68d566c4c6ae5914c5bb5fe8e267f",
+        "transform:ec2a44bebbd967f83719f72433ff1ef22393c975d5d877f10ed69446f6d48448"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "16:2->0->1->2": {
+      "direct": {
+        "mean_cosine": 0.27714924214629094,
+        "rmse": 0.06902239106765864,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "mrr": 0.39815107528923316,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.3247215509448943,
+        "rmse": 0.06761269363408672,
+        "recall_at_1": 0.16666666666666666,
+        "recall_at_k": 0.4166666666666667,
+        "k": 5,
+        "mrr": 0.28789951878187175,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.10987574565107829,
+        "rmse": 0.0984088591026108,
+        "recall_at_1": 0.041666666666666664,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.2212894318157476,
+        "samples": 24
+      },
+      "composition_rmse": 0.03553695341308551,
+      "cycle_rmse": 0.03553695341308551,
+      "map_ids": [
+        "transform:7b55ea7caa8c6690c2d0c03733433add536e0d202da75b223c6f1250deb9eb83",
+        "transform:ec2a44bebbd967f83719f72433ff1ef22393c975d5d877f10ed69446f6d48448",
+        "transform:5e8038ac94af41e2c69c356c4c8f03a2aea55a56a3140d1e0819b41ad3c41ddb",
+        "transform:0d5c0d723476e3acb18a0c7b89e46cd51d879042f08d31a4799339d105f10b9e"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "24:0->1->2->0": {
+      "direct": {
+        "mean_cosine": 0.12940047981693628,
+        "rmse": 0.08926672651783948,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.4166666666666667,
+        "k": 5,
+        "mrr": 0.37302276971394627,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.1394013599518138,
+        "rmse": 0.08859197891336933,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.4033241642616643,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.4399891591640237,
+        "rmse": 0.08149893948862867,
+        "recall_at_1": 0.125,
+        "recall_at_k": 0.75,
+        "k": 5,
+        "mrr": 0.36745961941395383,
+        "samples": 24
+      },
+      "composition_rmse": 0.03429259173604753,
+      "cycle_rmse": 0.034292591736047554,
+      "map_ids": [
+        "transform:821e6c612885dbda14d07d586cbd0e45884d5e89653b60c93d1cc661e8052452",
+        "transform:ac3b38cb489b4a6bab9294d947835ceef8c70625a966d2b54e9feebbeeecb315",
+        "transform:191cad501c51afe51b6c32d9456d769d03537049974e1989ea4543344c5f6b37",
+        "transform:be1deeb01d5bed62eb755428ab51f4d079a23cd9d3a410431e992de55f74cc02"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "24:1->2->0->1": {
+      "direct": {
+        "mean_cosine": 0.439989159164024,
+        "rmse": 0.08149893948862864,
+        "recall_at_1": 0.3333333333333333,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.4784981587613166,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.41027406732275495,
+        "rmse": 0.0832769465771783,
+        "recall_at_1": 0.2916666666666667,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "mrr": 0.4371200150611916,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.33844388898450134,
+        "rmse": 0.059804474309271737,
+        "recall_at_1": 0.08333333333333333,
+        "recall_at_k": 0.5833333333333334,
+        "k": 5,
+        "mrr": 0.3039096855515199,
+        "samples": 24
+      },
+      "composition_rmse": 0.02981827335926636,
+      "cycle_rmse": 0.02981827335926636,
+      "map_ids": [
+        "transform:ac3b38cb489b4a6bab9294d947835ceef8c70625a966d2b54e9feebbeeecb315",
+        "transform:be1deeb01d5bed62eb755428ab51f4d079a23cd9d3a410431e992de55f74cc02",
+        "transform:0e392c4af935b2f9921c844a928b75d6d8f368f779b1f3fcf31fb55f636b6c25",
+        "transform:821e6c612885dbda14d07d586cbd0e45884d5e89653b60c93d1cc661e8052452"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    },
+    "24:2->0->1->2": {
+      "direct": {
+        "mean_cosine": 0.3384438889845011,
+        "rmse": 0.05980447430927178,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.7083333333333334,
+        "k": 5,
+        "mrr": 0.43923826777087643,
+        "samples": 24
+      },
+      "indirect": {
+        "mean_cosine": 0.2594360067919174,
+        "rmse": 0.06237390523098506,
+        "recall_at_1": 0.20833333333333334,
+        "recall_at_k": 0.5416666666666666,
+        "k": 5,
+        "mrr": 0.3475983306146349,
+        "samples": 24
+      },
+      "ab": {
+        "mean_cosine": 0.12940047981693684,
+        "rmse": 0.08926672651783951,
+        "recall_at_1": 0.25,
+        "recall_at_k": 0.375,
+        "k": 5,
+        "mrr": 0.3771139909926675,
+        "samples": 24
+      },
+      "composition_rmse": 0.02044155805024171,
+      "cycle_rmse": 0.02044155805024171,
+      "map_ids": [
+        "transform:be1deeb01d5bed62eb755428ab51f4d079a23cd9d3a410431e992de55f74cc02",
+        "transform:821e6c612885dbda14d07d586cbd0e45884d5e89653b60c93d1cc661e8052452",
+        "transform:c010806b1483d2ef2155cb1159fdb261dad92afffa941162b8229f00be364f2b",
+        "transform:ac3b38cb489b4a6bab9294d947835ceef8c70625a966d2b54e9feebbeeecb315"
+      ],
+      "independently_fit": true,
+      "caveat": "Cycle consistency alone does not establish semantic correctness."
+    }
+  },
+  "projection_training_metrics": {
+    "8": [
+      {
+        "explained_variance_ratio": 0.6185922262748732,
+        "projection_loss": 0.0012297131639863693
+      },
+      {
+        "explained_variance_ratio": 0.577825055759912,
+        "projection_loss": 0.00022347569451833962
+      },
+      {
+        "explained_variance_ratio": 0.5661761723222712,
+        "projection_loss": 6.304624902464593e-05
+      }
+    ],
+    "16": [
+      {
+        "explained_variance_ratio": 0.8370887394624998,
+        "projection_loss": 0.0005252491832768824
+      },
+      {
+        "explained_variance_ratio": 0.8109873333247734,
+        "projection_loss": 0.00010005268558521616
+      },
+      {
+        "explained_variance_ratio": 0.8123733896202848,
+        "projection_loss": 2.7267183697519674e-05
+      }
+    ],
+    "24": [
+      {
+        "explained_variance_ratio": 0.9235698412381113,
+        "projection_loss": 0.00024642175338250274
+      },
+      {
+        "explained_variance_ratio": 0.9076088931905676,
+        "projection_loss": 4.890666071791819e-05
+      },
+      {
+        "explained_variance_ratio": 0.9009770222493971,
+        "projection_loss": 1.4390697135852561e-05
+      }
+    ]
+  },
+  "projection_heldout_metrics": {
+    "8": [
+      {
+        "retained_centered_energy": 0.182081979171184,
+        "reconstruction_rmse": 0.053243064969419066
+      },
+      {
+        "retained_centered_energy": 0.12867716941867594,
+        "reconstruction_rmse": 0.02225697954062194
+      },
+      {
+        "retained_centered_energy": 0.09136763691462614,
+        "reconstruction_rmse": 0.01303652245772368
+      }
+    ],
+    "16": [
+      {
+        "retained_centered_energy": 0.3259194306329241,
+        "reconstruction_rmse": 0.04833526052863917
+      },
+      {
+        "retained_centered_energy": 0.17933650555940894,
+        "reconstruction_rmse": 0.02160027286111463
+      },
+      {
+        "retained_centered_energy": 0.1521432762451396,
+        "reconstruction_rmse": 0.012592990938075505
+      }
+    ],
+    "24": [
+      {
+        "retained_centered_energy": 0.4091162595338372,
+        "reconstruction_rmse": 0.04525422994513333
+      },
+      {
+        "retained_centered_energy": 0.21481576327532964,
+        "reconstruction_rmse": 0.021128198374005248
+      },
+      {
+        "retained_centered_energy": 0.1886574056532051,
+        "reconstruction_rmse": 0.012318839438779376
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "threads": 2
+  },
+  "limitations": [
+    "Authored English diagnostic corpus with shared scaffolding, not natural conversations",
+    "Only eight evaluation expressions; expression bootstrap does not imply domain generalization",
+    "Soft labels encode unresolved known alternatives, not empirically observed frequencies",
+    "Explicit replay provenance is supplied; paraphrase/syndication detection is not implemented",
+    "Fixed supplied concept inventory; no discovery or ontology expansion",
+    "Pipeline replay measures context snapshot replacement, not independent evidence multiplication"
+  ]
+}

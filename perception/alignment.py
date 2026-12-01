@@ -289,6 +289,55 @@ def retrieval_metrics(predicted, targets, k=5):
     }
 
 
+def alignment_quality(predicted, targets, labels, expressions, k=5):
+    """Semantic and neighborhood diagnostics in addition to exact paired retrieval."""
+    predicted, targets = matrix(predicted), matrix(targets)
+    if (
+        predicted.shape != targets.shape
+        or len(labels) != len(targets)
+        or len(expressions) != len(targets)
+    ):
+        raise ValueError("Alignment labels and paired matrices must match")
+    count = len(targets)
+    if count < 2:
+        raise ValueError("Need at least two held-out vectors")
+    k = min(k, count - 1)
+    a, b = normalize(predicted), normalize(targets)
+    cross = a @ b.T
+    best = np.argmax(cross, axis=1)
+    left, right = a @ a.T, b @ b.T
+    np.fill_diagonal(left, -np.inf)
+    np.fill_diagonal(right, -np.inf)
+    ln, rn = np.argsort(-left, axis=1)[:, :k], np.argsort(-right, axis=1)[:, :k]
+    result = retrieval_metrics(predicted, targets, k)
+    result.update(
+        {
+            "sense_recall_at_1": float(
+                np.mean([labels[i] == labels[j] for i, j in enumerate(best)])
+            ),
+            "same_expression_wrong_sense_rate": float(
+                np.mean(
+                    [
+                        expressions[i] == expressions[j] and labels[i] != labels[j]
+                        for i, j in enumerate(best)
+                    ]
+                )
+            ),
+            "neighborhood_overlap_at_k": float(
+                np.mean([len(set(x) & set(y)) / k for x, y in zip(ln, rn)])
+            ),
+            "largest_target_hub_fraction": float(
+                np.bincount(best, minlength=count).max() / count
+            ),
+            "relative_reconstruction_error": float(
+                np.linalg.norm(predicted - targets)
+                / max(np.linalg.norm(targets), 1e-12)
+            ),
+        }
+    )
+    return result
+
+
 def evaluate_transitivity(ab, bc, ac, ca, x, y, z):
     """All maps are supplied independently; provenance records how each was trained."""
     indirect = ab.then(bc)

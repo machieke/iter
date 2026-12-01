@@ -28,6 +28,10 @@ def main():
     ingest.add_argument("--source", default="cli:unspecified")
     ingest.add_argument("--conversation", default="iter-default")
     ingest.add_argument("--message-id")
+    ingest.add_argument(
+        "--repeats-message-id",
+        help="Explicit replay provenance; text must match the source message",
+    )
     ingest.add_argument("text")
     status = commands.add_parser(
         "inspect", help="Read queue status and latest hypotheses"
@@ -52,6 +56,18 @@ def main():
     calibration.add_argument("--features", nargs="+", required=True)
     calibration.add_argument("--domain", required=True)
     calibration.add_argument("--output", required=True)
+    calibration.add_argument(
+        "--standardize",
+        action="store_true",
+        help="Fit a version-2 standardized regularized calibrator",
+    )
+    calibration.add_argument("--regularization", type=float, default=0.1)
+    calibration.add_argument(
+        "--feature-schema", choices=["legacy-v1", "relative-v1"], default="legacy-v1"
+    )
+    calibration.add_argument(
+        "--training-ids", help="JSON array of alignment/training IDs to reject overlap"
+    )
     args = parser.parse_args()
     if args.command == "worker":
         from .worker import run_worker
@@ -69,7 +85,14 @@ def main():
                     now(),
                     args.text,
                     args.conversation,
-                    {"ingestion": "explicit-cli"},
+                    {
+                        "ingestion": "explicit-cli",
+                        **(
+                            {"repeats_message_id": args.repeats_message_id}
+                            if args.repeats_message_id
+                            else {}
+                        ),
+                    },
                 )
                 store.enqueue(message)
                 print(message.message_id)
@@ -103,13 +126,36 @@ def main():
             )
         print(TransformationRegistry(args.registry).register(transform))
     elif args.command == "calibrate":
-        from .calibration import fit_calibrator
-
-        artifact = fit_calibrator(
-            json.loads(Path(args.examples).read_text()),
-            args.features,
-            domain=args.domain,
+        from .calibration import (
+            fit_calibrator,
+            fit_regularized_calibrator,
+            relative_features,
         )
+
+        examples = json.loads(Path(args.examples).read_text())
+        training_ids = (
+            json.loads(Path(args.training_ids).read_text()) if args.training_ids else []
+        )
+        if args.feature_schema == "relative-v1":
+            if not args.standardize:
+                parser.error("--feature-schema relative-v1 requires --standardize")
+            examples = [
+                dict(row, candidates=relative_features(row["candidates"]))
+                for row in examples
+            ]
+        if args.standardize:
+            artifact = fit_regularized_calibrator(
+                examples,
+                args.features,
+                training_ids=training_ids,
+                domain=args.domain,
+                regularization=args.regularization,
+                feature_schema=args.feature_schema,
+            )
+        else:
+            artifact = fit_calibrator(
+                examples, args.features, training_ids=training_ids, domain=args.domain
+            )
         Path(args.output).write_text(json.dumps(record(artifact), indent=2) + "\n")
 
 

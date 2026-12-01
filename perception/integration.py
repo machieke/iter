@@ -38,6 +38,7 @@ def capture(
     message_id=None,
     timestamp=None,
     conversation_id=None,
+    provenance=None,
 ):
     """Best-effort queueing. Perception failure cannot swallow an original channel message."""
     if not os.getenv("ITER_SEMANTIC_CONFIG") or not content:
@@ -53,6 +54,7 @@ def capture(
             str(content),
             conversation_id or os.getenv("ITER_CONVERSATION_ID", "iter-default"),
             {
+                **(provenance or {}),
                 "ingestion": "iter-channel-hook-v1",
                 "source_identity_known": source_id is not None,
             },

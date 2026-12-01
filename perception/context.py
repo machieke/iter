@@ -40,26 +40,69 @@ def assemble_context(
             used += len(msg.content) + 1
             seen.add(msg.message_id)
     selected = list(reversed(selected)) + [current]
-    parts, mappings, position = [], [], 0
+    available = {
+        m.message_id: m
+        for m in list(relevant) + list(recent) + [current]
+        if m.conversation_id == current.conversation_id
+    }
+    parts, mappings, position, canonical, aliases = [], [], 0, {}, {}
+    observation_ids, included_ids = [], []
     for msg in selected:
-        parts.append(msg.content)
+        original, visited = msg, set()
+        while original.provenance.get("repeats_message_id"):
+            if original.message_id in visited:
+                raise ValueError("Cyclic replay provenance")
+            visited.add(original.message_id)
+            referenced = available.get(original.provenance["repeats_message_id"])
+            if referenced is None:
+                raise ValueError("Replay references an unavailable source message")
+            if referenced.content != original.content:
+                raise ValueError(
+                    "Replay content differs from its referenced observation"
+                )
+            original = referenced
+        if original.message_id not in canonical:
+            parts.append(original.content)
+            canonical[original.message_id] = (position, original)
+            position += len(original.content) + 1
+            observation_ids.append(
+                original.provenance.get("observation_id", original.message_id)
+            )
+        start, _ = canonical[original.message_id]
         mappings.append(
             OffsetMapping(
                 msg.message_id,
                 0,
                 len(msg.content),
-                position,
-                position + len(msg.content),
+                start,
+                start + len(msg.content),
             )
         )
-        position += len(msg.content) + 1
+        included_ids.append(msg.message_id)
+        if original.message_id != msg.message_id:
+            aliases[msg.message_id] = original.message_id
+            if original.message_id not in included_ids:
+                mappings.append(
+                    OffsetMapping(
+                        original.message_id,
+                        0,
+                        len(original.content),
+                        start,
+                        start + len(original.content),
+                    )
+                )
+                included_ids.append(original.message_id)
     text = "\n".join(parts)
     return Context(
-        "context:" + digest([(m.message_id, m.content) for m in selected]),
+        "context:" + digest([(m.message_id, m.content) for _, m in canonical.values()]),
         text,
         mappings,
-        [m.message_id for m in selected],
-        {"assembly": "bounded-whole-messages-v1"},
+        included_ids,
+        {
+            "assembly": "bounded-whole-messages-v2",
+            "observation_ids": list(dict.fromkeys(observation_ids)),
+            "replay_aliases": aliases,
+        },
     )
 
 
