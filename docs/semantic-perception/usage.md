@@ -273,3 +273,43 @@ several explicitly superseded clue records. Every supplied ID must already belon
 to the same span. Retractions remain in history and dependent beliefs revise
 once, without an intermediate prior reset. This does not infer correction scope
 or observational independence from natural language.
+
+## Cycle 4 exact representations and evidence packets
+
+The [Cycle 4 reproduction guide](cycle-4-reproduction.md) covers the pinned local
+embedding checkpoints, separate representation tracks, fresh corpus, calibration
+locks and bounded high-width experiment. Research assets remain under ignored
+`.semantic/cycle-4/`. Neither the research commands nor normal startup enable
+perception, evidence packets, path routing or concept promotion automatically.
+
+Worker encoder entries can use `kind="local-embedding"`, an explicit local
+`path`, and the complete `RepresentationContract` serialized as `contract`.
+The contract identifies the checkpoint revision, tokenizer, hidden/output widths,
+layer, pooling, projection, normalization, precision, instruction and representation
+type. The local asset lock is checked before loading. Native span pooling,
+whole-message output and marked-target output have different identities even
+when they have the same width. An intermediate Qwen token cannot use later
+tokens as evidence; placing a marked target at the end changes the representation.
+
+`packet_mode=true` is an explicit worker option requiring a matching calibrator.
+`EvidencePacket` records observation IDs, source, timestamp, likelihood calibration,
+correlation/dependency groups, transformation path, qualifiers and retraction links.
+`EvidenceLedger` applies corrections atomically, preserves retirement tombstones
+across restart and revises dependent hypotheses. Source reliability is separate
+metadata; it is not silently multiplied into a posterior. The optional
+`QualifierCoreferenceAdapter` proposes competing interpretations using heuristics.
+Its output is not calibrated natural-language coreference or correction scope.
+
+The [native worker check](cycle-4-worker-verification.json) uses one Qwen encoder
+and a fixed Mixedbread target inventory, with no target query encoder. Its two
+concepts and four calibration examples test persistence and wiring only. The
+array research calibrators for the 6,578-concept benchmark are separate artifacts
+and cannot be substituted into that worker configuration. The
+[latency measurements](cycle-4-latency.json) include actual encoder passes and
+retrieval; matrix multiplication timing alone is not end-to-end worker latency.
+
+`perception.providers.ProviderAdapter` exposes the documented provider capabilities
+for offline, mocked transport tests. Live transmission defaults to disabled and
+was not executed in this cycle. Provider aliases, output width, query/document
+roles and contextual-chunk boundaries are checked explicitly. These research
+adapters do not become active worker encoders merely because an API key exists.
