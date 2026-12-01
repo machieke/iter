@@ -14,10 +14,20 @@ from .cycle4_corpus import save
 
 def processes():
     result = []
+    all_processes = {}
     for path in Path("/proc").iterdir():
         if not path.name.isdigit() or int(path.name) == os.getpid():
             continue
         try:
+            fields = dict(
+                line.split(":", 1)
+                for line in (path / "status").read_text().splitlines()
+                if ":" in line
+            )
+            all_processes[int(path.name)] = dict(
+                parent=int(fields["PPid"].strip()),
+                rss_kib=int(fields.get("VmRSS", "0 kB").split()[0]),
+            )
             args = (path / "cmdline").read_bytes().decode().split("\0")
             if "-m" not in args:
                 continue
@@ -40,13 +50,35 @@ def processes():
             )
         except (OSError, ValueError, IndexError, UnicodeError):
             continue
+    known = {item["pid"]: item for item in result}
+    while True:
+        additions = []
+        for pid, item in all_processes.items():
+            if pid not in known and item["parent"] in known:
+                owner = known[item["parent"]]
+                additions.append(
+                    dict(
+                        pid=pid,
+                        module=owner["module"],
+                        model=owner["model"],
+                        rss_kib=item["rss_kib"],
+                        descendant=True,
+                    )
+                )
+        if not additions:
+            break
+        result.extend(additions)
+        known.update({item["pid"]: item for item in additions})
     return result
 
 
 def run(root):
     root = Path(root)
     started = datetime.now(timezone.utc).isoformat()
-    stops = []
+    existing = root / "deadline-enforcement.json"
+    stops = (
+        json.loads(existing.read_text()).get("stops", []) if existing.exists() else []
+    )
     while not (root / "stop-resource-monitor").exists():
         entries = processes()
         rss = sum(x["rss_kib"] for x in entries)
@@ -73,6 +105,8 @@ def run(root):
                 "cycle5_extract",
                 "cycle5_encoder_diagnostics",
                 "cycle5_highwidth",
+                "cycle5_runtime",
+                "cycle5_latency",
             }:
                 continue
             tier_path = root / (
@@ -104,7 +138,7 @@ def run(root):
                     dict(
                         start=started,
                         stops=stops,
-                        scope="Identified Cycle 5 module PIDs; sampled RSS, not a continuous cgroup peak",
+                        scope="Identified Cycle 5 module roots and discovered descendants; sampled summed RSS may double-count shared pages, not a continuous cgroup peak",
                     ),
                 )
         time.sleep(20)
@@ -113,7 +147,7 @@ def run(root):
         dict(
             start=started,
             stops=stops,
-            scope="Identified Cycle 5 module PIDs; sampled RSS, not a continuous cgroup peak",
+            scope="Identified Cycle 5 module roots and discovered descendants; sampled summed RSS may double-count shared pages, not a continuous cgroup peak",
         ),
     )
 

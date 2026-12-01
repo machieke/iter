@@ -75,8 +75,9 @@ def run(root, petta):
     )
     (out / "stdout.log").write_text(result.stdout)
     (out / "stderr.log").write_text(result.stderr)
+    clean_stdout = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
     lines = [
-        line for line in result.stdout.splitlines() if line.startswith("(cycle5-pln")
+        line for line in clean_stdout.splitlines() if line.startswith("(cycle5-pln")
     ]
     if result.returncode:
         raise RuntimeError("PeTTa execution failed; raw logs preserved")

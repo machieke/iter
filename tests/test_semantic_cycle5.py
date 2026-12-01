@@ -237,3 +237,35 @@ def test_natural_tracker_uses_packet_posterior_and_retires_correction():
     )
     uncertain.update(turns[0])
     assert uncertain.state == {}
+
+
+def test_multi_gold_probability_mass_and_conservative_zero_error_bound():
+    import numpy as np
+
+    from experiments.semantic.cycle5_calibrate import proper
+    from experiments.semantic.cycle5_metrics import ratio_interval
+
+    inventory = [dict(id="a"), dict(id="b")]
+    rows = [dict(target="a", targets=["a", "b"])]
+    value = proper(np.zeros((1, 2)), rows, inventory, [[0, 1]], np.array([0.2]), 1.0)
+    assert abs(value["set_valued_nll"] + np.log(0.8)) < 1e-12
+    assert abs(value["brier_uniform_acceptable_labels"] - 0.06) < 1e-12
+    groups = [dict(document=str(i // 2), expression=str(i % 5)) for i in range(20)]
+    interval = ratio_interval(np.zeros(20), np.ones(20), groups, repetitions=100)
+    assert interval["value"] == 0
+    assert interval["conservative_envelope"][1] > 0.1
+
+
+def test_paired_macro_zero_difference_has_degenerate_interval():
+    import numpy as np
+
+    from experiments.semantic.cycle5_metrics import paired
+
+    rows = [
+        dict(document=str(i // 2), expression=str(i % 5), target=str(i % 2))
+        for i in range(40)
+    ]
+    value = np.linspace(0, 1, 40)
+    result = paired(value, value, rows, metric="macro", family=3, repetitions=100)
+    assert result["estimate"] == 0
+    assert all(v["adjusted"] == [0.0, 0.0] for v in result["groups"].values())
