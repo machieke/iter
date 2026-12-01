@@ -15,7 +15,13 @@ from perception.transfer import PairedMoments, fit_moments
 from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_evaluate import decision_thresholds
-from .cycle4_metrics import fit_calibration, probabilities, probability_summary, summary
+from .cycle4_metrics import (
+    fit_calibration,
+    interval,
+    probabilities,
+    probability_summary,
+    summary,
+)
 
 
 def sha256(path):
@@ -329,10 +335,13 @@ def evaluate(root):
     labels = json.loads((root / "sealed-wic-labels.json").read_text())
     test = np.array([i for i, r in enumerate(wr) if r["split"] == "evaluation"])
     y = np.array([labels[wr[i]["id"]] for i in test], bool)
+    pair_rows = [wr[i] for i in test]
+    correct_by_method = {}
     for name, value in ws.items():
         if name not in lock["wic"]:
             continue
         correct = (value[test] >= lock["wic"][name]["threshold"]) == y
+        correct_by_method[name] = correct
         p = 1 / (
             1
             + np.exp(
@@ -354,7 +363,25 @@ def evaluate(root):
             nll=float(np.mean(-np.log(np.maximum(np.where(y, p, 1 - p), 1e-300)))),
             same_sense_count=int(y.sum()),
             controlled_minimal_edits=False,
+            accuracy_expression_interval=interval(
+                correct, np.zeros(len(test)), pair_rows, "mean", "expression"
+            ),
         )
+    report["wic_comparisons"] = {}
+    for a, b in PAIRS:
+        name = f"transfer-{a}-{b}"
+        for reference in (f"native-{a}", f"native-{b}"):
+            if name in correct_by_method and reference in correct_by_method:
+                report["wic_comparisons"][name + ":" + reference] = dict(
+                    exploratory=True,
+                    accuracy_difference=interval(
+                        correct_by_method[name],
+                        correct_by_method[reference],
+                        pair_rows,
+                        "mean",
+                        "expression",
+                    ),
+                )
     save(root / "auxiliary-results.json", report)
 
 
