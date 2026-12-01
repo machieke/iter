@@ -24,7 +24,6 @@ def run(root):
     data = scorer.data
     dev = np.array([i for i in data.queries if data.rows[i]["split"] == "development"])
     rows = [data.rows[i] for i in dev]
-    training_hash = digest([data.rows[i]["id"] for i in data.order(0)[:50000]])
     development_hash = digest([r["id"] for r in rows])
     registry = TransformationRegistry(Path(root) / "transformation-registry")
     result = dict(routing_enabled=False, development_hash=development_hash, families={})
@@ -109,7 +108,9 @@ def run(root):
                 else np.zeros(fit["linear"].shape[1]),
                 contracts[a].space.space_id,
                 contracts[b].space.space_id,
-                training_hash,
+                method["transition_observation_hash"]
+                if family == "displacement"
+                else method["training_hash"],
                 "cycle4-" + family,
                 metrics,
             )
@@ -122,6 +123,7 @@ def run(root):
             graph.add(transform, domain, score, uncertainty, float(fit["linear"].size))
             edges[f"{a}-{b}"] = dict(
                 transform_id=identifier,
+                training_dataset_hash=transform.training_dataset_hash,
                 source=contracts[a].space.space_id,
                 target=contracts[b].space.space_id,
                 development_metrics=metrics,
