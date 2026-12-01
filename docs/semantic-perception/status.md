@@ -22,7 +22,21 @@ See [results](cycle-3-results.md) and the separate
 supplements, leakage limits and unmet research gates. Ontology discovery,
 automatic grounding and reliability routing remain deferred. The original
 specification coverage below is retained as historical context rather than
-rewritten as if Cycle 3 closed every acceptance criterion.
+rewritten as if later cycles closed every acceptance criterion.
+
+Cycle 4 completed three independent native 1024D checkpoints, a bounded native
+2560D Qwen 4B study and fresh 768D controls. Three of six primary transfer
+directions pass the noninferiority gate; none of six primary residual comparisons
+establish improvement, and no policy meets the known-commitment coverage/risk
+target. Gold correction improves two authored diagnostics, but natural
+coreference and evidence accumulation remain unvalidated. Actual PeTTa/PLN
+inference now executes on an authored graph; this does not establish natural
+truth calibration or the full hosted-agent loop. A source-ID collision invalidated
+the first final scoring attempt; all published results use the documented repair
+and corrected rerun with locked choices unchanged. See the
+[Cycle 4 results](cycle-4-results.md), [package matrix](cycle-4-package-matrix.md)
+and [133-test validation record](cycle-4-validation.md). Perception, packet mode,
+routing and automatic concept promotion remain disabled by default.
 
 | Work package | Implemented and checked | Still open |
 | --- | --- | --- |
@@ -45,7 +59,7 @@ rewritten as if Cycle 3 closed every acceptance criterion.
 | WP17 | Automated contract/math/state/integration tests; real native worker smoke run; original Python channel subprocess tested | Full MeTTa-loop regression on an installed PeTTa runtime |
 | WP18 | Setup/interface documentation, architecture record, reproducible smoke code and results | Final research report after full evaluations |
 
-Full acceptance remains open especially for actual PLN inference, robust semantic
-extraction/coreference, concept discovery lifecycle, calibrated anytime policy,
+Full acceptance remains open especially for natural PLN truth calibration, robust
+semantic extraction/coreference, concept discovery lifecycle, calibrated anytime policy,
 and the complete held-out baseline comparison. There is no claim of general
 semantic equivalence across models, or demonstrated improvement over ensembling.

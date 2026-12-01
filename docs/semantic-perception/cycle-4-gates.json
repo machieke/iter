@@ -1,0 +1,2380 @@
+{
+  "defaults_enabled": false,
+  "routing_enabled": false,
+  "automatic_concept_promotion": false,
+  "transfer": {
+    "0-1": {
+      "status": "PASS_RESEARCH",
+      "comparison": "absolute-0-1-50000-0:native-1",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": 0.07078726958582114,
+          "low": 0.030289387665210193,
+          "high": 0.10735990546480134,
+          "family6_low": 0.019673515834984775,
+          "family6_high": 0.11883081346165124,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.07078726958582114,
+          "low": 0.031795691130908736,
+          "high": 0.10408801890415256,
+          "family6_low": 0.01956189121496795,
+          "family6_high": 0.11589010641822575,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "0-2": {
+      "status": "PASS_RESEARCH",
+      "comparison": "absolute-0-2-50000-0:native-2",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": 0.1109890093645244,
+          "low": 0.08531305597235271,
+          "high": 0.139401849719689,
+          "family6_low": 0.07830650908758843,
+          "family6_high": 0.14675365400734086,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.1109890093645244,
+          "low": 0.07566059202840733,
+          "high": 0.1465936028833282,
+          "family6_low": 0.06835261809180528,
+          "family6_high": 0.16313075574683267,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "1-0": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "absolute-1-0-50000-0:native-0",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.3249087680849013,
+          "low": -0.37499771195778464,
+          "high": -0.29118072583417015,
+          "family6_low": -0.391698168459425,
+          "family6_high": -0.2822758960795229,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.3249087680849013,
+          "low": -0.371572704110658,
+          "high": -0.2797419778455416,
+          "family6_low": -0.38579856652196365,
+          "family6_high": -0.2676856553691485,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "1-2": {
+      "status": "PASS_RESEARCH",
+      "comparison": "absolute-1-2-50000-0:native-2",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": 0.06791314228969447,
+          "low": 0.03961414179438322,
+          "high": 0.09706975721140684,
+          "family6_low": 0.030867216347346627,
+          "family6_high": 0.10547251920892206,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.06791314228969447,
+          "low": 0.04353344022552116,
+          "high": 0.09369652429170872,
+          "family6_low": 0.03272240631974602,
+          "family6_high": 0.10316996100544464,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "2-0": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "absolute-2-0-50000-0:native-0",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.3284164256668282,
+          "low": -0.3785178848722411,
+          "high": -0.29497557781687633,
+          "family6_low": -0.394096114950764,
+          "family6_high": -0.28638660074043076,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.3284164256668282,
+          "low": -0.37426552026478466,
+          "high": -0.28364963935226684,
+          "family6_low": -0.38897793585907137,
+          "family6_high": -0.2697756691603144,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "2-1": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "absolute-2-1-50000-0:native-1",
+      "threshold": -0.05,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.1937294486100596,
+          "low": -0.218559563311218,
+          "high": -0.16670282082171786,
+          "family6_low": -0.22349392890265557,
+          "family6_high": -0.15922764324682487,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.1937294486100596,
+          "low": -0.22719376620940285,
+          "high": -0.16182199034720057,
+          "family6_low": -0.24118304073273536,
+          "family6_high": -0.1540858086503412,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    }
+  },
+  "residual": {
+    "0-1": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-0-1:absolute-0-1-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.09038868538868539,
+          "low": -0.165737456987457,
+          "high": -0.009287997742200337,
+          "family6_low": -0.18674737654958248,
+          "family6_high": 0.021525034247959752,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.09038868538868539,
+          "low": -0.1623803907365415,
+          "high": -0.02824565073613989,
+          "family6_low": -0.1884359182098765,
+          "family6_high": 0.003195017503049085,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    },
+    "0-2": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-0-2:absolute-0-2-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.15413614163614164,
+          "low": -0.20963842212752784,
+          "high": -0.08447185086593809,
+          "family6_low": -0.2342647137116252,
+          "family6_high": -0.06985942993107813,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.15413614163614164,
+          "low": -0.2189148042590242,
+          "high": -0.08726222205300031,
+          "family6_low": -0.23733357417079373,
+          "family6_high": -0.06784263392857155,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    },
+    "1-0": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-1-0:absolute-1-0-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.033231583231583234,
+          "low": -0.08156565656565656,
+          "high": 0.012359114323897883,
+          "family6_low": -0.10930638691311025,
+          "family6_high": 0.026006394716103824,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.033231583231583234,
+          "low": -0.09193145432258135,
+          "high": 0.03073121208492976,
+          "family6_low": -0.11824048306191164,
+          "family6_high": 0.04798922869914246,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    },
+    "1-2": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-1-2:absolute-1-2-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.08015075973409305,
+          "low": -0.11023584644077258,
+          "high": -0.031883645305006404,
+          "family6_low": -0.12559698661773747,
+          "family6_high": -0.016169490874351995,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.08015075973409305,
+          "low": -0.14082138227892674,
+          "high": -0.018225403837003017,
+          "family6_low": -0.16222591415778623,
+          "family6_high": 0.00299087857716924,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    },
+    "2-0": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-2-0:absolute-2-0-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": -0.051344118844118845,
+          "low": -0.08074484076328428,
+          "high": 0.0013008750508750342,
+          "family6_low": -0.10024254092261906,
+          "family6_high": 0.011242292912647327,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.051344118844118845,
+          "low": -0.1072772774662065,
+          "high": 0.005832257601835873,
+          "family6_low": -0.1301804795966712,
+          "family6_high": 0.021308765172735743,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    },
+    "2-1": {
+      "status": "NOT_ESTABLISHED",
+      "comparison": "residual-centroid-none-2-1:absolute-2-1-50000-0",
+      "threshold": 0,
+      "decision": "Both document and expression Bonferroni-family6 lower bounds must exceed the locked margin",
+      "intervals": {
+        "document": {
+          "difference": 0.043331976665309996,
+          "low": -0.036634485154222,
+          "high": 0.09602702840782176,
+          "family6_low": -0.06996771305558677,
+          "family6_high": 0.12541647522951094,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.043331976665309996,
+          "low": -0.03349475276221601,
+          "high": 0.10962673929080179,
+          "family6_low": -0.06352585303025532,
+          "family6_high": 0.13413097715417335,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap; sense/expressions reweighted in each replicate",
+          "group": "expression"
+        }
+      }
+    }
+  },
+  "open_set": {
+    "absolute-0-1-50000-0": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9982949701619779,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.10582010582010581,
+      "selective_error": 0.6192052980132451,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9946330332583145,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06879120076032526,
+              "high": 0.1483447691960681,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5227619769203871,
+              "high": 0.7293076197216324,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9945897204688909,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07279179419306807,
+              "high": 0.1502417776655514,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5154314503579209,
+              "high": 0.7247842715592334,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-0-2-50000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.10317460317460317,
+      "selective_error": 0.6174496644295302,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07077575866151545,
+              "high": 0.1390221003570216,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5152834261142037,
+              "high": 0.7279151943462897,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07029742944008463,
+              "high": 0.14603985112563542,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5128950190885992,
+              "high": 0.721830985915493,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-1-0-50000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.09347442680776014,
+      "selective_error": 0.596958174904943,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06199165012293472,
+              "high": 0.12963053918358436,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5071637908796468,
+              "high": 0.7100950906678462,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.061413106123479076,
+              "high": 0.1364092572512876,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4855924351427948,
+              "high": 0.7108216210573021,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-1-2-50000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.11728395061728394,
+      "selective_error": 0.6061538461538462,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.08379554408066059,
+              "high": 0.15901070024198424,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5075836397644908,
+              "high": 0.7098280542986426,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.0811234125691957,
+              "high": 0.16107440060270412,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5111768505813895,
+              "high": 0.7085408126356402,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-2-0-50000-0": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 1.0,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.09435626102292768,
+      "selective_error": 0.5946969696969697,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06302928754574967,
+              "high": 0.13043712771445992,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5053763440860215,
+              "high": 0.7065791719106637,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06205539864019213,
+              "high": 0.13723402098433776,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.48383003111183887,
+              "high": 0.7093083566534788,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-2-1-50000-0": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9991467576791809,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.10493827160493827,
+      "selective_error": 0.6079734219269103,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9973092961696058,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.0697662837023997,
+              "high": 0.14660624888253174,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5061984861724488,
+              "high": 0.7205099572755199,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9972875226039783,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07290594410698659,
+              "high": 0.14759683347469604,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5048813985071426,
+              "high": 0.712481326805439,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-3-0-5000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.09700176366843033,
+      "selective_error": 0.5985130111524164,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06656808826133144,
+              "high": 0.1316806811972558,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5068432804296663,
+              "high": 0.7094400486914181,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06412478282452222,
+              "high": 0.13867232078016392,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4892426261549396,
+              "high": 0.7087303617099013,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-0-3-5000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.09611992945326278,
+      "selective_error": 0.6066176470588235,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06437142287908426,
+              "high": 0.1328642523285921,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5178467607973423,
+              "high": 0.7148420700360291,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06318161094224924,
+              "high": 0.14002268032301401,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.49821899909390555,
+              "high": 0.7184278521666687,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-3-1-5000-0": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 1.0,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.09611992945326278,
+      "selective_error": 0.6275862068965518,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06387119378264747,
+              "high": 0.13486823651510477,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5268716711888253,
+              "high": 0.7382769185876861,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06324561403508772,
+              "high": 0.13934564003624775,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5236109662616676,
+              "high": 0.733845360407734,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-1-3-5000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.10317460317460317,
+      "selective_error": 0.6204620462046204,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06939136997647286,
+              "high": 0.14238362910650373,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5319478735266008,
+              "high": 0.7222701149425287,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07006772381896267,
+              "high": 0.1456983689061363,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5197426239799121,
+              "high": 0.7238805970149254,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-3-2-5000-0": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9974446337308348,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.10582010582010581,
+      "selective_error": 0.625,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9944260267801388,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07178136849294636,
+              "high": 0.14603579677739809,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5261340579710145,
+              "high": 0.7347827291874516,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9942977929714796,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07141240446796002,
+              "high": 0.14904011464610942,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5211016875245279,
+              "high": 0.7251039241769205,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "highwidth-2-3-5000-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.10052910052910052,
+      "selective_error": 0.6216216216216216,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06752369642967974,
+              "high": 0.1380511270658448,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5297456571436394,
+              "high": 0.7275890399870487,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.0673129312751785,
+              "high": 0.14221821756225425,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5174270353302611,
+              "high": 0.7258886743886743,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "native-0": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.09347442680776014,
+      "selective_error": 0.596958174904943,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06199165012293472,
+              "high": 0.12963053918358436,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5071637908796468,
+              "high": 0.7100950906678462,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.061413106123479076,
+              "high": 0.1364092572512876,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4855924351427948,
+              "high": 0.7108216210573021,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "native-1": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.10141093474426807,
+      "selective_error": 0.6262295081967213,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06771589669406626,
+              "high": 0.13828212897352826,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5254087029691069,
+              "high": 0.7388390856118333,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06851404858906252,
+              "high": 0.14495422480918974,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5261190258172694,
+              "high": 0.728921937751004,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "native-2": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.11199294532627865,
+      "selective_error": 0.6137071651090342,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07937661050081607,
+              "high": 0.15065390194867953,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5206268239448709,
+              "high": 0.7122118897068368,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.07568984676229197,
+              "high": 0.15465036572622778,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.517319602362955,
+              "high": 0.7147656914642216,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "native-3": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 1.0,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.09876543209876543,
+      "selective_error": 0.6215277777777778,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06692988639752731,
+              "high": 0.13648813276024732,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5215621986499518,
+              "high": 0.7321121428993907,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 1.0,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06648404773754718,
+              "high": 0.14213839828053454,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.5179279624174312,
+              "high": 0.726711198829006,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "lexical-prior": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.14638447971781304,
+      "selective_error": 0.4923547400611621,
+      "zero_coverage_is_success": false,
+      "uncertainty": {},
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-0-1-50000-0-training": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.14991181657848324,
+      "selective_error": 0.521613832853026,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.10592927485417912,
+              "high": 0.189263696325212,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4206696513621642,
+              "high": 0.6354967741935484,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.10541772352568168,
+              "high": 0.20129031120307556,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4175201988405341,
+              "high": 0.626978201240289,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-0-2-50000-0-training": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.16313932980599646,
+      "selective_error": 0.5121951219512195,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.1168845857726552,
+              "high": 0.2080284230919282,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.41738360969387756,
+              "high": 0.6239348370927318,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.11992326782861844,
+              "high": 0.21440979945136415,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.41493299771975467,
+              "high": 0.6133088893864755,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-1-0-50000-0-training": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9982949701619779,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.09700176366843033,
+      "selective_error": 0.5895522388059702,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9946330332583145,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06470502321159721,
+              "high": 0.13359575704193655,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.4982805726567338,
+              "high": 0.7023464607911172,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9945897204688909,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06429788970536614,
+              "high": 0.14011719861182223,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.47935813869273947,
+              "high": 0.7017015619807245,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-1-2-50000-0-training": {
+      "unknown_point_target": false,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": false,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": null,
+      "unknown_recall": 0.0,
+      "known_commitment_coverage": 0.13051146384479717,
+      "selective_error": 0.42578125,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.09080411530871965,
+              "high": 0.17633887790505678,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.3529121134619856,
+              "high": 0.5151609260304912,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": null,
+            "unknown_recall": {
+              "low": 0.0,
+              "high": 0.0,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.09625043730321355,
+              "high": 0.17287686840738187,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.32462440157702055,
+              "high": 0.5263157894736842,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-2-0-50000-0-training": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9982949701619779,
+      "unknown_recall": 0.7673656618610747,
+      "known_commitment_coverage": 0.09611992945326278,
+      "selective_error": 0.5902255639097744,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9946330332583145,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7198050991083929,
+              "high": 0.8120528696342026,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06327676702206331,
+              "high": 0.13355413162823845,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.49759915810390354,
+              "high": 0.7042043439716312,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9945897204688909,
+              "high": 1.0,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.725109356962268,
+              "high": 0.8048099668125971,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.06357804031594722,
+              "high": 0.14009515275644308,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.47925179002987134,
+              "high": 0.7020347155255544,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    },
+    "absolute-2-1-50000-0-training": {
+      "unknown_point_target": true,
+      "known_point_target": false,
+      "unknown_supported_by_both_intervals": true,
+      "known_supported_by_both_intervals": false,
+      "unknown_precision": 0.9949066213921901,
+      "unknown_recall": 0.7680209698558322,
+      "known_commitment_coverage": 0.13932980599647266,
+      "selective_error": 0.468013468013468,
+      "zero_coverage_is_success": false,
+      "uncertainty": {
+        "document": {
+          "repetitions": 1000,
+          "groups": 17,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9911582492515799,
+              "high": 0.9983700081499592,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7202375198710174,
+              "high": 0.8135957534004838,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.10130592385138967,
+              "high": 0.180636596793672,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.38650455927051675,
+              "high": 0.564002564102564,
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "expression": {
+          "repetitions": 1000,
+          "groups": 1153,
+          "metrics": {
+            "unknown_precision": {
+              "low": 0.9884534195394559,
+              "high": 0.9991666840133222,
+              "valid_replicates": 1000
+            },
+            "unknown_recall": {
+              "low": 0.7255770775194867,
+              "high": 0.8058835855425343,
+              "valid_replicates": 1000
+            },
+            "known_commitment_coverage": {
+              "low": 0.09590822684549584,
+              "high": 0.18582973715822731,
+              "valid_replicates": 1000
+            },
+            "selective_error": {
+              "low": 0.3564535101320644,
+              "high": 0.5817575619998865,
+              "valid_replicates": 1000
+            }
+          }
+        }
+      },
+      "intervals_note": "Nominal 95% clustered intervals reported separately; not a new preregistered threshold"
+    }
+  },
+  "incremental": {
+    "0": {
+      "authored_status": "NOT_ESTABLISHED",
+      "authored_gain": 0.0,
+      "interval": {
+        "low": 0.0,
+        "high": 0.0,
+        "groups": 4,
+        "group": "expression",
+        "repetitions": 1000
+      },
+      "replay_drift": 0.0,
+      "generalization_status": "BLOCKED_NATURAL_EVIDENCE",
+      "automatic_coreference_validated": false,
+      "note": "Gold correction/retraction gain on four held-out authored expressions; automatic qualifier/coreference results are separate"
+    },
+    "1": {
+      "authored_status": "PASS_AUTHORED_DIAGNOSTIC",
+      "authored_gain": 0.875,
+      "interval": {
+        "low": 0.625,
+        "high": 1.0,
+        "groups": 4,
+        "group": "expression",
+        "repetitions": 1000
+      },
+      "replay_drift": 0.0,
+      "generalization_status": "BLOCKED_NATURAL_EVIDENCE",
+      "automatic_coreference_validated": false,
+      "note": "Gold correction/retraction gain on four held-out authored expressions; automatic qualifier/coreference results are separate"
+    },
+    "2": {
+      "authored_status": "PASS_AUTHORED_DIAGNOSTIC",
+      "authored_gain": 0.625,
+      "interval": {
+        "low": 0.5,
+        "high": 0.875,
+        "groups": 4,
+        "group": "expression",
+        "repetitions": 1000
+      },
+      "replay_drift": 0.0,
+      "generalization_status": "BLOCKED_NATURAL_EVIDENCE",
+      "automatic_coreference_validated": false,
+      "note": "Gold correction/retraction gain on four held-out authored expressions; automatic qualifier/coreference results are separate"
+    }
+  },
+  "high_width": {
+    "status": "BLOCKED_RESOURCE",
+    "reason": "Native 2560D bounded pilot cannot substitute for the preregistered 50k matched-width gate",
+    "bounded_results_available": true,
+    "missing_native_widths": [
+      4096
+    ],
+    "rectangular_maps_invertible": false
+  },
+  "fresh_768_comparisons": {
+    "native-0:legacy-native-0": {
+      "exploratory": true,
+      "isolation_of_dimension": false,
+      "note": "Different checkpoints and frozen view selection; dimensionality alone is not the treatment",
+      "intervals": {
+        "document": {
+          "difference": -0.157813407442524,
+          "low": -0.2012226795902306,
+          "high": -0.11203452127903024,
+          "family6_low": -0.21262872965620033,
+          "family6_high": -0.10279620459511737,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.157813407442524,
+          "low": -0.2085587027034504,
+          "high": -0.10997458038318682,
+          "family6_low": -0.220522086909442,
+          "family6_high": -0.09264797807043978,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "native-1:legacy-native-1": {
+      "exploratory": true,
+      "isolation_of_dimension": false,
+      "note": "Different checkpoints and frozen view selection; dimensionality alone is not the treatment",
+      "intervals": {
+        "document": {
+          "difference": 0.010257501720359784,
+          "low": -0.030601294702564386,
+          "high": 0.05123831534696323,
+          "family6_low": -0.052971549199263286,
+          "family6_high": 0.06446825369473541,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.010257501720359784,
+          "low": -0.02670872664381823,
+          "high": 0.05238885470505733,
+          "family6_low": -0.03706349398451289,
+          "family6_high": 0.06762119226427869,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "native-2:legacy-native-2": {
+      "exploratory": true,
+      "isolation_of_dimension": false,
+      "note": "Different checkpoints and frozen view selection; dimensionality alone is not the treatment",
+      "intervals": {
+        "document": {
+          "difference": -0.12442542742108614,
+          "low": -0.16496223608820498,
+          "high": -0.0786245702227609,
+          "family6_low": -0.17610655498905037,
+          "family6_high": -0.06285403023012655,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.12442542742108614,
+          "low": -0.16209981008225022,
+          "high": -0.08247902893517343,
+          "family6_low": -0.17857142866921302,
+          "family6_high": -0.06271757074198307,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "native-3:legacy-native-0": {
+      "exploratory": true,
+      "isolation_of_dimension": false,
+      "note": "Different checkpoints and frozen view selection; dimensionality alone is not the treatment",
+      "intervals": {
+        "document": {
+          "difference": -0.07976640616643221,
+          "low": -0.12533212014476128,
+          "high": -0.03196522946831908,
+          "family6_low": -0.1378424391302458,
+          "family6_high": -0.01577097775300376,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.07976640616643221,
+          "low": -0.12551013175775994,
+          "high": -0.039867378744343956,
+          "family6_low": -0.13642994464005545,
+          "family6_high": -0.02471396835431029,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    }
+  },
+  "bounded_high_width_comparisons": {
+    "highwidth-3-1-5000-0:high-pca-3-1-1536-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 1536,
+      "intervals": {
+        "document": {
+          "difference": -0.0018367033534633678,
+          "low": -0.003960668778192018,
+          "high": 8.56275158740815e-05,
+          "family6_low": -0.004832291699531177,
+          "family6_high": 0.0008030435785038612,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.0018367033534633678,
+          "low": -0.005047724943319226,
+          "high": 0.0012969660131422762,
+          "family6_low": -0.006790228321037074,
+          "family6_high": 0.0022323886808377443,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-pca-1-3-1536-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 1536,
+      "intervals": {
+        "document": {
+          "difference": 0.007077701247331399,
+          "low": -1.8356603118354428e-05,
+          "high": 0.017633527838083148,
+          "family6_low": -0.001691431290940648,
+          "family6_high": 0.020571623163938728,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.007077701247331399,
+          "low": -0.004058351667233159,
+          "high": 0.017366484841062787,
+          "family6_low": -0.009112674589503619,
+          "family6_high": 0.020638168351100574,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-3-1-5000-0:high-pca-3-1-2048-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2048,
+      "intervals": {
+        "document": {
+          "difference": -0.0018122326388726265,
+          "low": -0.003209120189948961,
+          "high": -0.0005991388704857148,
+          "family6_low": -0.0037130036625608346,
+          "family6_high": -0.00021683404574789726,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.0018122326388726265,
+          "low": -0.003795687618315087,
+          "high": -0.00036714103902501046,
+          "family6_low": -0.004380936612760165,
+          "family6_high": 0.0001011862432657037,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-pca-1-3-2048-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2048,
+      "intervals": {
+        "document": {
+          "difference": -0.0006177390163214502,
+          "low": -0.011274066276718373,
+          "high": 0.009052465177349745,
+          "family6_low": -0.014753660067456023,
+          "family6_high": 0.01199245119747495,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.0006177390163214502,
+          "low": -0.012964174055429685,
+          "high": 0.010662516050636412,
+          "family6_low": -0.01604099238803285,
+          "family6_high": 0.0139239616288177,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-3-1-5000-0:high-pca-3-1-2560-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2560,
+      "intervals": {
+        "document": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-pca-1-3-2560-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2560,
+      "intervals": {
+        "document": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-3-1-5000-0:high-random_projection-3-1-1536-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 1536,
+      "intervals": {
+        "document": {
+          "difference": 0.05925620224269981,
+          "low": 0.04249056424219504,
+          "high": 0.07697311611765961,
+          "family6_low": 0.038526916368674086,
+          "family6_high": 0.08119927529797781,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.05925620224269981,
+          "low": 0.042303558364040046,
+          "high": 0.07859751373397672,
+          "family6_low": 0.036977535005169676,
+          "family6_high": 0.0862725586337783,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-random_projection-1-3-1536-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 1536,
+      "intervals": {
+        "document": {
+          "difference": 0.004349634737278684,
+          "low": -0.008429562550792417,
+          "high": 0.019059873219241734,
+          "family6_low": -0.013080786967141213,
+          "family6_high": 0.0231767793624551,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.004349634737278684,
+          "low": -0.010128467821840343,
+          "high": 0.019288034045912904,
+          "family6_low": -0.014907794012116116,
+          "family6_high": 0.02246507664189174,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-3-1-5000-0:high-random_projection-3-1-2048-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2048,
+      "intervals": {
+        "document": {
+          "difference": 0.020444990330486933,
+          "low": 0.011192200879852145,
+          "high": 0.029952615949008134,
+          "family6_low": 0.009349885973849628,
+          "family6_high": 0.032325312372298916,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.020444990330486933,
+          "low": 0.01204489667800204,
+          "high": 0.029678961618861074,
+          "family6_low": 0.009440871919489653,
+          "family6_high": 0.032850464141674474,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-random_projection-1-3-2048-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2048,
+      "intervals": {
+        "document": {
+          "difference": -0.00738714895114549,
+          "low": -0.015528643856042695,
+          "high": -0.0001208431029884778,
+          "family6_low": -0.019746840481561587,
+          "family6_high": 0.00300539099427985,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": -0.00738714895114549,
+          "low": -0.020269297260121544,
+          "high": 0.005673916223307724,
+          "family6_low": -0.02623259785337267,
+          "family6_high": 0.009435172241875555,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-3-1-5000-0:high-random_projection-3-1-2560-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2560,
+      "intervals": {
+        "document": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    },
+    "highwidth-1-3-5000-0:high-random_projection-1-3-2560-5000-0": {
+      "exploratory": true,
+      "training_n": 5000,
+      "native_width": 2560,
+      "reduced_width": 2560,
+      "intervals": {
+        "document": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 17,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "document"
+        },
+        "expression": {
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "family6_low": 0.0,
+          "family6_high": 0.0,
+          "groups": 405,
+          "observations": 1134,
+          "repetitions": 1000,
+          "valid_replicates": 1000,
+          "method": "paired cluster bootstrap",
+          "group": "expression"
+        }
+      }
+    }
+  }
+}

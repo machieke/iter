@@ -1,0 +1,4511 @@
+{
+  "lock_id": "cycle4-auxiliary-lock:1ecea148ff811b5dba5d6568623bc8690e3cdea9af3b9eff9b305405455b94d7",
+  "methods": {
+    "native-intended-output-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3577261306532663,
+          "known_mrr": 0.5506247342211518,
+          "sense_balanced_accuracy": 0.2629868561487347,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.029175942156654734,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3577261306532663,
+          "recall_at_5": 0.8168969849246231,
+          "recall_at_10": 0.949748743718593
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.0207286432160804,
+          "known_mrr": 0.05315857136805961,
+          "sense_balanced_accuracy": 0.01792366770740473,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.14087927301681072,
+          "margin_observations": 3184,
+          "recall_at_1": 0.0207286432160804,
+          "recall_at_5": 0.07474874371859297,
+          "recall_at_10": 0.11306532663316583
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5707554115741422,
+          "macro_f1_canonical_label": 0.17484179720119344,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.65,
+            "unknown": 0.18
+          },
+          "unknown_precision": 1.0,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10144472361809045,
+          "selective_error": 0.5774834437086093,
+          "confident_false_grounding": 0.1197671194898808,
+          "nll": 1.2015053081540303,
+          "brier": 0.5258759483823933,
+          "ece": 0.07659224851432239,
+          "unknown_detection": {
+            "auroc": 0.8214820463559829,
+            "average_precision": 0.9032653348857382
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5969665734059785,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.7190429205722743
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15167132970107494,
+              "known_commitment_coverage": 0.16080402010050251,
+              "selective_error": 0.574757281553398
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10690619938153438,
+              "known_commitment_coverage": 0.09610552763819095,
+              "selective_error": 0.5798898071625345
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10440288617287587,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5768688293370945
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.08143130614048005,
+              "known_commitment_coverage": 0.07663316582914573,
+              "selective_error": 0.5587703435804702
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.65,
+              "coverage": 0.1111765572080695,
+              "known_commitment_coverage": 0.10144472361809045,
+              "selective_error": 0.5774834437086093
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.41622574955908287,
+          "known_mrr": 0.6011183253520712,
+          "sense_balanced_accuracy": 0.2941651404151404,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.019627922232828887,
+          "margin_observations": 1020,
+          "recall_at_1": 0.41622574955908287,
+          "recall_at_5": 0.8518518518518519,
+          "recall_at_10": 0.9788359788359788
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.021164021164021163,
+          "known_mrr": 0.057230780124609346,
+          "sense_balanced_accuracy": 0.006766381766381766,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.13364982585269938,
+          "margin_observations": 1134,
+          "recall_at_1": 0.021164021164021163,
+          "recall_at_5": 0.07671957671957672,
+          "recall_at_10": 0.12081128747795414
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6176691729323308,
+          "macro_f1_canonical_label": 0.18751823571188886,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.65,
+            "unknown": 0.18
+          },
+          "unknown_precision": 1.0,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10405643738977072,
+          "selective_error": 0.6075085324232082,
+          "confident_false_grounding": 0.11467889908256881,
+          "nll": 1.1053670474023258,
+          "brier": 0.49560295545736327,
+          "ece": 0.09948685249687844,
+          "unknown_detection": {
+            "auroc": 0.8242445466123928,
+            "average_precision": 0.9142257076064599
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5597744360902256,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.6830087306917394
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15413533834586465,
+              "known_commitment_coverage": 0.1710758377425044,
+              "selective_error": 0.6121951219512195
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10300751879699248,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.6094890510948905
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09962406015037593,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.5962264150943396
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07593984962406015,
+              "known_commitment_coverage": 0.06878306878306878,
+              "selective_error": 0.6138613861386139
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.65,
+              "coverage": 0.11015037593984962,
+              "known_commitment_coverage": 0.10405643738977072,
+              "selective_error": 0.6075085324232082
+            }
+          ]
+        }
+      }
+    },
+    "native-intended-output-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.34265075376884424,
+          "known_mrr": 0.5372926705403085,
+          "sense_balanced_accuracy": 0.25307129968280034,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.02593856731039508,
+          "margin_observations": 2869,
+          "recall_at_1": 0.34265075376884424,
+          "recall_at_5": 0.8109296482412061,
+          "recall_at_10": 0.9428391959798995
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.02763819095477387,
+          "known_mrr": 0.060579826373450406,
+          "sense_balanced_accuracy": 0.017714311831958894,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.11052393087714761,
+          "margin_observations": 3184,
+          "recall_at_1": 0.02763819095477387,
+          "recall_at_5": 0.08228643216080402,
+          "recall_at_10": 0.12374371859296482
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5636872331026358,
+          "macro_f1_canonical_label": 0.16379765763864237,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.74,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9996347699050402,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10709798994974874,
+          "selective_error": 0.5640362225097024,
+          "confident_false_grounding": 0.1197671194898808,
+          "nll": 1.2012576680674387,
+          "brier": 0.5278651458484082,
+          "ece": 0.0837814732994403,
+          "unknown_detection": {
+            "auroc": 0.8220858067715902,
+            "average_precision": 0.9034858134536734
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5968193196878221,
+              "known_commitment_coverage": 0.9996859296482412,
+              "selective_error": 0.7308166790032075
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.17640995435134738,
+              "known_commitment_coverage": 0.20131909547738694,
+              "selective_error": 0.5776293823038398
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11883375055220144,
+              "known_commitment_coverage": 0.11306532663316583,
+              "selective_error": 0.563816604708798
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10837873656309822,
+              "known_commitment_coverage": 0.0989321608040201,
+              "selective_error": 0.5733695652173914
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10396112501840671,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5750708215297451
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.08393461934913857,
+              "known_commitment_coverage": 0.08322864321608041,
+              "selective_error": 0.5350877192982456
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.74,
+              "coverage": 0.11382712413488441,
+              "known_commitment_coverage": 0.10709798994974874,
+              "selective_error": 0.5640362225097024
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.373015873015873,
+          "known_mrr": 0.5705346908467179,
+          "sense_balanced_accuracy": 0.2580073938407272,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.02066003668542002,
+          "margin_observations": 1020,
+          "recall_at_1": 0.373015873015873,
+          "recall_at_5": 0.8421516754850088,
+          "recall_at_10": 0.9576719576719577
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.024691358024691357,
+          "known_mrr": 0.06167439776511759,
+          "sense_balanced_accuracy": 0.023433048433048435,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.10642672962192085,
+          "margin_observations": 1134,
+          "recall_at_1": 0.024691358024691357,
+          "recall_at_5": 0.08641975308641975,
+          "recall_at_10": 0.13756613756613756
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5992481203007519,
+          "macro_f1_canonical_label": 0.16621245745479177,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.74,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9991467576791809,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10582010582010581,
+          "selective_error": 0.5945017182130584,
+          "confident_false_grounding": 0.11205766710353866,
+          "nll": 1.103557945853207,
+          "brier": 0.49688040872600847,
+          "ece": 0.08451520356475269,
+          "unknown_detection": {
+            "auroc": 0.8243693671828228,
+            "average_precision": 0.9142814952338791
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5593984962406015,
+              "known_commitment_coverage": 0.9991181657848325,
+              "selective_error": 0.7157258064516129
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.17669172932330826,
+              "known_commitment_coverage": 0.20458553791887124,
+              "selective_error": 0.5957446808510638
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11616541353383458,
+              "known_commitment_coverage": 0.1128747795414462,
+              "selective_error": 0.6019417475728155
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10488721804511278,
+              "known_commitment_coverage": 0.09964726631393298,
+              "selective_error": 0.5949820788530465
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09924812030075188,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.5946969696969697
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07368421052631578,
+              "known_commitment_coverage": 0.07407407407407407,
+              "selective_error": 0.5714285714285714
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.74,
+              "coverage": 0.10939849624060151,
+              "known_commitment_coverage": 0.10582010582010581,
+              "selective_error": 0.5945017182130584
+            }
+          ]
+        }
+      }
+    },
+    "native-intended-output-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.373429648241206,
+          "known_mrr": 0.5653737548801909,
+          "sense_balanced_accuracy": 0.2702956984451703,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.02282994753934648,
+          "margin_observations": 2869,
+          "recall_at_1": 0.373429648241206,
+          "recall_at_5": 0.8464195979899497,
+          "recall_at_10": 0.9619974874371859
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.04082914572864322,
+          "known_mrr": 0.07499686255683706,
+          "sense_balanced_accuracy": 0.018857268900521494,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.14514635821532965,
+          "margin_observations": 3184,
+          "recall_at_1": 0.04082914572864322,
+          "recall_at_5": 0.09830402010050251,
+          "recall_at_10": 0.1353643216080402
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.1750846708879399,
+          "macro_f1_canonical_label": 0.17165468057181316,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.76,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.1089824120603015,
+          "selective_error": 0.5631313131313131,
+          "confident_false_grounding": 0.12337122262267812,
+          "nll": 1.170758121771999,
+          "brier": 0.5206871609743837,
+          "ece": 0.08183200138212453,
+          "unknown_detection": {
+            "auroc": 0.8232884515452226,
+            "average_precision": 0.9040199552648741
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8249153291120601
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18907377411279636,
+              "known_commitment_coverage": 0.22770100502512564,
+              "selective_error": 0.5498442367601246
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.12501840671476955,
+              "known_commitment_coverage": 0.12374371859296482,
+              "selective_error": 0.5465253239104829
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.11338536298041525,
+              "known_commitment_coverage": 0.1039572864321608,
+              "selective_error": 0.5701298701298702
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10572816963628331,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5793871866295265
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.10160506552790458,
+              "known_commitment_coverage": 0.0932788944723618,
+              "selective_error": 0.5695652173913044
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.76,
+              "coverage": 0.11662494477985569,
+              "known_commitment_coverage": 0.1089824120603015,
+              "selective_error": 0.5631313131313131
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4294532627865961,
+          "known_mrr": 0.6118025911972718,
+          "sense_balanced_accuracy": 0.31673297381630716,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.01598080951793521,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4294532627865961,
+          "recall_at_5": 0.8694885361552028,
+          "recall_at_10": 0.9788359788359788
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.03439153439153439,
+          "known_mrr": 0.07080947305910841,
+          "sense_balanced_accuracy": 0.025085470085470084,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.1365992469972614,
+          "margin_observations": 1134,
+          "recall_at_1": 0.03439153439153439,
+          "recall_at_5": 0.0890652557319224,
+          "recall_at_10": 0.14462081128747795
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.1830827067669173,
+          "macro_f1_canonical_label": 0.18188456713212403,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.76,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.11375661375661375,
+          "selective_error": 0.589171974522293,
+          "confident_false_grounding": 0.12123197903014417,
+          "nll": 1.0727343764117245,
+          "brier": 0.48886329949267876,
+          "ece": 0.07814854370255418,
+          "unknown_detection": {
+            "auroc": 0.8262497659614304,
+            "average_precision": 0.915061864450361
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8169172932330827
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18947368421052632,
+              "known_commitment_coverage": 0.23809523809523808,
+              "selective_error": 0.5436507936507936
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.1274436090225564,
+              "known_commitment_coverage": 0.13227513227513227,
+              "selective_error": 0.5663716814159292
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.11428571428571428,
+              "known_commitment_coverage": 0.10670194003527336,
+              "selective_error": 0.6019736842105263
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.1037593984962406,
+              "known_commitment_coverage": 0.09611992945326278,
+              "selective_error": 0.605072463768116
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09548872180451128,
+              "known_commitment_coverage": 0.09259259259259259,
+              "selective_error": 0.5866141732283464
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.76,
+              "coverage": 0.11804511278195488,
+              "known_commitment_coverage": 0.11375661375661375,
+              "selective_error": 0.589171974522293
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-0-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.355213567839196,
+          "known_mrr": 0.5457696207496149,
+          "sense_balanced_accuracy": 0.2505915176955288,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.024177413227334594,
+          "margin_observations": 2869,
+          "recall_at_1": 0.355213567839196,
+          "recall_at_5": 0.8137562814070352,
+          "recall_at_10": 0.9412688442211056
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.02041457286432161,
+          "known_mrr": 0.0475838820451286,
+          "sense_balanced_accuracy": 0.01655942417188092,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.11886668717254646,
+          "margin_observations": 3184,
+          "recall_at_1": 0.02041457286432161,
+          "recall_at_5": 0.06501256281407035,
+          "recall_at_10": 0.09610552763819095
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5695773818288912,
+          "macro_f1_canonical_label": 0.16384283846111405,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.7000000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9992698064987222,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.1089824120603015,
+          "selective_error": 0.5680100755667506,
+          "confident_false_grounding": 0.12392570002772386,
+          "nll": 1.1828134743922893,
+          "brier": 0.5229473641158394,
+          "ece": 0.07464290854663737,
+          "unknown_detection": {
+            "auroc": 0.8223990063987807,
+            "average_precision": 0.9036801495514308
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5966720659696657,
+              "known_commitment_coverage": 0.9993718592964824,
+              "selective_error": 0.7208785784797631
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.17199234280665587,
+              "known_commitment_coverage": 0.19409547738693467,
+              "selective_error": 0.5710616438356164
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11691945221616847,
+              "known_commitment_coverage": 0.1089824120603015,
+              "selective_error": 0.5680100755667506
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10808422912678545,
+              "known_commitment_coverage": 0.0989321608040201,
+              "selective_error": 0.5722070844686649
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10396112501840671,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5750708215297451
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0011780297452510676,
+              "known_commitment_coverage": 0.0018844221105527637,
+              "selective_error": 0.25
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.7000000000000001,
+              "coverage": 0.11691945221616847,
+              "known_commitment_coverage": 0.1089824120603015,
+              "selective_error": 0.5680100755667506
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.40652557319223986,
+          "known_mrr": 0.5886993765344667,
+          "sense_balanced_accuracy": 0.2754544837878171,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.017584595422023067,
+          "margin_observations": 1020,
+          "recall_at_1": 0.40652557319223986,
+          "recall_at_5": 0.8403880070546738,
+          "recall_at_10": 0.9647266313932981
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.020282186948853614,
+          "known_mrr": 0.04967029590836664,
+          "sense_balanced_accuracy": 0.016239316239316237,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.10689276556042557,
+          "margin_observations": 1134,
+          "recall_at_1": 0.020282186948853614,
+          "recall_at_5": 0.06613756613756613,
+          "recall_at_10": 0.09964726631393298
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6135338345864662,
+          "macro_f1_canonical_label": 0.17436625404933154,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.7000000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10758377425044091,
+          "selective_error": 0.5980066445182725,
+          "confident_false_grounding": 0.11730013106159895,
+          "nll": 1.083654745098915,
+          "brier": 0.4918091756237506,
+          "ece": 0.0777664168633325,
+          "unknown_detection": {
+            "auroc": 0.8260873836452691,
+            "average_precision": 0.9148710733802771
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6899798251513114
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1718045112781955,
+              "known_commitment_coverage": 0.2001763668430335,
+              "selective_error": 0.5820568927789934
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11315789473684211,
+              "known_commitment_coverage": 0.10758377425044091,
+              "selective_error": 0.5980066445182725
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10338345864661654,
+              "known_commitment_coverage": 0.09700176366843033,
+              "selective_error": 0.6
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09962406015037593,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.5962264150943396
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0007518796992481203,
+              "known_commitment_coverage": 0.001763668430335097,
+              "selective_error": 0.0
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.7000000000000001,
+              "coverage": 0.11315789473684211,
+              "known_commitment_coverage": 0.10758377425044091,
+              "selective_error": 0.5980066445182725
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-0-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3850502512562814,
+          "known_mrr": 0.5696564463042213,
+          "sense_balanced_accuracy": 0.27521969164252125,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.023513292804822644,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3850502512562814,
+          "recall_at_5": 0.8285175879396985,
+          "recall_at_10": 0.9506909547738693
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.019158291457286432,
+          "known_mrr": 0.04820559949898663,
+          "sense_balanced_accuracy": 0.01734376254272448,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.13777918715132914,
+          "margin_observations": 3184,
+          "recall_at_1": 0.019158291457286432,
+          "recall_at_5": 0.06501256281407035,
+          "recall_at_10": 0.09956030150753768
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5835664850537476,
+          "macro_f1_canonical_label": 0.1685744987490254,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.77,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9989051094890511,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10238693467336683,
+          "selective_error": 0.5725593667546174,
+          "confident_false_grounding": 0.1197671194898808,
+          "nll": 1.1620858943498213,
+          "brier": 0.5176748694777971,
+          "ece": 0.07304001605157912,
+          "unknown_detection": {
+            "auroc": 0.823131808195399,
+            "average_precision": 0.903758106615391
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5965248122515093,
+              "known_commitment_coverage": 0.9990577889447236,
+              "selective_error": 0.6973586768699087
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18038580474156973,
+              "known_commitment_coverage": 0.21199748743718594,
+              "selective_error": 0.5428571428571428
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11971727286113974,
+              "known_commitment_coverage": 0.11494974874371859,
+              "selective_error": 0.5584255842558425
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10896775143572375,
+              "known_commitment_coverage": 0.0989321608040201,
+              "selective_error": 0.5756756756756757
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10484464732734501,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5758426966292135
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.008835223089383008,
+              "known_commitment_coverage": 0.01193467336683417,
+              "selective_error": 0.36666666666666664
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.77,
+              "coverage": 0.11161831836253866,
+              "known_commitment_coverage": 0.10238693467336683,
+              "selective_error": 0.5725593667546174
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4435626102292769,
+          "known_mrr": 0.6137089807145051,
+          "sense_balanced_accuracy": 0.3086833536833537,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.015523414587711587,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4435626102292769,
+          "recall_at_5": 0.8465608465608465,
+          "recall_at_10": 0.9691358024691358
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.019400352733686066,
+          "known_mrr": 0.05136501664737948,
+          "sense_balanced_accuracy": 0.014102564102564105,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.12460916173337208,
+          "margin_observations": 1134,
+          "recall_at_1": 0.019400352733686066,
+          "recall_at_5": 0.06878306878306878,
+          "recall_at_10": 0.10582010582010581
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6293233082706767,
+          "macro_f1_canonical_label": 0.17924846230940558,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.77,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10229276895943562,
+          "selective_error": 0.5972222222222222,
+          "confident_false_grounding": 0.1127129750982962,
+          "nll": 1.0643865160289494,
+          "brier": 0.48525838319160247,
+          "ece": 0.07621161450074874,
+          "unknown_detection": {
+            "auroc": 0.8265335016099542,
+            "average_precision": 0.914823031640174
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6617350369872226
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18082706766917292,
+              "known_commitment_coverage": 0.2204585537918871,
+              "selective_error": 0.5446985446985447
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11654135338345864,
+              "known_commitment_coverage": 0.1146384479717813,
+              "selective_error": 0.5806451612903226
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10676691729323308,
+              "known_commitment_coverage": 0.10052910052910052,
+              "selective_error": 0.5985915492957746
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10112781954887218,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.5985130111524164
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.005263157894736842,
+              "known_commitment_coverage": 0.007936507936507936,
+              "selective_error": 0.35714285714285715
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.77,
+              "coverage": 0.10827067669172932,
+              "known_commitment_coverage": 0.10229276895943562,
+              "selective_error": 0.5972222222222222
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-1-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.26853015075376885,
+          "known_mrr": 0.4674818872826298,
+          "sense_balanced_accuracy": 0.18301485199409076,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.042596630359950816,
+          "margin_observations": 2869,
+          "recall_at_1": 0.26853015075376885,
+          "recall_at_5": 0.7333542713567839,
+          "recall_at_10": 0.9155150753768844
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.000628140703517588,
+          "known_mrr": 0.004168811671467933,
+          "sense_balanced_accuracy": 0.000922722029988466,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.12530112698973722,
+          "margin_observations": 3184,
+          "recall_at_1": 0.000628140703517588,
+          "recall_at_5": 0.002512562814070352,
+          "recall_at_10": 0.005967336683417085
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.12590192902370784,
+          "macro_f1_canonical_label": 0.14597464469628174,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.5700000000000001,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09673366834170855,
+          "selective_error": 0.5810439560439561,
+          "confident_false_grounding": 0.11644025505960633,
+          "nll": 1.2503923927314133,
+          "brier": 0.5365004718489506,
+          "ece": 0.07268018126742778,
+          "unknown_detection": {
+            "auroc": 0.826148781751842,
+            "average_precision": 0.9051844676546159
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8740980709762921
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.13841849506700044,
+              "known_commitment_coverage": 0.14604271356783918,
+              "selective_error": 0.5968085106382979
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.5700000000000001,
+              "coverage": 0.10720070681784714,
+              "known_commitment_coverage": 0.09673366834170855,
+              "selective_error": 0.5810439560439561
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2839506172839506,
+          "known_mrr": 0.4941756422904583,
+          "sense_balanced_accuracy": 0.20496438746438747,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.03704514258048114,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2839506172839506,
+          "recall_at_5": 0.7671957671957672,
+          "recall_at_10": 0.9338624338624338
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.0008818342151675485,
+          "known_mrr": 0.005125857720353796,
+          "sense_balanced_accuracy": 0.004273504273504274,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.1165100266168147,
+          "margin_observations": 1134,
+          "recall_at_1": 0.0008818342151675485,
+          "recall_at_5": 0.003527336860670194,
+          "recall_at_10": 0.005291005291005291
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.12105263157894737,
+          "macro_f1_canonical_label": 0.14810861194305208,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.5700000000000001,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09788359788359788,
+          "selective_error": 0.605072463768116,
+          "confident_false_grounding": 0.10812581913499344,
+          "nll": 1.160281830419725,
+          "brier": 0.5084712690065356,
+          "ece": 0.07950378241209324,
+          "unknown_detection": {
+            "auroc": 0.8295291953002744,
+            "average_precision": 0.9162433474730579
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8789473684210526
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1406015037593985,
+              "known_commitment_coverage": 0.15784832451499117,
+              "selective_error": 0.6417112299465241
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.5700000000000001,
+              "coverage": 0.1037593984962406,
+              "known_commitment_coverage": 0.09788359788359788,
+              "selective_error": 0.605072463768116
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-1-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3655778894472362,
+          "known_mrr": 0.560911828260266,
+          "sense_balanced_accuracy": 0.2636163829123298,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.020410272324280523,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3655778894472362,
+          "recall_at_5": 0.8401381909547738,
+          "recall_at_10": 0.960427135678392
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.01256281407035176,
+          "known_mrr": 0.03934475129533721,
+          "sense_balanced_accuracy": 0.012354926887798861,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.11067403815967504,
+          "margin_observations": 3184,
+          "recall_at_1": 0.01256281407035176,
+          "recall_at_5": 0.052763819095477386,
+          "recall_at_10": 0.08479899497487438
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5744367545280519,
+          "macro_f1_canonical_label": 0.17036524294626038,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.73,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9992698064987222,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.1045854271356784,
+          "selective_error": 0.5643044619422573,
+          "confident_false_grounding": 0.11893540338231218,
+          "nll": 1.167352308214221,
+          "brier": 0.5196350224054984,
+          "ece": 0.07867866439182683,
+          "unknown_detection": {
+            "auroc": 0.8221093163349322,
+            "average_precision": 0.9034493825876903
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5966720659696657,
+              "known_commitment_coverage": 0.9993718592964824,
+              "selective_error": 0.7127344521224087
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.17272861139743778,
+              "known_commitment_coverage": 0.19566582914572864,
+              "selective_error": 0.5583972719522592
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11780297452510675,
+              "known_commitment_coverage": 0.11180904522613065,
+              "selective_error": 0.55875
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10734796053600354,
+              "known_commitment_coverage": 0.09830402010050251,
+              "selective_error": 0.5706447187928669
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10396112501840671,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5750708215297451
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.056987188926520396,
+              "known_commitment_coverage": 0.062185929648241205,
+              "selective_error": 0.4883720930232558
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.73,
+              "coverage": 0.11220733323516419,
+              "known_commitment_coverage": 0.1045854271356784,
+              "selective_error": 0.5643044619422573
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.42151675485008816,
+          "known_mrr": 0.6070916545881343,
+          "sense_balanced_accuracy": 0.3108106091439425,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.012986921855047637,
+          "margin_observations": 1020,
+          "recall_at_1": 0.42151675485008816,
+          "recall_at_5": 0.8756613756613757,
+          "recall_at_10": 0.9788359788359788
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.012345679012345678,
+          "known_mrr": 0.044588229068820276,
+          "sense_balanced_accuracy": 0.020405982905982906,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.1000657765165208,
+          "margin_observations": 1134,
+          "recall_at_1": 0.012345679012345678,
+          "recall_at_5": 0.06525573192239859,
+          "recall_at_10": 0.09347442680776014
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6199248120300752,
+          "macro_f1_canonical_label": 0.17879480431139963,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.73,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10582010582010581,
+          "selective_error": 0.5847750865051903,
+          "confident_false_grounding": 0.1107470511140236,
+          "nll": 1.06519805346961,
+          "brier": 0.48638044158494936,
+          "ece": 0.08240145014233612,
+          "unknown_detection": {
+            "auroc": 0.8257874675524304,
+            "average_precision": 0.9146212592579286
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6785474108944183
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1736842105263158,
+              "known_commitment_coverage": 0.20282186948853614,
+              "selective_error": 0.5714285714285714
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11616541353383458,
+              "known_commitment_coverage": 0.11375661375661375,
+              "selective_error": 0.5857605177993528
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.1037593984962406,
+              "known_commitment_coverage": 0.09788359788359788,
+              "selective_error": 0.5978260869565217
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09962406015037593,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.5962264150943396
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.05263157894736842,
+              "known_commitment_coverage": 0.06437389770723104,
+              "selective_error": 0.4785714285714286
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.73,
+              "coverage": 0.10864661654135338,
+              "known_commitment_coverage": 0.10582010582010581,
+              "selective_error": 0.5847750865051903
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-2-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.26476130653266333,
+          "known_mrr": 0.4588761649855491,
+          "sense_balanced_accuracy": 0.1746064841220551,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.045380558388787476,
+          "margin_observations": 2869,
+          "recall_at_1": 0.26476130653266333,
+          "recall_at_5": 0.7145100502512562,
+          "recall_at_10": 0.9117462311557789
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.0,
+          "known_mrr": 0.0023537667257540946,
+          "sense_balanced_accuracy": 0.0,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.13612328486601313,
+          "margin_observations": 3184,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0018844221105527637,
+          "recall_at_10": 0.002826633165829146
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.12413488440583124,
+          "macro_f1_canonical_label": 0.14566553664676343,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.53,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09484924623115577,
+          "selective_error": 0.5801952580195258,
+          "confident_false_grounding": 0.11505406154699196,
+          "nll": 1.2511890712398384,
+          "brier": 0.5359940796094994,
+          "ece": 0.06872197460523467,
+          "unknown_detection": {
+            "auroc": 0.8273943532466881,
+            "average_precision": 0.9055379316035312
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8758651155941688
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11456339272566632,
+              "known_commitment_coverage": 0.10678391959798995,
+              "selective_error": 0.596401028277635
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.10351936386393756,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5746799431009957
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.53,
+              "coverage": 0.10558091591812693,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5801952580195258
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2768959435626102,
+          "known_mrr": 0.483011881974114,
+          "sense_balanced_accuracy": 0.18516381766381768,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.04053014557735593,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2768959435626102,
+          "recall_at_5": 0.7530864197530864,
+          "recall_at_10": 0.9312169312169312
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.0,
+          "known_mrr": 0.002564016858264579,
+          "sense_balanced_accuracy": 0.0,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.12879643827098597,
+          "margin_observations": 1134,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.001763668430335097,
+          "recall_at_10": 0.0026455026455026454
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.11804511278195488,
+          "macro_f1_canonical_label": 0.14852526466653418,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.53,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09611992945326278,
+          "selective_error": 0.6029411764705882,
+          "confident_false_grounding": 0.10681520314547838,
+          "nll": 1.1632546675193751,
+          "brier": 0.5081557272016917,
+          "ece": 0.08029907941891391,
+          "unknown_detection": {
+            "auroc": 0.8313049990638457,
+            "average_precision": 0.9167718053807596
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8819548872180452
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11654135338345864,
+              "known_commitment_coverage": 0.11728395061728394,
+              "selective_error": 0.632258064516129
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09849624060150376,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.5954198473282443
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.53,
+              "coverage": 0.10225563909774436,
+              "known_commitment_coverage": 0.09611992945326278,
+              "selective_error": 0.6029411764705882
+            }
+          ]
+        }
+      }
+    },
+    "transfer-intended-output-2-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.30433417085427134,
+          "known_mrr": 0.4982397744140068,
+          "sense_balanced_accuracy": 0.22095005108629676,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.028037330048056835,
+          "margin_observations": 2869,
+          "recall_at_1": 0.30433417085427134,
+          "recall_at_5": 0.7691582914572864,
+          "recall_at_10": 0.9305904522613065
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.009108040201005025,
+          "known_mrr": 0.022198783068095536,
+          "sense_balanced_accuracy": 0.0066397222539091045,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.10042833261678566,
+          "margin_observations": 3184,
+          "recall_at_1": 0.009108040201005025,
+          "recall_at_5": 0.026381909547738693,
+          "recall_at_10": 0.04459798994974874
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.14268885289353556,
+          "macro_f1_canonical_label": 0.15067605595387,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.0989321608040201,
+          "selective_error": 0.5764546684709067,
+          "confident_false_grounding": 0.11754920986969782,
+          "nll": 1.2284703969322404,
+          "brier": 0.5311045873869028,
+          "ece": 0.07300457616162992,
+          "unknown_detection": {
+            "auroc": 0.8215273240335306,
+            "average_precision": 0.9035879497338559
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8573111471064644
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.14033279340303342,
+              "known_commitment_coverage": 0.14290201005025124,
+              "selective_error": 0.559286463798531
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.1041083787365631,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5728429985855729
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6,
+              "coverage": 0.10882049771756737,
+              "known_commitment_coverage": 0.0989321608040201,
+              "selective_error": 0.5764546684709067
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3350970017636684,
+          "known_mrr": 0.5294425875972468,
+          "sense_balanced_accuracy": 0.25872032288698954,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.024608565019626244,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3350970017636684,
+          "recall_at_5": 0.7962962962962963,
+          "recall_at_10": 0.9453262786596119
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.007054673721340388,
+          "known_mrr": 0.02059986390895535,
+          "sense_balanced_accuracy": 0.012820512820512822,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.09765065352332235,
+          "margin_observations": 1134,
+          "recall_at_1": 0.007054673721340388,
+          "recall_at_5": 0.02292768959435626,
+          "recall_at_10": 0.04497354497354497
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.14285714285714285,
+          "macro_f1_canonical_label": 0.1515318638608184,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09876543209876543,
+          "selective_error": 0.5985663082437276,
+          "confident_false_grounding": 0.10943643512450851,
+          "nll": 1.1409785903537661,
+          "brier": 0.5022522249380329,
+          "ece": 0.0756710921847232,
+          "unknown_detection": {
+            "auroc": 0.8258689476470167,
+            "average_precision": 0.915090200729182
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8571428571428571
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1424812030075188,
+              "known_commitment_coverage": 0.15167548500881833,
+              "selective_error": 0.5725593667546174
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.1,
+              "known_commitment_coverage": 0.09611992945326278,
+              "selective_error": 0.5902255639097744
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6,
+              "coverage": 0.10488721804511278,
+              "known_commitment_coverage": 0.09876543209876543,
+              "selective_error": 0.5985663082437276
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-0-64": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3420226130653266,
+          "known_mrr": 0.5353888282396357,
+          "sense_balanced_accuracy": 0.2318367707082462,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.05170621135382131,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3420226130653266,
+          "recall_at_5": 0.8062185929648241,
+          "recall_at_10": 0.9418969849246231
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.008165829145728644,
+          "known_mrr": 0.024479462380746827,
+          "sense_balanced_accuracy": 0.005263306474379139,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.2245537820810349,
+          "margin_observations": 3184,
+          "recall_at_1": 0.008165829145728644,
+          "recall_at_5": 0.032035175879396985,
+          "recall_at_10": 0.04993718592964824
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.16035929907230156,
+          "macro_f1_canonical_label": 0.15173534883812861,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.74,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.10332914572864321,
+          "selective_error": 0.5763157894736842,
+          "confident_false_grounding": 0.11948988078735792,
+          "nll": 1.210151348308429,
+          "brier": 0.530072292935157,
+          "ece": 0.0834515755061298,
+          "unknown_detection": {
+            "auroc": 0.8221062687989434,
+            "average_precision": 0.9034832371911938
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8396407009276984
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1733176262700633,
+              "known_commitment_coverage": 0.198178391959799,
+              "selective_error": 0.5751911639762107
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11603592990723016,
+              "known_commitment_coverage": 0.1092964824120603,
+              "selective_error": 0.5723350253807107
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10690619938153438,
+              "known_commitment_coverage": 0.09736180904522614,
+              "selective_error": 0.5757575757575758
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10425563245471949,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.577683615819209
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07878073921366514,
+              "known_commitment_coverage": 0.07600502512562814,
+              "selective_error": 0.5476635514018692
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.74,
+              "coverage": 0.11191282579885142,
+              "known_commitment_coverage": 0.10332914572864321,
+              "selective_error": 0.5763157894736842
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4056437389770723,
+          "known_mrr": 0.5906754699379686,
+          "sense_balanced_accuracy": 0.2610495522995523,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.03735132056343205,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4056437389770723,
+          "recall_at_5": 0.8465608465608465,
+          "recall_at_10": 0.9629629629629629
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.008818342151675485,
+          "known_mrr": 0.028467038192874126,
+          "sense_balanced_accuracy": 0.009615384615384616,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.22111267794902573,
+          "margin_observations": 1134,
+          "recall_at_1": 0.008818342151675485,
+          "recall_at_5": 0.03880070546737213,
+          "recall_at_10": 0.059082892416225746
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.17293233082706766,
+          "macro_f1_canonical_label": 0.1527322533269566,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.74,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.10758377425044091,
+          "selective_error": 0.5882352941176471,
+          "confident_false_grounding": 0.10943643512450851,
+          "nll": 1.1041882750985361,
+          "brier": 0.49646992488025865,
+          "ece": 0.08535582234678848,
+          "unknown_detection": {
+            "auroc": 0.8253956696508029,
+            "average_precision": 0.9145529191589346
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8270676691729323
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.17894736842105263,
+              "known_commitment_coverage": 0.2204585537918871,
+              "selective_error": 0.5840336134453782
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11466165413533834,
+              "known_commitment_coverage": 0.1164021164021164,
+              "selective_error": 0.5868852459016394
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10225563909774436,
+              "known_commitment_coverage": 0.09700176366843033,
+              "selective_error": 0.5992647058823529
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09962406015037593,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.6
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.06879699248120301,
+              "known_commitment_coverage": 0.06613756613756613,
+              "selective_error": 0.5901639344262295
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.74,
+              "coverage": 0.10864661654135338,
+              "known_commitment_coverage": 0.10758377425044091,
+              "selective_error": 0.5882352941176471
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-0-128": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3454773869346734,
+          "known_mrr": 0.5416158120745789,
+          "sense_balanced_accuracy": 0.2531520251948868,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.04070254598876332,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3454773869346734,
+          "recall_at_5": 0.8168969849246231,
+          "recall_at_10": 0.9478643216080402
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.01350502512562814,
+          "known_mrr": 0.03437849926098448,
+          "sense_balanced_accuracy": 0.009231560442633107,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.1806961691390779,
+          "margin_observations": 3184,
+          "recall_at_1": 0.01350502512562814,
+          "recall_at_5": 0.04585427135678392,
+          "recall_at_10": 0.06375628140703518
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5651597702841997,
+          "macro_f1_canonical_label": 0.16073221307184823,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6900000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9992700729927008,
+          "unknown_recall": 0.7590795675076241,
+          "known_commitment_coverage": 0.10238693467336683,
+          "selective_error": 0.5763157894736842,
+          "confident_false_grounding": 0.12032159689492654,
+          "nll": 1.1980528519528524,
+          "brier": 0.5268063287356344,
+          "ece": 0.07936496624001879,
+          "unknown_detection": {
+            "auroc": 0.8216911073248137,
+            "average_precision": 0.9033835441695672
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5965248122515093,
+              "known_commitment_coverage": 0.9993718592964824,
+              "selective_error": 0.7284621081214515
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1630098659991165,
+              "known_commitment_coverage": 0.18059045226130654,
+              "selective_error": 0.5790424570912376
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11044028861728758,
+              "known_commitment_coverage": 0.10050251256281408,
+              "selective_error": 0.576
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10513915476365779,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5798319327731093
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10381387130025033,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5758865248226951
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07774996318657046,
+              "known_commitment_coverage": 0.07506281407035176,
+              "selective_error": 0.5473484848484849
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6900000000000001,
+              "coverage": 0.11191282579885142,
+              "known_commitment_coverage": 0.10238693467336683,
+              "selective_error": 0.5763157894736842
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.42328042328042326,
+          "known_mrr": 0.6044762891775031,
+          "sense_balanced_accuracy": 0.3113563288563289,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.026135148429403118,
+          "margin_observations": 1020,
+          "recall_at_1": 0.42328042328042326,
+          "recall_at_5": 0.8562610229276896,
+          "recall_at_10": 0.9735449735449735
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.014991181657848324,
+          "known_mrr": 0.04011563875180555,
+          "sense_balanced_accuracy": 0.00641025641025641,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.17431389037158335,
+          "margin_observations": 1134,
+          "recall_at_1": 0.014991181657848324,
+          "recall_at_5": 0.053791887125220456,
+          "recall_at_10": 0.07936507936507936
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6206766917293233,
+          "macro_f1_canonical_label": 0.1716975755496225,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6900000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10405643738977072,
+          "selective_error": 0.6020761245674741,
+          "confident_false_grounding": 0.11205766710353866,
+          "nll": 1.0924231097386017,
+          "brier": 0.493443264890823,
+          "ece": 0.09293326630963537,
+          "unknown_detection": {
+            "auroc": 0.8249304818767467,
+            "average_precision": 0.9145584507797826
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6772024209818427
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1620300751879699,
+              "known_commitment_coverage": 0.18694885361552027,
+              "selective_error": 0.605568445475638
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10714285714285714,
+              "known_commitment_coverage": 0.10229276895943562,
+              "selective_error": 0.5964912280701754
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10075187969924812,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.6007462686567164
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09924812030075188,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.5984848484848485
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.06691729323308271,
+              "known_commitment_coverage": 0.06261022927689594,
+              "selective_error": 0.601123595505618
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6900000000000001,
+              "coverage": 0.10864661654135338,
+              "known_commitment_coverage": 0.10405643738977072,
+              "selective_error": 0.6020761245674741
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-0-256": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.36055276381909546,
+          "known_mrr": 0.5512576036304319,
+          "sense_balanced_accuracy": 0.2662895226325024,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.037035757675117714,
+          "margin_observations": 2869,
+          "recall_at_1": 0.36055276381909546,
+          "recall_at_5": 0.8234924623115578,
+          "recall_at_10": 0.9469221105527639
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.018844221105527637,
+          "known_mrr": 0.04301867861374111,
+          "sense_balanced_accuracy": 0.01687971774476965,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.16686463746799146,
+          "margin_observations": 3184,
+          "recall_at_1": 0.018844221105527637,
+          "recall_at_5": 0.05559045226130653,
+          "recall_at_10": 0.08479899497487438
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5720806950375497,
+          "macro_f1_canonical_label": 0.16784251378870502,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6900000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9989055089383436,
+          "unknown_recall": 0.7590795675076241,
+          "known_commitment_coverage": 0.10050251256281408,
+          "selective_error": 0.5723860589812333,
+          "confident_false_grounding": 0.11810368727474356,
+          "nll": 1.1990339482446788,
+          "brier": 0.5261109045315913,
+          "ece": 0.07685416679565063,
+          "unknown_detection": {
+            "auroc": 0.8214985901227791,
+            "average_precision": 0.90323049248667
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.596377558533353,
+              "known_commitment_coverage": 0.9990577889447236,
+              "selective_error": 0.7167901234567902
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15608894124576644,
+              "known_commitment_coverage": 0.16928391959798994,
+              "selective_error": 0.5726415094339623
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10896775143572375,
+              "known_commitment_coverage": 0.0992462311557789,
+              "selective_error": 0.5743243243243243
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10499190104550139,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5792426367461431
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07598291856869387,
+              "known_commitment_coverage": 0.073178391959799,
+              "selective_error": 0.5484496124031008
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6900000000000001,
+              "coverage": 0.10985127374466205,
+              "known_commitment_coverage": 0.10050251256281408,
+              "selective_error": 0.5723860589812333
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4347442680776014,
+          "known_mrr": 0.611279202050807,
+          "sense_balanced_accuracy": 0.31762260887260885,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.025409719304126853,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4347442680776014,
+          "recall_at_5": 0.8659611992945326,
+          "recall_at_10": 0.9682539682539683
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.015873015873015872,
+          "known_mrr": 0.042078223342209016,
+          "sense_balanced_accuracy": 0.003205128205128205,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.1581753886040346,
+          "margin_observations": 1134,
+          "recall_at_1": 0.015873015873015872,
+          "recall_at_5": 0.05202821869488536,
+          "recall_at_10": 0.08641975308641975
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6255639097744361,
+          "macro_f1_canonical_label": 0.17699913172208906,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.6900000000000001,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.09876543209876543,
+          "selective_error": 0.6014234875444839,
+          "confident_false_grounding": 0.1107470511140236,
+          "nll": 1.098890514201575,
+          "brier": 0.4941319317749477,
+          "ece": 0.10144090559137181,
+          "unknown_detection": {
+            "auroc": 0.8238411912505403,
+            "average_precision": 0.9140328940801881
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6684599865501009
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.16090225563909774,
+              "known_commitment_coverage": 0.18342151675485008,
+              "selective_error": 0.6074766355140186
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10451127819548872,
+              "known_commitment_coverage": 0.09700176366843033,
+              "selective_error": 0.60431654676259
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10112781954887218,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.6022304832713755
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.06691729323308271,
+              "known_commitment_coverage": 0.06437389770723104,
+              "selective_error": 0.5898876404494382
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.6900000000000001,
+              "coverage": 0.10563909774436091,
+              "known_commitment_coverage": 0.09876543209876543,
+              "selective_error": 0.6014234875444839
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-0-512": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.36589195979899497,
+          "known_mrr": 0.5563561154696777,
+          "sense_balanced_accuracy": 0.27601794630580373,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.03131605742928374,
+          "margin_observations": 2869,
+          "recall_at_1": 0.36589195979899497,
+          "recall_at_5": 0.8238065326633166,
+          "recall_at_10": 0.9494346733668342
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.020100502512562814,
+          "known_mrr": 0.05103771610153661,
+          "sense_balanced_accuracy": 0.0213262051929872,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.15329828962271835,
+          "margin_observations": 3184,
+          "recall_at_1": 0.020100502512562814,
+          "recall_at_5": 0.07035175879396985,
+          "recall_at_10": 0.10741206030150753
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5745840082462083,
+          "macro_f1_canonical_label": 0.17574564155593372,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 0.19
+          },
+          "unknown_precision": 1.0,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10270100502512562,
+          "selective_error": 0.5744400527009222,
+          "confident_false_grounding": 0.1197671194898808,
+          "nll": 1.196737615005847,
+          "brier": 0.5248830859418268,
+          "ece": 0.07820834967190589,
+          "unknown_detection": {
+            "auroc": 0.8220380910652514,
+            "average_precision": 0.9034035167128274
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5969665734059785,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.7126295017266897
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1512295685466058,
+              "known_commitment_coverage": 0.1611180904522613,
+              "selective_error": 0.5666991236611489
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10823148284494183,
+              "known_commitment_coverage": 0.09830402010050251,
+              "selective_error": 0.5768707482993197
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10499190104550139,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5792426367461431
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0774554557502577,
+              "known_commitment_coverage": 0.07443467336683417,
+              "selective_error": 0.5494296577946768
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.11176557208069504,
+              "known_commitment_coverage": 0.10270100502512562,
+              "selective_error": 0.5744400527009222
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4294532627865961,
+          "known_mrr": 0.6119669110599635,
+          "sense_balanced_accuracy": 0.30720645095645094,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.020066752080239503,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4294532627865961,
+          "recall_at_5": 0.8694885361552028,
+          "recall_at_10": 0.9735449735449735
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.02292768959435626,
+          "known_mrr": 0.05591220273222169,
+          "sense_balanced_accuracy": 0.006766381766381766,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.14315580062870417,
+          "margin_observations": 1134,
+          "recall_at_1": 0.02292768959435626,
+          "recall_at_5": 0.07319223985890652,
+          "recall_at_10": 0.1146384479717813
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6233082706766917,
+          "macro_f1_canonical_label": 0.18481659292740918,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 0.19
+          },
+          "unknown_precision": 1.0,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10317460317460317,
+          "selective_error": 0.6082474226804123,
+          "confident_false_grounding": 0.11402359108781127,
+          "nll": 1.0967903892574364,
+          "brier": 0.4938725456043101,
+          "ece": 0.09850681803149261,
+          "unknown_detection": {
+            "auroc": 0.8244791630549604,
+            "average_precision": 0.9142772037146625
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5597744360902256,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.6729348556077904
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.1548872180451128,
+              "known_commitment_coverage": 0.17548500881834214,
+              "selective_error": 0.5995145631067961
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10413533834586466,
+              "known_commitment_coverage": 0.09700176366843033,
+              "selective_error": 0.6064981949458483
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10112781954887218,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.6022304832713755
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07142857142857142,
+              "known_commitment_coverage": 0.06790123456790123,
+              "selective_error": 0.5947368421052631
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.10939849624060151,
+              "known_commitment_coverage": 0.10317460317460317,
+              "selective_error": 0.6082474226804123
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-0-768": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3586683417085427,
+          "known_mrr": 0.5513845524172908,
+          "sense_balanced_accuracy": 0.26993444807686295,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.029982547211123492,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3586683417085427,
+          "recall_at_5": 0.8187814070351759,
+          "recall_at_10": 0.9503768844221105
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.01978643216080402,
+          "known_mrr": 0.052239213045377084,
+          "sense_balanced_accuracy": 0.01766637021827333,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.1443727029599811,
+          "margin_observations": 3184,
+          "recall_at_1": 0.01978643216080402,
+          "recall_at_5": 0.07600502512562814,
+          "recall_at_10": 0.11055276381909548
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5711971727286114,
+          "macro_f1_canonical_label": 0.17422706997794243,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9996347699050402,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10081658291457286,
+          "selective_error": 0.5778961384820239,
+          "confident_false_grounding": 0.11921264208483505,
+          "nll": 1.2003220852369407,
+          "brier": 0.5257706413399054,
+          "ece": 0.07919385156083673,
+          "unknown_detection": {
+            "auroc": 0.8218150985033289,
+            "average_precision": 0.903386315852497
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5968193196878221,
+              "known_commitment_coverage": 0.9996859296482412,
+              "selective_error": 0.7182334073525783
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15167132970107494,
+              "known_commitment_coverage": 0.16331658291457288,
+              "selective_error": 0.5689320388349515
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10690619938153438,
+              "known_commitment_coverage": 0.09610552763819095,
+              "selective_error": 0.5798898071625345
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10469739360918863,
+              "known_commitment_coverage": 0.0942211055276382,
+              "selective_error": 0.5780590717299579
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.08467088793992049,
+              "known_commitment_coverage": 0.08103015075376885,
+              "selective_error": 0.551304347826087
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.11058754233544398,
+              "known_commitment_coverage": 0.10081658291457286,
+              "selective_error": 0.5778961384820239
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.41887125220458554,
+          "known_mrr": 0.6034634089675202,
+          "sense_balanced_accuracy": 0.30777421652421655,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.02005486589144258,
+          "margin_observations": 1020,
+          "recall_at_1": 0.41887125220458554,
+          "recall_at_5": 0.855379188712522,
+          "recall_at_10": 0.9753086419753086
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.02204585537918871,
+          "known_mrr": 0.05751419624333613,
+          "sense_balanced_accuracy": 0.00641025641025641,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.13686290592270553,
+          "margin_observations": 1134,
+          "recall_at_1": 0.02204585537918871,
+          "recall_at_5": 0.08024691358024691,
+          "recall_at_10": 0.1164021164021164
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.618796992481203,
+          "macro_f1_canonical_label": 0.18387680479087462,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9991467576791809,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10141093474426807,
+          "selective_error": 0.6089965397923875,
+          "confident_false_grounding": 0.11402359108781127,
+          "nll": 1.1037173504727507,
+          "brier": 0.4955733293962264,
+          "ece": 0.10258566890986176,
+          "unknown_detection": {
+            "auroc": 0.8245427290861979,
+            "average_precision": 0.9143411432642957
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5593984962406015,
+              "known_commitment_coverage": 0.9991181657848325,
+              "selective_error": 0.6807795698924731
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15413533834586465,
+              "known_commitment_coverage": 0.1746031746031746,
+              "selective_error": 0.6024390243902439
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.1037593984962406,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.6123188405797102
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10037593984962406,
+              "known_commitment_coverage": 0.09435626102292768,
+              "selective_error": 0.599250936329588
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.07969924812030076,
+              "known_commitment_coverage": 0.07495590828924162,
+              "selective_error": 0.5990566037735849
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.10864661654135338,
+              "known_commitment_coverage": 0.10141093474426807,
+              "selective_error": 0.6089965397923875
+            }
+          ]
+        }
+      }
+    },
+    "native-MRL-2-512": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3768844221105528,
+          "known_mrr": 0.5695740903546508,
+          "sense_balanced_accuracy": 0.2711376766415694,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.024509846369494707,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3768844221105528,
+          "recall_at_5": 0.844535175879397,
+          "recall_at_10": 0.9629396984924623
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.035804020100502515,
+          "known_mrr": 0.07139012715385881,
+          "sense_balanced_accuracy": 0.017690892344871582,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.1569981570612995,
+          "margin_observations": 3184,
+          "recall_at_1": 0.035804020100502515,
+          "recall_at_5": 0.09704773869346733,
+          "recall_at_10": 0.13756281407035176
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.17670446178766014,
+          "macro_f1_canonical_label": 0.1702066966707957,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.1045854271356784,
+          "selective_error": 0.5705045278137129,
+          "confident_false_grounding": 0.12198502911006376,
+          "nll": 1.1832722250279777,
+          "brier": 0.5199684794247501,
+          "ece": 0.07763355092695003,
+          "unknown_detection": {
+            "auroc": 0.8230281048993233,
+            "average_precision": 0.9038933849188441
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8232955382123399
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15461640406420263,
+              "known_commitment_coverage": 0.16896984924623115,
+              "selective_error": 0.5323809523809524
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.1111765572080695,
+              "known_commitment_coverage": 0.10113065326633165,
+              "selective_error": 0.5748344370860927
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10602267707259608,
+              "known_commitment_coverage": 0.09516331658291458,
+              "selective_error": 0.5791666666666667
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10381387130025033,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5758865248226951
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09998527462818436,
+              "known_commitment_coverage": 0.09265075376884423,
+              "selective_error": 0.5655375552282769
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.11382712413488441,
+              "known_commitment_coverage": 0.1045854271356784,
+              "selective_error": 0.5705045278137129
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.42680776014109345,
+          "known_mrr": 0.6124626351015241,
+          "sense_balanced_accuracy": 0.29214675756342423,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.01696917778428863,
+          "margin_observations": 1020,
+          "recall_at_1": 0.42680776014109345,
+          "recall_at_5": 0.8650793650793651,
+          "recall_at_10": 0.9797178130511464
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.02821869488536155,
+          "known_mrr": 0.06810564966905355,
+          "sense_balanced_accuracy": 0.023076923076923078,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.14947052462916735,
+          "margin_observations": 1134,
+          "recall_at_1": 0.02821869488536155,
+          "recall_at_5": 0.09259259259259259,
+          "recall_at_10": 0.15255731922398588
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.18195488721804512,
+          "macro_f1_canonical_label": 0.17646627957449618,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.10758377425044091,
+          "selective_error": 0.5986842105263158,
+          "confident_false_grounding": 0.11926605504587157,
+          "nll": 1.0907389572068906,
+          "brier": 0.48965780654491087,
+          "ece": 0.08930183034134155,
+          "unknown_detection": {
+            "auroc": 0.8258926404404779,
+            "average_precision": 0.9149983589072009
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8180451127819549
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.16015037593984963,
+              "known_commitment_coverage": 0.18606701940035272,
+              "selective_error": 0.5516431924882629
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11165413533834587,
+              "known_commitment_coverage": 0.10493827160493827,
+              "selective_error": 0.5993265993265994
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.1037593984962406,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.6086956521739131
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09924812030075188,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.5984848484848485
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09360902255639098,
+              "known_commitment_coverage": 0.09082892416225749,
+              "selective_error": 0.5863453815261044
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.11428571428571428,
+              "known_commitment_coverage": 0.10758377425044091,
+              "selective_error": 0.5986842105263158
+            }
+          ]
+        }
+      }
+    },
+    "transfer-MRL-0-2-512": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3687185929648241,
+          "known_mrr": 0.5565109854256365,
+          "sense_balanced_accuracy": 0.2464863565178787,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.029322482284701225,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3687185929648241,
+          "recall_at_5": 0.8187814070351759,
+          "recall_at_10": 0.9503768844221105
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.01507537688442211,
+          "known_mrr": 0.04012242422655799,
+          "sense_balanced_accuracy": 0.014591651140094048,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.15690572572703562,
+          "margin_observations": 3184,
+          "recall_at_1": 0.01507537688442211,
+          "recall_at_5": 0.052135678391959796,
+          "recall_at_10": 0.08322864321608041
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.17287586511559416,
+          "macro_f1_canonical_label": 0.16005520294596118,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.10081658291457286,
+          "selective_error": 0.5769230769230769,
+          "confident_false_grounding": 0.12004435819240367,
+          "nll": 1.1789297817933382,
+          "brier": 0.5202472723787557,
+          "ece": 0.0726254735985406,
+          "unknown_detection": {
+            "auroc": 0.8233359060341909,
+            "average_precision": 0.9038844905297985
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8271241348844058
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15093506111029303,
+              "known_commitment_coverage": 0.16237437185929648,
+              "selective_error": 0.5502439024390244
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10896775143572375,
+              "known_commitment_coverage": 0.09798994974874371,
+              "selective_error": 0.5797297297297297
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10469739360918863,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5752461322081576
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.012663819761448977,
+              "known_commitment_coverage": 0.016331658291457288,
+              "selective_error": 0.3953488372093023
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.11102930348991312,
+              "known_commitment_coverage": 0.10081658291457286,
+              "selective_error": 0.5769230769230769
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.43562610229276894,
+          "known_mrr": 0.6035765515353646,
+          "sense_balanced_accuracy": 0.29565730565730564,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.02079522506534761,
+          "margin_observations": 1020,
+          "recall_at_1": 0.43562610229276894,
+          "recall_at_5": 0.8324514991181657,
+          "recall_at_10": 0.9664902998236331
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.019400352733686066,
+          "known_mrr": 0.04530276722361655,
+          "sense_balanced_accuracy": 0.01435897435897436,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.14419519602989603,
+          "margin_observations": 1134,
+          "recall_at_1": 0.019400352733686066,
+          "recall_at_5": 0.0582010582010582,
+          "recall_at_10": 0.09700176366843033
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.18571428571428572,
+          "macro_f1_canonical_label": 0.17135017996184448,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.66,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.10317460317460317,
+          "selective_error": 0.5923344947735192,
+          "confident_false_grounding": 0.11140235910878113,
+          "nll": 1.088206470206646,
+          "brier": 0.4899952404653925,
+          "ece": 0.09197777145908462,
+          "unknown_detection": {
+            "auroc": 0.827187075985678,
+            "average_precision": 0.9151166186015496
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8142857142857143
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.15225563909774437,
+              "known_commitment_coverage": 0.1693121693121693,
+              "selective_error": 0.5753086419753086
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10526315789473684,
+              "known_commitment_coverage": 0.09788359788359788,
+              "selective_error": 0.6035714285714285
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10075187969924812,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.5970149253731343
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.007142857142857143,
+              "known_commitment_coverage": 0.008818342151675485,
+              "selective_error": 0.47368421052631576
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.66,
+              "coverage": 0.10789473684210527,
+              "known_commitment_coverage": 0.10317460317460317,
+              "selective_error": 0.5923344947735192
+            }
+          ]
+        }
+      }
+    },
+    "transfer-MRL-0-2-1024": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3850502512562814,
+          "known_mrr": 0.5696564463042213,
+          "sense_balanced_accuracy": 0.27521969164252125,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.023513292804822644,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3850502512562814,
+          "recall_at_5": 0.8285175879396985,
+          "recall_at_10": 0.9506909547738693
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.019158291457286432,
+          "known_mrr": 0.04820559949898663,
+          "sense_balanced_accuracy": 0.01734376254272448,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.13777918715132914,
+          "margin_observations": 3184,
+          "recall_at_1": 0.019158291457286432,
+          "recall_at_5": 0.06501256281407035,
+          "recall_at_10": 0.09956030150753768
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.5835664850537476,
+          "macro_f1_canonical_label": 0.1685744987490254,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.77,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9989051094890511,
+          "unknown_recall": 0.7588023288051012,
+          "known_commitment_coverage": 0.10238693467336683,
+          "selective_error": 0.5725593667546174,
+          "confident_false_grounding": 0.1197671194898808,
+          "nll": 1.1620858943498213,
+          "brier": 0.5176748694777971,
+          "ece": 0.07304001605157912,
+          "unknown_detection": {
+            "auroc": 0.823131808195399,
+            "average_precision": 0.903758106615391
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5965248122515093,
+              "known_commitment_coverage": 0.9990577889447236,
+              "selective_error": 0.6973586768699087
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18038580474156973,
+              "known_commitment_coverage": 0.21199748743718594,
+              "selective_error": 0.5428571428571428
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11971727286113974,
+              "known_commitment_coverage": 0.11494974874371859,
+              "selective_error": 0.5584255842558425
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10896775143572375,
+              "known_commitment_coverage": 0.0989321608040201,
+              "selective_error": 0.5756756756756757
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10484464732734501,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5758426966292135
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.008835223089383008,
+              "known_commitment_coverage": 0.01193467336683417,
+              "selective_error": 0.36666666666666664
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.77,
+              "coverage": 0.11161831836253866,
+              "known_commitment_coverage": 0.10238693467336683,
+              "selective_error": 0.5725593667546174
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.4435626102292769,
+          "known_mrr": 0.6137089807145051,
+          "sense_balanced_accuracy": 0.3086833536833537,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.015523414587711587,
+          "margin_observations": 1020,
+          "recall_at_1": 0.4435626102292769,
+          "recall_at_5": 0.8465608465608465,
+          "recall_at_10": 0.9691358024691358
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.019400352733686066,
+          "known_mrr": 0.05136501664737948,
+          "sense_balanced_accuracy": 0.014102564102564105,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.12460916173337208,
+          "margin_observations": 1134,
+          "recall_at_1": 0.019400352733686066,
+          "recall_at_5": 0.06878306878306878,
+          "recall_at_10": 0.10582010582010581
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.6293233082706767,
+          "macro_f1_canonical_label": 0.17924846230940558,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.77,
+            "unknown": 0.18
+          },
+          "unknown_precision": 0.9982949701619779,
+          "unknown_recall": 0.7673656618610747,
+          "known_commitment_coverage": 0.10229276895943562,
+          "selective_error": 0.5972222222222222,
+          "confident_false_grounding": 0.1127129750982962,
+          "nll": 1.0643865160289494,
+          "brier": 0.48525838319160247,
+          "ece": 0.07621161450074874,
+          "unknown_detection": {
+            "auroc": 0.8265335016099542,
+            "average_precision": 0.914823031640174
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 0.5590225563909774,
+              "known_commitment_coverage": 0.9982363315696648,
+              "selective_error": 0.6617350369872226
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.18082706766917292,
+              "known_commitment_coverage": 0.2204585537918871,
+              "selective_error": 0.5446985446985447
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.11654135338345864,
+              "known_commitment_coverage": 0.1146384479717813,
+              "selective_error": 0.5806451612903226
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10676691729323308,
+              "known_commitment_coverage": 0.10052910052910052,
+              "selective_error": 0.5985915492957746
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10112781954887218,
+              "known_commitment_coverage": 0.09523809523809523,
+              "selective_error": 0.5985130111524164
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.005263157894736842,
+              "known_commitment_coverage": 0.007936507936507936,
+              "selective_error": 0.35714285714285715
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.77,
+              "coverage": 0.10827067669172932,
+              "known_commitment_coverage": 0.10229276895943562,
+              "selective_error": 0.5972222222222222
+            }
+          ]
+        }
+      }
+    },
+    "transfer-MRL-2-0-512": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.25659547738693467,
+          "known_mrr": 0.4545201413757199,
+          "sense_balanced_accuracy": 0.17424917930973294,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.047070991259578546,
+          "margin_observations": 2869,
+          "recall_at_1": 0.25659547738693467,
+          "recall_at_5": 0.7101130653266332,
+          "recall_at_10": 0.9158291457286433
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.000314070351758794,
+          "known_mrr": 0.0023666623167619247,
+          "sense_balanced_accuracy": 0.0005767012687427913,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.13478666379224116,
+          "margin_observations": 3184,
+          "recall_at_1": 0.000314070351758794,
+          "recall_at_5": 0.001256281407035176,
+          "recall_at_10": 0.003454773869346734
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.12030628773376528,
+          "macro_f1_canonical_label": 0.13860072924261463,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.52,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09579145728643217,
+          "selective_error": 0.5837912087912088,
+          "confident_false_grounding": 0.11727197116717494,
+          "nll": 1.2456144305127537,
+          "brier": 0.5350740209989269,
+          "ece": 0.0720876805820393,
+          "unknown_detection": {
+            "auroc": 0.8259257021174629,
+            "average_precision": 0.9049284177794316
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8796937122662347
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11515240759829186,
+              "known_commitment_coverage": 0.10615577889447236,
+              "selective_error": 0.5907928388746803
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09821823001030776,
+              "known_commitment_coverage": 0.08982412060301508,
+              "selective_error": 0.5712143928035982
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.52,
+              "coverage": 0.10720070681784714,
+              "known_commitment_coverage": 0.09579145728643217,
+              "selective_error": 0.5837912087912088
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2768959435626102,
+          "known_mrr": 0.48349649195921157,
+          "sense_balanced_accuracy": 0.19514957264957264,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.04091050794311598,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2768959435626102,
+          "recall_at_5": 0.7654320987654321,
+          "recall_at_10": 0.9417989417989417
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.0,
+          "known_mrr": 0.0025129188089530142,
+          "sense_balanced_accuracy": 0.0,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.12674190219642834,
+          "margin_observations": 1134,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.001763668430335097,
+          "recall_at_10": 0.004409171075837742
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.11804511278195488,
+          "macro_f1_canonical_label": 0.1409842553125519,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.52,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09611992945326278,
+          "selective_error": 0.6115107913669064,
+          "confident_false_grounding": 0.1107470511140236,
+          "nll": 1.1567121588515779,
+          "brier": 0.5070457830673517,
+          "ece": 0.08110084947552301,
+          "unknown_detection": {
+            "auroc": 0.8303041230083608,
+            "average_precision": 0.9164176151448797
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8819548872180452
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11616541353383458,
+              "known_commitment_coverage": 0.1128747795414462,
+              "selective_error": 0.6245954692556634
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09172932330827067,
+              "known_commitment_coverage": 0.08641975308641975,
+              "selective_error": 0.5983606557377049
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.52,
+              "coverage": 0.10451127819548872,
+              "known_commitment_coverage": 0.09611992945326278,
+              "selective_error": 0.6115107913669064
+            }
+          ]
+        }
+      }
+    },
+    "transfer-MRL-2-0-1024": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.26476130653266333,
+          "known_mrr": 0.4588761649855491,
+          "sense_balanced_accuracy": 0.1746064841220551,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.045380558388787476,
+          "margin_observations": 2869,
+          "recall_at_1": 0.26476130653266333,
+          "recall_at_5": 0.7145100502512562,
+          "recall_at_10": 0.9117462311557789
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.0,
+          "known_mrr": 0.0023537667257540946,
+          "sense_balanced_accuracy": 0.0,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.13612328486601313,
+          "margin_observations": 3184,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0018844221105527637,
+          "recall_at_10": 0.002826633165829146
+        },
+        "open_set": {
+          "samples": 6791,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.12413488440583124,
+          "macro_f1_canonical_label": 0.14566553664676343,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.53,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09484924623115577,
+          "selective_error": 0.5801952580195258,
+          "confident_false_grounding": 0.11505406154699196,
+          "nll": 1.2511890712398384,
+          "brier": 0.5359940796094994,
+          "ece": 0.06872197460523467,
+          "unknown_detection": {
+            "auroc": 0.8273943532466881,
+            "average_precision": 0.9055379316035312
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8758651155941688
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11456339272566632,
+              "known_commitment_coverage": 0.10678391959798995,
+              "selective_error": 0.596401028277635
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.10366661758209395,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5752840909090909
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.10351936386393756,
+              "known_commitment_coverage": 0.0939070351758794,
+              "selective_error": 0.5746799431009957
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.53,
+              "coverage": 0.10558091591812693,
+              "known_commitment_coverage": 0.09484924623115577,
+              "selective_error": 0.5801952580195258
+            }
+          ]
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2768959435626102,
+          "known_mrr": 0.483011881974114,
+          "sense_balanced_accuracy": 0.18516381766381768,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.04053014557735593,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2768959435626102,
+          "recall_at_5": 0.7530864197530864,
+          "recall_at_10": 0.9312169312169312
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.0,
+          "known_mrr": 0.002564016858264579,
+          "sense_balanced_accuracy": 0.0,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.12879643827098597,
+          "margin_observations": 1134,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.001763668430335097,
+          "recall_at_10": 0.0026455026455026454
+        },
+        "open_set": {
+          "samples": 2660,
+          "zero_compatibility_abstentions": 0,
+          "accuracy": 0.11804511278195488,
+          "macro_f1_canonical_label": 0.14852526466653418,
+          "proper_score_target": "first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
+          "decision_thresholds": {
+            "known": 0.53,
+            "unknown": 1.00001
+          },
+          "unknown_precision": null,
+          "unknown_recall": 0.0,
+          "known_commitment_coverage": 0.09611992945326278,
+          "selective_error": 0.6029411764705882,
+          "confident_false_grounding": 0.10681520314547838,
+          "nll": 1.1632546675193751,
+          "brier": 0.5081557272016917,
+          "ece": 0.08029907941891391,
+          "unknown_detection": {
+            "auroc": 0.8313049990638457,
+            "average_precision": 0.9167718053807596
+          },
+          "risk_coverage": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "known_commitment_coverage": 1.0,
+              "selective_error": 0.8819548872180452
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.11654135338345864,
+              "known_commitment_coverage": 0.11728395061728394,
+              "selective_error": 0.632258064516129
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.09887218045112782,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.596958174904943
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.09849624060150376,
+              "known_commitment_coverage": 0.09347442680776014,
+              "selective_error": 0.5954198473282443
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.0,
+              "known_commitment_coverage": 0.0,
+              "selective_error": null
+            },
+            {
+              "threshold": 0.53,
+              "coverage": 0.10225563909774436,
+              "known_commitment_coverage": 0.09611992945326278,
+              "selective_error": 0.6029411764705882
+            }
+          ]
+        }
+      }
+    }
+  },
+  "wic": {
+    "native-0": {
+      "samples": 773,
+      "accuracy": 0.610608020698577,
+      "balanced_accuracy": 0.6073763778681811,
+      "brier": 0.24144340041329712,
+      "nll": 0.6759367352254211,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.610608020698577,
+        "low": 0.5768229166666666,
+        "high": 0.6408384596149037,
+        "family6_low": 0.5680056337562781,
+        "family6_high": 0.656220299088182,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-0-1": {
+      "samples": 773,
+      "accuracy": 0.610608020698577,
+      "balanced_accuracy": 0.6086149487788832,
+      "brier": 0.24452860592080647,
+      "nll": 0.6821602193424567,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.610608020698577,
+        "low": 0.5771158789796321,
+        "high": 0.6406879072453041,
+        "family6_low": 0.5666863938864513,
+        "family6_high": 0.6528096301811864,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-0-2": {
+      "samples": 773,
+      "accuracy": 0.6119016817593791,
+      "balanced_accuracy": 0.6099810689974624,
+      "brier": 0.24453845990367123,
+      "nll": 0.6821801991174519,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.6119016817593791,
+        "low": 0.5784022488459153,
+        "high": 0.6431322207958922,
+        "family6_low": 0.5671576799455862,
+        "family6_high": 0.6556691821465427,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "native-1": {
+      "samples": 773,
+      "accuracy": 0.5937904269081501,
+      "balanced_accuracy": 0.5889287200762611,
+      "brier": 0.23277205644198684,
+      "nll": 0.6576903698120563,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.5937904269081501,
+        "low": 0.5575916230366492,
+        "high": 0.6275855610165427,
+        "family6_low": 0.5499347842565983,
+        "family6_high": 0.6440561293589758,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-0": {
+      "samples": 773,
+      "accuracy": 0.47347994825355755,
+      "balanced_accuracy": 0.5,
+      "brier": 0.24924528778394908,
+      "nll": 0.6916369438130575,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.47347994825355755,
+        "low": 0.4391990716079446,
+        "high": 0.5090487001697654,
+        "family6_low": 0.42697937594646007,
+        "family6_high": 0.520886741140538,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-2": {
+      "samples": 773,
+      "accuracy": 0.5950840879689522,
+      "balanced_accuracy": 0.5874048415032022,
+      "brier": 0.22986386795547847,
+      "nll": 0.6512573112827328,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.5950840879689522,
+        "low": 0.5599463940981798,
+        "high": 0.6284604031823771,
+        "family6_low": 0.5504774236105201,
+        "family6_high": 0.6380170307151263,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "native-2": {
+      "samples": 773,
+      "accuracy": 0.6429495472186287,
+      "balanced_accuracy": 0.6362998617096978,
+      "brier": 0.22073599900200094,
+      "nll": 0.6328382098291868,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.6429495472186287,
+        "low": 0.6105377875228926,
+        "high": 0.677060465532855,
+        "family6_low": 0.6034873857920131,
+        "family6_high": 0.6907936677035837,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-0": {
+      "samples": 773,
+      "accuracy": 0.47347994825355755,
+      "balanced_accuracy": 0.5,
+      "brier": 0.24926723521426664,
+      "nll": 0.691680913302804,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.47347994825355755,
+        "low": 0.4391990716079446,
+        "high": 0.5090487001697654,
+        "family6_low": 0.42697937594646007,
+        "family6_high": 0.520886741140538,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-1": {
+      "samples": 773,
+      "accuracy": 0.6364812419146184,
+      "balanced_accuracy": 0.6316711644580497,
+      "brier": 0.22467703806672645,
+      "nll": 0.6411201390217723,
+      "same_sense_count": 407,
+      "controlled_minimal_edits": false,
+      "accuracy_expression_interval": {
+        "difference": 0.6364812419146184,
+        "low": 0.6054325034835731,
+        "high": 0.672594085393918,
+        "family6_low": 0.5918477218588502,
+        "family6_high": 0.6874231452442269,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    }
+  },
+  "primary_1024_models_MRL_invalid_or_unexecuted_dimensions": [
+    16,
+    1536,
+    2048,
+    2560,
+    3072,
+    4096
+  ],
+  "wic_comparisons": {
+    "transfer-0-1:native-0": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": 0.0,
+        "low": -0.0144177231104138,
+        "high": 0.014379555487116311,
+        "family6_low": -0.020920281319998096,
+        "family6_high": 0.019313899536353027,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-0-1:native-1": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": 0.016817593790426907,
+        "low": -0.020317787648054142,
+        "high": 0.055575578855395345,
+        "family6_low": -0.041236700477499395,
+        "family6_high": 0.0660989939172392,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-0-2:native-0": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": 0.00129366106080207,
+        "low": -0.01314693799464325,
+        "high": 0.015584415584415584,
+        "family6_low": -0.02050310652488602,
+        "family6_high": 0.019820085831091083,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-0-2:native-2": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.031047865459249677,
+        "low": -0.07161458333333333,
+        "high": 0.007761589730120139,
+        "family6_low": -0.0846977317018573,
+        "family6_high": 0.022401793404700367,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-0:native-1": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.1203104786545925,
+        "low": -0.1716514954486346,
+        "high": -0.06742169416399903,
+        "family6_low": -0.19352402747963451,
+        "family6_high": -0.04670153968453206,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-0:native-0": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.1371280724450194,
+        "low": -0.18873307409568363,
+        "high": -0.08524992449411056,
+        "family6_low": -0.20674499831489937,
+        "family6_high": -0.06831183456183457,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-2:native-1": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": 0.00129366106080207,
+        "low": -0.017218543046357615,
+        "high": 0.019231386392811297,
+        "family6_low": -0.02340797601744186,
+        "family6_high": 0.026036163713697442,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-1-2:native-2": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.047865459249676584,
+        "low": -0.0784137573596484,
+        "high": -0.017992960237724658,
+        "family6_low": -0.0877500532801178,
+        "family6_high": -0.00926386253426105,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-0:native-2": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.16946959896507116,
+        "low": -0.22281027396138667,
+        "high": -0.11453667953667954,
+        "family6_low": -0.24708419129521964,
+        "family6_high": -0.09470978188199902,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-0:native-0": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.1371280724450194,
+        "low": -0.18873307409568363,
+        "high": -0.08524992449411056,
+        "family6_low": -0.20674499831489937,
+        "family6_high": -0.06831183456183457,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-1:native-2": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": -0.00646830530401035,
+        "low": -0.023076923076923078,
+        "high": 0.008999766300537507,
+        "family6_low": -0.029851291980981503,
+        "family6_high": 0.01558273647567221,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "transfer-2-1:native-1": {
+      "exploratory": true,
+      "accuracy_difference": {
+        "difference": 0.042690815006468305,
+        "low": 0.013071895424836602,
+        "high": 0.07581745551691113,
+        "family6_low": 0.0038818000992030246,
+        "family6_high": 0.08584522135155043,
+        "groups": 710,
+        "observations": 773,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    }
+  }
+}

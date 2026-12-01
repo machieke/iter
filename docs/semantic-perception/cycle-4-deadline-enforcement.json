@@ -1,0 +1,27 @@
+[
+  {
+    "tier": "primary",
+    "deadline": "2026-12-01T18:16:15+00:00",
+    "checked_at": "2026-12-01T18:16:15.027824+00:00",
+    "terminated": [
+      {
+        "pid": 2218113,
+        "command": ".venv-semantic/bin/python -m experiments.semantic.cycle4_extra all --model 0 "
+      },
+      {
+        "pid": 2218114,
+        "command": ".venv-semantic/bin/python -m experiments.semantic.cycle4_extra all --model 1 "
+      },
+      {
+        "pid": 2263614,
+        "command": ".venv-semantic/bin/python -m experiments.semantic.cycle4_extra outputs --model 2 "
+      }
+    ]
+  },
+  {
+    "tier": "highwidth",
+    "deadline": "2026-12-01T18:41:58+00:00",
+    "checked_at": "2026-12-01T18:41:58.011640+00:00",
+    "terminated": []
+  }
+]

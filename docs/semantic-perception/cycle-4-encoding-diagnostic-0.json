@@ -1,0 +1,217 @@
+{
+  "authored_fixture": true,
+  "rows": [
+    {
+      "text": "The bank held the deposits for the customers.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The bank bordered the river beside the water.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The deposits were kept securely in the bank.",
+      "start": 39,
+      "end": 43
+    },
+    {
+      "text": "The river water flowed beside the bank.",
+      "start": 34,
+      "end": 38
+    }
+  ],
+  "representations": {
+    "native-span": {
+      "contract": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 28,
+        "pooling": "mean",
+        "representation": "native-span",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": true,
+        "reference_id": "none"
+      },
+      "seconds": 22.564479107037187,
+      "suffix_cosine": 1.0,
+      "suffix_relative_difference": 0.0,
+      "target_at_end_cosine": 0.46225905418395996,
+      "right_padding_batch_max_error": 2.6464462280273438e-05,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+        "contract": {
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 28,
+          "pooling": "mean",
+          "representation": "native-span",
+          "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": true,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.9429143667221069,
+          0.9429143667221069,
+          0.9756500720977783,
+          0.9777448773384094
+        ],
+        "suffix_cosine": 0.9999998807907104,
+        "target_at_end_cosine": 0.4381294548511505
+      },
+      "natural_development_controls": {
+        "observations": 24,
+        "ids_hash": "c6bba73206387605f5275ea2ff9f6651466dde2e5ec3efbd521aed4507a19036",
+        "view": "final layer mean span, separate from selected functional view",
+        "position_matched": false,
+        "window_note": "Cropping also changes absolute token position; not a matched-position causal effect",
+        "comparisons": {
+          "lowercase": {
+            "mean_cosine": 0.9753022193908691
+          },
+          "window-4": {
+            "mean_cosine": 0.8988924026489258
+          },
+          "window-8": {
+            "mean_cosine": 0.9460131525993347
+          }
+        },
+        "multiword_count": 1
+      }
+    },
+    "intended-output": {
+      "contract": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 28,
+        "pooling": "last-token",
+        "representation": "intended-output",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": true,
+        "reference_id": "none"
+      },
+      "seconds": 16.11078305914998,
+      "suffix_cosine": 0.5944122076034546,
+      "suffix_relative_difference": 0.8888270854949951,
+      "target_at_end_cosine": 0.4469749927520752,
+      "right_padding_batch_max_error": 2.467632293701172e-05,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+        "contract": {
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 28,
+          "pooling": "last-token",
+          "representation": "intended-output",
+          "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": true,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.8922478556632996,
+          0.914236307144165,
+          0.8861186504364014,
+          0.8860964179039001
+        ],
+        "suffix_cosine": 0.6346008777618408,
+        "target_at_end_cosine": 0.47881847620010376
+      }
+    },
+    "marked-target": {
+      "contract": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 28,
+        "pooling": "last-token",
+        "representation": "marked-target",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": true,
+        "reference_id": "none"
+      },
+      "seconds": 16.230623612180352,
+      "suffix_cosine": 0.6692905426025391,
+      "suffix_relative_difference": 0.8394448161125183,
+      "target_at_end_cosine": 0.5606646537780762,
+      "right_padding_batch_max_error": 0.0,
+      "left_padding_max_error": 1.33514404296875e-05,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+        "contract": {
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 28,
+          "pooling": "last-token",
+          "representation": "marked-target",
+          "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": true,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.8922532796859741,
+          0.916221559047699,
+          0.8976290225982666,
+          0.9059829711914062
+        ],
+        "suffix_cosine": 0.6559325456619263,
+        "target_at_end_cosine": 0.5501924157142639
+      }
+    }
+  }
+}

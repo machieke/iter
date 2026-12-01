@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "deadline": "2026-12-01T18:41:58+00:00",
+  "calibration_cases": 0,
+  "primary_cache_unchanged": true,
+  "initial_argument_error": {
+    "status": "BLOCKED_RESOURCE",
+    "returncode": 2,
+    "deadline": "2026-12-01T18:41:58+00:00",
+    "calibration_cases": 0,
+    "primary_cache_unchanged": true
+  },
+  "command": [
+    "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+    "-m",
+    "experiments.semantic.cycle4_extract",
+    "--root",
+    ".semantic/cycle-4/high-output",
+    "--model",
+    "3",
+    "--phase",
+    "full",
+    "--training-size",
+    "5000",
+    "--calibration-size",
+    "0",
+    "--threads",
+    "2",
+    "--batch-size",
+    "64",
+    "--max-seconds",
+    "2360"
+  ]
+}

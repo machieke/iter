@@ -1,0 +1,126 @@
+{
+  "supervision": "Same 50k training expression annotations, 1000 most frequent expression classes; no sense labels",
+  "training_n": 33006,
+  "training_hash": "39c858c15e6632af455363c9463d1732834ee5de82a2228ea8ade0f6cc4e5db2",
+  "classes": 1000,
+  "ridge": "0.01 * training covariance trace / width",
+  "final_vocabulary_coverage": 0.4528051833308791,
+  "methods": {
+    "absolute-0": {
+      "known_expression_accuracy": 0.6845528455284553,
+      "class_balanced_accuracy": 0.5816910519021066,
+      "closed_vocabulary": true
+    },
+    "centroid-residual-0": {
+      "known_expression_accuracy": 0.0,
+      "class_balanced_accuracy": 0.0,
+      "closed_vocabulary": true
+    },
+    "absolute-1": {
+      "known_expression_accuracy": 0.7346341463414634,
+      "class_balanced_accuracy": 0.6296378322723614,
+      "closed_vocabulary": true
+    },
+    "centroid-residual-1": {
+      "known_expression_accuracy": 0.0,
+      "class_balanced_accuracy": 0.0,
+      "closed_vocabulary": true
+    },
+    "absolute-2": {
+      "known_expression_accuracy": 0.5463414634146342,
+      "class_balanced_accuracy": 0.4344587666979277,
+      "closed_vocabulary": true
+    },
+    "centroid-residual-2": {
+      "known_expression_accuracy": 0.0,
+      "class_balanced_accuracy": 0.0,
+      "closed_vocabulary": true
+    }
+  },
+  "comparisons": {
+    "0": {
+      "document": {
+        "difference": -0.6845528455284553,
+        "low": -0.7126955253565839,
+        "high": -0.6473518640790719,
+        "family6_low": -0.7205623079439635,
+        "family6_high": -0.6333497070752592,
+        "groups": 23,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "document"
+      },
+      "expression": {
+        "difference": -0.6845528455284553,
+        "low": -0.7227010887258105,
+        "high": -0.6459089427532801,
+        "family6_low": -0.7368580625529819,
+        "family6_high": -0.6363528677203202,
+        "groups": 669,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "1": {
+      "document": {
+        "difference": -0.7346341463414634,
+        "low": -0.757317520424593,
+        "high": -0.7071778780790785,
+        "family6_low": -0.7652777139032698,
+        "family6_high": -0.6986494226785607,
+        "groups": 23,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "document"
+      },
+      "expression": {
+        "difference": -0.7346341463414634,
+        "low": -0.7682211027093929,
+        "high": -0.6986556673506272,
+        "family6_low": -0.7811919134678401,
+        "family6_high": -0.6853023241362168,
+        "groups": 669,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    },
+    "2": {
+      "document": {
+        "difference": -0.5463414634146342,
+        "low": -0.5655561035827552,
+        "high": -0.5265530816657027,
+        "family6_low": -0.5735640236165284,
+        "family6_high": -0.5168626679392936,
+        "groups": 23,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "document"
+      },
+      "expression": {
+        "difference": -0.5463414634146342,
+        "low": -0.587252279606468,
+        "high": -0.5001689224427762,
+        "family6_low": -0.6005211811075327,
+        "family6_high": -0.4906226474252595,
+        "groups": 669,
+        "observations": 3075,
+        "repetitions": 1000,
+        "valid_replicates": 1000,
+        "method": "paired cluster bootstrap",
+        "group": "expression"
+      }
+    }
+  }
+}

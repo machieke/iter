@@ -1,0 +1,93 @@
+{
+  "final_labels_opened": false,
+  "pretraining_exposure": "unknown",
+  "partitions": {
+    "train": {
+      "mentions": 108456,
+      "contexts": 20766,
+      "expression_seen_in_training": 108456,
+      "surface_seen_in_training": 108456,
+      "stem_seen_in_training": 108456,
+      "alias_in_inventory": 79678,
+      "surface_differs_from_annotation_lemma": 44622,
+      "multiword": 5769
+    },
+    "development": {
+      "mentions": 2400,
+      "contexts": 1623,
+      "expression_seen_in_training": 2400,
+      "surface_seen_in_training": 2353,
+      "stem_seen_in_training": 2400,
+      "alias_in_inventory": 2400,
+      "surface_differs_from_annotation_lemma": 840,
+      "multiword": 291
+    },
+    "calibration": {
+      "mentions": 2400,
+      "contexts": 1450,
+      "expression_seen_in_training": 2400,
+      "surface_seen_in_training": 2359,
+      "stem_seen_in_training": 2400,
+      "alias_in_inventory": 2400,
+      "surface_differs_from_annotation_lemma": 938,
+      "multiword": 241
+    },
+    "evaluation": {
+      "mentions": 6791,
+      "contexts": 971,
+      "expression_seen_in_training": 5526,
+      "surface_seen_in_training": 5335,
+      "stem_seen_in_training": 5823,
+      "alias_in_inventory": 4054,
+      "surface_differs_from_annotation_lemma": 2152,
+      "multiword": 322
+    }
+  },
+  "overlaps": {
+    "train:development": {
+      "documents": 0,
+      "normalized_contexts": 0
+    },
+    "train:calibration": {
+      "documents": 0,
+      "normalized_contexts": 0
+    },
+    "train:evaluation": {
+      "documents": 0,
+      "normalized_contexts": 0
+    },
+    "development:calibration": {
+      "documents": 0,
+      "normalized_contexts": 0
+    },
+    "development:evaluation": {
+      "documents": 0,
+      "normalized_contexts": 0
+    },
+    "calibration:evaluation": {
+      "documents": 0,
+      "normalized_contexts": 0
+    }
+  },
+  "definition_text_matches": 0,
+  "withheld_expression_alias_exposure": {
+    "inventory_aliases": 6862,
+    "reserved_aliases_retained": 200,
+    "final_reserved_expression_mentions_with_alias": 66,
+    "interpretation": "Expression withholding removes annotated alignment targets; WordNet synonym aliases can still expose that expression. This is not a clean entirely-unseen-lexeme benchmark."
+  },
+  "previous_inspected_context_overlap": 0,
+  "wic_near_duplicates": {
+    "excluded_pairs": [],
+    "criterion": "normalized token five-shingle Jaccard >= .8 against WSD/definitions/earlier WiC pairs",
+    "labels_used": false,
+    "counts": {},
+    "remaining_pair_counts": {
+      "development": 2580,
+      "calibration": 557,
+      "evaluation": 773
+    }
+  },
+  "incidental_exposure": "Withheld labeled mentions are removed from alignment targets; their text can remain as context for other training mentions. Semantic withholding is not a claim of lexical non-exposure.",
+  "audit_id": "cycle4-audit:4b80c0f4a000639c5f02050a07b355f1f2cdba6a67d9f059e4ff8351c5f6b1c9"
+}

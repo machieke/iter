@@ -27,6 +27,7 @@ def run(root, output):
             "axes.spines.top": False,
             "axes.spines.right": False,
             "svg.fonttype": "none",
+            "svg.hashsalt": "iter-cycle-4",
         }
     )
 
@@ -41,9 +42,9 @@ def run(root, output):
         return np.nan if value is None else value
 
     def save(name, figure):
-        figure.savefig(
-            output / (name + ".svg"), bbox_inches="tight", metadata={"Date": None}
-        )
+        svg = output / (name + ".svg")
+        figure.savefig(svg, bbox_inches="tight", metadata={"Date": None})
+        svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
         figure.savefig(output / (name + ".png"), bbox_inches="tight", dpi=160)
         plt.close(figure)
 
@@ -105,7 +106,7 @@ def run(root, output):
             metric(f"absolute-{a}-{b}-50000-0"),
             color="black",
             linestyle="--",
-            label="full native transfer",
+            label="full native transfer (seed 0)",
         )
         ax.set_title(f"{LABELS[a]} → {LABELS[b]}")
         ax.set_xscale("log", base=2)

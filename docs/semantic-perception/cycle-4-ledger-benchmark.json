@@ -1,0 +1,25 @@
+{
+  "sizes": {
+    "64": {
+      "last_32_p50": 0.01095665618777275,
+      "last_32_p95": 0.015906298905611037,
+      "memory_bytes": 180667,
+      "affected_spans_per_packet": 1
+    },
+    "256": {
+      "last_32_p50": 0.04225885309278965,
+      "last_32_p95": 0.06375770717859268,
+      "memory_bytes": 488347,
+      "affected_spans_per_packet": 1
+    },
+    "1024": {
+      "last_32_p50": 0.18868143390864134,
+      "last_32_p95": 0.2283200475387275,
+      "memory_bytes": 3061497,
+      "affected_spans_per_packet": 1
+    }
+  },
+  "replay_drift": 0.0,
+  "structural_only": true,
+  "complexity": "Affected hypothesis revision is local, but transaction copies and dependency scans grow with the full ledger; no constant-time scalability claim"
+}

@@ -1,0 +1,1616 @@
+{
+  "environment": {
+    "python": "3.11.14",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "installed_packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "filelock": "4.3.2",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.6.1",
+      "nltk": "3.9.2",
+      "numpy": "2.4.6",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyparsing": "3.3.3",
+      "pytest": "8.4.2",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.30",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.3",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "numpy_build": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.31.188.0\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.31.188.0\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.4\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-gjolnpt6/bin/python\n  version: '3.11'\nSIMD Extensions:\n  baseline:\n  - X86_V2\n  found:\n  - X86_V3\n  - X86_V4\n  not found:\n  - AVX512_ICL\n  - AVX512_SPR\n\n",
+    "logical_cpus": 8,
+    "swi_prolog": "SWI-Prolog version 10.0.1 for x86_64-linux",
+    "dependency_reinstall_verified": false
+  },
+  "maps": {
+    "absolute-0-1-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 0.0014750549544260139,
+      "fp32_score_max_absolute_error": 1.1920928955078125e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": false,
+      "float64_apply": {
+        "p50": 0.0003523295745253563,
+        "p95": 0.0005732787773013115,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00015548430383205414,
+        "p95": 0.00018379995599389083,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006691856309771538,
+        "p95": 0.006866875663399696,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.02115694060921669,
+        "p95": 0.021404936723411084,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "absolute-0-2-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 0.000981409722612625,
+      "fp32_score_max_absolute_error": 1.7881393432617188e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": false,
+      "float64_apply": {
+        "p50": 0.0003433758392930031,
+        "p95": 0.0005747812800109386,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00015614833682775497,
+        "p95": 0.000195287261158228,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006277043372392654,
+        "p95": 0.006477813422679901,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.021163701079785824,
+        "p95": 0.02150901351124048,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "absolute-1-0-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 2.6453038287854724e-05,
+      "fp32_score_max_absolute_error": 2.980232238769531e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.00035125482827425003,
+        "p95": 0.0005690690129995347,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.0001556389033794403,
+        "p95": 0.00018242215737700472,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006619974970817566,
+        "p95": 0.006669658794999122,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.013772454112768173,
+        "p95": 0.014294317085295915,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "absolute-1-2-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 2.5373073668788493e-06,
+      "fp32_score_max_absolute_error": 2.086162567138672e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.00034487806260585785,
+        "p95": 0.0005827229470014572,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.0001555364578962326,
+        "p95": 0.00019006710499525078,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006428515538573265,
+        "p95": 0.006500353664159774,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.021071331575512886,
+        "p95": 0.021396405063569546,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "absolute-2-0-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 1.9030985811241408e-05,
+      "fp32_score_max_absolute_error": 2.980232238769531e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.000343899242579937,
+        "p95": 0.0005749196745455265,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.0001560719683766365,
+        "p95": 0.00019638361409306536,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006265915930271149,
+        "p95": 0.0063074808567762375,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.021226915530860424,
+        "p95": 0.021403257362544538,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "absolute-2-1-50000-0": {
+      "source_width": 1024,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 8388608,
+      "fp32_matrix_bytes": 4194304,
+      "multiply_accumulates_per_vector": 1048576,
+      "fp32_max_absolute_error": 1.9933185129161757e-06,
+      "fp32_score_max_absolute_error": 3.5762786865234375e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0003466196358203888,
+        "p95": 0.0005554351024329663,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00015585310757160187,
+        "p95": 0.0001887718215584756,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.006624175235629082,
+        "p95": 0.006639375910162925,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.02107114437967539,
+        "p95": 0.021345808077603577,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-3-0-5000-0": {
+      "source_width": 2560,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 7.745247955881496e-05,
+      "fp32_score_max_absolute_error": 2.980232238769531e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0012605786323547363,
+        "p95": 0.001384310331195593,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.0004782266914844513,
+        "p95": 0.0005860717967152597,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.015737595036625862,
+        "p95": 0.01587955392897129,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.013676673173904419,
+        "p95": 0.013997524324804545,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-0-3-5000-0": {
+      "source_width": 1024,
+      "target_width": 2560,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 0.006289621009273105,
+      "fp32_score_max_absolute_error": 5.364418029785156e-07,
+      "development_argmax_disagreement": 0.00390625,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": false,
+      "float64_apply": {
+        "p50": 0.0013375356793403625,
+        "p95": 0.0015418931841850282,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00047614146023988724,
+        "p95": 0.0006911932490766049,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.015282468870282173,
+        "p95": 0.01536296084523201,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.05830325558781624,
+        "p95": 0.060140267945826054,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-3-1-5000-0": {
+      "source_width": 2560,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 8.264532620927412e-06,
+      "fp32_score_max_absolute_error": 2.980232238769531e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0012821014970541,
+        "p95": 0.0014211129397153854,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00047912728041410446,
+        "p95": 0.0006430355831980706,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.016367198899388313,
+        "p95": 0.016572055593132972,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.021737724542617798,
+        "p95": 0.021914771385490896,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-1-3-5000-0": {
+      "source_width": 1024,
+      "target_width": 2560,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 2.2974356472804658e-06,
+      "fp32_score_max_absolute_error": 2.384185791015625e-07,
+      "development_argmax_disagreement": 0.177734375,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0013455748558044434,
+        "p95": 0.0014953122474253178,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.0004710620269179344,
+        "p95": 0.0006601487286388874,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.015675049275159836,
+        "p95": 0.015787260979413985,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.05842776224017143,
+        "p95": 0.05892874449491501,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-3-2-5000-0": {
+      "source_width": 2560,
+      "target_width": 1024,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 1.2239844714656556e-05,
+      "fp32_score_max_absolute_error": 2.384185791015625e-07,
+      "development_argmax_disagreement": 0.0,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0012905839830636978,
+        "p95": 0.0013722718693315982,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00048008281737565994,
+        "p95": 0.0007117316126823425,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.016127318143844604,
+        "p95": 0.016335666179656982,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.014018382877111435,
+        "p95": 0.014303250424563884,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    },
+    "highwidth-2-3-5000-0": {
+      "source_width": 1024,
+      "target_width": 2560,
+      "fp64_matrix_bytes": 20971520,
+      "fp32_matrix_bytes": 10485760,
+      "multiply_accumulates_per_vector": 2621440,
+      "fp32_max_absolute_error": 1.5046206236490889e-06,
+      "fp32_score_max_absolute_error": 2.682209014892578e-07,
+      "development_argmax_disagreement": 0.1640625,
+      "fp32_tolerance": 0.0001,
+      "fp32_parity": true,
+      "float64_apply": {
+        "p50": 0.0013211965560913086,
+        "p95": 0.0014679437503218652,
+        "repetitions": 20
+      },
+      "float32_apply": {
+        "p50": 0.00047615449875593185,
+        "p95": 0.0006651805713772774,
+        "repetitions": 20
+      },
+      "float32_batch_512": {
+        "p50": 0.015063492581248283,
+        "p95": 0.015088759362697601,
+        "repetitions": 5
+      },
+      "retrieval_6578": {
+        "p50": 0.05819276347756386,
+        "p95": 0.058487505186349154,
+        "repetitions": 10
+      },
+      "study_inference": "float64 affine map followed by float32 cosine scores"
+    }
+  },
+  "extraction": {
+    "full-0": {
+      "model": 0,
+      "spec": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 28,
+        "license": "apache-2.0",
+        "pooling": "last-token",
+        "causal": true,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 727
+          },
+          {
+            "name": "merges.txt",
+            "sha256": null,
+            "bytes": 1671853
+          },
+          {
+            "name": "model.safetensors",
+            "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+            "bytes": 1191586416
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+            "bytes": 11423705
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 9706
+          },
+          {
+            "name": "vocab.json",
+            "sha256": null,
+            "bytes": 2776833
+          }
+        ],
+        "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/blob/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md"
+      },
+      "phase": "full",
+      "cache_key": "e1a2dc35b14236cb5fc8cbbabb101d06d57bd6dd579c29e274f4d0fad6eb0cc2",
+      "array": ".semantic/cycle-4/representations/e1a2dc35b14236cb5fc8cbbabb101d06d57bd6dd579c29e274f4d0fad6eb0cc2/vectors.npy",
+      "array_sha256": "f1575c0a855ff1bfd5a05d18821d3c1157a8b16b72963833bfc05344345d2261",
+      "array_bytes": 1037312128,
+      "views": [
+        [
+          21,
+          "first"
+        ],
+        [
+          28,
+          "last-token"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 7.303898315876722,
+      "seconds": 4518.1940625254065,
+      "tokens": 493071,
+      "forward_batches": 1163,
+      "peak_rss_kib": 5486772,
+      "reused_pilot_rows": 33978,
+      "shards": 146,
+      "shard_latency_p50": 28.858613117597997,
+      "shard_latency_p95": 61.01522716181353,
+      "tokens_per_second": 109.1301066701863
+    },
+    "full-1": {
+      "model": 1,
+      "spec": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "mit",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": false,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 687
+          },
+          {
+            "name": "pytorch_model.bin",
+            "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+            "bytes": 2271145830
+          },
+          {
+            "name": "sentencepiece.bpe.model",
+            "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "bytes": 5069051
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 964
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "bytes": 17098108
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 444
+          }
+        ],
+        "source": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/README.md"
+      },
+      "phase": "full",
+      "cache_key": "5c1bd5014068ae11b89c142b5eb46474fd925958b36a39272536521ac99a3ac5",
+      "array": ".semantic/cycle-4/representations/5c1bd5014068ae11b89c142b5eb46474fd925958b36a39272536521ac99a3ac5/vectors.npy",
+      "array_sha256": "c23182f0cec1b00f23e6cdc791ddb33e19b5341e2d4400999fed8ab57d9ffe49",
+      "array_bytes": 1037312128,
+      "views": [
+        [
+          24,
+          "first"
+        ],
+        [
+          24,
+          "cls"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 9.355608522891998,
+      "seconds": 3258.2117370609194,
+      "tokens": 601956,
+      "forward_batches": 1163,
+      "peak_rss_kib": 5004196,
+      "reused_pilot_rows": 33978,
+      "shards": 146,
+      "shard_latency_p50": 20.98650946933776,
+      "shard_latency_p95": 42.133486858569086,
+      "tokens_per_second": 184.7504240295311
+    },
+    "full-2": {
+      "model": 2,
+      "spec": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "apache-2.0",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 677
+          },
+          {
+            "name": "model.safetensors",
+            "sha256": "36bfa45da00eb762ef9feebe4cff315ec779efadd08da11846bef5ba5b59b8f8",
+            "bytes": 670328392
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 695
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": null,
+            "bytes": 711396
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 1242
+          },
+          {
+            "name": "vocab.txt",
+            "sha256": null,
+            "bytes": 231508
+          }
+        ],
+        "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1/blob/b33106f585b9ce46904ad7443a3b52b7a63e231c/README.md"
+      },
+      "phase": "full",
+      "cache_key": "06c2419c8ee8f72c3d70d863a3f6d500d098263f5d1df8de41624240538f2260",
+      "array": ".semantic/cycle-4/representations/06c2419c8ee8f72c3d70d863a3f6d500d098263f5d1df8de41624240538f2260/vectors.npy",
+      "array_sha256": "525eb4b10151b3fc36d92dc4e48c09746c89198ecaa0f57a75f0eeb1477b3de0",
+      "array_bytes": 1037312128,
+      "views": [
+        [
+          24,
+          "last"
+        ],
+        [
+          24,
+          "cls"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 9.684587897732854,
+      "seconds": 4563.3026094492525,
+      "tokens": 510934,
+      "forward_batches": 1163,
+      "peak_rss_kib": 4318580,
+      "reused_pilot_rows": 33978,
+      "shards": 146,
+      "shard_latency_p50": 29.033080507069826,
+      "shard_latency_p95": 57.697697767056525,
+      "tokens_per_second": 111.96583784340896
+    },
+    "full-3": {
+      "model": 3,
+      "spec": {
+        "model_id": "Qwen/Qwen3-Embedding-4B",
+        "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+        "hidden_width": 2560,
+        "output_width": 2560,
+        "layers": 36,
+        "license": "apache-2.0",
+        "pooling": "last-token",
+        "causal": true,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 727
+          },
+          {
+            "name": "merges.txt",
+            "sha256": null,
+            "bytes": 1671853
+          },
+          {
+            "name": "model-00001-of-00002.safetensors",
+            "sha256": "e70bfe3c970523fb7ef4eddffed2254ce3f1e7150c3de2af4342de129dd756f8",
+            "bytes": 4965826464
+          },
+          {
+            "name": "model-00002-of-00002.safetensors",
+            "sha256": "ed1b87c8e9eb7e535a1a155e4fd00d9f4dba80e58a6db48a4c9f82cede7079c1",
+            "bytes": 3077765624
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "sha256": null,
+            "bytes": 30431
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "83cdf8c3a34f68862319cb1810ee7b1e2c0a44e0864ae930194ddb76bb7feb8d",
+            "bytes": 11422947
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 7256
+          },
+          {
+            "name": "vocab.json",
+            "sha256": null,
+            "bytes": 2776833
+          }
+        ],
+        "source": "https://huggingface.co/Qwen/Qwen3-Embedding-4B/blob/5cf2132abc99cad020ac570b19d031efec650f2b/README.md"
+      },
+      "phase": "full",
+      "cache_key": "7eab37bff081d4fe7376e3d057696f7fcafedcf51adbeaa1c0832eae97620544",
+      "array": ".semantic/cycle-4/representations/7eab37bff081d4fe7376e3d057696f7fcafedcf51adbeaa1c0832eae97620544/vectors.npy",
+      "array_sha256": "6c7ba5e52ea5ac1a0eeaa975aa81a84d5b27cd14f41502d66fab9232d154b2f2",
+      "array_bytes": 217917568,
+      "views": [
+        [
+          4,
+          "first"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 45.24355302937329,
+      "seconds": 323.97489768080413,
+      "tokens": 40867,
+      "forward_batches": 23,
+      "peak_rss_kib": 19695068,
+      "reused_pilot_rows": 13978,
+      "reused_previous_full_rows": 0,
+      "reused_partial_rows": 0,
+      "highwidth_calibration_size": 512,
+      "early_exit": true,
+      "full_forward_parity_max_absolute_error": 0.0,
+      "threads": 2,
+      "batch_size": 64,
+      "highwidth_training_size": 5000,
+      "shards": 12,
+      "shard_latency_p50": 25.88973199017346,
+      "shard_latency_p95": 50.15632547345012,
+      "tokens_per_second": 126.14248910193086
+    },
+    "high-final-output": {
+      "model": 3,
+      "spec": {
+        "model_id": "Qwen/Qwen3-Embedding-4B",
+        "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+        "hidden_width": 2560,
+        "output_width": 2560,
+        "layers": 36,
+        "license": "apache-2.0",
+        "pooling": "last-token",
+        "causal": true,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 727
+          },
+          {
+            "name": "merges.txt",
+            "sha256": null,
+            "bytes": 1671853
+          },
+          {
+            "name": "model-00001-of-00002.safetensors",
+            "sha256": "e70bfe3c970523fb7ef4eddffed2254ce3f1e7150c3de2af4342de129dd756f8",
+            "bytes": 4965826464
+          },
+          {
+            "name": "model-00002-of-00002.safetensors",
+            "sha256": "ed1b87c8e9eb7e535a1a155e4fd00d9f4dba80e58a6db48a4c9f82cede7079c1",
+            "bytes": 3077765624
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "sha256": null,
+            "bytes": 30431
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "83cdf8c3a34f68862319cb1810ee7b1e2c0a44e0864ae930194ddb76bb7feb8d",
+            "bytes": 11422947
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 7256
+          },
+          {
+            "name": "vocab.json",
+            "sha256": null,
+            "bytes": 2776833
+          }
+        ],
+        "source": "https://huggingface.co/Qwen/Qwen3-Embedding-4B/blob/5cf2132abc99cad020ac570b19d031efec650f2b/README.md"
+      },
+      "phase": "full",
+      "cache_key": "63874514b31c9530ccb6a25d59d26087efab39fd7bbd9e4355128884458edc8d",
+      "array": ".semantic/cycle-4/high-output/representations/63874514b31c9530ccb6a25d59d26087efab39fd7bbd9e4355128884458edc8d/vectors.npy",
+      "array_sha256": "395d5dfe72a0e9cac6047824418d4f03e08d65222a44ed1c1d48fe332b01e620",
+      "array_bytes": 425349248,
+      "views": [
+        [
+          4,
+          "first"
+        ],
+        [
+          36,
+          "last-token"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 44.90771391429007,
+      "seconds": 1242.7798267267644,
+      "tokens": 25903,
+      "forward_batches": 16,
+      "peak_rss_kib": 21163892,
+      "reused_pilot_rows": 13978,
+      "reused_previous_full_rows": 0,
+      "reused_partial_rows": 0,
+      "highwidth_calibration_size": 0,
+      "early_exit": false,
+      "full_forward_parity_max_absolute_error": null,
+      "threads": 2,
+      "batch_size": 64,
+      "highwidth_training_size": 5000,
+      "shards": 8,
+      "shard_latency_p50": 153.1311490861699,
+      "shard_latency_p95": 204.8118947523646,
+      "tokens_per_second": 20.842790849142897
+    },
+    "pilot-0": {
+      "model": 0,
+      "spec": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 28,
+        "license": "apache-2.0",
+        "pooling": "last-token",
+        "causal": true,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 727
+          },
+          {
+            "name": "merges.txt",
+            "sha256": null,
+            "bytes": 1671853
+          },
+          {
+            "name": "model.safetensors",
+            "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+            "bytes": 1191586416
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+            "bytes": 11423705
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 9706
+          },
+          {
+            "name": "vocab.json",
+            "sha256": null,
+            "bytes": 2776833
+          }
+        ],
+        "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/blob/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md"
+      },
+      "phase": "pilot",
+      "cache_key": "9cb7232ee38e73a0f223e81feba0d155d51fab62a93d2a04be9484204ef49961",
+      "array": ".semantic/cycle-4/representations/9cb7232ee38e73a0f223e81feba0d155d51fab62a93d2a04be9484204ef49961/vectors.npy",
+      "array_sha256": "5d83c56854c7122be2884796d6f0f573ea03d376ebc389944e407d02d8407c2d",
+      "array_bytes": 8298496128,
+      "views": [
+        [
+          3,
+          "mean"
+        ],
+        [
+          3,
+          "first"
+        ],
+        [
+          3,
+          "last"
+        ],
+        [
+          7,
+          "mean"
+        ],
+        [
+          7,
+          "first"
+        ],
+        [
+          7,
+          "last"
+        ],
+        [
+          14,
+          "mean"
+        ],
+        [
+          14,
+          "first"
+        ],
+        [
+          14,
+          "last"
+        ],
+        [
+          21,
+          "mean"
+        ],
+        [
+          21,
+          "first"
+        ],
+        [
+          21,
+          "last"
+        ],
+        [
+          28,
+          "mean"
+        ],
+        [
+          28,
+          "first"
+        ],
+        [
+          28,
+          "last"
+        ],
+        [
+          28,
+          "last-token"
+        ]
+      ],
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 3.7924538236111403,
+      "seconds": 1844.0672216508538,
+      "tokens": 249762,
+      "forward_batches": 1603,
+      "peak_rss_kib": 12331700,
+      "reused_pilot_rows": 0,
+      "shards": 101,
+      "shard_latency_p50": 13.834235288202763,
+      "shard_latency_p95": 38.038869470357895,
+      "tokens_per_second": 135.440832670084
+    },
+    "pilot-1": {
+      "model": 1,
+      "spec": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "mit",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": false,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 687
+          },
+          {
+            "name": "pytorch_model.bin",
+            "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+            "bytes": 2271145830
+          },
+          {
+            "name": "sentencepiece.bpe.model",
+            "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "bytes": 5069051
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 964
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "bytes": 17098108
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 444
+          }
+        ],
+        "source": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/README.md"
+      },
+      "phase": "pilot",
+      "cache_key": "df21ac0055e78a3065a527bfc2b2af39f2d2a8c6b9de862ec59e8afd9a612cf9",
+      "array": ".semantic/cycle-4/representations/df21ac0055e78a3065a527bfc2b2af39f2d2a8c6b9de862ec59e8afd9a612cf9/vectors.npy",
+      "array_sha256": "05f6237518e38eafad0a9948616f913d36ef7656b4f536291fddd356ed9b9331",
+      "array_bytes": 2226782336,
+      "views": [
+        [
+          2,
+          "mean"
+        ],
+        [
+          2,
+          "first"
+        ],
+        [
+          2,
+          "last"
+        ],
+        [
+          6,
+          "mean"
+        ],
+        [
+          6,
+          "first"
+        ],
+        [
+          6,
+          "last"
+        ],
+        [
+          12,
+          "mean"
+        ],
+        [
+          12,
+          "first"
+        ],
+        [
+          12,
+          "last"
+        ],
+        [
+          18,
+          "mean"
+        ],
+        [
+          18,
+          "first"
+        ],
+        [
+          18,
+          "last"
+        ],
+        [
+          24,
+          "mean"
+        ],
+        [
+          24,
+          "first"
+        ],
+        [
+          24,
+          "last"
+        ],
+        [
+          24,
+          "cls"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 5.909983145073056,
+      "seconds": 1243.461763864383,
+      "tokens": 302408,
+      "forward_batches": 1603,
+      "peak_rss_kib": 5371432,
+      "reused_pilot_rows": 0,
+      "shards": 101,
+      "shard_latency_p50": 10.438479693606496,
+      "shard_latency_p95": 22.811386236920953,
+      "tokens_per_second": 243.19847122615812
+    },
+    "pilot-2": {
+      "model": 2,
+      "spec": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "apache-2.0",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 677
+          },
+          {
+            "name": "model.safetensors",
+            "sha256": "36bfa45da00eb762ef9feebe4cff315ec779efadd08da11846bef5ba5b59b8f8",
+            "bytes": 670328392
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 695
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": null,
+            "bytes": 711396
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 1242
+          },
+          {
+            "name": "vocab.txt",
+            "sha256": null,
+            "bytes": 231508
+          }
+        ],
+        "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1/blob/b33106f585b9ce46904ad7443a3b52b7a63e231c/README.md"
+      },
+      "phase": "pilot",
+      "cache_key": "5377b2e1967f9bc02c29d26bb15186b68ecc921796751fa958706ad7fdc9c912",
+      "array": ".semantic/cycle-4/representations/5377b2e1967f9bc02c29d26bb15186b68ecc921796751fa958706ad7fdc9c912/vectors.npy",
+      "array_sha256": "c04ae6cdfb3b7f5653d240ff3b3e7a76fac4d2e7be46bcf0fa4bb4d4ba349eba",
+      "array_bytes": 2226782336,
+      "views": [
+        [
+          2,
+          "mean"
+        ],
+        [
+          2,
+          "first"
+        ],
+        [
+          2,
+          "last"
+        ],
+        [
+          6,
+          "mean"
+        ],
+        [
+          6,
+          "first"
+        ],
+        [
+          6,
+          "last"
+        ],
+        [
+          12,
+          "mean"
+        ],
+        [
+          12,
+          "first"
+        ],
+        [
+          12,
+          "last"
+        ],
+        [
+          18,
+          "mean"
+        ],
+        [
+          18,
+          "first"
+        ],
+        [
+          18,
+          "last"
+        ],
+        [
+          24,
+          "mean"
+        ],
+        [
+          24,
+          "first"
+        ],
+        [
+          24,
+          "last"
+        ],
+        [
+          24,
+          "cls"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 5.2787395641207695,
+      "seconds": 1149.270527370274,
+      "tokens": 262863,
+      "forward_batches": 1603,
+      "peak_rss_kib": 4810088,
+      "reused_pilot_rows": 0,
+      "shards": 101,
+      "shard_latency_p50": 8.856959629803896,
+      "shard_latency_p95": 28.385283153504133,
+      "tokens_per_second": 228.72160534863374
+    },
+    "pilot-3": {
+      "model": 3,
+      "spec": {
+        "model_id": "Qwen/Qwen3-Embedding-4B",
+        "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+        "hidden_width": 2560,
+        "output_width": 2560,
+        "layers": 36,
+        "license": "apache-2.0",
+        "pooling": "last-token",
+        "causal": true,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 727
+          },
+          {
+            "name": "merges.txt",
+            "sha256": null,
+            "bytes": 1671853
+          },
+          {
+            "name": "model-00001-of-00002.safetensors",
+            "sha256": "e70bfe3c970523fb7ef4eddffed2254ce3f1e7150c3de2af4342de129dd756f8",
+            "bytes": 4965826464
+          },
+          {
+            "name": "model-00002-of-00002.safetensors",
+            "sha256": "ed1b87c8e9eb7e535a1a155e4fd00d9f4dba80e58a6db48a4c9f82cede7079c1",
+            "bytes": 3077765624
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "sha256": null,
+            "bytes": 30431
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "83cdf8c3a34f68862319cb1810ee7b1e2c0a44e0864ae930194ddb76bb7feb8d",
+            "bytes": 11422947
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 7256
+          },
+          {
+            "name": "vocab.json",
+            "sha256": null,
+            "bytes": 2776833
+          }
+        ],
+        "source": "https://huggingface.co/Qwen/Qwen3-Embedding-4B/blob/5cf2132abc99cad020ac570b19d031efec650f2b/README.md"
+      },
+      "phase": "pilot",
+      "cache_key": "43da4a8f9eb8d50540391246d56d24370e0d67187a6589a917ebb10f21c1bfd0",
+      "array": ".semantic/cycle-4/representations/43da4a8f9eb8d50540391246d56d24370e0d67187a6589a917ebb10f21c1bfd0/vectors.npy",
+      "array_sha256": "953b03c04daded640d186c4ece3ee4bf8b5f54cc696fc8acf4ef280a07f470f8",
+      "array_bytes": 2290155648,
+      "views": [
+        [
+          4,
+          "mean"
+        ],
+        [
+          4,
+          "first"
+        ],
+        [
+          4,
+          "last"
+        ],
+        [
+          9,
+          "mean"
+        ],
+        [
+          9,
+          "first"
+        ],
+        [
+          9,
+          "last"
+        ],
+        [
+          18,
+          "mean"
+        ],
+        [
+          18,
+          "first"
+        ],
+        [
+          18,
+          "last"
+        ],
+        [
+          27,
+          "mean"
+        ],
+        [
+          27,
+          "first"
+        ],
+        [
+          27,
+          "last"
+        ],
+        [
+          36,
+          "mean"
+        ],
+        [
+          36,
+          "first"
+        ],
+        [
+          36,
+          "last"
+        ],
+        [
+          36,
+          "last-token"
+        ]
+      ],
+      "compact": true,
+      "rows": 120047,
+      "inventory": 6578,
+      "cold_load_seconds": 41.89390349946916,
+      "seconds": 6573.436250662431,
+      "tokens": 104737,
+      "forward_batches": 115,
+      "peak_rss_kib": 23732980,
+      "reused_pilot_rows": 0,
+      "reused_previous_full_rows": 0,
+      "reused_partial_rows": 5781,
+      "threads": 2,
+      "batch_size": 32,
+      "highwidth_training_size": 5000,
+      "shards": 80,
+      "shard_latency_p50": 0.0,
+      "shard_latency_p95": 377.96456950148564,
+      "tokens_per_second": 15.933371224136422
+    }
+  },
+  "api_spend_usd": 0,
+  "live_api_calls": 0,
+  "latency_conditions": "Shared CPU during local research; not a controlled isolated-device speed comparison",
+  "serialization": {
+    "width": 1024,
+    "json_bytes": 20539,
+    "pickle_bytes": 9234,
+    "float32_bytes": 4096,
+    "json_dump": {
+      "p50": 0.0004102010279893875,
+      "p95": 0.0004183908924460411,
+      "repetitions": 20
+    },
+    "pickle_dump": {
+      "p50": 1.2838281691074371e-05,
+      "p95": 1.3369973748922348e-05,
+      "repetitions": 20
+    },
+    "note": "Vector serialization microbenchmark; actual worker IPC/end-to-end timing is reported separately"
+  },
+  "all_representation_caches": {
+    "high-output/representations/63874514b31c9530ccb6a25d59d26087efab39fd7bbd9e4355128884458edc8d": {
+      "completed": true,
+      "original_shards": 8,
+      "reused_shards": 0,
+      "original_forward_seconds": 1242.7798267267644,
+      "original_tokens": 25903,
+      "original_forward_batches": 16
+    },
+    "representations/06c2419c8ee8f72c3d70d863a3f6d500d098263f5d1df8de41624240538f2260": {
+      "completed": true,
+      "original_shards": 146,
+      "reused_shards": 0,
+      "original_forward_seconds": 4563.3026094492525,
+      "original_tokens": 510934,
+      "original_forward_batches": 1163
+    },
+    "representations/43da4a8f9eb8d50540391246d56d24370e0d67187a6589a917ebb10f21c1bfd0": {
+      "completed": true,
+      "original_shards": 29,
+      "reused_shards": 51,
+      "original_forward_seconds": 6573.436250662431,
+      "original_tokens": 104737,
+      "original_forward_batches": 115
+    },
+    "representations/5377b2e1967f9bc02c29d26bb15186b68ecc921796751fa958706ad7fdc9c912": {
+      "completed": true,
+      "original_shards": 101,
+      "reused_shards": 0,
+      "original_forward_seconds": 1149.270527370274,
+      "original_tokens": 262863,
+      "original_forward_batches": 1603
+    },
+    "representations/5c1bd5014068ae11b89c142b5eb46474fd925958b36a39272536521ac99a3ac5": {
+      "completed": true,
+      "original_shards": 146,
+      "reused_shards": 0,
+      "original_forward_seconds": 3258.2117370609194,
+      "original_tokens": 601956,
+      "original_forward_batches": 1163
+    },
+    "representations/600f9c9079a59816ce63db89a037d454f3d55c96dacdc07afc51a78ed632cc24": {
+      "completed": false,
+      "original_shards": 51,
+      "reused_shards": 0,
+      "original_forward_seconds": 4337.4557916056365,
+      "original_tokens": 67632,
+      "original_forward_batches": 408
+    },
+    "representations/7eab37bff081d4fe7376e3d057696f7fcafedcf51adbeaa1c0832eae97620544": {
+      "completed": true,
+      "original_shards": 12,
+      "reused_shards": 0,
+      "original_forward_seconds": 323.97489768080413,
+      "original_tokens": 40867,
+      "original_forward_batches": 23
+    },
+    "representations/9cb7232ee38e73a0f223e81feba0d155d51fab62a93d2a04be9484204ef49961": {
+      "completed": true,
+      "original_shards": 101,
+      "reused_shards": 0,
+      "original_forward_seconds": 1844.0672216508538,
+      "original_tokens": 249762,
+      "original_forward_batches": 1603
+    },
+    "representations/df21ac0055e78a3065a527bfc2b2af39f2d2a8c6b9de862ec59e8afd9a612cf9": {
+      "completed": true,
+      "original_shards": 101,
+      "reused_shards": 0,
+      "original_forward_seconds": 1243.461763864383,
+      "original_tokens": 302408,
+      "original_forward_batches": 1603
+    },
+    "representations/e1a2dc35b14236cb5fc8cbbabb101d06d57bd6dd579c29e274f4d0fad6eb0cc2": {
+      "completed": true,
+      "original_shards": 146,
+      "reused_shards": 0,
+      "original_forward_seconds": 4518.1940625254065,
+      "original_tokens": 493071,
+      "original_forward_batches": 1163
+    }
+  },
+  "extraction_accounting": "All representation caches include interrupted original pilot shards; reused shard entries count zero additional inference. Uncheckpointed interrupted work is absent, so recorded forward seconds are a lower bound, not total elapsed wall time.",
+  "auxiliary_extraction": {
+    "extras/intended-output-0.json": {
+      "seconds": 2194.2997662257403,
+      "tokens": 208233,
+      "forward_batches": 305,
+      "peak_rss_kib": 5746280,
+      "n": 5000,
+      "reused_full_query": false,
+      "reused_full_document_prototypes": true
+    },
+    "extras/intended-output-1.json": {
+      "seconds": 0,
+      "tokens": 0,
+      "forward_batches": 0,
+      "peak_rss_kib": 2397896,
+      "n": 5000,
+      "reused_full_query": true,
+      "reused_full_document_prototypes": true
+    },
+    "extras/intended-output-2.json": {
+      "seconds": 0,
+      "tokens": 0,
+      "forward_batches": 0,
+      "peak_rss_kib": 493876,
+      "n": 5000,
+      "reused_full_query": false,
+      "reused_full_document_prototypes": true
+    },
+    "extras/wic-0.json": {
+      "seconds": 1342.9988500885665,
+      "rows": 7820
+    },
+    "extras/wic-1.json": {
+      "seconds": 162.74477266333997,
+      "rows": 7820
+    },
+    "extras/wic-2.json": {
+      "seconds": 922.7537002880126,
+      "rows": 7820
+    },
+    "references/isolated-0.json": {
+      "seconds": 0
+    },
+    "references/isolated-1.json": {
+      "seconds": 0
+    },
+    "references/isolated-2.json": {
+      "seconds": 748.025399915874
+    },
+    "references/neutral-0.json": {
+      "seconds": 1449.565909869969
+    },
+    "references/neutral-1.json": {
+      "seconds": 0
+    },
+    "references/neutral-2.json": {
+      "seconds": 1311.368996296078
+    },
+    "legacy-cache/vectors-0.json": {
+      "seconds": 92.66044537350535
+    },
+    "legacy-cache/vectors-1.json": {
+      "seconds": 76.64394545741379
+    },
+    "legacy-cache/vectors-2.json": {
+      "seconds": 91.72809335589409
+    }
+  },
+  "auxiliary_timing_scope": "Auxiliary seconds/counts cover newly encoded cache misses in the last invocation; earlier reused shards lacked persisted timings. Zero after a resume is not a zero total extraction cost. Tier deadlines and sampled process runtimes bound the run; no exact total CPU bill is inferred.",
+  "artifacts": {
+    "physical_bytes": 45514256384,
+    "apparent_bytes": 45504978175,
+    "symlink_targets_not_double_counted": true,
+    "budget_bytes": 85899345920,
+    "within_budget": true
+  },
+  "benchmark_peak_rss_kib": 918460,
+  "implementation_revision": "3a88722af4b63a177623167788706dfe73254007",
+  "dirty_at_measurement": false,
+  "observed_process_sampling": {
+    "samples": 155,
+    "start": "2026-12-01T16:10:22.520341+00:00",
+    "end": "2026-12-01T18:44:40.630859+00:00",
+    "maximum_aggregate_rss_kib": 37506476,
+    "continuous_peak_monitor": false,
+    "scope": "Processes matching the experiment monitor's command filter; not complete process-descendant or cgroup accounting"
+  },
+  "tier_deadlines_utc": {
+    "primary": "2026-12-01T18:16:15+00:00",
+    "highwidth": "2026-12-01T18:41:58+00:00"
+  },
+  "local_compute_billing_usd": null,
+  "local_compute_billing_note": "Existing local CPU; no billing meter, dollar cost not inferred from runtime",
+  "final_artifact_snapshot": {
+    "measured_utc": "2026-12-01T19:45:12.699035+00:00",
+    "physical_bytes": 45901131776,
+    "apparent_bytes": 45890478362,
+    "budget_bytes": 85899345920,
+    "within_budget": true,
+    "scope": "Cycle 4 artifact root, including preserved invalid ID-collision attempt; symlinks not followed"
+  }
+}

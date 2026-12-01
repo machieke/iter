@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-01T15:51:49.482137+00:00",
+  "deadline_utc": "2026-12-01T18:41:58+00:00",
+  "recent_tokens_per_second": 15.250428994226695,
+  "remaining_tier_seconds": 10208.517862558365,
+  "forecast_not_guarantee": true,
+  "completed_contexts": 6272,
+  "tiers": {
+    "pilot25k": {
+      "contexts": 12819,
+      "remaining_contexts": 6547,
+      "remaining_tokens": 186015,
+      "projected_remaining_seconds_at_recent_rate": 12197.361796866113
+    },
+    "final25k": {
+      "contexts": 15240,
+      "remaining_contexts": 8968,
+      "remaining_tokens": 255532,
+      "projected_remaining_seconds_at_recent_rate": 16755.725369872278
+    },
+    "full50k": {
+      "contexts": 20228,
+      "remaining_contexts": 13956,
+      "remaining_tokens": 391818,
+      "projected_remaining_seconds_at_recent_rate": 25692.260863502874
+    }
+  }
+}

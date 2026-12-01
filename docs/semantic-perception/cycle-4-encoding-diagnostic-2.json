@@ -1,0 +1,217 @@
+{
+  "authored_fixture": true,
+  "rows": [
+    {
+      "text": "The bank held the deposits for the customers.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The bank bordered the river beside the water.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The deposits were kept securely in the bank.",
+      "start": 39,
+      "end": 43
+    },
+    {
+      "text": "The river water flowed beside the bank.",
+      "start": 34,
+      "end": 38
+    }
+  ],
+  "representations": {
+    "native-span": {
+      "contract": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "mean",
+        "representation": "native-span",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 9.894981142133474,
+      "suffix_cosine": 0.6716212034225464,
+      "suffix_relative_difference": 0.7830047011375427,
+      "target_at_end_cosine": 0.5843791961669922,
+      "right_padding_batch_max_error": 2.205371856689453e-06,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Represent this sentence for searching relevant passages: ",
+        "contract": {
+          "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+          "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+          "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 24,
+          "pooling": "mean",
+          "representation": "native-span",
+          "instruction": "Represent this sentence for searching relevant passages: ",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": false,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.9823037981987,
+          0.9832320809364319,
+          0.9781147241592407,
+          0.9796311855316162
+        ],
+        "suffix_cosine": 0.7229553461074829,
+        "target_at_end_cosine": 0.6548128128051758
+      },
+      "natural_development_controls": {
+        "observations": 24,
+        "ids_hash": "c6bba73206387605f5275ea2ff9f6651466dde2e5ec3efbd521aed4507a19036",
+        "view": "final layer mean span, separate from selected functional view",
+        "position_matched": false,
+        "window_note": "Cropping also changes absolute token position; not a matched-position causal effect",
+        "comparisons": {
+          "lowercase": {
+            "mean_cosine": 1.0
+          },
+          "window-4": {
+            "mean_cosine": 0.8398645520210266
+          },
+          "window-8": {
+            "mean_cosine": 0.8914901614189148
+          }
+        },
+        "multiword_count": 1
+      }
+    },
+    "intended-output": {
+      "contract": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "cls",
+        "representation": "intended-output",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 12.475217524915934,
+      "suffix_cosine": 0.5603153705596924,
+      "suffix_relative_difference": 0.9212155938148499,
+      "target_at_end_cosine": 0.4684169888496399,
+      "right_padding_batch_max_error": 2.5173649191856384e-06,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Represent this sentence for searching relevant passages: ",
+        "contract": {
+          "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+          "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+          "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 24,
+          "pooling": "cls",
+          "representation": "intended-output",
+          "instruction": "Represent this sentence for searching relevant passages: ",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": false,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.9495775103569031,
+          0.9598165154457092,
+          0.935149610042572,
+          0.9613526463508606
+        ],
+        "suffix_cosine": 0.6293232440948486,
+        "target_at_end_cosine": 0.5619695782661438
+      }
+    },
+    "marked-target": {
+      "contract": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "cls",
+        "representation": "marked-target",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 9.073644099757075,
+      "suffix_cosine": 0.7035847902297974,
+      "suffix_relative_difference": 0.7548683285713196,
+      "target_at_end_cosine": 0.5837443470954895,
+      "right_padding_batch_max_error": 0.0,
+      "left_padding_max_error": 1.9222497940063477e-06,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "instruction": "Represent this sentence for searching relevant passages: ",
+        "contract": {
+          "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+          "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+          "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+          "hidden_width": 1024,
+          "output_width": 1024,
+          "layer": 24,
+          "pooling": "cls",
+          "representation": "marked-target",
+          "instruction": "Represent this sentence for searching relevant passages: ",
+          "precision": "float32",
+          "normalization": "none",
+          "projection": "identity",
+          "causal": false,
+          "reference_id": "none"
+        },
+        "same_text_offsets_and_target": true,
+        "absolute_position_changes_with_prefix": true,
+        "per_row_cosine": [
+          0.9410678148269653,
+          0.9545562863349915,
+          0.9340738654136658,
+          0.9618455171585083
+        ],
+        "suffix_cosine": 0.7503311634063721,
+        "target_at_end_cosine": 0.6558840274810791
+      }
+    }
+  }
+}

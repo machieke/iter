@@ -1,0 +1,114 @@
+{
+  "deadline": "2026-12-01T18:16:15+00:00",
+  "cells": [
+    {
+      "model": 0,
+      "representation": "intended-output",
+      "status": "COMPLETED",
+      "complete_cache": true,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 39,
+          "completed_contexts": 4875,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 0,
+          "completed_contexts": 0,
+          "total_contexts": 6578
+        }
+      }
+    },
+    {
+      "model": 0,
+      "representation": "marked-target",
+      "status": "BLOCKED_RESOURCE",
+      "complete_cache": false,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 10,
+          "completed_contexts": 1280,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 0,
+          "completed_contexts": 0,
+          "total_contexts": 6578
+        }
+      }
+    },
+    {
+      "model": 1,
+      "representation": "intended-output",
+      "status": "COMPLETED",
+      "complete_cache": true,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 0,
+          "completed_contexts": 0,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 0,
+          "completed_contexts": 0,
+          "total_contexts": 6578
+        }
+      }
+    },
+    {
+      "model": 1,
+      "representation": "marked-target",
+      "status": "BLOCKED_RESOURCE",
+      "complete_cache": false,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 39,
+          "completed_contexts": 4875,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 23,
+          "completed_contexts": 2944,
+          "total_contexts": 6578
+        }
+      }
+    },
+    {
+      "model": 2,
+      "representation": "intended-output",
+      "status": "COMPLETED",
+      "complete_cache": true,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 39,
+          "completed_contexts": 4875,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 22,
+          "completed_contexts": 2816,
+          "total_contexts": 6578
+        }
+      }
+    },
+    {
+      "model": 2,
+      "representation": "marked-target",
+      "status": "BLOCKED_RESOURCE",
+      "complete_cache": false,
+      "partial_shards": {
+        "query": {
+          "completed_atomic_shards": 20,
+          "completed_contexts": 2560,
+          "total_contexts": 4875
+        },
+        "document": {
+          "completed_atomic_shards": 0,
+          "completed_contexts": 0,
+          "total_contexts": 6578
+        }
+      }
+    }
+  ],
+  "note": "Partial shards are not scored. A completed cache may reuse exact full-cache queries or document prototypes; shard counts are not all encoder passes. In-flight incomplete chunks were stopped at the absolute deadline."
+}

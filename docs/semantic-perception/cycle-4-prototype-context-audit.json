@@ -1,0 +1,226 @@
+{
+  "scope": "Exploratory inventory-only diagnostic; no final query labels, new model selection or threshold changes",
+  "prototype_format": "Head at position zero, colon, definition; selected causal first-token states cannot see the subsequent definition",
+  "repeated_identical_head_groups": 900,
+  "prototypes_in_groups": 4952,
+  "models": {
+    "0": {
+      "max_absolute_difference_quantiles": [
+        0.0,
+        0.0009765625,
+        0.002465820312499978,
+        0.00537109375
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.0,
+        1.4680742686710404e-07,
+        4.327744462466408e-07,
+        8.189970690909098e-07
+      ],
+      "max_cosine_distance_quantiles": [
+        0.0,
+        4.440892098500626e-16,
+        1.5543122344752192e-15,
+        2.220446049250313e-15
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 262,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true,
+      "selected_view": [
+        21,
+        "first"
+      ],
+      "causal": true
+    },
+    "1": {
+      "max_absolute_difference_quantiles": [
+        0.4023773670196533,
+        1.4539420008659363,
+        2.1757834166288377,
+        3.5081348419189453
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.13117985590660486,
+        0.4376834891834138,
+        0.5885487850101314,
+        0.7284678164061105
+      ],
+      "max_cosine_distance_quantiles": [
+        0.008599443265107976,
+        0.0961828256163677,
+        0.17607764999893105,
+        0.2531133528242474
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 0,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true,
+      "selected_view": [
+        24,
+        "first"
+      ],
+      "causal": false
+    },
+    "2": {
+      "max_absolute_difference_quantiles": [
+        0.3845192492008209,
+        1.2131973169744015,
+        1.6702079905197023,
+        2.0782954692840576
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.21643815622796767,
+        0.6362586528644257,
+        0.8348095109064955,
+        1.0100331334501025
+      ],
+      "max_cosine_distance_quantiles": [
+        0.023651574811253906,
+        0.20648667401388932,
+        0.34739185175378373,
+        0.5032647846281985
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 0,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true,
+      "selected_view": [
+        24,
+        "last"
+      ],
+      "causal": false
+    },
+    "3": {
+      "max_absolute_difference_quantiles": [
+        0.0,
+        1.9073486328125e-06,
+        7.62939453125e-06,
+        2.288818359375e-05
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.0,
+        2.161537210567911e-07,
+        3.5211407888548397e-07,
+        5.471175645847452e-07
+      ],
+      "max_cosine_distance_quantiles": [
+        0.0,
+        1.9817480989559044e-14,
+        5.4289905904170155e-14,
+        1.4854784069484595e-13
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 900,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true,
+      "selected_view": [
+        4,
+        "first"
+      ],
+      "causal": true
+    }
+  },
+  "intended_document_output": {
+    "0": {
+      "max_absolute_difference_quantiles": [
+        2.28397798538208,
+        9.420417666435242,
+        13.807104015350342,
+        17.981863498687744
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.2413822065544064,
+        0.8002018319405896,
+        1.038931816352929,
+        1.1912511710066682
+      ],
+      "max_cosine_distance_quantiles": [
+        0.02937312372762091,
+        0.3214721718132422,
+        0.5066915160296327,
+        0.7041503631100869
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 0,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true
+    },
+    "1": {
+      "max_absolute_difference_quantiles": [
+        0.5935053676366806,
+        2.229164980351925,
+        3.0366794586181642,
+        4.047772407531738
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.20584355873983395,
+        0.7419485196968629,
+        0.9369326824317634,
+        1.068586634508747
+      ],
+      "max_cosine_distance_quantiles": [
+        0.021348829641307132,
+        0.2728287053467642,
+        0.43566970967051477,
+        0.5502527779738662
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 0,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true
+    },
+    "2": {
+      "max_absolute_difference_quantiles": [
+        0.4746952950954437,
+        1.5735908895730972,
+        2.138425126671791,
+        2.7747143507003784
+      ],
+      "max_relative_l2_difference_quantiles": [
+        0.2748944486795118,
+        0.7932324338254246,
+        1.0120779754068234,
+        1.1195557546717845
+      ],
+      "max_cosine_distance_quantiles": [
+        0.0384122469617183,
+        0.3182832130516884,
+        0.5041450467649077,
+        0.6231716703654847
+      ],
+      "groups_with_all_vectors_within_absolute_1e_4": 0,
+      "quantile_levels": [
+        0,
+        0.5,
+        0.95,
+        1
+      ],
+      "definition_specificity_is_not_semantic_grounding": true
+    }
+  }
+}

@@ -1,0 +1,1061 @@
+{
+  "width": 768,
+  "fresh_inputs": true,
+  "training_sizes": [
+    5000,
+    50000
+  ],
+  "selection": "Frozen Cycle 3 views",
+  "methods": {
+    "native-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3599246231155779,
+          "known_mrr": 0.5417113290680499,
+          "sense_balanced_accuracy": 0.23494568299305596,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.100145242742106,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3599246231155779,
+          "recall_at_5": 0.7792085427135679,
+          "recall_at_10": 0.9224246231155779
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3027638190954774,
+          "known_mrr": 0.4667428311219908,
+          "sense_balanced_accuracy": 0.2268057848769468,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08812608506212283,
+          "margin_observations": 3184,
+          "recall_at_1": 0.3027638190954774,
+          "recall_at_5": 0.6875,
+          "recall_at_10": 0.7792085427135679
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.41005291005291006,
+          "known_mrr": 0.5816741458376503,
+          "sense_balanced_accuracy": 0.226007326007326,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.09414397374379868,
+          "margin_observations": 1020,
+          "recall_at_1": 0.41005291005291006,
+          "recall_at_5": 0.8165784832451499,
+          "recall_at_10": 0.9435626102292769
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3324514991181658,
+          "known_mrr": 0.48950194934288743,
+          "sense_balanced_accuracy": 0.21737128612128612,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.0909261287204803,
+          "margin_observations": 1134,
+          "recall_at_1": 0.3324514991181658,
+          "recall_at_5": 0.7028218694885362,
+          "recall_at_10": 0.783068783068783
+        }
+      }
+    },
+    "native-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3614949748743719,
+          "known_mrr": 0.5400794091433585,
+          "sense_balanced_accuracy": 0.24542098256414868,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0463838596591637,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3614949748743719,
+          "recall_at_5": 0.7691582914572864,
+          "recall_at_10": 0.9161432160804021
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.21451005025125627,
+          "known_mrr": 0.35877200850191787,
+          "sense_balanced_accuracy": 0.1824370314422218,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0618863949393058,
+          "margin_observations": 3184,
+          "recall_at_1": 0.21451005025125627,
+          "recall_at_5": 0.5467964824120602,
+          "recall_at_10": 0.6419597989949749
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3783068783068783,
+          "known_mrr": 0.5587197505610003,
+          "sense_balanced_accuracy": 0.21639957264957263,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.04471532310925278,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3783068783068783,
+          "recall_at_5": 0.7962962962962963,
+          "recall_at_10": 0.9259259259259259
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.25044091710758376,
+          "known_mrr": 0.39575519909986184,
+          "sense_balanced_accuracy": 0.18347069597069599,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.05839009057382217,
+          "margin_observations": 1134,
+          "recall_at_1": 0.25044091710758376,
+          "recall_at_5": 0.5987654320987654,
+          "recall_at_10": 0.6754850088183422
+        }
+      }
+    },
+    "native-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.35207286432160806,
+          "known_mrr": 0.5315820469276891,
+          "sense_balanced_accuracy": 0.22395015234365992,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.11245302725732638,
+          "margin_observations": 2869,
+          "recall_at_1": 0.35207286432160806,
+          "recall_at_5": 0.7798366834170855,
+          "recall_at_10": 0.9189698492462312
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.2964824120603015,
+          "known_mrr": 0.45700555234486046,
+          "sense_balanced_accuracy": 0.21196901810223612,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.10361776564588498,
+          "margin_observations": 3184,
+          "recall_at_1": 0.2964824120603015,
+          "recall_at_5": 0.6802763819095478,
+          "recall_at_10": 0.7864321608040201
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.36948853615520283,
+          "known_mrr": 0.5498500395427983,
+          "sense_balanced_accuracy": 0.2413325871659205,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.1079323638449697,
+          "margin_observations": 1020,
+          "recall_at_1": 0.36948853615520283,
+          "recall_at_5": 0.8068783068783069,
+          "recall_at_10": 0.9338624338624338
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2980599647266314,
+          "known_mrr": 0.46406297705381366,
+          "sense_balanced_accuracy": 0.23438814272147607,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.10823942498818066,
+          "margin_observations": 1134,
+          "recall_at_1": 0.2980599647266314,
+          "recall_at_5": 0.6931216931216931,
+          "recall_at_10": 0.7980599647266314
+        }
+      }
+    },
+    "transfer-0-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.35678391959798994,
+          "known_mrr": 0.5363516181520713,
+          "sense_balanced_accuracy": 0.2448988931579762,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.044777300765847614,
+          "margin_observations": 2869,
+          "recall_at_1": 0.35678391959798994,
+          "recall_at_5": 0.7694723618090452,
+          "recall_at_10": 0.9114321608040201
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.2041457286432161,
+          "known_mrr": 0.3538178906756569,
+          "sense_balanced_accuracy": 0.18448436271533156,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.05779926420830602,
+          "margin_observations": 3184,
+          "recall_at_1": 0.2041457286432161,
+          "recall_at_5": 0.5499371859296482,
+          "recall_at_10": 0.6513819095477387
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.36331569664902996,
+          "known_mrr": 0.5457360458576511,
+          "sense_balanced_accuracy": 0.24496336996336998,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.04230286668913037,
+          "margin_observations": 1020,
+          "recall_at_1": 0.36331569664902996,
+          "recall_at_5": 0.7857142857142857,
+          "recall_at_10": 0.9171075837742504
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.22486772486772486,
+          "known_mrr": 0.37843718009350946,
+          "sense_balanced_accuracy": 0.20426332926332924,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.05417659684253538,
+          "margin_observations": 1134,
+          "recall_at_1": 0.22486772486772486,
+          "recall_at_5": 0.5864197530864198,
+          "recall_at_10": 0.671957671957672
+        }
+      }
+    },
+    "transfer-0-1-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.34233668341708545,
+          "known_mrr": 0.5286416608404798,
+          "sense_balanced_accuracy": 0.23230656478277584,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.04199601245512319,
+          "margin_observations": 2869,
+          "recall_at_1": 0.34233668341708545,
+          "recall_at_5": 0.7719849246231156,
+          "recall_at_10": 0.9111180904522613
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.18341708542713567,
+          "known_mrr": 0.33349862202256547,
+          "sense_balanced_accuracy": 0.17080134806562142,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.056222735815236916,
+          "margin_observations": 3184,
+          "recall_at_1": 0.18341708542713567,
+          "recall_at_5": 0.5364321608040201,
+          "recall_at_10": 0.6334798994974874
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.335978835978836,
+          "known_mrr": 0.5300741173251917,
+          "sense_balanced_accuracy": 0.22548840048840046,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.03874484331292265,
+          "margin_observations": 1020,
+          "recall_at_1": 0.335978835978836,
+          "recall_at_5": 0.7883597883597884,
+          "recall_at_10": 0.9162257495590829
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.1931216931216931,
+          "known_mrr": 0.35271896985137774,
+          "sense_balanced_accuracy": 0.18346560846560847,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.05184432819511945,
+          "margin_observations": 1134,
+          "recall_at_1": 0.1931216931216931,
+          "recall_at_5": 0.5740740740740741,
+          "recall_at_10": 0.6622574955908289
+        }
+      }
+    },
+    "transfer-0-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3542713567839196,
+          "known_mrr": 0.5345163238773238,
+          "sense_balanced_accuracy": 0.22037881650816454,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08901472619980438,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3542713567839196,
+          "recall_at_5": 0.7788944723618091,
+          "recall_at_10": 0.9202261306532663
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.28800251256281406,
+          "known_mrr": 0.4514251917154297,
+          "sense_balanced_accuracy": 0.2085060138823115,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08889712729542773,
+          "margin_observations": 3184,
+          "recall_at_1": 0.28800251256281406,
+          "recall_at_5": 0.6695979899497487,
+          "recall_at_10": 0.7763819095477387
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.37037037037037035,
+          "known_mrr": 0.5513081445523358,
+          "sense_balanced_accuracy": 0.24803452720119387,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.08231667207882684,
+          "margin_observations": 1020,
+          "recall_at_1": 0.37037037037037035,
+          "recall_at_5": 0.8042328042328042,
+          "recall_at_10": 0.9338624338624338
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.29365079365079366,
+          "known_mrr": 0.45794419502700423,
+          "sense_balanced_accuracy": 0.24162427079093746,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.08609805642454713,
+          "margin_observations": 1134,
+          "recall_at_1": 0.29365079365079366,
+          "recall_at_5": 0.6834215167548501,
+          "recall_at_10": 0.7795414462081128
+        }
+      }
+    },
+    "transfer-0-2-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.33636934673366836,
+          "known_mrr": 0.5224693144315495,
+          "sense_balanced_accuracy": 0.20777858801693258,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0822474969990497,
+          "margin_observations": 2869,
+          "recall_at_1": 0.33636934673366836,
+          "recall_at_5": 0.7760678391959799,
+          "recall_at_10": 0.9205402010050251
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.2694723618090452,
+          "known_mrr": 0.4369942732736504,
+          "sense_balanced_accuracy": 0.19396760438715457,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08318696859475207,
+          "margin_observations": 3184,
+          "recall_at_1": 0.2694723618090452,
+          "recall_at_5": 0.6648869346733668,
+          "recall_at_10": 0.7669597989949749
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3403880070546737,
+          "known_mrr": 0.5330997615353288,
+          "sense_balanced_accuracy": 0.2217626509293176,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.0739454345229794,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3403880070546737,
+          "recall_at_5": 0.7945326278659612,
+          "recall_at_10": 0.9338624338624338
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.263668430335097,
+          "known_mrr": 0.4376481488655894,
+          "sense_balanced_accuracy": 0.21535239451906119,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.07803081849185878,
+          "margin_observations": 1134,
+          "recall_at_1": 0.263668430335097,
+          "recall_at_5": 0.6693121693121693,
+          "recall_at_10": 0.7663139329805997
+        }
+      }
+    },
+    "transfer-1-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.35615577889447236,
+          "known_mrr": 0.5401339201221751,
+          "sense_balanced_accuracy": 0.22981097445220555,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.07537942846770193,
+          "margin_observations": 2869,
+          "recall_at_1": 0.35615577889447236,
+          "recall_at_5": 0.7801507537688442,
+          "recall_at_10": 0.9208542713567839
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3021356783919598,
+          "known_mrr": 0.46589712378294723,
+          "sense_balanced_accuracy": 0.21973792562483146,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.07284099303990901,
+          "margin_observations": 3184,
+          "recall_at_1": 0.3021356783919598,
+          "recall_at_5": 0.6802763819095478,
+          "recall_at_10": 0.7763819095477387
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.40652557319223986,
+          "known_mrr": 0.5832647306370015,
+          "sense_balanced_accuracy": 0.24794380002713337,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.06575789875259587,
+          "margin_observations": 1020,
+          "recall_at_1": 0.40652557319223986,
+          "recall_at_5": 0.8192239858906526,
+          "recall_at_10": 0.9391534391534392
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3368606701940035,
+          "known_mrr": 0.49561148057768195,
+          "sense_balanced_accuracy": 0.24153354361687696,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.06687612432125804,
+          "margin_observations": 1134,
+          "recall_at_1": 0.3368606701940035,
+          "recall_at_5": 0.7054673721340388,
+          "recall_at_10": 0.7751322751322751
+        }
+      }
+    },
+    "transfer-1-0-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.35050251256281406,
+          "known_mrr": 0.5371880410991611,
+          "sense_balanced_accuracy": 0.23045243578787106,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.06982975351338853,
+          "margin_observations": 2869,
+          "recall_at_1": 0.35050251256281406,
+          "recall_at_5": 0.7785804020100503,
+          "recall_at_10": 0.9205402010050251
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.29585427135678394,
+          "known_mrr": 0.4613782452639144,
+          "sense_balanced_accuracy": 0.21949511168175803,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.06874622234222877,
+          "margin_observations": 3184,
+          "recall_at_1": 0.29585427135678394,
+          "recall_at_5": 0.6727386934673367,
+          "recall_at_10": 0.7719849246231156
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3985890652557319,
+          "known_mrr": 0.581056809212025,
+          "sense_balanced_accuracy": 0.24080094288427625,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.05808656152849104,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3985890652557319,
+          "recall_at_5": 0.818342151675485,
+          "recall_at_10": 0.9329805996472663
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3253968253968254,
+          "known_mrr": 0.4907097441660355,
+          "sense_balanced_accuracy": 0.23439068647401984,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.06097932648721826,
+          "margin_observations": 1134,
+          "recall_at_1": 0.3253968253968254,
+          "recall_at_5": 0.7019400352733686,
+          "recall_at_10": 0.7716049382716049
+        }
+      }
+    },
+    "transfer-1-2": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3479899497487437,
+          "known_mrr": 0.5310343240811769,
+          "sense_balanced_accuracy": 0.20775886182050818,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08875950352500107,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3479899497487437,
+          "recall_at_5": 0.7832914572864321,
+          "recall_at_10": 0.9217964824120602
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.28015075376884424,
+          "known_mrr": 0.4472951140857574,
+          "sense_balanced_accuracy": 0.19453739527485203,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0877418276694739,
+          "margin_observations": 3184,
+          "recall_at_1": 0.28015075376884424,
+          "recall_at_5": 0.676821608040201,
+          "recall_at_10": 0.782035175879397
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.36684303350970016,
+          "known_mrr": 0.5512890799173945,
+          "sense_balanced_accuracy": 0.2684820580653914,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.07917151840074974,
+          "margin_observations": 1020,
+          "recall_at_1": 0.36684303350970016,
+          "recall_at_5": 0.818342151675485,
+          "recall_at_10": 0.9347442680776014
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2839506172839506,
+          "known_mrr": 0.45604277466649656,
+          "sense_balanced_accuracy": 0.2553944512277846,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.08305726421100122,
+          "margin_observations": 1134,
+          "recall_at_1": 0.2839506172839506,
+          "recall_at_5": 0.6984126984126984,
+          "recall_at_10": 0.7883597883597884
+        }
+      }
+    },
+    "transfer-1-2-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.34484924623115576,
+          "known_mrr": 0.5274742352124469,
+          "sense_balanced_accuracy": 0.21506053473227033,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08280583958762495,
+          "margin_observations": 2869,
+          "recall_at_1": 0.34484924623115576,
+          "recall_at_5": 0.7779522613065326,
+          "recall_at_10": 0.9195979899497487
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.2757537688442211,
+          "known_mrr": 0.4415111767841671,
+          "sense_balanced_accuracy": 0.2026874337493988,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08250861774764992,
+          "margin_observations": 3184,
+          "recall_at_1": 0.2757537688442211,
+          "recall_at_5": 0.6689698492462312,
+          "recall_at_10": 0.7801507537688442
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.36684303350970016,
+          "known_mrr": 0.549916056016625,
+          "sense_balanced_accuracy": 0.266468253968254,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.07112884737697302,
+          "margin_observations": 1020,
+          "recall_at_1": 0.36684303350970016,
+          "recall_at_5": 0.8077601410934744,
+          "recall_at_10": 0.9320987654320988
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2821869488536155,
+          "known_mrr": 0.4506836480498632,
+          "sense_balanced_accuracy": 0.24670329670329672,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.07528838241305301,
+          "margin_observations": 1134,
+          "recall_at_1": 0.2821869488536155,
+          "recall_at_5": 0.6798941798941799,
+          "recall_at_10": 0.783068783068783
+        }
+      }
+    },
+    "transfer-2-0": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.36275125628140703,
+          "known_mrr": 0.5439583255309421,
+          "sense_balanced_accuracy": 0.22574092965756598,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0717150892487134,
+          "margin_observations": 2869,
+          "recall_at_1": 0.36275125628140703,
+          "recall_at_5": 0.7795226130653267,
+          "recall_at_10": 0.9195979899497487
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3046482412060301,
+          "known_mrr": 0.46629778024051577,
+          "sense_balanced_accuracy": 0.21544440908855406,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.07232087467745621,
+          "margin_observations": 3184,
+          "recall_at_1": 0.3046482412060301,
+          "recall_at_5": 0.6805904522613065,
+          "recall_at_10": 0.7650753768844221
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3950617283950617,
+          "known_mrr": 0.5704658586751763,
+          "sense_balanced_accuracy": 0.2573717948717949,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.06641860098815432,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3950617283950617,
+          "recall_at_5": 0.8077601410934744,
+          "recall_at_10": 0.935626102292769
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.31922398589065254,
+          "known_mrr": 0.47818859233841127,
+          "sense_balanced_accuracy": 0.2504273504273504,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.07003718371481701,
+          "margin_observations": 1134,
+          "recall_at_1": 0.31922398589065254,
+          "recall_at_5": 0.6957671957671958,
+          "recall_at_10": 0.763668430335097
+        }
+      }
+    },
+    "transfer-2-0-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.35175879396984927,
+          "known_mrr": 0.5343771330561383,
+          "sense_balanced_accuracy": 0.21505180374523392,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.06627555676103261,
+          "margin_observations": 2869,
+          "recall_at_1": 0.35175879396984927,
+          "recall_at_5": 0.7726130653266332,
+          "recall_at_10": 0.9173994974874372
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.2870603015075377,
+          "known_mrr": 0.45166708987216014,
+          "sense_balanced_accuracy": 0.20598077337230042,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.0680357546138404,
+          "margin_observations": 3184,
+          "recall_at_1": 0.2870603015075377,
+          "recall_at_5": 0.6708542713567839,
+          "recall_at_10": 0.7581658291457286
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.3880070546737213,
+          "known_mrr": 0.565319891099785,
+          "sense_balanced_accuracy": 0.2309956247456247,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.05882674217516301,
+          "margin_observations": 1020,
+          "recall_at_1": 0.3880070546737213,
+          "recall_at_5": 0.8015873015873016,
+          "recall_at_10": 0.927689594356261
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.29717813051146386,
+          "known_mrr": 0.4645170430250718,
+          "sense_balanced_accuracy": 0.21870929995929994,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.06322869396977114,
+          "margin_observations": 1134,
+          "recall_at_1": 0.29717813051146386,
+          "recall_at_5": 0.6843033509700176,
+          "recall_at_10": 0.753968253968254
+        }
+      }
+    },
+    "transfer-2-1": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3103015075376884,
+          "known_mrr": 0.5017894376745086,
+          "sense_balanced_accuracy": 0.21756354012193113,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.038791560127411875,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3103015075376884,
+          "recall_at_5": 0.7562814070351759,
+          "recall_at_10": 0.9045226130653267
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.07631909547738694,
+          "known_mrr": 0.1686441523321875,
+          "sense_balanced_accuracy": 0.08942165101334651,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.08553466132500363,
+          "margin_observations": 3184,
+          "recall_at_1": 0.07631909547738694,
+          "recall_at_5": 0.2635050251256281,
+          "recall_at_10": 0.3888190954773869
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2821869488536155,
+          "known_mrr": 0.484126065189612,
+          "sense_balanced_accuracy": 0.18504273504273505,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.040235213409451874,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2821869488536155,
+          "recall_at_5": 0.7654320987654321,
+          "recall_at_10": 0.9038800705467372
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.06437389770723104,
+          "known_mrr": 0.16122235205798569,
+          "sense_balanced_accuracy": 0.08707264957264957,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.08320618903090293,
+          "margin_observations": 1134,
+          "recall_at_1": 0.06437389770723104,
+          "recall_at_5": 0.26807760141093473,
+          "recall_at_10": 0.3932980599647266
+        }
+      }
+    },
+    "transfer-2-1-5000": {
+      "all": {
+        "gated": {
+          "known_count": 3184,
+          "known_accuracy": 0.3062185929648241,
+          "known_mrr": 0.4970023307095316,
+          "sense_balanced_accuracy": 0.2142281814686659,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.037844938168587194,
+          "margin_observations": 2869,
+          "recall_at_1": 0.3062185929648241,
+          "recall_at_5": 0.7537688442211056,
+          "recall_at_10": 0.9082914572864321
+        },
+        "ungated": {
+          "known_count": 3184,
+          "known_accuracy": 0.055904522613065326,
+          "known_mrr": 0.12880885391532412,
+          "sense_balanced_accuracy": 0.0650216949524908,
+          "balanced_groups": {
+            "expressions": 289,
+            "senses": 775,
+            "observations": 1892
+          },
+          "mean_gold_minus_best_alternative": -0.09133355058355247,
+          "margin_observations": 3184,
+          "recall_at_1": 0.055904522613065326,
+          "recall_at_5": 0.1922110552763819,
+          "recall_at_10": 0.2989949748743719
+        }
+      },
+      "source_disjoint": {
+        "gated": {
+          "known_count": 1134,
+          "known_accuracy": 0.2768959435626102,
+          "known_mrr": 0.4773616327561257,
+          "sense_balanced_accuracy": 0.163034188034188,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.03835634714832493,
+          "margin_observations": 1020,
+          "recall_at_1": 0.2768959435626102,
+          "recall_at_5": 0.7592592592592593,
+          "recall_at_10": 0.9109347442680776
+        },
+        "ungated": {
+          "known_count": 1134,
+          "known_accuracy": 0.042328042328042326,
+          "known_mrr": 0.1128977205979733,
+          "sense_balanced_accuracy": 0.05235042735042736,
+          "balanced_groups": {
+            "expressions": 78,
+            "senses": 176,
+            "observations": 426
+          },
+          "mean_gold_minus_best_alternative": -0.0902807262892025,
+          "margin_observations": 1134,
+          "recall_at_1": 0.042328042328042326,
+          "recall_at_5": 0.16666666666666666,
+          "recall_at_10": 0.2742504409171076
+        }
+      }
+    }
+  }
+}

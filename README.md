@@ -25,7 +25,8 @@ available results visible to Iter on subsequent cycles.
 - [Initial three-model smoke results and limitations](docs/semantic-perception/results.md)
 - [Cycle 2: contextual evidence, calibration and alignment quality](docs/semantic-perception/cycle-2-results.md)
 - [Cycle 3: full-width transfer, 50k training and grounding limits](docs/semantic-perception/cycle-3-results.md)
-- [Cycle 4 protocol: native embedding spaces and contextual evidence](docs/semantic-perception/cycle-4-protocol.md)
+- [Cycle 4: native 1024D/2560D transfer, contextual evidence and grounding limits](docs/semantic-perception/cycle-4-results.md)
+- [Cycle 4 work packages and gates](docs/semantic-perception/cycle-4-package-matrix.md) · [Protocol](docs/semantic-perception/cycle-4-protocol.md) · [Reproduction](docs/semantic-perception/cycle-4-reproduction.md)
 
 Run the optional tests in a separate environment:
 

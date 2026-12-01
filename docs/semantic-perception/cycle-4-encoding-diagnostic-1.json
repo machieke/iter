@@ -1,0 +1,142 @@
+{
+  "authored_fixture": true,
+  "rows": [
+    {
+      "text": "The bank held the deposits for the customers.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The bank bordered the river beside the water.",
+      "start": 4,
+      "end": 8
+    },
+    {
+      "text": "The deposits were kept securely in the bank.",
+      "start": 39,
+      "end": 43
+    },
+    {
+      "text": "The river water flowed beside the bank.",
+      "start": 34,
+      "end": 38
+    }
+  ],
+  "representations": {
+    "native-span": {
+      "contract": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "mean",
+        "representation": "native-span",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 19.614688070490956,
+      "suffix_cosine": 0.8468019962310791,
+      "suffix_relative_difference": 0.5460774302482605,
+      "target_at_end_cosine": 0.8305484652519226,
+      "right_padding_batch_max_error": 7.62939453125e-06,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "applicable": false,
+        "reason": "Provider contract has no query instruction"
+      },
+      "natural_development_controls": {
+        "observations": 24,
+        "ids_hash": "c6bba73206387605f5275ea2ff9f6651466dde2e5ec3efbd521aed4507a19036",
+        "view": "final layer mean span, separate from selected functional view",
+        "position_matched": false,
+        "window_note": "Cropping also changes absolute token position; not a matched-position causal effect",
+        "comparisons": {
+          "lowercase": {
+            "mean_cosine": 0.9943327903747559
+          },
+          "window-4": {
+            "mean_cosine": 0.8732269406318665
+          },
+          "window-8": {
+            "mean_cosine": 0.9131013751029968
+          }
+        },
+        "multiword_count": 1
+      }
+    },
+    "intended-output": {
+      "contract": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "cls",
+        "representation": "intended-output",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 18.95135425031185,
+      "suffix_cosine": 0.6747885346412659,
+      "suffix_relative_difference": 0.8108795881271362,
+      "target_at_end_cosine": 0.640206515789032,
+      "right_padding_batch_max_error": 4.76837158203125e-06,
+      "left_padding_max_error": 0.0,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "applicable": false,
+        "reason": "Provider contract has no query instruction"
+      }
+    },
+    "marked-target": {
+      "contract": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layer": 24,
+        "pooling": "cls",
+        "representation": "marked-target",
+        "instruction": "",
+        "precision": "float32",
+        "normalization": "none",
+        "projection": "identity",
+        "causal": false,
+        "reference_id": "none"
+      },
+      "seconds": 17.952953839674592,
+      "suffix_cosine": 0.7373808026313782,
+      "suffix_relative_difference": 0.7231906056404114,
+      "target_at_end_cosine": 0.7300524711608887,
+      "right_padding_batch_max_error": 0.0,
+      "left_padding_max_error": 5.245208740234375e-06,
+      "padding_parity": {
+        "tolerance": 0.0001,
+        "passed": true
+      },
+      "instruction_control": {
+        "applicable": false,
+        "reason": "Provider contract has no query instruction"
+      }
+    }
+  }
+}
