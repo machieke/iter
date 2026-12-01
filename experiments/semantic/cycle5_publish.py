@@ -52,6 +52,7 @@ def run(root, destination):
         "development-scheduler",
         "highwidth-4096-schedule",
         "highwidth-4096-exit",
+        "highwidth-stop-forecast",
         "deadline-enforcement",
         "fresh-tests",
         "fresh-reproduction",
@@ -288,6 +289,13 @@ def run(root, destination):
                 )
             else:
                 status, reason = "BLOCKED", item.get("reason", "View not executed")
+                if identifier == "visibility-4-marked-context" and read(
+                    "highwidth-stop-forecast"
+                ):
+                    status, reason = (
+                        "BLOCKED_RESOURCE",
+                        read("highwidth-stop-forecast")["marked_status"],
+                    )
         elif identifier.startswith("prototype-"):
             _, m, tail = identifier.split("-", 2)
             method, budget = tail.rsplit("-", 1)
@@ -470,7 +478,7 @@ At 16,384 packets, indexed in-memory updates had p50 **{ledger["methods"]["index
 
 FP32 application preserved development rankings and decisions but exceeded the locked posterior-error tolerance (maximum correctness-probability error 1.357e-6 versus 1e-6). FP64 remains the reference. Inference, exact occurrence caching, IPC, matrix batches and retrieval have separate measurements; cold-object timings do not clear the OS file cache. [Numerical performance](cycle-5-numerical-performance.json), [latency model 0](cycle-5-latency-0.json), [model 1](cycle-5-latency-1.json), [model 2](cycle-5-latency-2.json).
 
-High-width 2560D and 4096D screens retain their measured results in the [visibility audit](cycle-5-context-visibility-audit.json). Full-size high-width maps and matched trained-output MRL comparisons remain blocked where eligibility or the fixed tier prevents exact paired data. Frozen 768D models are regression evidence only. Additional E5/Jina/Voyage local candidates were deferred; commercial adapters remained unauthorized.
+The 2560D final-token and marked-context views failed target-switch eligibility. The 4096D final-token view passed the controlled screen (23/40 target switches) in about 41 minutes. Its marked-context attempt was stopped when the measured completion forecast exceeded the remaining unchanged tier. The 5k paired pilot was projected far beyond that budget, so full-size high-width maps and trained-output MRL comparisons remain blocked. See the [visibility audit](cycle-5-context-visibility-audit.json) and [forecast/stop receipt](cycle-5-highwidth-stop-forecast.json). Frozen 768D models are retained prior regression evidence only. Additional E5/Jina/Voyage local candidates were deferred; commercial adapters remained unauthorized.
 
 Sampled peak aggregate RSS: **{resource["peak_sampled_rss_gib"]:.2f} GiB**; peak new artifacts **{resource["peak_artifact_physical_gib"]:.2f} GiB**; minimum free disk **{resource["minimum_free_disk_gib"]:.2f} GiB**. API spend **$0**. CPU, storage and bandwidth costs are unmetered. The [resource report](cycle-5-resources.json) records the unchanged deadlines, sampled scope and every enforced stop. [Fresh tests](cycle-5-fresh-tests.json) and [cached reproduction](cycle-5-fresh-reproduction.json) reuse installed dependencies and verified vectors, not independent full re-encoding.
 

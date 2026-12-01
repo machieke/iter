@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-01T23:37:00.087948+00:00",
+  "status": "BLOCKED_RESOURCE",
+  "completed_mode": "final-token",
+  "completed_mode_eligible": true,
+  "measured_screen_seconds": 2439.681859832257,
+  "measured_rows": 300,
+  "remaining_tier_seconds": 2188.6741547584534,
+  "marked_forecast_seconds": 2400.526524702272,
+  "forecast_rule": "8B first complete screen duration times measured 4B marked/final duration ratio; runtime estimate, not guaranteed lower bound",
+  "pilot_5000_estimated_encoding_seconds": 40661.36433053762,
+  "requested_pilot_rows": 5000,
+  "marked_status": "Started after first screen, then stopped because completion forecast exceeds remaining unchanged tier; no partial eligibility claim",
+  "reason": "Preserve completed 4096D result and prioritize primary exact 50k comparisons; no additional compute or deadline reset"
+}
