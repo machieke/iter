@@ -241,6 +241,20 @@ def extract(data, caches, ids, role, end, old_root, backend=None, batch_size=32)
             raise TimeoutError(
                 "Fixed inference tier exhausted; completed shards retained"
             )
+        resource_path = data.root / "inference-resources.json"
+        resource_settings = (
+            json.loads(resource_path.read_text()).get(str(caches[0].model), {})
+            if resource_path.exists()
+            else {}
+        )
+        if resource_settings:
+            import torch
+
+            threads = int(resource_settings.get("threads", 1))
+            if not 1 <= threads <= 4:
+                raise ValueError("Thread budget outside verified host range")
+            enc.backend.threads = threads
+            torch.set_num_threads(threads)
         part = [i for group in groups[start : start + 64] for i in group]
         before = time.perf_counter()
         rows = [data.items[i] for i in part]
@@ -262,6 +276,7 @@ def extract(data, caches, ids, role, end, old_root, backend=None, batch_size=32)
                         shared_views=len(caches),
                         seconds=elapsed,
                         batch_size=batch_size,
+                        threads=enc.backend.threads,
                         forward_passes_cumulative=enc.forward_passes,
                         tokens_cumulative=enc.tokens,
                     ),

@@ -276,3 +276,11 @@ smaller related Qwen checkpoint, but require independent eligibility here.
 The original causal span is structurally ineligible. Other high-width views and
 4096D extraction depend on measured throughput and the unchanged aggregate
 resource ceiling; incomplete 5k/10k/25k/50k cells remain blocked.
+
+## CPU scheduling clarification, 2026-12-01 22:43 UTC
+
+After a real Qwen final-token fixture check gives zero maximum absolute difference
+between one and three CPU threads, permit 1–3 intra-op threads for that unchanged
+FP32 representation as other inference processes finish. Record thread count in
+new extraction shards. This changes CPU scheduling, not carriers, dimensions,
+precision, labels, thresholds or either absolute tier deadline.

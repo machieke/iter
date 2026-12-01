@@ -72,6 +72,15 @@ def run(root, old_root, model):
             tolerance=1e-6,
             validated=error <= 1e-6,
         )
+    if model == 0:
+        import torch
+
+        torch.set_num_threads(3)
+        threaded = encoder.encode_records(rows)[0]
+        error = float(np.max(np.abs(values - threaded)))
+        report["threads3"] = dict(
+            max_abs_error=error, tolerance=1e-4, validated=error <= 1e-4
+        )
     report["passed"] = bool(
         report["over_budget_rejected"]
         and report["left_padding_max_abs"] <= 1e-4

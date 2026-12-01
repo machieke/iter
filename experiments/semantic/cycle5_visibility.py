@@ -284,7 +284,7 @@ def make_encoder(old_root, model, mode, threads=1, batch_size=16, backend=None):
         model,
         layer,
         pool,
-        instruction="" if native else instruction(model),
+        instruction="" if native else instruction(0 if model == 4 else model),
     )
     if backend is None:
         backend = LocalEmbeddingEncoder(
