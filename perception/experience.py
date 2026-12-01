@@ -48,6 +48,11 @@ class LabeledExperience:
 
 
 class ExperientialConceptMemory(ConceptMemory):
+    def put(self, concept):
+        super().put(copy.deepcopy(concept))
+        if hasattr(self, "versions"):
+            self.versions[concept.concept_id].append(record(concept))
+
     def __init__(self, concepts=()):
         super().__init__(copy.deepcopy(list(concepts)))
         self.observations = {}
@@ -156,7 +161,6 @@ class ExperientialConceptMemory(ConceptMemory):
             }
         )
         self.put(concept)
-        self.versions[concept_id].append(record(concept))
         return concept
 
     def snapshot(self):
