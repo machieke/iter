@@ -129,7 +129,7 @@ class WorkingMemory:
                 )
         return self._revise(span_id, "candidate activation")
 
-    def replace_evidence(self, evidence, candidates=None):
+    def replace_evidence(self, evidence, candidates=None, retract_ids=()):
         """Atomically replace a contextual snapshot, retaining its evidence history.
 
         A snapshot already includes its previous context. Multiplying it by the
@@ -146,6 +146,15 @@ class WorkingMemory:
         ) + [UNKNOWN]
         if set(evidence.likelihoods) != set(selected) or not evidence.active:
             raise ValueError("Replacement evidence must cover the active candidate set")
+        explicit_retractions = set(retract_ids)
+        if evidence.evidence_id in explicit_retractions or any(
+            identifier not in self.evidence
+            or self.evidence[identifier].span_id != evidence.span_id
+            for identifier in explicit_retractions
+        ):
+            raise ValueError(
+                "Correction retractions must reference existing evidence for this span"
+            )
         existing = self.evidence.get(evidence.evidence_id)
         if existing:
             old, new = record(existing), record(evidence)
@@ -166,7 +175,11 @@ class WorkingMemory:
                 and item.correlation_group == evidence.correlation_group
             )
             incompatible = set(item.likelihoods) != set(selected)
-            if same_snapshot_family or incompatible:
+            if (
+                same_snapshot_family
+                or incompatible
+                or item.evidence_id in explicit_retractions
+            ):
                 item.active = False
                 self.history.append(
                     {

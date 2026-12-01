@@ -158,7 +158,7 @@ def select(root):
         "tables": tables,
         "seconds": time.monotonic() - started,
     }
-    result["selection_id"] = digest(result)
+    result["selection_id"] = digest({k: v for k, v in result.items() if k != "seconds"})
     save(root / "selection-lock.json", result)
     print("Selected", result["selected_representations"], flush=True)
 
@@ -250,6 +250,7 @@ def evaluate(root):
     keep("lexical-prior", np.zeros_like(native[0]), 0, {"kind": "uniform-prior"})
     train_rows = [rows[i] for i in train]
     run_attempts = []
+    seed_zero_maps = {}
     primary_n = max(n for n in SIZES if n <= len(train))
     for seed in range(3):
         order = nested_order(train_rows, seed)
@@ -335,6 +336,7 @@ def evaluate(root):
                         )
                 aligned_scores = {}
                 for a, b in PAIRS:
+                    fit_started = time.monotonic()
                     stats = (
                         paired[a, b]
                         if dimension == 768
@@ -345,6 +347,18 @@ def evaluate(root):
                         )
                     )
                     matrix, offset, info = fit_moments(stats)
+                    if dimension == 768:
+                        if seed == 0:
+                            seed_zero_maps[n, a, b] = (matrix.copy(), offset.copy())
+                        reference_matrix, reference_offset = seed_zero_maps[n, a, b]
+                        info["matrix_relative_difference_from_seed_zero"] = float(
+                            np.linalg.norm(matrix - reference_matrix)
+                            / np.linalg.norm(reference_matrix)
+                        )
+                        info["offset_difference_from_seed_zero"] = float(
+                            np.linalg.norm(offset - reference_offset)
+                        )
+                    info["fit_seconds"] = time.monotonic() - fit_started
                     transformed = projected_q[a] @ matrix + offset
                     scores = normalize(transformed) @ normalize(projected_p[b]).T
                     h = partition["evaluation"]
@@ -510,7 +524,7 @@ def evaluate(root):
             target,
             train_hash,
             "cycle3-centered-full-width",
-            compact_diagnostics(info),
+            {k: v for k, v in compact_diagnostics(info).items() if k != "fit_seconds"},
         )
         transforms[f"{a}->{b}"] = registry.register(transform)
     # Complete-path validation precedes final path scoring and uses dev only.

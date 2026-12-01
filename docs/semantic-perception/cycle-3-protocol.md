@@ -193,3 +193,33 @@ fresh-checkout verification where feasible, and verified push to fork. Each work
 package is completed/partial/blocked with exact omissions. Preserve earlier
 artifacts and negative findings. Any implementation amendment is recorded before
 its final evaluation; never retrofit the protocol to observed outcomes.
+
+## Implementation details locked before final scoring
+
+The array calibrator fits a nonnegative standardized cosine coefficient and an
+unknown intercept by damped Newton optimization, L2 regularization .001 and at
+most 80 iterations. Standardization and fitting use calibration data only.
+Reserved held-out concept/alias definitions are excluded even as negative
+calibration candidates; queries whose known label is thereby excluded are
+omitted, never relabeled unknown. Report these counts. Full calibration metrics
+cover all primary controls and the 16D contrast; the entire dimension/sample
+grid reports retrieval, paired uncertainty, rank and energy curves.
+
+Bound isolated-word and marked-target native controls to 240 final queries
+selected by observation hash, with all inventory definitions transformed in the
+same way. These are native preprocessing controls: fitting new cross-model maps
+for them is outside the initial compute allocation. Report the full-context
+native reference on exactly the same subset. Progressive diagnostics reuse all
+180 historical prefixes; they cannot be counted as fresh final observations.
+Neither supplemental diagnostic selects the primary model, layer or route.
+
+For the bounded incremental comparison, supply an authored `describes` relation
+and coreference target for each historical clue. Encode `alias: clue text`
+without earlier clues, treating the alias as conditioning information rather
+than an observation. Fit a separate calibrator on calibration-expression packets;
+do not reuse snapshot calibration. Distinct message IDs are assumed conditionally
+independent for this diagnostic; that assumption is reported, not established.
+Replay contributes no new packet. Explicit correction annotations retract all
+superseded clue records in one atomic replacement. Compare the three native
+single-encoder incremental streams with their full-context snapshot results;
+do not accumulate multiple encoders or mapped copies as independent evidence.

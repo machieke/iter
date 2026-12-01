@@ -293,3 +293,85 @@ def test_native_encoder_raw_mode_is_explicit_and_defaults_stay_normalized():
     assert raw.normalization == "none"
     with pytest.raises(ValueError):
         TransformerEncoder("test", "a" * 40, normalization="automatic")
+
+
+def test_atomic_correction_retracts_disjoint_clues_without_prior_reset():
+    from perception.contracts import UNKNOWN, Evidence
+    from perception.memory import WorkingMemory
+
+    memory = WorkingMemory()
+    candidates = ["a", "b", UNKNOWN]
+    memory.activate("mention", candidates)
+    for i in range(2):
+        memory.add_evidence(
+            Evidence(
+                str(i),
+                "mention",
+                "clue",
+                {"a": 5.0, "b": 0.1, UNKNOWN: 0.1},
+                0.5,
+                str(i),
+                "cal",
+                [str(i)],
+            )
+        )
+    before = memory.version
+    correction = Evidence(
+        "correction",
+        "mention",
+        "clue",
+        {"a": 0.1, "b": 5.0, UNKNOWN: 0.1},
+        0.5,
+        "new",
+        "cal",
+        ["new"],
+    )
+    memory.replace_evidence(correction, candidates, retract_ids=["0", "1"])
+    assert memory.version == before + 1
+    assert {k for k, v in memory.evidence.items() if v.active} == {"correction"}
+    assert (
+        max(
+            memory.hypotheses["mention"], key=lambda h: h.probability
+        ).candidate_concept_id
+        == "b"
+    )
+    restored = WorkingMemory.restore(memory.snapshot())
+    assert restored.evidence["0"].active is False
+    before = memory.snapshot()
+    with pytest.raises(ValueError):
+        memory.replace_evidence(correction, candidates, retract_ids=["missing"])
+    assert memory.snapshot() == before
+
+
+def test_incremental_diagnostic_preserves_replay_with_separate_calibration():
+    from experiments.semantic.cycle3_diagnostics import (
+        incremental_packets,
+        incremental_predictions,
+    )
+    from experiments.semantic.progressive_corpus import build_progressive_corpus
+    from experiments.semantic.research_cycle import (
+        examples_from_scores,
+        fit_on_calibration,
+    )
+
+    rows, inventory = build_progressive_corpus()
+    scores = np.random.default_rng(7).normal(size=(len(rows), len(inventory)))
+    examples = examples_from_scores(rows, inventory, [scores], "legacy-v1")
+    calibration = [
+        e
+        for e, r in zip(examples, rows)
+        if r["split"] == "calibration" and r["stage"] not in {"ambiguous", "repeat"}
+    ]
+    model, _ = fit_on_calibration(calibration, "legacy-v1", [])
+    packets = incremental_packets(rows)
+    predictions = incremental_predictions(rows, examples, model, packets)
+    for i, row in enumerate(rows):
+        if row["stage"] == "repeat":
+            previous = next(
+                j
+                for j, r in enumerate(rows)
+                if r["sequence_id"] == row["sequence_id"]
+                and r["stage"] == "additional_clue"
+            )
+            assert predictions[i] == predictions[previous]
+    assert all(p["conditioning_alias_is_evidence"] is False for p in packets)

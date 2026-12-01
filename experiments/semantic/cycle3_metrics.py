@@ -63,6 +63,15 @@ def retrieval_rows(scores, rows, inventory, gated=False):
 
 def rank_summary(scores, rows, inventory, gated=False):
     r = retrieval_rows(scores, rows, inventory, gated)
+    if not r["known"].any():
+        return {
+            "known_count": 0,
+            "known_mrr": None,
+            "known_accuracy": None,
+            "recall_at_1": None,
+            "recall_at_5": None,
+            "recall_at_10": None,
+        }
     return {
         "known_count": int(r["known"].sum()),
         "known_mrr": float(np.nanmean(r["mrr"])),
@@ -211,7 +220,10 @@ def binary_metrics(scores, positive):
     tpr = np.r_[0, tp / y.sum()]
     fpr = np.r_[0, fp / (~y).sum()]
     ap = np.sum(np.diff(tpr) * tp / (tp + fp))
-    return {"auroc": float(np.trapezoid(tpr, fpr)), "average_precision": float(ap)}
+    return {
+        "auroc": float(np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2)),
+        "average_precision": float(ap),
+    }
 
 
 def probability_summary(p, rows, inventory):
