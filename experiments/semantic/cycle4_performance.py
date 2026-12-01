@@ -123,7 +123,10 @@ def run(root):
         note="Vector serialization microbenchmark; actual worker IPC/end-to-end timing is reported separately",
     )
     for path in sorted(root.glob("*-*.json")):
-        if not path.name.startswith(("pilot-", "full-")):
+        if (
+            not path.name.startswith(("pilot-", "full-"))
+            and path.name != "high-final-output.json"
+        ):
             continue
         meta = json.loads(path.read_text())
         folder = Path(meta["array"]).parent
@@ -140,14 +143,17 @@ def run(root):
         )
     physical = 0
     report["all_representation_caches"] = {}
-    for folder in sorted((root / "representations").iterdir()):
+    cache_folders = list((root / "representations").iterdir())
+    if (root / "high-output" / "representations").exists():
+        cache_folders.extend((root / "high-output" / "representations").iterdir())
+    for folder in sorted(cache_folders):
         if not folder.is_dir():
             continue
         shards = [json.loads(p.read_text()) for p in folder.glob("shard-*.json")]
         original = [s for s in shards if not s.get("reused_from")]
         if not original:
             continue
-        report["all_representation_caches"][folder.name] = dict(
+        report["all_representation_caches"][str(folder.relative_to(root))] = dict(
             completed=(folder / "complete.json").exists(),
             original_shards=len(original),
             reused_shards=len(shards) - len(original),

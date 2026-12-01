@@ -309,7 +309,14 @@ def evaluate(root):
         lock_id=lock["lock_id"],
         methods={},
         wic={},
-        MRL_invalid_or_unexecuted_dimensions=[16, 1536, 2048, 2560, 3072, 4096],
+        primary_1024_models_MRL_invalid_or_unexecuted_dimensions=[
+            16,
+            1536,
+            2048,
+            2560,
+            3072,
+            4096,
+        ],
     )
     for name, method in lock["methods"].items():
         value = predict(root, method, ids)

@@ -370,6 +370,7 @@ def run(root, output):
         "highwidth-forecast": "highwidth-forecast",
         "highwidth-bounded-forecast": "highwidth-bounded-forecast",
         "highwidth-resource-amendment": "highwidth-resource-amendment",
+        "high-final-output-attempt": "high-final-output-attempt",
     }
     for source, destination in copies.items():
         if (root / (source + ".json")).exists():
@@ -404,6 +405,7 @@ def run(root, output):
             (s["aggregate_rss_kib"] for s in samples), default=0
         ),
         continuous_peak_monitor=False,
+        scope="Processes matching the experiment monitor's command filter; not complete process-descendant or cgroup accounting",
     )
     resources["tier_deadlines_utc"] = dict(
         primary="2026-12-01T18:16:15+00:00", highwidth="2026-12-01T18:41:58+00:00"

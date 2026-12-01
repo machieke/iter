@@ -16,7 +16,7 @@ from perception.contracts import UNKNOWN, digest
 
 from .cycle3_corpus import bucket
 from .cycle3_metrics import binary_metrics
-from .cycle4 import PAIRS, scores
+from .cycle4 import PAIRS, scores, vectors
 from .cycle4_corpus import load, save
 from .cycle4_fit import Data
 from .cycle4_metrics import (
@@ -70,7 +70,23 @@ class Scorer:
             target_query_passes=0,
             supervision="50k training sense counts",
         )
-        if 3 in self.data.meta and len(self.data.meta[3]["views"]) > 1:
+        self.mrl_metadata = None
+        if 3 in self.data.meta:
+            if len(self.data.meta[3]["views"]) > 1:
+                self.mrl_metadata = self.data.meta[3]
+            elif (self.root / "high-final-output.json").exists():
+                self.mrl_metadata = json.loads(
+                    (self.root / "high-final-output.json").read_text()
+                )
+                if self.mrl_metadata["contracts"][0] != self.data.meta[3]["contracts"][
+                    0
+                ] or self.mrl_metadata["views"][1] != [
+                    self.data.meta[3]["spec"]["layers"],
+                    self.data.meta[3]["spec"]["pooling"],
+                ]:
+                    raise ValueError("Auxiliary high-width output contract mismatch")
+        if self.mrl_metadata is not None:
+            self.mrl_array = np.load(self.mrl_metadata["array"], mmap_mode="r")
             for dimension in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
                 self.methods[f"unprompted-final-MRL-3-{dimension}"] = dict(
                     kind="native_mrl",
@@ -82,6 +98,11 @@ class Scorer:
                     target_query_passes=0,
                     correctly_instructed=False,
                     mrl_on_final_output=True,
+                    output_cache={
+                        k: self.mrl_metadata[k]
+                        for k in ("array", "array_sha256", "cache_key")
+                    },
+                    open_set_calibrated=False,
                 )
         self.methods["native-fusion"] = dict(
             kind="fusion",
@@ -262,6 +283,10 @@ class Scorer:
 
         for method in self.methods.values():
             method["inventory_id"] = inventory_id
+            if method.get("output_cache"):
+                cache = method["output_cache"]
+                if artifact_hash(cache["array"]) != cache["array_sha256"]:
+                    raise ValueError("Auxiliary final-output cache checksum mismatch")
             if method.get("file"):
                 checksum = artifact_hash(method["file"])
                 if method.get("sha256") and checksum != method["sha256"]:
@@ -282,7 +307,11 @@ class Scorer:
             for role in ("source", "target"):
                 model = method.get(role)
                 if model is not None:
-                    meta = self.data.meta[model]
+                    meta = (
+                        self.mrl_metadata
+                        if method["kind"] == "native_mrl"
+                        else self.data.meta[model]
+                    )
                     method[role + "_representation"] = dict(
                         contract=meta["contracts"][method.get("view", 0)],
                         cache_key=meta.get("cache_key"),
@@ -354,6 +383,13 @@ class Scorer:
                 method["absolute"], ids
             ) + weight * self.prediction(method["residual"], ids)
         a, b = method["source"], method["target"]
+        if kind == "native_mrl":
+            prototype_ids = np.arange(
+                len(self.data.rows), len(self.data.rows) + len(self.data.inventory)
+            )
+            q = vectors(self.mrl_metadata, self.mrl_array, 1, ids)
+            p = vectors(self.mrl_metadata, self.mrl_array, 1, prototype_ids)
+            return scores(q[:, : method["dimension"]], p[:, : method["dimension"]])
         q = self.data.value(a, ids, method.get("view", 0))
         if kind == "supervised":
             fit = np.load(method["file"])
@@ -361,9 +397,7 @@ class Scorer:
         p = self.data.prototypes(b, method.get("view", 0))
         if method.get("prototypes") == "training":
             p = np.load(self.root / "references" / f"training-prototypes-{b}.npy")
-        if kind == "native_mrl":
-            q, p = q[:, : method["dimension"]], p[:, : method["dimension"]]
-        elif kind in {"projected", "native_projected"}:
+        if kind in {"projected", "native_projected"}:
             projection = np.load(
                 self.root / "maps" / (method["parent"] + "-projection.npz")
             )

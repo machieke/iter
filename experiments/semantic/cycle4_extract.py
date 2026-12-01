@@ -372,7 +372,7 @@ if __name__ == "__main__":
         "--training-size", type=int, choices=[5000, 25000, 50000], default=50000
     )
     p.add_argument("--reuse-partial")
-    p.add_argument("--calibration-size", type=int, choices=[512, 2400], default=2400)
+    p.add_argument("--calibration-size", type=int, choices=[0, 512, 2400], default=2400)
     p.add_argument("--bounded-highwidth", action="store_true")
     args = p.parse_args()
     extract(
