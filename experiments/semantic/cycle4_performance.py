@@ -1,6 +1,8 @@
 """Measured map precision, retrieval, serialization and extraction resource costs."""
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import pickle
@@ -8,7 +10,7 @@ import platform
 import resource
 import subprocess
 import time
-from importlib.metadata import version
+from importlib.metadata import distributions, version
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +37,9 @@ def timings(call, repetitions=20):
 def run(root):
     data = Data(root)
     root = Path(root)
+    numpy_build = io.StringIO()
+    with contextlib.redirect_stdout(numpy_build):
+        np.show_config()
     dev = np.array(
         [i for i in data.queries if data.rows[i]["split"] == "development"][:512]
     )
@@ -45,6 +50,19 @@ def run(root):
             numpy=version("numpy"),
             torch=version("torch"),
             transformers=version("transformers"),
+            installed_packages=dict(
+                sorted(
+                    (distribution.metadata["Name"], distribution.version)
+                    for distribution in distributions()
+                    if distribution.metadata["Name"]
+                )
+            ),
+            numpy_build=numpy_build.getvalue(),
+            logical_cpus=os.cpu_count(),
+            swi_prolog=subprocess.check_output(
+                ["swipl", "--version"], text=True
+            ).strip(),
+            dependency_reinstall_verified=False,
         ),
         maps={},
         extraction={},
