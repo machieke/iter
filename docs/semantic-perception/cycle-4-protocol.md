@@ -230,3 +230,46 @@ WiC v1.0 is CC BY-NC 4.0, SHA256
 `f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2`.
 The constructed strict-source subset has 2,660 mentions; the separate combined
 collection has 6,791. Do not report the combined count as the strict-source count.
+
+## Pre-final implementation details, 2026-12-01
+
+These details are fixed before opening final labels. Development native shortlist
+scores for the first two 1024D models are already available; no primary common-view
+selection or final score is available at this amendment.
+
+- The 2560D checkpoint uses the same five-depth/three-pool native shortlist at
+  5k and 25k. Its top two native views are compared in all six rectangular
+  directions against the already locked three primary views. Choose its single
+  view by mean development functional accuracy at 25k; publish a separate lock.
+  The full high-width grid has five sample sizes at seed 0 and 50k at seeds 1/2.
+  High-width extraction uses two threads and batches of 16 after the initial
+  batch-of-four benchmark showed substantial CPU contention.
+- Fit residual and displacement maps without an intercept. The independently
+  sampled same-lexeme context transitions are a displacement diagnostic, not
+  progressive conversational evidence. The fixed neutral carrier is `The text
+  mentions WORD in a sentence.`; it does not match each original target position.
+  Treat the missing matched-position carrier as a coverage gap, not an equivalent
+  completed control. References for unseen training-centroid lexemes use the global
+  training mean and report fallback coverage.
+- Known-class inverse temperatures use {1,2,4,8,16,32,64}; the open-set logistic
+  classifier uses maximum score, margin, mean of up to five inventory neighbors,
+  log candidate count and an intercept, with fixed regularization .01. The local
+  neighborhood mean is a density proxy, not a population density estimate.
+  Development threshold grids are 0:.01:1. Select the greatest unknown recall
+  subject to precision .8 and greatest known coverage subject to selective error
+  .05. An infeasible constraint produces no commitments, not a passed safety gate.
+- Correctly instructed output and marked-target comparisons use a bounded 5k
+  paired training subset. Whole-message output is not late chunking. Qwen's query
+  instruction is `Given a sentence, retrieve relevant definitions.` in its
+  documented Instruct/Query format; Mixedbread uses its documented retrieval
+  prefix. Prototype documents receive no query instruction.
+- Fresh incremental diagnostics contain eight authored polysemous expressions,
+  four for likelihood calibration and four held out by expression, with both
+  sense directions. Report these separately from natural WSD and WiC. All clues
+  from the same speaker share a correlation group. Automatic unresolved
+  coreference abstains; gold coreference and retractions remain a separate arm.
+  These diagnostics do not establish naturally calibrated negation or reliability.
+- Actual PeTTa inference tests authored compatibility graphs, withdrawal and
+  re-inference. The explicit truth-to-likelihood conversion is fitted on a
+  separately identified synthetic Bernoulli diagnostic. This validates conversion
+  plumbing, not natural-language truth calibration or autonomous grounding.

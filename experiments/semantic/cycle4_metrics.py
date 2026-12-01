@@ -146,14 +146,15 @@ def interval(a, b, rows, metric="mean", group="document", repetitions=1000):
 
 def open_features(scores, mask):
     visible = np.where(mask, scores, -1e3)
-    top = np.sort(visible, axis=1)[:, -5:]
+    k = min(5, visible.shape[1])
+    top = np.sort(np.partition(visible, -k, axis=1)[:, -k:], axis=1)
     # Neighborhood mean is a simple inventory-density proxy, not a population density.
     count = mask.sum(1)
     top = np.where(top > -999, top, 0)
     return np.column_stack(
         [
             top[:, -1],
-            top[:, -1] - top[:, -2],
+            top[:, -1] - (top[:, -2] if k > 1 else 0),
             top.mean(1),
             np.log1p(count),
             np.ones(len(scores)),
@@ -237,12 +238,17 @@ def probabilities(scores, rows, inventory, calibrator, identity):
     return np.column_stack([p * (1 - unknown[:, None]), unknown])
 
 
-def probability_summary(p, rows, inventory, threshold=0.8):
+def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=None):
     lookup = {r["id"]: i for i, r in enumerate(inventory)}
     y = np.array([lookup.get(r["target"], len(inventory)) for r in rows])
     unknown = y == len(inventory)
     pred = p.argmax(1)
     confidence = p.max(1)
+    if unknown_threshold is not None:
+        pred = np.where(
+            p[:, -1] >= unknown_threshold, len(inventory), p[:, :-1].argmax(1)
+        )
+        confidence = p[np.arange(len(p)), pred]
     correct = pred == y
     for i, row in enumerate(rows):
         if row.get("targets") and not unknown[i]:
@@ -269,9 +275,16 @@ def probability_summary(p, rows, inventory, threshold=0.8):
                 selective_error=float((~correct[take]).mean()) if take.any() else None,
             )
         )
+    f1 = []
+    for label in np.unique(y):
+        tp = np.sum((pred == label) & (y == label))
+        denominator = np.sum(pred == label) + np.sum(y == label)
+        f1.append(2 * tp / denominator)
     return dict(
         samples=len(rows),
         accuracy=float(correct.mean()),
+        macro_f1_canonical_label=float(np.mean(f1)),
+        decision_thresholds=dict(known=threshold, unknown=unknown_threshold),
         unknown_precision=float(unknown[pu].mean()) if pu.any() else None,
         unknown_recall=float(pu[unknown].mean()) if unknown.any() else None,
         known_commitment_coverage=float(accepted[~unknown].mean())

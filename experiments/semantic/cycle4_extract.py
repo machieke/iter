@@ -66,7 +66,7 @@ def contract_for(
     )
 
 
-def extract(root, model, phase="pilot", max_seconds=14400):
+def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size=8):
     root = Path(root)
     spec = specs()[model]
     rows, inventory = load(root)
@@ -82,7 +82,10 @@ def extract(root, model, phase="pilot", max_seconds=14400):
     if phase == "pilot":
         ids, views = sorted(pilot_ids), all_views
     else:
-        lock = json.loads((root / "selection-lock.json").read_text())
+        lock_name = (
+            "highwidth-selection-lock.json" if model == 3 else "selection-lock.json"
+        )
+        lock = json.loads((root / lock_name).read_text())
         selected = lock["selected_views"][str(model)]
         ids, views = list(range(len(items))), [tuple(selected), all_views[-1]]
     contracts = [
@@ -127,7 +130,11 @@ def extract(root, model, phase="pilot", max_seconds=14400):
         pilot = json.loads((root / f"pilot-{model}.json").read_text())
         old = np.load(pilot["array"], mmap_mode="r")
         old_views = [tuple(x) for x in pilot["views"]]
-        old_ids = list(range(len(pilot["ids"]))) if pilot.get("compact", False) else pilot["ids"]
+        old_ids = (
+            list(range(len(pilot["ids"])))
+            if pilot.get("compact", False)
+            else pilot["ids"]
+        )
         for i in range(len(views)):
             array[i, pilot["ids"]] = old[old_views.index(tuple(views[i])), old_ids]
         completed.update(pilot["ids"])
@@ -139,7 +146,12 @@ def extract(root, model, phase="pilot", max_seconds=14400):
     groups = sorted(
         grouped.values(), key=lambda g: (len(items[g[0]]["text"]), items[g[0]]["id"])
     )
-    encoder = LocalEmbeddingEncoder(str(root / "models" / str(model)), contracts[0])
+    encoder = LocalEmbeddingEncoder(
+        str(root / "models" / str(model)),
+        contracts[0],
+        threads=threads,
+        batch_size=batch_size,
+    )
     start = time.monotonic()
     encoder._load()
     cold = time.monotonic() - start
@@ -176,7 +188,7 @@ def extract(root, model, phase="pilot", max_seconds=14400):
             flush=True,
         )
     for offset in range(0, len(ids), 1024):
-        if not np.isfinite(array[:, offset:offset+1024]).all():
+        if not np.isfinite(array[:, offset : offset + 1024]).all():
             raise ValueError("Incomplete extraction")
     metas = [json.loads(p.read_text()) for p in out.glob("shard-*.json")]
     with array_path.open("rb") as handle:
@@ -213,5 +225,14 @@ if __name__ == "__main__":
     p.add_argument("--model", type=int, required=True)
     p.add_argument("--phase", choices=["pilot", "full"], default="pilot")
     p.add_argument("--max-seconds", type=int, default=14400)
+    p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--batch-size", type=int, default=8)
     args = p.parse_args()
-    extract(args.root, args.model, args.phase, args.max_seconds)
+    extract(
+        args.root,
+        args.model,
+        args.phase,
+        args.max_seconds,
+        args.threads,
+        args.batch_size,
+    )

@@ -426,3 +426,98 @@ def test_provider_rejects_bad_indices_dimensions_and_model_alias_change():
     ]:
         with pytest.raises(ValueError):
             adapter.parse(response, ["example"])
+
+
+def test_packet_mode_persists_through_actual_worker_restart(tmp_path):
+    import asyncio
+    from dataclasses import asdict
+
+    from perception.calibration import Calibrator
+    from perception.contracts import Message
+    from perception.storage import SQLiteStore
+    from perception.worker import run_worker
+
+    calibrated = Calibrator(
+        ["lexical", "unknown"], [1.0, 0.0], [], ["fixture-cal"], "worker-contract-only"
+    )
+    (tmp_path / "calibration.json").write_text(json.dumps(asdict(calibrated)))
+    (tmp_path / "concepts.json").write_text(
+        json.dumps([dict(concept_id="riverbank", aliases=["bank"])])
+    )
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(
+            dict(
+                schema_version=1,
+                database="state.db",
+                encoders=[],
+                calibration="calibration.json",
+                concepts="concepts.json",
+                packet_mode=True,
+                budget_seconds=10,
+                max_operations=1,
+            )
+        )
+    )
+    store = SQLiteStore(tmp_path / "state.db")
+    for i, text in enumerate(("The bank is here.", "The bank is beside the water.")):
+        store.enqueue(
+            Message(str(i), "fixture", "speaker", "now", text, "conversation")
+        )
+        asyncio.run(run_worker(str(config), once=True))
+        state = store.load_state("conversation")
+        assert state["packet_ledger"]["calibration_ids"] == [calibrated.calibration_id]
+        assert state["packet_ledger"]["packets"]
+        assert all(
+            p["source_id"] == "speaker" for p in state["packet_ledger"]["packets"]
+        )
+    assert store.status() == {"done": 2}
+    store.close()
+
+
+def test_development_thresholds_do_not_claim_success_from_zero_coverage():
+    from experiments.semantic.cycle4_evaluate import decision_thresholds
+    from experiments.semantic.cycle4_metrics import probability_summary
+
+    inventory = [dict(id="a", aliases=["word"]), dict(id="b", aliases=["word"])]
+    rows = [
+        dict(id="x", expression="word", target="a"),
+        dict(id="u", expression="word", target=UNKNOWN),
+    ]
+    p = np.array([[0.1, 0.8, 0.1], [0.1, 0.8, 0.1]])
+    thresholds = decision_thresholds(p, rows, inventory)
+    assert not thresholds["development_known_risk_feasible"]
+    result = probability_summary(
+        p, rows, inventory, thresholds["known"], thresholds["unknown"]
+    )
+    assert result["known_commitment_coverage"] == 0
+    assert result["selective_error"] is None
+
+
+def test_single_candidate_calibration_has_finite_margin_features():
+    from experiments.semantic.cycle4_metrics import open_features
+
+    x = open_features(np.array([[0.5], [0.1]]), np.array([[True], [False]]))
+    assert np.isfinite(x).all()
+    assert x[1, 0] == 0
+
+
+def test_fresh_authored_incremental_templates_keep_labels_out_of_encoding():
+    from experiments.semantic.cycle4_incremental import fixtures
+
+    rows, _ = fixtures()
+    calibration_words = {r["expression"] for r in rows if r["split"] == "calibration"}
+    evaluation_words = {r["expression"] for r in rows if r["split"] == "evaluation"}
+    assert not calibration_words & evaluation_words
+    for row in rows:
+        assert row["text"][row["start"] : row["end"]] == row["expression"]
+        if row["stage"] == "repeat":
+            previous = next(
+                r
+                for r in rows
+                if r["sequence"] == row["sequence"] and r["stage"] == "corroboration"
+            )
+            assert (
+                row["text"] == previous["text"]
+                and row["observation"] == previous["observation"]
+            )

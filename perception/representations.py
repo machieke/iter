@@ -1,7 +1,10 @@
 """Opt-in exact encoder contracts and mathematically distinct context changes."""
 
+import hashlib
+import json
 from collections import defaultdict
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -149,6 +152,28 @@ class LocalEmbeddingEncoder:
 
         if self.contract.precision != "float32":
             raise ValueError("Only the validated float32 path is supported")
+        lock_path = Path(self.path) / "asset-lock.json"
+        if not lock_path.is_file():
+            raise ValueError("Local encoder requires a verified asset lock")
+        lock = json.loads(lock_path.read_text())
+        if any(
+            lock["spec"][key] != getattr(self.contract, key)
+            for key in ("model_id", "revision")
+        ):
+            raise ValueError("Checkpoint identity differs from contract")
+        tokenizer_files = [
+            f
+            for f in lock["files"]
+            if any(k in f["name"] for k in ("token", "vocab", "merges"))
+        ]
+        if digest(tokenizer_files) != self.contract.tokenizer_hash:
+            raise ValueError("Tokenizer identity differs from contract")
+        for asset in lock["files"]:
+            path = Path(self.path) / asset["name"]
+            with path.open("rb") as handle:
+                checksum = hashlib.file_digest(handle, "sha256").hexdigest()
+            if checksum != asset["sha256"]:
+                raise ValueError("Local checkpoint asset checksum mismatch")
         torch.set_num_threads(self.threads)
         self.tokenizer = AutoTokenizer.from_pretrained(
             self.path, local_files_only=True, trust_remote_code=False, use_fast=True
@@ -176,6 +201,8 @@ class LocalEmbeddingEncoder:
         import torch
 
         self._load()
+        if role not in {"query", "document"}:
+            raise ValueError("Embedding role must be query or document")
         views = views or [(self.contract.layer, self.contract.pooling)]
         result = np.empty(
             (len(views), len(records), self.contract.output_width), dtype=np.float32
@@ -205,6 +232,15 @@ class LocalEmbeddingEncoder:
             )
             offsets = inputs.pop("offset_mapping").numpy()
             mask = inputs["attention_mask"]
+            # Keep token positions invariant when callers choose left padding.
+            # XLM-R numbers real tokens above its padding index; BERT and Qwen
+            # number them from zero. Do not shift actual token positions with pads.
+            if self.model.config.model_type in {"xlm-roberta", "roberta"}:
+                inputs["position_ids"] = (
+                    mask.cumsum(-1) * mask + self.model.config.pad_token_id
+                )
+            else:
+                inputs["position_ids"] = (mask.cumsum(-1) - 1).clamp(min=0)
             if inputs["input_ids"].shape[1] > self.max_tokens:
                 raise ValueError("Context exceeds token budget; no implicit truncation")
             self.tokens += int(mask.sum())
@@ -239,7 +275,7 @@ class LocalEmbeddingEncoder:
                         elif pool == "last":
                             vector = hidden[selected[-1]]
                         elif pool == "cls":
-                            vector = hidden[0]
+                            vector = hidden[torch.nonzero(mask[b], as_tuple=True)[0][0]]
                         elif pool == "last-token":
                             vector = hidden[
                                 torch.nonzero(mask[b], as_tuple=True)[0][-1]

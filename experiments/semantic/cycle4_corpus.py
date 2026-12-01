@@ -20,7 +20,10 @@ WSD_SHA = "94cdba10b04cc420d36dcf747e0562be8b5e3173c2d5d6febe6441d0ca2e5f62"
 
 
 def save(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    path = Path(path)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    temporary.replace(path)
 
 
 def withheld(expression, sense):

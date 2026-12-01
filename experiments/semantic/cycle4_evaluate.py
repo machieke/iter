@@ -1,0 +1,577 @@
+"""Calibrate on held-out calibration documents, lock development choices, then score.
+
+Run `calibrate`, commit calibration-lock.json, and only then run `evaluate`.
+All target prototypes are independent definitions or training-only examples.
+"""
+
+import argparse
+import json
+import time
+from collections import Counter
+
+import numpy as np
+
+from perception.contracts import UNKNOWN, digest
+
+from .cycle4 import PAIRS, scores
+from .cycle4_corpus import load, save
+from .cycle4_fit import Data
+from .cycle4_metrics import (
+    fit_calibration,
+    interval,
+    probabilities,
+    probability_summary,
+    rank_rows,
+    summary,
+)
+
+
+class Scorer:
+    def __init__(self, root):
+        self.data = Data(root)
+        self.root = self.data.root
+        self.methods = dict(self.data.registry)
+        for m in self.data.meta:
+            self.methods[f"native-{m}"] = dict(
+                kind="native",
+                source=m,
+                target=m,
+                source_query_passes=1,
+                target_query_passes=0,
+            )
+            self.methods[f"native-training-{m}"] = dict(
+                kind="native",
+                source=m,
+                target=m,
+                prototypes="training",
+                source_query_passes=1,
+                target_query_passes=0,
+            )
+            self.methods[f"unprompted-output-{m}"] = dict(
+                kind="native",
+                source=m,
+                target=m,
+                view=1,
+                source_query_passes=1,
+                target_query_passes=0,
+                correctly_instructed=False,
+            )
+        self.methods["lexical-prior"] = dict(
+            kind="lexical",
+            source_query_passes=0,
+            target_query_passes=0,
+            supervision="50k training sense counts",
+        )
+        self.methods["native-fusion"] = dict(
+            kind="fusion",
+            members=[f"native-{m}" for m in range(3)],
+            source_query_passes=3,
+            target_query_passes=0,
+        )
+        for a, b in PAIRS:
+            parent = f"absolute-{a}-{b}-50000-0"
+            if parent in self.methods:
+                self.methods[parent + "-training"] = dict(
+                    self.methods[parent], prototypes="training", parent=parent
+                )
+                self.methods[f"aligned-fusion-{a}-{b}"] = dict(
+                    kind="fusion",
+                    members=[f"native-{a}", parent],
+                    source_query_passes=1,
+                    target_query_passes=0,
+                )
+                self.methods[f"matched-native-fusion-{a}-{b}"] = dict(
+                    kind="fusion",
+                    members=[f"native-{a}", f"native-{b}"],
+                    source_query_passes=2,
+                    target_query_passes=0,
+                )
+        for name, method in list(self.methods.items()):
+            if method["kind"] == "residual":
+                a, b = method["source"], method["target"]
+                absolute = f"absolute-{a}-{b}-50000-0"
+                self.methods[name + "-absolute-map"] = dict(
+                    method,
+                    file=self.methods[absolute]["file"],
+                    kind="residual_absolute_map",
+                    parent=absolute,
+                )
+                self.methods[name + "-hybrid"] = dict(
+                    kind="hybrid",
+                    residual=name,
+                    absolute=absolute,
+                    source=a,
+                    target=b,
+                    source_query_passes=1,
+                    target_query_passes=0,
+                )
+        # These paths use independently estimated maps. Canonical alignment is a
+        # separate algebraically cycle-consistent control, not empirical evidence.
+        for family in ("absolute", "residual", "displacement"):
+            names = {
+                (a, b): f"absolute-{a}-{b}-50000-0"
+                if family == "absolute"
+                else f"residual-centroid-none-{a}-{b}"
+                if family == "residual"
+                else f"displacement-{a}-{b}"
+                for a, b in PAIRS
+            }
+            if not all(name in self.methods for name in names.values()):
+                continue
+            for a, b in PAIRS:
+                c = next(m for m in range(3) if m not in (a, b))
+                self.methods[f"path-{family}-{a}-{c}-{b}"] = dict(
+                    kind="path",
+                    source=a,
+                    target=b,
+                    family=family,
+                    members=[names[a, c], names[c, b]],
+                    source_query_passes=1,
+                    target_query_passes=0,
+                )
+            for a in range(3):
+                b, c = [m for m in range(3) if m != a]
+                self.methods[f"cycle-{family}-{a}-{b}-{c}"] = dict(
+                    kind="path",
+                    source=a,
+                    target=a,
+                    family=family,
+                    members=[names[a, b], names[b, c], names[c, a]],
+                    source_query_passes=1,
+                    target_query_passes=0,
+                )
+        self.hybrids = {}
+        lock = self.root / "calibration-lock.json"
+        if lock.exists():
+            self.hybrids = json.loads(lock.read_text())["hybrids"]
+
+    def prediction(self, name, ids):
+        method = self.methods[name]
+        kind = method["kind"]
+        rows = [self.data.rows[i] for i in ids]
+        if kind == "lexical":
+            counts = np.load(self.root / "references" / "lexical-counts.npy")
+            return np.broadcast_to(np.log1p(counts), (len(ids), len(counts))).copy()
+        if kind == "fusion":
+            return np.mean([self.prediction(n, ids) for n in method["members"]], axis=0)
+        if kind == "hybrid":
+            weight = self.hybrids[name]
+            return (1 - weight) * self.prediction(
+                method["absolute"], ids
+            ) + weight * self.prediction(method["residual"], ids)
+        a, b = method["source"], method["target"]
+        q = self.data.value(a, ids, method.get("view", 0))
+        if kind == "supervised":
+            fit = np.load(method["file"])
+            return q @ fit["linear"] + fit["offset"]
+        p = self.data.prototypes(b, method.get("view", 0))
+        if method.get("prototypes") == "training":
+            p = np.load(self.root / "references" / f"training-prototypes-{b}.npy")
+        if kind == "path":
+            family = method["family"]
+            if family != "absolute":
+                q = self.data.subtract(a, q, rows, "centroid", "none")
+                p = self.data.subtract(b, p, self.data.inventory, "centroid", "none")
+            for member in method["members"]:
+                fit = np.load(self.methods[member]["file"])
+                q = q @ fit["linear"] + (fit["offset"] if family == "absolute" else 0)
+        elif kind != "native":
+            fit = np.load(method["file"])
+            if method.get("representation") in {"residual", "displacement"}:
+                reference, normalization = (
+                    method.get("reference", "centroid"),
+                    method.get("subtraction", "none"),
+                )
+                q = self.data.subtract(a, q, rows, reference, normalization)
+                p = self.data.subtract(
+                    b, p, self.data.inventory, reference, normalization
+                )
+                q = q @ fit["linear"]
+            else:
+                q = q @ fit["linear"] + fit["offset"]
+        return scores(q, p)
+
+
+def decision_thresholds(p, rows, inventory):
+    lookup = {p["id"]: i for i, p in enumerate(inventory)}
+    unknown = np.array([r["target"] == UNKNOWN for r in rows])
+    best = None
+    # A finite, fixed grid is selected on development only.
+    for t in np.linspace(0, 1, 101):
+        selected = p[:, -1] >= t
+        precision = unknown[selected].mean() if selected.any() else 0
+        recall = selected[unknown].mean() if unknown.any() else 0
+        if precision >= 0.8 and (best is None or recall > best[0]):
+            best = (float(recall), float(t))
+    ut = best[1] if best else 1.00001
+    pred = p[:, :-1].argmax(1)
+    correct = np.array(
+        [
+            pred[i]
+            in {lookup[t] for t in r.get("targets", [r["target"]]) if t in lookup}
+            for i, r in enumerate(rows)
+        ]
+    )
+    confidence = p[np.arange(len(p)), pred]
+    best = None
+    for t in np.linspace(0, 1, 101):
+        selected = (p[:, -1] < ut) & (confidence >= t)
+        coverage = selected[~unknown].mean() if (~unknown).any() else 0
+        error = (~correct[selected]).mean() if selected.any() else 1
+        if error <= 0.05 and (best is None or coverage > best[0]):
+            best = (float(coverage), float(t))
+    return dict(
+        unknown=ut,
+        known=best[1] if best else 1.00001,
+        development_unknown_gate_feasible=ut <= 1,
+        development_known_risk_feasible=best is not None,
+        grid="0:0.01:1; no feasible rule selects no commitments",
+    )
+
+
+def calibration_names(scorer):
+    return [
+        name
+        for name, m in scorer.methods.items()
+        if m["kind"]
+        in {
+            "native",
+            "fusion",
+            "hybrid",
+            "residual",
+            "residual_absolute_map",
+            "lexical",
+            "supervised",
+        }
+        or (
+            m["kind"] in {"primary", "highwidth"} and m["n"] == 50000 and m["seed"] == 0
+        )
+    ]
+
+
+def calibrate(root):
+    scorer = Scorer(root)
+    data = scorer.data
+    dev = np.array([i for i in data.queries if data.rows[i]["split"] == "development"])
+    cal = np.array([i for i in data.queries if data.rows[i]["split"] == "calibration"])
+    dr, cr = [data.rows[i] for i in dev], [data.rows[i] for i in cal]
+    checkpoint = data.root / "calibration-attempts.json"
+    report = (
+        json.loads(checkpoint.read_text())
+        if checkpoint.exists()
+        else dict(
+            methods={},
+            hybrids={},
+            selection_id=data.lock["selection_id"],
+            final_labels_opened=False,
+        )
+    )
+    scorer.hybrids.update(report["hybrids"])
+    for name, method in scorer.methods.items():
+        if method["kind"] != "hybrid" or name in report["hybrids"]:
+            continue
+        absolute, residual = (
+            scorer.prediction(method["absolute"], dev),
+            scorer.prediction(method["residual"], dev),
+        )
+        choices = [
+            (
+                summary((1 - w) * absolute + w * residual, dr, data.inventory, True)[
+                    "sense_balanced_accuracy"
+                ],
+                w,
+            )
+            for w in (0, 0.25, 0.5, 0.75, 1)
+        ]
+        weight = max(choices, key=lambda x: (x[0], -x[1]))[1]
+        report["hybrids"][name] = scorer.hybrids[name] = weight
+        save(checkpoint, report)
+    for name in calibration_names(scorer):
+        for gated in (True, False):
+            key = name + (":gated" if gated else ":ungated")
+            if key in report["methods"]:
+                continue
+            start = time.monotonic()
+            identity = "cycle4-method:" + digest(
+                [
+                    data.lock["selection_id"],
+                    name,
+                    scorer.methods[name],
+                    gated,
+                    report["hybrids"].get(name),
+                ]
+            )
+            fit = fit_calibration(
+                scorer.prediction(name, cal), cr, data.inventory, gated, identity
+            )
+            p = probabilities(
+                scorer.prediction(name, dev), dr, data.inventory, fit, identity
+            )
+            thresholds = decision_thresholds(p, dr, data.inventory)
+            report["methods"][key] = dict(
+                calibrator=fit, thresholds=thresholds, seconds=time.monotonic() - start
+            )
+            save(checkpoint, report)
+            print("Calibrated", key, flush=True)
+    report["method_manifest_hash"] = digest(scorer.methods)
+    report["calibration_lock_id"] = "cycle4-calibration-lock:" + digest(report)
+    save(data.root / "calibration-lock.json", report)
+
+
+def probability_intervals(p, rows, inventory, thresholds, repetitions=1000):
+    lookup = {r["id"]: i for i, r in enumerate(inventory)}
+    unknown = np.array([r["target"] == UNKNOWN for r in rows])
+    pred = p[:, :-1].argmax(1)
+    correct = np.array(
+        [
+            pred[i]
+            in {lookup[t] for t in r.get("targets", [r["target"]]) if t in lookup}
+            for i, r in enumerate(rows)
+        ]
+    )
+    pu = p[:, -1] >= thresholds["unknown"]
+    accepted = (~pu) & (p[np.arange(len(p)), pred] >= thresholds["known"])
+    outputs = {}
+    for group in ("document", "expression"):
+        labels = sorted({r[group] for r in rows})
+        groups = {
+            label: np.array([i for i, r in enumerate(rows) if r[group] == label])
+            for label in labels
+        }
+
+        def metric(ids):
+            u, a, up, c = unknown[ids], accepted[ids], pu[ids], correct[ids]
+            return [
+                u[up].mean() if up.any() else np.nan,
+                up[u].mean() if u.any() else np.nan,
+                a[~u].mean() if (~u).any() else np.nan,
+                (~c[a]).mean() if a.any() else np.nan,
+            ]
+
+        rng = np.random.default_rng(0)
+        samples = np.array(
+            [
+                metric(
+                    np.concatenate(
+                        [
+                            groups[labels[j]]
+                            for j in rng.integers(len(labels), size=len(labels))
+                        ]
+                    )
+                )
+                for _ in range(repetitions)
+            ]
+        )
+        result = {}
+        for j, key in enumerate(
+            (
+                "unknown_precision",
+                "unknown_recall",
+                "known_commitment_coverage",
+                "selective_error",
+            )
+        ):
+            valid = samples[:, j][np.isfinite(samples[:, j])]
+            result[key] = (
+                dict(
+                    low=float(np.quantile(valid, 0.025)),
+                    high=float(np.quantile(valid, 0.975)),
+                    valid_replicates=len(valid),
+                )
+                if len(valid)
+                else None
+            )
+        outputs[group] = dict(
+            repetitions=repetitions, groups=len(labels), metrics=result
+        )
+    return outputs
+
+
+def evaluate(root):
+    scorer = Scorer(root)
+    data = scorer.data
+    lock = json.loads((data.root / "calibration-lock.json").read_text())
+    if lock["method_manifest_hash"] != digest(scorer.methods):
+        raise ValueError("Method manifest changed after calibration lock")
+    # The only final-label read in the primary experiment happens after locks.
+    final_rows, _ = load(root, final=True)
+    ids = np.array([i for i in data.queries if data.rows[i]["split"] == "evaluation"])
+    rows = [final_rows[i] for i in ids]
+    tracks = {
+        "all": np.arange(len(ids)),
+        "source_disjoint": np.array(
+            [
+                i
+                for i, r in enumerate(rows)
+                if r["source"] in {"semeval2013", "semeval2015"}
+            ]
+        ),
+    }
+    if not len(tracks["source_disjoint"]):
+        raise ValueError("Strict source track is empty; check source contract")
+    path = data.root / "results.json"
+    report = (
+        json.loads(path.read_text())
+        if path.exists()
+        else dict(
+            methods={},
+            comparisons={},
+            calibration_lock_id=lock["calibration_lock_id"],
+            selection_id=data.lock["selection_id"],
+            tracks={k: len(v) for k, v in tracks.items()},
+        )
+    )
+    rank_dir = data.root / "ranks"
+    rank_dir.mkdir(exist_ok=True)
+    for name, method in scorer.methods.items():
+        if name in report["methods"]:
+            continue
+        start = time.monotonic()
+        value = scorer.prediction(name, ids)
+        metrics = {}
+        for track, subset in tracks.items():
+            rr, ss = [rows[i] for i in subset], value[subset]
+            metrics[track] = {
+                "gated": summary(ss, rr, data.inventory, True),
+                "ungated": summary(ss, rr, data.inventory, False),
+            }
+            for gated in (True, False):
+                key = name + (":gated" if gated else ":ungated")
+                if key in lock["methods"]:
+                    entry = lock["methods"][key]
+                    calibrator, thresholds = entry["calibrator"], entry["thresholds"]
+                    p = probabilities(
+                        ss, rr, data.inventory, calibrator, calibrator["identity"]
+                    )
+                    branch = metrics[track]["gated" if gated else "ungated"]
+                    branch["open_set"] = probability_summary(
+                        p,
+                        rr,
+                        data.inventory,
+                        thresholds["known"],
+                        thresholds["unknown"],
+                    )
+                    branch["fixed_08"] = probability_summary(p, rr, data.inventory, 0.8)
+                    if (
+                        track == "source_disjoint"
+                        and gated
+                        and (
+                            name.startswith("native-")
+                            or method["kind"] in {"primary", "highwidth"}
+                        )
+                    ):
+                        branch["open_set_intervals"] = probability_intervals(
+                            p, rr, data.inventory, thresholds
+                        )
+        gated, ungated = (
+            rank_rows(value, rows, data.inventory, True),
+            rank_rows(value, rows, data.inventory, False),
+        )
+        np.savez(
+            rank_dir / (name + ".npz"),
+            correct=gated["correct"],
+            mrr=ungated["mrr"],
+            best=gated["best"],
+            known=gated["known"],
+        )
+        if method["kind"] in {
+            "native",
+            "primary",
+            "residual",
+            "hybrid",
+            "supervised",
+            "lexical",
+        }:
+            metrics["subgroups"] = {}
+            for field in ("source", "pos"):
+                for label in sorted({str(r.get(field, "missing")) for r in rows}):
+                    select = np.array(
+                        [
+                            i
+                            for i, r in enumerate(rows)
+                            if str(r.get(field, "missing")) == label
+                        ]
+                    )
+                    metrics["subgroups"][field + ":" + label] = summary(
+                        value[select], [rows[i] for i in select], data.inventory, True
+                    )
+            for label, select in (
+                (
+                    "multiword",
+                    [i for i, r in enumerate(rows) if " " in r["expression"]],
+                ),
+            ):
+                if select:
+                    metrics["subgroups"][label] = summary(
+                        value[select], [rows[i] for i in select], data.inventory, True
+                    )
+        report["methods"][name] = dict(
+            method=method, metrics=metrics, score_seconds=time.monotonic() - start
+        )
+        save(path, report)
+        print(
+            "Scored",
+            name,
+            metrics["source_disjoint"]["gated"]["sense_balanced_accuracy"],
+            flush=True,
+        )
+    comparisons = []
+    for a, b in PAIRS:
+        absolute = f"absolute-{a}-{b}-50000-0"
+        comparisons.append(
+            (absolute, f"native-{b}", "mrr", "mean", "transfer_noninferiority")
+        )
+        for name, method in scorer.methods.items():
+            if (
+                method.get("source") == a
+                and method.get("target") == b
+                and method["kind"] in {"residual", "hybrid"}
+            ):
+                comparisons.append(
+                    (
+                        name,
+                        absolute,
+                        "correct",
+                        "sense-balanced",
+                        "residual_improvement",
+                    )
+                )
+    for a, b, field, metric, gate in comparisons:
+        key = a + ":" + b
+        if key in report["comparisons"]:
+            continue
+        first, second = (
+            np.load(rank_dir / (a + ".npz"))[field],
+            np.load(rank_dir / (b + ".npz"))[field],
+        )
+        subset = tracks["source_disjoint"]
+        report["comparisons"][key] = dict(
+            gate=gate,
+            intervals={
+                group: interval(
+                    first[subset],
+                    second[subset],
+                    [rows[i] for i in subset],
+                    metric,
+                    group,
+                )
+                for group in ("document", "expression")
+            },
+            multiplicity="family6 corrected primary centroid/raw residual; other residual ablations exploratory",
+        )
+        save(path, report)
+    report["coverage"] = dict(
+        sources=dict(Counter(r["source"] for r in rows)),
+        expressions=len({r["expression"] for r in rows}),
+        unknown=int(sum(r["target"] == UNKNOWN for r in rows)),
+        pretraining_exposure="unknown",
+    )
+    save(path, report)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=["calibrate", "evaluate"])
+    parser.add_argument("--root", default=".semantic/cycle-4")
+    args = parser.parse_args()
+    globals()[args.stage](args.root)

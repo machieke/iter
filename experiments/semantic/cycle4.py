@@ -54,7 +54,7 @@ def training_prototypes(x, rows, definitions, inventory):
     return result, int(found.sum())
 
 
-def select(root, models=(0, 1, 2)):
+def select(root, models=(0, 1, 2), native_only=False):
     root = Path(root)
     rows, inventory = load(root)
     train = np.array([i for i, r in enumerate(rows) if r["split"] == "train"])
@@ -100,6 +100,8 @@ def select(root, models=(0, 1, 2)):
                 ranked.append((report["native"][key]["selection_score"], view))
             top[m] = [v for _, v in sorted(ranked, key=lambda x: (-x[0], x[1]))[:2]]
             print("Native shortlist", n, m, top[m], flush=True)
+        if native_only:
+            continue
         for a, b in itertools.permutations(models, 2):
             for av, bv in itertools.product(top[a], top[b]):
                 key = f"{n}:{a}:{b}:{av}:{bv}"
@@ -173,6 +175,8 @@ def select(root, models=(0, 1, 2)):
             },
             objective=objective(chosen, "selection_score"),
         )
+    if native_only:
+        return
     report["selected_views"] = report["sizes"]["25000"]["selected_views"]
     report["selection_method"] = (
         "Exact enumeration over the eight shortlisted common-view assignments, equivalent to checking all coordinate-ascent optima"
@@ -190,5 +194,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=["select"])
     p.add_argument("--root", default=".semantic/cycle-4")
+    p.add_argument("--native-only", action="store_true")
     args = p.parse_args()
-    select(args.root)
+    models = (
+        tuple(m for m in range(3) if Path(args.root, f"pilot-{m}.json").exists())
+        if args.native_only
+        else (0, 1, 2)
+    )
+    select(args.root, models, args.native_only)
