@@ -346,6 +346,8 @@ def run(root, output):
             gzip.compress(json.dumps(value, allow_nan=False).encode(), mtime=0)
         )
     copies = {
+        "calibration-lock": "calibration-lock",
+        "evaluation-start": "evaluation-start",
         "leakage-audit": "leakage-audit",
         "gates": "gates",
         "failure-census": "failure-census",
