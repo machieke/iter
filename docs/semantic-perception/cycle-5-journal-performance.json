@@ -1,0 +1,92 @@
+{
+  "checkpoint_interval": 256,
+  "sizes": {
+    "64": {
+      "last64_including_checkpoints": {
+        "n": 64,
+        "p50_seconds": 0.0038550719618797302,
+        "p95_seconds": 0.01074737366288899,
+        "throughput_per_second": 204.61945252028798
+      },
+      "all_update_p50": 0.0038550719618797302,
+      "all_update_p95": 0.01074737366288899,
+      "max_update_seconds": 0.023990431800484657,
+      "restart_seconds": 0.058761751279234886,
+      "replayed_events": 64,
+      "posterior_drift": 0.0,
+      "checkpoint_sequence": 0,
+      "database_bytes": 94208,
+      "checkpoint_state_bytes": 340
+    },
+    "256": {
+      "last64_including_checkpoints": {
+        "n": 64,
+        "p50_seconds": 0.0037201913073658943,
+        "p95_seconds": 0.004887060634791846,
+        "throughput_per_second": 180.023844475986
+      },
+      "all_update_p50": 0.003771275281906128,
+      "all_update_p95": 0.006334108300507069,
+      "max_update_seconds": 0.11997230164706707,
+      "restart_seconds": 0.12359021045267582,
+      "replayed_events": 0,
+      "posterior_drift": 0.0,
+      "checkpoint_sequence": 256,
+      "database_bytes": 1306624,
+      "checkpoint_state_bytes": 1080476
+    },
+    "1024": {
+      "last64_including_checkpoints": {
+        "n": 64,
+        "p50_seconds": 0.0038075782358646393,
+        "p95_seconds": 0.004312238655984401,
+        "throughput_per_second": 90.85408431035535
+      },
+      "all_update_p50": 0.003755594603717327,
+      "all_update_p95": 0.006811718642711632,
+      "max_update_seconds": 0.465940248221159,
+      "restart_seconds": 0.40524551644921303,
+      "replayed_events": 0,
+      "posterior_drift": 0.0,
+      "checkpoint_sequence": 1024,
+      "database_bytes": 7827456,
+      "checkpoint_state_bytes": 4343758
+    },
+    "4096": {
+      "last64_including_checkpoints": {
+        "n": 64,
+        "p50_seconds": 0.0038103898987174034,
+        "p95_seconds": 0.009520227834582312,
+        "throughput_per_second": 33.612895394771506
+      },
+      "all_update_p50": 0.0037778541445732117,
+      "all_update_p95": 0.007211050949990749,
+      "max_update_seconds": 1.6482252050191164,
+      "restart_seconds": 2.050530131906271,
+      "replayed_events": 0,
+      "posterior_drift": 0.0,
+      "checkpoint_sequence": 4096,
+      "database_bytes": 33992704,
+      "checkpoint_state_bytes": 17414734
+    },
+    "16384": {
+      "last64_including_checkpoints": {
+        "n": 64,
+        "p50_seconds": 0.004505176097154617,
+        "p95_seconds": 0.004974560905247926,
+        "throughput_per_second": 8.68068271823762
+      },
+      "all_update_p50": 0.003907409496605396,
+      "all_update_p95": 0.006202318146824833,
+      "max_update_seconds": 7.089232888072729,
+      "restart_seconds": 5.169869504868984,
+      "replayed_events": 0,
+      "posterior_drift": 0.0,
+      "checkpoint_sequence": 16384,
+      "database_bytes": 138739712,
+      "checkpoint_state_bytes": 69736944
+    }
+  },
+  "scope": "Packet-only API; worker full snapshots unchanged",
+  "complexity": "Replay has at most 255 journal events after a successful checkpoint. Full checkpoint serialization, retained history, index rebuild and restore remain O(total history)."
+}

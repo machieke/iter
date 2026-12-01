@@ -317,6 +317,8 @@ class Tracker:
             self.memory, [calibration["calibration_id"]]
         )
         self.max_drift = 0.0
+        self.seen_turns = {}
+        self.last_turn = -1
 
     def apply_events(self, turn, events):
         for event in events:
@@ -375,11 +377,60 @@ class Tracker:
                 self.state[slot] = winner
 
     def update(self, turn):
+        key = digest(turn)
+        if turn["id"] in self.seen_turns:
+            if self.seen_turns[turn["id"]] != key:
+                raise ValueError("Dialogue observation IDs are immutable")
+            return []
+        if int(turn["turn_id"]) <= self.last_turn:
+            raise ValueError(
+                "Out-of-order unseen turn requires explicit reordering before state mutation"
+            )
         _, self.domain, events = self.parser.update(
             turn["text"], self.state, self.domain
         )
         self.apply_events(turn, events)
+        self.seen_turns[turn["id"]] = key
+        self.last_turn = int(turn["turn_id"])
         return events
+
+    def snapshot(self):
+        return dict(
+            schema_version=1,
+            id=self.id,
+            oracle=self.oracle,
+            state=self.state,
+            domain=self.domain,
+            last_packet=self.last_packet,
+            value_sets={k: sorted(v) for k, v in self.value_sets.items()},
+            seen_turns=self.seen_turns,
+            last_turn=self.last_turn,
+            memory=self.memory.snapshot(),
+            ledger=self.ledger.snapshot(),
+            parser_hash=digest(self.parser.spec),
+            calibration_id=self.calibration["calibration_id"],
+        )
+
+    @classmethod
+    def restore(cls, parser, calibration, state):
+        if (
+            state["schema_version"] != 1
+            or state["parser_hash"] != digest(parser.spec)
+            or state["calibration_id"] != calibration["calibration_id"]
+        ):
+            raise ValueError("Tracker snapshot contract mismatch")
+        result = cls(state["id"], parser, calibration, state["oracle"])
+        result.memory = WorkingMemory.restore(state["memory"])
+        result.ledger = IndexedEvidenceLedger.restore(result.memory, state["ledger"])
+        result.state = dict(state["state"])
+        result.domain = state["domain"]
+        result.last_packet = dict(state["last_packet"])
+        result.value_sets = defaultdict(
+            set, {k: set(v) for k, v in state["value_sets"].items()}
+        )
+        result.seen_turns = dict(state["seen_turns"])
+        result.last_turn = state["last_turn"]
+        return result
 
 
 def evaluate(root):
@@ -404,12 +455,17 @@ def evaluate(root):
     times = defaultdict(list)
     max_drift = 0.0
     state_divergence = 0
+    correction_delays = []
+    censored_corrections = 0
+    mid_dialogue_restarts = 0
     for dialogue in corpus["evaluation"]:
         tracker = Tracker(dialogue["id"], parser, lock)
         gold_tracker = Tracker(dialogue["id"], parser, lock, oracle=True)
         memory, ledger = tracker.memory, tracker.ledger
         prefix = []
         previous_gold = {}
+        previous_automatic = {}
+        pending = {}
         turn_reports = []
         for turn in dialogue["turns"]:
             if turn["speaker"] != "USER":
@@ -428,6 +484,27 @@ def evaluate(root):
             snapshot = rebuilt.state
             times["snapshot"].append(time.perf_counter() - start)
             state_divergence += int(snapshot != state)
+            predicted_changes = {
+                e["slot"]
+                for e in events
+                if e["slot"] in previous_automatic
+                and previous_automatic[e["slot"]] != state.get(e["slot"])
+            }
+            gold_changes = set(gold["corrections"])
+            extraction["predicted_corrections"] += len(predicted_changes)
+            extraction["gold_corrections"] += len(gold_changes)
+            extraction["true_positive_corrections"] += len(
+                predicted_changes & gold_changes
+            )
+            for slot, item in gold["corrections"].items():
+                if slot in pending:
+                    censored_corrections += 1
+                pending[slot] = (len(prefix), item["after"])
+            for slot, (began, acceptable) in list(pending.items()):
+                if state.get(slot) in acceptable:
+                    correction_delays.append(len(prefix) - began)
+                    del pending[slot]
+            previous_automatic = dict(state)
             # Exact source span/coreference evaluation, separate from slot-state accuracy.
             predicted = {
                 (e["slot"], e["start"], e["end"])
@@ -484,6 +561,24 @@ def evaluate(root):
                     unsupported_deletion_events=len(gold["deleted_slots"]),
                 )
             )
+            if len(prefix) % 3 == 0:
+                before = {
+                    s: [h.probability for h in hs]
+                    for s, hs in tracker.memory.hypotheses.items()
+                }
+                tracker = Tracker.restore(
+                    parser, lock, json.loads(json.dumps(tracker.snapshot()))
+                )
+                memory, ledger = tracker.memory, tracker.ledger
+                for span, values in before.items():
+                    max_drift = max(
+                        max_drift,
+                        max(
+                            abs(a - h.probability)
+                            for a, h in zip(values, memory.hypotheses[span])
+                        ),
+                    )
+                mid_dialogue_restarts += 1
         restored = WorkingMemory.restore(json.loads(json.dumps(memory.snapshot())))
         IndexedEvidenceLedger.restore(
             restored, json.loads(json.dumps(ledger.snapshot()))
@@ -504,6 +599,7 @@ def evaluate(root):
                 retired=len(ledger.retired),
             )
         )
+        censored_corrections += len(pending)
     total = Counter()
     for d in reports:
         for t in d["turns"]:
@@ -523,6 +619,16 @@ def evaluate(root):
         gate="FAIL" if state_divergence == 0 else "INCONCLUSIVE",
         max_replay_restart_drift=max_drift,
         snapshot_incremental_state_divergence=state_divergence,
+        mid_dialogue_restarts=mid_dialogue_restarts,
+        time_to_correct=dict(
+            resolved=len(correction_delays),
+            censored=censored_corrections,
+            user_turn_delays=dict(Counter(correction_delays)),
+            median_resolved=float(np.median(correction_delays))
+            if correction_delays
+            else None,
+        ),
+        post_lock_reporting_extension="Time-to-correct and exact correction-link metrics added after initial final run; locked parser, calibration and primary comparisons unchanged. Explicit input ordering and full tracker checkpoints verified.",
         extraction=dict(extraction),
         timings={
             k: dict(
@@ -546,7 +652,7 @@ def evaluate(root):
         ],
         rows=reports,
     )
-    for prefix in ("spans", "coreferences"):
+    for prefix in ("spans", "coreferences", "corrections"):
         report["extraction"][prefix + "_precision"] = extraction[
             "true_positive_" + prefix
         ] / max(extraction["predicted_" + prefix], 1)

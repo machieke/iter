@@ -26,7 +26,21 @@
   "gate": "FAIL",
   "max_replay_restart_drift": 0.0,
   "snapshot_incremental_state_divergence": 0,
+  "mid_dialogue_restarts": 424,
+  "time_to_correct": {
+    "resolved": 59,
+    "censored": 53,
+    "user_turn_delays": {
+      "0": 58,
+      "1": 1
+    },
+    "median_resolved": 0.0
+  },
+  "post_lock_reporting_extension": "Time-to-correct and exact correction-link metrics added after initial final run; locked parser, calibration and primary comparisons unchanged. Explicit input ordering and full tracker checkpoints verified.",
   "extraction": {
+    "predicted_corrections": 300,
+    "gold_corrections": 112,
+    "true_positive_corrections": 37,
     "predicted_spans": 2146,
     "gold_spans": 385,
     "true_positive_spans": 224,
@@ -36,18 +50,20 @@
     "spans_precision": 0.1043802423112768,
     "spans_recall": 0.5818181818181818,
     "coreferences_precision": 0.0,
-    "coreferences_recall": 0.0
+    "coreferences_recall": 0.0,
+    "corrections_precision": 0.12333333333333334,
+    "corrections_recall": 0.33035714285714285
   },
   "timings": {
     "incremental": {
-      "p50": 0.0006482861936092377,
-      "p95": 0.003008131776005029,
-      "total": 1.4832756351679564
+      "p50": 0.0007722154259681702,
+      "p95": 0.0035612409003078914,
+      "total": 1.7974593229591846
     },
     "snapshot": {
-      "p50": 0.004107251763343811,
-      "p95": 0.011821165867149827,
-      "total": 7.011124147102237
+      "p50": 0.00468228105455637,
+      "p95": 0.015623991563916202,
+      "total": 8.439051285386086
     }
   },
   "annotations": "Source gold spans/copy-from; correction and retraction labels derived from state changes",

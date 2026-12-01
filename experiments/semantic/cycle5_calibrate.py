@@ -162,10 +162,9 @@ def proper(
         confidence.append(float(p[winner]))
         correct.append(winner in acceptable)
     ece = 0.0
-    for left in np.arange(0, 1, 0.1):
-        use = (np.array(confidence) >= left) & (
-            np.array(confidence) < left + 0.1 + 1e-12
-        )
+    bins = np.minimum((np.array(confidence) * 10).astype(int), 9)
+    for index in range(10):
+        use = bins == index
         if use.any():
             ece += use.mean() * abs(
                 np.mean(np.array(correct)[use]) - np.mean(np.array(confidence)[use])
@@ -291,15 +290,27 @@ def evaluate_policy(score, confidence, correct, rows, available, lock):
             )
         )
 
-    result["aliased_unknown_gate"] = (
-        "PASS"
-        if meets("aliased_recall", 0.7) and meets("aliased_precision", 0.8)
-        else "FAIL"
+    def gate(requirements):
+        # A missing precision/risk subgroup is inconclusive, never evidence of safety.
+        # An adequately supported failure on another necessary condition still fails.
+        adequate = lambda item: (
+            item["value"] is not None
+            and all(g["adequate"] for g in item["groups"].values())
+        )
+        if all(meets(*rule) for rule in requirements):
+            return "PASS"
+        if any(
+            adequate(result[name]) and not meets(name, target, lower)
+            for name, target, lower in requirements
+        ):
+            return "FAIL"
+        return "INCONCLUSIVE"
+
+    result["aliased_unknown_gate"] = gate(
+        [("aliased_recall", 0.7, True), ("aliased_precision", 0.8, True)]
     )
-    result["known_grounding_gate"] = (
-        "PASS"
-        if meets("known_coverage", 0.2) and meets("selective_error", 0.05, False)
-        else "FAIL"
+    result["known_grounding_gate"] = gate(
+        [("known_coverage", 0.2, True), ("selective_error", 0.05, False)]
     )
     return result
 

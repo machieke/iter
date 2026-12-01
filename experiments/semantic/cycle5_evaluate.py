@@ -387,12 +387,168 @@ def prototypes(root, model):
     print("EXPERIENCE", model, report["gate"], flush=True)
 
 
+def factorial(root):
+    data, ids, rows, _, _ = final_data(root)
+    registry = json.loads((data.root / "fit-registry.json").read_text())
+    cache = {}
+    report = {}
+    for source in range(3):
+        for target in range(3):
+            if source == target:
+                continue
+            values = {}
+            for sv in ("old", "new"):
+                for tv in ("old", "new"):
+                    name = f"factorial-{source}-{target}-{sv}-{tv}-5000"
+                    if name not in registry:
+                        continue
+                    fit = registry[name]
+                    identity = fit["identity"]
+                    keys = [
+                        (source, identity["source_mode"]),
+                        (target, identity["target_mode"]),
+                    ]
+                    for key in keys:
+                        if key not in cache:
+                            cache[key] = Cache(data, *key)
+                    if (
+                        hashlib.sha256(Path(fit["path"]).read_bytes()).hexdigest()
+                        != fit["sha256"]
+                    ):
+                        raise ValueError("Factorial map checksum changed")
+                    params = np.load(fit["path"])
+                    q = (
+                        cache[keys[0]].get(ids).astype(float) @ params["linear"]
+                        + params["offset"]
+                    )
+                    p = cache[keys[1]].get(range(len(data.rows), len(data.items)))
+                    scores = cosine(q, p)
+                    values[sv, tv] = (
+                        ranks(scores, rows, data.inventory),
+                        ranks(scores, rows, data.inventory, True),
+                    )
+            result = dict(
+                status="COMPLETED" if len(values) == 4 else "BLOCKED_RESOURCE",
+                matched_training_pairs=5000,
+                comparisons={},
+                scope="Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+            )
+            for old, new, label in [
+                (("old", "old"), ("new", "old"), "source_at_old_inventory"),
+                (("old", "new"), ("new", "new"), "source_at_new_inventory"),
+                (("old", "old"), ("old", "new"), "inventory_at_old_source"),
+                (("new", "old"), ("new", "new"), "inventory_at_new_source"),
+            ]:
+                if old in values and new in values:
+                    result["comparisons"][label] = dict(
+                        mrr=paired(values[new][0]["mrr"], values[old][0]["mrr"], rows),
+                        macro=paired(
+                            values[new][1]["correct"],
+                            values[old][1]["correct"],
+                            rows,
+                            metric="macro",
+                        ),
+                        exploratory=True,
+                    )
+            if len(values) == 4:
+                result["mrr_interaction"] = paired(
+                    values["new", "new"][0]["mrr"] - values["old", "new"][0]["mrr"],
+                    values["new", "old"][0]["mrr"] - values["old", "old"][0]["mrr"],
+                    rows,
+                )
+            report[f"{source}-{target}"] = result
+            save(data.root / "factorial-results.json", report)
+
+
+def experiential_transfer(root):
+    """Fixed target-native experience; source query only, separate from same-instance matching."""
+    data, ids, rows, selection, _ = final_data(root)
+    registry = json.loads((data.root / "fit-registry.json").read_text())
+    caches = {
+        m: Cache(data, m, selection["models"][str(m)]["selected"]) for m in range(3)
+    }
+    report = {}
+    for source in range(3):
+        for target in range(3):
+            if source == target:
+                continue
+            names = [f"primary-{source}-{target}-{n}-0" for n in (5000, 50000)]
+            chosen = selection["prototype_locks"][str(target)]
+            budget, method = chosen["selected"]["budget"], chosen["selected"]["method"]
+            pack = build(data, caches[target], budget)
+            if pack["audit"]["training_hash"] != chosen["selected_training_hash"]:
+                raise ValueError("Transferred target experience changed")
+            native = score(method, caches[target].get(ids), pack)
+            native_rank = ranks(native, rows, data.inventory)
+            for name in names:
+                if name not in registry:
+                    report[name] = dict(
+                        status="BLOCKED_RESOURCE", reason="Exact paired fit unavailable"
+                    )
+                    continue
+                fit = registry[name]
+                if (
+                    hashlib.sha256(Path(fit["path"]).read_bytes()).hexdigest()
+                    != fit["sha256"]
+                ):
+                    raise ValueError("Experiential transfer map changed")
+                params = np.load(fit["path"])
+                q = (
+                    caches[source].get(ids).astype(float) @ params["linear"]
+                    + params["offset"]
+                )
+                experience = score(method, q, pack)
+                definitions = score("definition", q, pack)
+                control = score(chosen["selected"]["matched_control"], q, pack)
+                report[name] = dict(
+                    status="COMPLETED",
+                    fit_sha256=fit["sha256"],
+                    target_prototypes=chosen["selected"],
+                    training_label_hash=pack["audit"]["training_hash"],
+                    metrics=summarize(experience, rows, data.inventory),
+                    same_instance_matching=False,
+                    target_query_encodings_in_transfer_arm=0,
+                    source_query_encoders=1,
+                    prototype_space=caches[target].identity["space_id"],
+                    supervision_matched=True,
+                    native_comparison=paired(
+                        ranks(experience, rows, data.inventory)["mrr"],
+                        native_rank["mrr"],
+                        rows,
+                    ),
+                    matched_control_comparison=paired(
+                        ranks(experience, rows, data.inventory, True)["correct"],
+                        ranks(control, rows, data.inventory, True)["correct"],
+                        rows,
+                        metric="macro",
+                    ),
+                    definition_comparison_additional_labels=paired(
+                        ranks(experience, rows, data.inventory, True)["correct"],
+                        ranks(definitions, rows, data.inventory, True)["correct"],
+                        rows,
+                        metric="macro",
+                    ),
+                    exploratory=True,
+                )
+                save(data.root / "experiential-transfer-results.json", report)
+    save(data.root / "experiential-transfer-results.json", report)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", default=".semantic/cycle-5")
     p.add_argument("--model", type=int)
     p.add_argument(
-        "--phase", choices=["lock", "native", "transfer", "prototypes"], required=True
+        "--phase",
+        choices=[
+            "lock",
+            "native",
+            "transfer",
+            "prototypes",
+            "experiential_transfer",
+            "factorial",
+        ],
+        required=True,
     )
     a = p.parse_args()
     if a.phase in {"native", "prototypes"}:

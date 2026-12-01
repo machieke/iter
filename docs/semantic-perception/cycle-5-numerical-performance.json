@@ -1,0 +1,47 @@
+{
+  "source": 1,
+  "target": 2,
+  "n": 5000,
+  "split": "development",
+  "query_rows": 2400,
+  "max_vector_error": 2.4406200327398153e-06,
+  "max_score_error": 4.5287863270626616e-07,
+  "argmax_changes": 0,
+  "rank_changes": 0,
+  "tolerances": {
+    "vector": 0.0001,
+    "score": 1e-06,
+    "posterior": 1e-06,
+    "argmax_changes": 0,
+    "decision_changes": 0
+  },
+  "precision_reference": "FP64 affine application and cosine; no production precision change",
+  "max_unknown_probability_error": 8.431919933382659e-07,
+  "max_correctness_probability_error": 1.3569850257910687e-06,
+  "decision_changes": 0,
+  "probability_scope": "Frozen target-native calibration used as a numerical comparator, not transfer recalibration",
+  "batched_transform": {
+    "1": {
+      "p50": 0.0005810810253024101,
+      "p95": 0.0008476500399410728,
+      "vectors_per_second": 1566.7954218728203
+    },
+    "16": {
+      "p50": 0.0017850361764431,
+      "p95": 0.0026678534224629418,
+      "vectors_per_second": 8092.372632951205
+    },
+    "256": {
+      "p50": 0.010927015915513039,
+      "p95": 0.011275580525398255,
+      "vectors_per_second": 23484.527087157956
+    },
+    "1024": {
+      "p50": 0.04036719538271427,
+      "p95": 0.04092420618981123,
+      "vectors_per_second": 25385.2273783295
+    }
+  },
+  "fp32_eligible": false,
+  "fp64_retained": true
+}

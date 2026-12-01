@@ -237,6 +237,16 @@ def test_natural_tracker_uses_packet_posterior_and_retires_correction():
     )
     uncertain.update(turns[0])
     assert uncertain.state == {}
+    restored = Tracker.restore(
+        parser, calibration, json.loads(json.dumps(tracker.snapshot()))
+    )
+    assert restored.state == tracker.state
+    before = json.loads(json.dumps(restored.snapshot()))
+    assert restored.update(turns[0]) == []
+    assert restored.snapshot() == before
+    with pytest.raises(ValueError, match="Out-of-order"):
+        restored.update(dict(id="late", turn_id="0", text="hotel in the north"))
+    assert restored.snapshot() == before
 
 
 def test_multi_gold_probability_mass_and_conservative_zero_error_bound():

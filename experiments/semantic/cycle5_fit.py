@@ -79,6 +79,20 @@ def fit(root, old_root):
         if method == "random":
             a, _ = np.linalg.qr(rng.normal(size=a.shape))
             b = stats.mean_y - stats.mean_x @ a
+            residual = float(
+                np.sum(a * (stats.xx @ a))
+                + np.trace(stats.yy)
+                - 2 * np.sum(a * stats.xy)
+            )
+            info.update(
+                optimization_objective="Seeded random orthogonal negative control; only translation fitted",
+                training_rmse=float(
+                    np.sqrt(max(0.0, residual) / (stats.n * a.shape[1]))
+                ),
+                orthogonality_error=float(np.linalg.norm(a.T @ a - np.eye(a.shape[1]))),
+                determinant=float(np.linalg.slogdet(a)[0]),
+                uniquely_identified=False,
+            )
         path = out / (name + ".npz")
         np.savez(path, linear=a, offset=b)
         registry[name] = dict(
