@@ -1,0 +1,59 @@
+{
+  "model": 0,
+  "mode": "final-token",
+  "rows": 16,
+  "training_input_hash": "75ff819f7eba7f05bcfa7f91abc09b07ae2e75c77853b41371f3d9cbf9fea2de",
+  "thread_order": [
+    3,
+    1,
+    4,
+    2,
+    2,
+    4,
+    1,
+    3
+  ],
+  "results": {
+    "1": {
+      "times": [
+        13.905543431639671,
+        14.009561765938997
+      ],
+      "maximum_absolute_error": 0.0,
+      "median_seconds": 13.957552598789334,
+      "eligible": true
+    },
+    "2": {
+      "times": [
+        7.7337354477494955,
+        7.892337499186397
+      ],
+      "maximum_absolute_error": 0.0,
+      "median_seconds": 7.813036473467946,
+      "eligible": true
+    },
+    "3": {
+      "times": [
+        5.61273492872715,
+        5.75566347502172
+      ],
+      "maximum_absolute_error": 0.0,
+      "median_seconds": 5.684199201874435,
+      "eligible": true
+    },
+    "4": {
+      "times": [
+        5.566795131191611,
+        5.486087094992399
+      ],
+      "maximum_absolute_error": 0.0,
+      "median_seconds": 5.526441113092005,
+      "eligible": true
+    }
+  },
+  "fastest_threads": 4,
+  "scope": "Primary extraction paused during probe; OS file cache warm; training inputs only; no threshold or representation change",
+  "tolerance": 0.0001,
+  "runtime_threads_retained": 3,
+  "decision_reason": "Four threads were about 2.8% faster in two repetitions on 16 padded training inputs; retain three to leave capacity for concurrent fitting/scoring. Exploratory resource choice, no representation or threshold change."
+}
