@@ -1,5 +1,5 @@
 {
-  "source_commit": "cee966031af2e848da0cbdea90e8ed72f6e87e41",
+  "source_commit": "5f3d25bd5d118386fb3592def0052c8a9bbb0c6d",
   "baseline_commit": "17e4fae62e6a3a13ea9df4d2bf076e0250c7f9ce",
   "environment": "cycle-3-environment.json",
   "checks": [
@@ -64,6 +64,7 @@
       "command": [
         "git",
         "diff",
+        "17e4fae",
         "--check"
       ],
       "exit_code": 0,
@@ -72,8 +73,8 @@
     },
     {
       "name": "fresh_checkout_pytest",
-      "commit": "cee966031af2e848da0cbdea90e8ed72f6e87e41",
-      "checkout": "/tmp/iter-cycle3-final-0a5yejg4",
+      "commit": "5f3d25bd5d118386fb3592def0052c8a9bbb0c6d",
+      "checkout": "/tmp/iter-cycle3-publish-nl55_5z6",
       "command": [
         "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
         "-m",
@@ -81,8 +82,40 @@
         "-q"
       ],
       "exit_code": 0,
-      "output": "........................................................................ [ 86%]\n...........                                                              [100%]\n83 passed in 3.73s\n",
-      "seconds": 3.95203859731555
+      "output": "........................................................................ [ 86%]\n...........                                                              [100%]\n83 passed in 3.89s\n",
+      "seconds": 4.135041004046798
+    },
+    {
+      "name": "final_lint",
+      "commit": "5f3d25bd5d118386fb3592def0052c8a9bbb0c6d",
+      "checkout": "/tmp/iter-cycle3-publish-nl55_5z6",
+      "command": [
+        "uvx",
+        "--from",
+        "ruff",
+        "ruff",
+        "check",
+        "--isolated",
+        "--select",
+        "F,I,E9",
+        "perception",
+        "experiments/semantic/cycle3.py",
+        "experiments/semantic/cycle3_audit.py",
+        "experiments/semantic/cycle3_corpus.py",
+        "experiments/semantic/cycle3_diagnostics.py",
+        "experiments/semantic/cycle3_extract.py",
+        "experiments/semantic/cycle3_figures.py",
+        "experiments/semantic/cycle3_leakage_sensitivity.py",
+        "experiments/semantic/cycle3_lexical.py",
+        "experiments/semantic/cycle3_metrics.py",
+        "experiments/semantic/cycle3_prepare.py",
+        "experiments/semantic/cycle3_projection_controls.py",
+        "experiments/semantic/cycle3_verify.py",
+        "tests/test_semantic_transfer.py"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n",
+      "seconds": 0.06890927627682686
     }
   ],
   "test_count": 83,
@@ -166,7 +199,9 @@
   "published_artifacts": {
     "manifest_has_no_raw_context_text": true,
     "public_reports_match_completed_runs": true,
-    "tracked_weights_vectors_or_local_cache": false
+    "tracked_weights_vectors_or_local_cache": false,
+    "svg_xml_parse": "8 figures passed",
+    "relative_markdown_links": "43 local links resolve"
   },
   "limits": [
     "Fresh checkout exports committed source with git archive and reuses the recorded Python environment on this host.",
