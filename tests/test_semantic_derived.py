@@ -181,3 +181,32 @@ def test_confident_encoder_does_not_skip_authoritative_withdrawal():
         assert not pipeline.memory.evidence["old"].active
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("indexed", [False, True])
+def test_packet_candidate_change_retires_incompatible_external_support(indexed):
+    from perception.evidence import EvidenceLedger, EvidencePacket
+
+    memory = WorkingMemory()
+    memory.activate("s", ["a", "b"])
+    ledger = (IndexedEvidenceLedger if indexed else EvidenceLedger)(memory, ["cal"])
+    reconcile_reasoner_snapshot(
+        memory, [evidence("external", True)], ["s"], "owner", ledger
+    )
+    packet = EvidencePacket(
+        "s",
+        ["new"],
+        "source",
+        "now",
+        {"a": 1.0, "c": 2.0, UNKNOWN: 1.0},
+        "cal",
+        "new-source",
+    )
+    ledger.apply(packet, ["a", "c"])
+    assert not memory.evidence["external"].active
+    oracle = WorkingMemory()
+    rebuilt = EvidenceLedger(oracle, ["cal"])
+    rebuilt.apply(packet, ["a", "c"])
+    assert [
+        (h.candidate_concept_id, h.probability) for h in memory.hypotheses["s"]
+    ] == [(h.candidate_concept_id, h.probability) for h in oracle.hypotheses["s"]]

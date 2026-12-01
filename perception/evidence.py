@@ -123,6 +123,20 @@ class EvidenceLedger:
                 {"event": "packet_retracted", "id": key, "by": identifier}
             )
         transaction.candidates[packet.span_id] = selected
+        for item in transaction.evidence.values():
+            if (
+                item.span_id == packet.span_id
+                and item.active
+                and set(item.likelihoods) != set(selected)
+            ):
+                item.active = False
+                transaction.history.append(
+                    {
+                        "event": "evidence_retracted",
+                        "id": item.evidence_id,
+                        "reason": "candidate contract invalidation",
+                    }
+                )
         transaction.evidence[identifier] = packet.to_evidence()
         transaction.history.append({"event": "packet_added", "id": identifier})
         for span in sorted(affected):

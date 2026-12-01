@@ -36,6 +36,7 @@ def run(root, destination):
     natural = read("natural-dialogue-results")
     corpus = read("corpus-summary")
     copied = [
+        "ledger-performance",
         "fit-registry",
         "fit-cells",
         "compression-fits",
@@ -392,6 +393,8 @@ def fmt(value):
 
 
 def make_documents(out, numeric, selection, transfers, natural, corpus, resource, read):
+    ledger = read("ledger-performance")["sizes"]["16384"]
+    journal = read("journal-performance")["sizes"]["16384"]
     rows = [
         "| Model | Selected view | Old macro | Selected macro | Sense gate | Experience gate |",
         "|---|---|---:|---:|---|---|",
@@ -463,7 +466,7 @@ Actual PeTTa/PLN retained-state inference passed 32 withdrawal/re-inference cycl
 
 ## Engineering and limits
 
-At 16,384 packets, indexed in-memory updates had p50 **0.000560 s**, versus **12.243 s** for the full-copy reference in the matched 16-update benchmark, with zero drift. Full-history persistence remains linear. A packet-only SQLite journal bounds replay to 255 events after a successful checkpoint, but its largest measured checkpoint took **7.089 s** and restart **5.170 s**. It is an opt-in adapter; the worker's existing full-snapshot persistence remains unchanged. Dependency fanout and retained history prevent an O(1) claim. [Ledger](cycle-5-ledger-performance.json), [journal](cycle-5-journal-performance.json).
+At 16,384 packets, indexed in-memory updates had p50 **{ledger["methods"]["indexed"]["p50_seconds"]:.6f} s**, versus **{ledger["methods"]["reference"]["p50_seconds"]:.3f} s** for the full-copy reference in the matched 16-update benchmark, with zero drift. Full-history persistence remains linear. A packet-only SQLite journal bounds replay to 255 events after a successful checkpoint, but its largest measured update including checkpoint took **{journal["max_update_seconds"]:.3f} s** and restart **{journal["restart_seconds"]:.3f} s**. It is an opt-in adapter; the worker's existing full-snapshot persistence remains unchanged. Dependency fanout and retained history prevent an O(1) claim. [Ledger](cycle-5-ledger-performance.json), [journal](cycle-5-journal-performance.json).
 
 FP32 application preserved development rankings and decisions but exceeded the locked posterior-error tolerance (maximum correctness-probability error 1.357e-6 versus 1e-6). FP64 remains the reference. Inference, exact occurrence caching, IPC, matrix batches and retrieval have separate measurements; cold-object timings do not clear the OS file cache. [Numerical performance](cycle-5-numerical-performance.json), [latency model 0](cycle-5-latency-0.json), [model 1](cycle-5-latency-1.json), [model 2](cycle-5-latency-2.json).
 
