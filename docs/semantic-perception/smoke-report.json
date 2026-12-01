@@ -1,0 +1,567 @@
+{
+  "scope": "small authored smoke benchmark; no improvement claim",
+  "dataset_hash": "d5a9b2e7b79a93ddfc85215996793f6648ce5f35102a91fe201ca71b3cb686f5",
+  "splits": {
+    "train": 30,
+    "calibration": 15,
+    "evaluation": 15
+  },
+  "expressions": 12,
+  "models": [
+    {
+      "model_id": "google/bert_uncased_L-2_H-128_A-2",
+      "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    },
+    {
+      "model_id": "albert/albert-base-v2",
+      "revision": "8e2f239c5f8a2c0f253781ca60135db913e5c80c",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    },
+    {
+      "model_id": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "layer": "last_hidden_state",
+      "pooling": "mean"
+    }
+  ],
+  "spaces": [
+    {
+      "model_id": "google/bert_uncased_L-2_H-128_A-2",
+      "model_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 128,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    },
+    {
+      "model_id": "albert/albert-base-v2",
+      "model_revision": "8e2f239c5f8a2c0f253781ca60135db913e5c80c",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 768,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    },
+    {
+      "model_id": "FacebookAI/roberta-base",
+      "model_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "layer_id": "last_hidden_state",
+      "pooling_strategy": "mean",
+      "dimension": 768,
+      "normalization": "l2",
+      "preprocessing": "unaltered-text-v1"
+    }
+  ],
+  "projection_dimension": 16,
+  "projection_metrics": [
+    {
+      "explained_variance_ratio": 0.9431671754669905,
+      "projection_loss": 0.0001717847722836456
+    },
+    {
+      "explained_variance_ratio": 0.9441413603311103,
+      "projection_loss": 2.7971000234978456e-05
+    },
+    {
+      "explained_variance_ratio": 0.9306339050615166,
+      "projection_loss": 9.276071048219958e-06
+    }
+  ],
+  "transitivity": {
+    "direct": {
+      "mean_cosine": 0.3797507516412978,
+      "rmse": 0.09423160903705552,
+      "recall_at_1": 0.06666666666666667,
+      "recall_at_k": 0.7333333333333333,
+      "k": 5,
+      "mrr": 0.3896015096015096,
+      "samples": 15
+    },
+    "indirect": {
+      "mean_cosine": 0.425720167948578,
+      "rmse": 0.09214464404789487,
+      "recall_at_1": 0.13333333333333333,
+      "recall_at_k": 0.8,
+      "k": 5,
+      "mrr": 0.45383838383838376,
+      "samples": 15
+    },
+    "ab": {
+      "mean_cosine": 0.5865589327843861,
+      "rmse": 0.08821020771893978,
+      "recall_at_1": 0.6,
+      "recall_at_k": 0.9333333333333333,
+      "k": 5,
+      "mrr": 0.7466666666666666,
+      "samples": 15
+    },
+    "composition_rmse": 0.028849449118207443,
+    "cycle_rmse": 0.028849449118207464,
+    "map_ids": [
+      "transform:4b4f144db8105984c1d6650d341c323c8e2893d6479b1af7c2e9fdfaf4b7bffe",
+      "transform:e2f401c2b644a27537f85661f526cfdf461092e8a772c64cb67be3ff0e0a8dab",
+      "transform:5a5dbed48196e66121281b75475de67259c213f575efa34fd8b2cd7cb2d91c42",
+      "transform:314c356349c9a272af40b036e8efd3838e0b5c8855d42d0e22d2cb84ce0013fa"
+    ],
+    "independently_fit": true,
+    "caveat": "Cycle consistency alone does not establish semantic correctness."
+  },
+  "baselines": {
+    "B0": {
+      "description": "lexical lookup",
+      "status": "measured",
+      "metrics": {
+        "samples": 15,
+        "accuracy": 0.4,
+        "macro_f1": 0.24489795918367346,
+        "negative_log_likelihood": 1.0549201679861437,
+        "brier_score": 0.6400000000000002,
+        "expected_calibration_error": 1.1102230246251565e-16,
+        "mrr": 0.6666666666666666,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "accuracy_interval": {
+        "low": 0.13333333333333333,
+        "high": 0.6666666666666666,
+        "seed": 0,
+        "repetitions": 500,
+        "method": "example bootstrap; not domain generalization"
+      },
+      "predictions": [
+        {
+          "jaguar:animal": 0.4,
+          "jaguar:vehicle": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "jaguar:animal": 0.4,
+          "jaguar:vehicle": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "jaguar:animal": 0.4,
+          "jaguar:vehicle": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "jaguar:animal": 0.4,
+          "jaguar:vehicle": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "jaguar:animal": 0.4,
+          "jaguar:vehicle": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "python:language": 0.4,
+          "python:snake": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "python:language": 0.4,
+          "python:snake": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "python:language": 0.4,
+          "python:snake": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "python:language": 0.4,
+          "python:snake": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "python:language": 0.4,
+          "python:snake": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "pitch:sound": 0.4,
+          "pitch:throw": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "pitch:sound": 0.4,
+          "pitch:throw": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "pitch:sound": 0.4,
+          "pitch:throw": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "pitch:sound": 0.4,
+          "pitch:throw": 0.4,
+          "__unknown__": 0.2
+        },
+        {
+          "pitch:sound": 0.4,
+          "pitch:throw": 0.4,
+          "__unknown__": 0.2
+        }
+      ]
+    },
+    "B1": {
+      "description": "single-model contextual retrieval",
+      "status": "measured",
+      "metrics": {
+        "samples": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.7714285714285714,
+        "negative_log_likelihood": 1.0165553613843135,
+        "brier_score": 0.6123836630378502,
+        "expected_calibration_error": 0.3849879080949038,
+        "mrr": 0.8666666666666667,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "accuracy_interval": {
+        "low": 0.6,
+        "high": 1.0,
+        "seed": 0,
+        "repetitions": 500,
+        "method": "example bootstrap; not domain generalization"
+      },
+      "predictions": [
+        {
+          "jaguar:animal": 0.4173792776293004,
+          "jaguar:vehicle": 0.38996560891257964,
+          "__unknown__": 0.19265511345811995
+        },
+        {
+          "jaguar:animal": 0.4272454479685185,
+          "jaguar:vehicle": 0.39198278662562996,
+          "__unknown__": 0.18077176540585166
+        },
+        {
+          "jaguar:animal": 0.3938800802685926,
+          "jaguar:vehicle": 0.41473131374785555,
+          "__unknown__": 0.1913886059835519
+        },
+        {
+          "jaguar:animal": 0.3880797804479509,
+          "jaguar:vehicle": 0.4176153119786965,
+          "__unknown__": 0.19430490757335267
+        },
+        {
+          "jaguar:animal": 0.40092017531403185,
+          "jaguar:vehicle": 0.3941814833261983,
+          "__unknown__": 0.20489834135976992
+        },
+        {
+          "python:language": 0.3807439705640375,
+          "python:snake": 0.4233968134655351,
+          "__unknown__": 0.19585921597042746
+        },
+        {
+          "python:language": 0.36215249068611993,
+          "python:snake": 0.44124062903424116,
+          "__unknown__": 0.1966068802796388
+        },
+        {
+          "python:language": 0.4166082323823344,
+          "python:snake": 0.38039122552500815,
+          "__unknown__": 0.20300054209265733
+        },
+        {
+          "python:language": 0.40948724252803514,
+          "python:snake": 0.38437878186733876,
+          "__unknown__": 0.20613397560462612
+        },
+        {
+          "python:language": 0.3853948168671146,
+          "python:snake": 0.4046640917837289,
+          "__unknown__": 0.20994109134915645
+        },
+        {
+          "pitch:sound": 0.41255469643839016,
+          "pitch:throw": 0.4016138561874448,
+          "__unknown__": 0.18583144737416513
+        },
+        {
+          "pitch:sound": 0.41051708438645934,
+          "pitch:throw": 0.4028342758898297,
+          "__unknown__": 0.18664863972371107
+        },
+        {
+          "pitch:sound": 0.4047758884669191,
+          "pitch:throw": 0.4088352047667098,
+          "__unknown__": 0.18638890676637118
+        },
+        {
+          "pitch:sound": 0.38067142346686905,
+          "pitch:throw": 0.41215838486405404,
+          "__unknown__": 0.20717019166907705
+        },
+        {
+          "pitch:sound": 0.407827472288553,
+          "pitch:throw": 0.39468927220351685,
+          "__unknown__": 0.19748325550793028
+        }
+      ]
+    },
+    "B3": {
+      "description": "independent multi-model score fusion without alignment",
+      "status": "measured",
+      "metrics": {
+        "samples": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.7714285714285714,
+        "negative_log_likelihood": 1.0252381922979548,
+        "brier_score": 0.6179910788445885,
+        "expected_calibration_error": 0.3870005080992424,
+        "mrr": 0.8666666666666667,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "accuracy_interval": {
+        "low": 0.6,
+        "high": 1.0,
+        "seed": 0,
+        "repetitions": 500,
+        "method": "example bootstrap; not domain generalization"
+      },
+      "predictions": [
+        {
+          "jaguar:animal": 0.4046578734667962,
+          "jaguar:vehicle": 0.40304869321965825,
+          "__unknown__": 0.19229343331354548
+        },
+        {
+          "jaguar:animal": 0.4120108415663637,
+          "jaguar:vehicle": 0.40288048268772325,
+          "__unknown__": 0.18510867574591308
+        },
+        {
+          "jaguar:animal": 0.39313461421880597,
+          "jaguar:vehicle": 0.4186240127366782,
+          "__unknown__": 0.18824137304451577
+        },
+        {
+          "jaguar:animal": 0.39114134988617283,
+          "jaguar:vehicle": 0.41773288999262403,
+          "__unknown__": 0.19112576012120314
+        },
+        {
+          "jaguar:animal": 0.39906187685993105,
+          "jaguar:vehicle": 0.4017171164200716,
+          "__unknown__": 0.19922100671999743
+        },
+        {
+          "python:language": 0.38016214954038313,
+          "python:snake": 0.42579731096365664,
+          "__unknown__": 0.1940405394959602
+        },
+        {
+          "python:language": 0.37135086805155604,
+          "python:snake": 0.4364488957535288,
+          "__unknown__": 0.1922002361949152
+        },
+        {
+          "python:language": 0.4189694321211152,
+          "python:snake": 0.38555094298383935,
+          "__unknown__": 0.19547962489504542
+        },
+        {
+          "python:language": 0.4075648385554172,
+          "python:snake": 0.3927668911575337,
+          "__unknown__": 0.1996682702870491
+        },
+        {
+          "python:language": 0.38717321515023567,
+          "python:snake": 0.40890723238788584,
+          "__unknown__": 0.2039195524618785
+        },
+        {
+          "pitch:sound": 0.40326836485168915,
+          "pitch:throw": 0.4020237874721937,
+          "__unknown__": 0.1947078476761172
+        },
+        {
+          "pitch:sound": 0.4049216012062266,
+          "pitch:throw": 0.40337501968043404,
+          "__unknown__": 0.19170337911333937
+        },
+        {
+          "pitch:sound": 0.3840867648916669,
+          "pitch:throw": 0.4199077308751945,
+          "__unknown__": 0.1960055042331387
+        },
+        {
+          "pitch:sound": 0.377932283241501,
+          "pitch:throw": 0.4126888502037725,
+          "__unknown__": 0.20937886655472635
+        },
+        {
+          "pitch:sound": 0.40177538741034463,
+          "pitch:throw": 0.4012545856910038,
+          "__unknown__": 0.1969700268986516
+        }
+      ]
+    },
+    "B4": {
+      "description": "multi-model aligned retrieval",
+      "status": "measured",
+      "metrics": {
+        "samples": 15,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9428571428571428,
+        "negative_log_likelihood": 0.7079089528466374,
+        "brier_score": 0.39169226541427754,
+        "expected_calibration_error": 0.4212967897711469,
+        "mrr": 0.9555555555555556,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.6666666666666666
+      },
+      "accuracy_interval": {
+        "low": 0.8,
+        "high": 1.0,
+        "seed": 0,
+        "repetitions": 500,
+        "method": "example bootstrap; not domain generalization"
+      },
+      "predictions": [
+        {
+          "jaguar:animal": 0.5122182255433999,
+          "jaguar:vehicle": 0.27890393664758417,
+          "__unknown__": 0.20887783780901603
+        },
+        {
+          "jaguar:animal": 0.6189525033195798,
+          "jaguar:vehicle": 0.2925928186115774,
+          "__unknown__": 0.08845467806884275
+        },
+        {
+          "jaguar:animal": 0.36729927600628,
+          "jaguar:vehicle": 0.4157509360728034,
+          "__unknown__": 0.21694978792091663
+        },
+        {
+          "jaguar:animal": 0.28747457262587284,
+          "jaguar:vehicle": 0.3690783510444452,
+          "__unknown__": 0.343447076329682
+        },
+        {
+          "jaguar:animal": 0.3284634244840462,
+          "jaguar:vehicle": 0.2873096360465302,
+          "__unknown__": 0.3842269394694236
+        },
+        {
+          "python:language": 0.23725586907155782,
+          "python:snake": 0.5609560371990134,
+          "__unknown__": 0.20178809372942882
+        },
+        {
+          "python:language": 0.18935811885059217,
+          "python:snake": 0.7009561153399723,
+          "__unknown__": 0.10968576580943556
+        },
+        {
+          "python:language": 0.6315516302465081,
+          "python:snake": 0.1894924453740732,
+          "__unknown__": 0.17895592437941876
+        },
+        {
+          "python:language": 0.5482728494278573,
+          "python:snake": 0.19404601250951153,
+          "__unknown__": 0.2576811380626312
+        },
+        {
+          "python:language": 0.39487407047547884,
+          "python:snake": 0.31783532574043805,
+          "__unknown__": 0.28729060378408305
+        },
+        {
+          "pitch:sound": 0.565744968878082,
+          "pitch:throw": 0.25260720217539795,
+          "__unknown__": 0.1816478289465201
+        },
+        {
+          "pitch:sound": 0.4564885644985704,
+          "pitch:throw": 0.3784720235516143,
+          "__unknown__": 0.16503941194981528
+        },
+        {
+          "pitch:sound": 0.2764410135775179,
+          "pitch:throw": 0.5512480337598701,
+          "__unknown__": 0.17231095266261204
+        },
+        {
+          "pitch:sound": 0.35124261040144505,
+          "pitch:throw": 0.5045691999009465,
+          "__unknown__": 0.14418818969760835
+        },
+        {
+          "pitch:sound": 0.3190358537674951,
+          "pitch:throw": 0.21530441797565877,
+          "__unknown__": 0.46565972825684626
+        }
+      ]
+    },
+    "B2": {
+      "description": "single-model retrieval plus symbolic relationships",
+      "status": "not_measured",
+      "reason": "Requires progressive relational annotations and a verified PLN integration; no substitute score is reported."
+    },
+    "B5": {
+      "description": "alignment plus revisable working memory",
+      "status": "not_measured",
+      "reason": "Requires progressive relational annotations and a verified PLN integration; no substitute score is reported."
+    },
+    "B6": {
+      "description": "alignment, working memory, PLN and anytime refinement",
+      "status": "not_measured",
+      "reason": "Requires progressive relational annotations and a verified PLN integration; no substitute score is reported."
+    }
+  },
+  "timings": [
+    {
+      "model": "google/bert_uncased_L-2_H-128_A-2",
+      "seconds": 7.3712573274970055,
+      "p50_seconds": 0.0013906238600611687,
+      "p95_seconds": 0.001814775168895721
+    },
+    {
+      "model": "albert/albert-base-v2",
+      "seconds": 11.41548440605402,
+      "p50_seconds": 0.05283740907907486,
+      "p95_seconds": 0.06101763928309083
+    },
+    {
+      "model": "FacebookAI/roberta-base",
+      "seconds": 37.81911594979465,
+      "p50_seconds": 0.05212470516562462,
+      "p95_seconds": 0.06033773655071854
+    }
+  ],
+  "max_rss_kib": 1513952,
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "threads": 2
+  },
+  "limitations": [
+    "60 authored sentences, not the requested large corpus",
+    "12 expressions and 15 held-out observations",
+    "definitions of held-out concepts are in the retrieval inventory",
+    "different model dimensions require lossy independently fitted PCA projections",
+    "models have independently trained weights but partly overlapping pretraining data",
+    "no validated PLN backend on this machine",
+    "no full B0-B6 comparison"
+  ]
+}

@@ -30,6 +30,9 @@ def dynamic_worker():
             result = {"description": str(module.DESCRIPTION), "parameters": [parameter.name for parameter in parameters]}
         else:
             result = getattr(module, function)(*payload.get("args", []), **payload.get("kwargs", {}))
+            if function == "receive" and path.parent.name == "channels" and result:
+                from perception.integration import capture
+                capture(path.stem, result)
             if function != "transform" and result is not None:
                 result = str(result)
         output = {"ok": True, "result": result}
@@ -154,6 +157,8 @@ def ui_input():
         line = tui.poll_input()
         if not line:
             break
+        from perception.integration import capture
+        capture("terminal", line)
         lines.append("[terminal] " + line)
     return "\n".join(lines)
 

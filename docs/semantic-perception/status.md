@@ -1,0 +1,31 @@
+# Specification coverage
+
+This is the initial experimental Iter extension. It is not completion of all
+acceptance criteria in the Omega specification. The source specification remains
+unchanged.
+
+| Work package | Implemented and checked | Still open |
+| --- | --- | --- |
+| WP01 | Inspected actual Iter runtime, plugin lifetimes, memory and channels; recorded integration decisions | Validate against an actual Omega deployment if that becomes the target |
+| WP02 | JSON-compatible contracts, provenance, immutable message IDs | Adapters for additional storage/backends |
+| WP03 | Bounded context mappings, overlapping spans; conservative baseline and optional dependency adapter | Evaluate parsing/SRL/coreference alternatives and qualifier scope |
+| WP04 | Native transformer adapter exercised with three independently trained checkpoints; marked-target HTTP adapter tested with a transport fixture | Evaluate a selected real HTTP provider when configured |
+| WP05 | Multiple spans per native pass, mean/first-token/weighted pooling, truncation detection | Pooling ablation and syntactic head pooling |
+| WP06 | Orthogonal and proper rotations, centers/scale, rectangular maps, ridge, PCA, regularized CCA; held-out mathematical tests | Large-corpus method comparison |
+| WP07 | Content-addressed immutable transformations, dimensions and exact-space checks | Reference-space migration policy across stored concepts |
+| WP08 | Independently fitted three-model direct/indirect/cycle smoke measurements | Longer paths, broader domains, sense/cluster preservation studies |
+| WP09 | Persistent IDs, alias collisions, multiple native prototypes and provenance | WordNet/Wikidata seeding and full concept lifecycle policy |
+| WP10 | Lexical and exact-space vector retrieval with mandatory unknown candidate | Scalable index adapters and evaluated relationship retrieval |
+| WP11 | Priors, log-linear calibration, overlapping-evidence grouping, retraction, persisted evidence history | Representative calibration and reliability estimation |
+| WP12 | Retrospective context re-encoding and transitive conclusion invalidation, verified across restarts | Explicit coreference reassignment and automatic dependent conclusion re-inference |
+| WP13 | PLN truth-value boundary and configurable JSON bridge, with provenance/qualifier tests | Actual PeTTa/PLN bridge and inference validation |
+| WP14 | Asynchronous incremental results, operation/deadline limits, process termination and conservative confidence stopping | Calibrated information gain, automatic resumption and adaptive scheduling |
+| WP15 | Persistent unresolved observations, complete-link cluster proposals, minimum observation/source requirements | Cross-model cluster reconciliation, promotion, split/merge/deprecation policy |
+| WP16 | 60 authored contexts, 12 expressions, disjoint splits, B0/B1/B3/B4, predictive/calibration/retrieval/cost metrics | Approximately 100 expressions and larger corpus; progressive B5, relational B2 and full B6; ablations |
+| WP17 | Automated contract/math/state/integration tests; real native worker smoke run; original Python channel subprocess tested | Full MeTTa-loop regression on an installed PeTTa runtime |
+| WP18 | Setup/interface documentation, architecture record, reproducible smoke code and results | Final research report after full evaluations |
+
+Full acceptance remains open especially for actual PLN inference, robust semantic
+extraction/coreference, concept discovery lifecycle, calibrated anytime policy,
+and the complete held-out baseline comparison. There is no claim of general
+semantic equivalence across models, or demonstrated improvement over ensembling.

@@ -1,0 +1,106 @@
+[
+  {
+    "message_id": "native-1",
+    "stage": "complete",
+    "diagnostics": {
+      "discovery_proposals": [],
+      "operations": 4,
+      "remaining_seconds": 51.26346384733915,
+      "stop_reason": "available evidence exhausted",
+      "unresolved": true
+    },
+    "jaguar": [
+      {
+        "candidate_concept_id": "jaguar:animal",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:a8d9ef4159ae8442e1449ee77521f9d4e52dea1632abf250f3851fc9cd5ca965",
+        "last_updated": "2026-12-01T10:09:58.759038+00:00",
+        "probability": 0.4019430055374543,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "ACTIVE",
+        "supporting_evidence": [
+          "evidence:c032135e2ffb8d2b698a9d1edde8210b141ff03abd1ca2230417fcc3374dcb94"
+        ]
+      },
+      {
+        "candidate_concept_id": "jaguar:vehicle",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:999a9bcff6d227e005c5a58e874802a6f38b609eaeb99c729e4cc4e82b18f5a3",
+        "last_updated": "2026-12-01T10:09:58.759047+00:00",
+        "probability": 0.40083746864551856,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "ACTIVE",
+        "supporting_evidence": [
+          "evidence:c032135e2ffb8d2b698a9d1edde8210b141ff03abd1ca2230417fcc3374dcb94"
+        ]
+      },
+      {
+        "candidate_concept_id": "__unknown__",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:2cd1615f88e4569c1433991916c33aebd18c348c27bc3bb93a981a3ec58d5017",
+        "last_updated": "2026-12-01T10:09:58.759055+00:00",
+        "probability": 0.19721952581702715,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "DEFERRED",
+        "supporting_evidence": [
+          "evidence:c032135e2ffb8d2b698a9d1edde8210b141ff03abd1ca2230417fcc3374dcb94"
+        ]
+      }
+    ]
+  },
+  {
+    "message_id": "native-2",
+    "stage": "complete",
+    "diagnostics": {
+      "discovery_proposals": [],
+      "operations": 4,
+      "remaining_seconds": 51.3355451580137,
+      "stop_reason": "available evidence exhausted",
+      "unresolved": true
+    },
+    "jaguar": [
+      {
+        "candidate_concept_id": "jaguar:animal",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:a8d9ef4159ae8442e1449ee77521f9d4e52dea1632abf250f3851fc9cd5ca965",
+        "last_updated": "2026-12-01T10:10:37.050576+00:00",
+        "probability": 0.40004425405107646,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "ACTIVE",
+        "supporting_evidence": [
+          "evidence:ed7e33ebf7ff87605ebfb9d4056b13087bafaeef71653ee5007eff2ace9ac483"
+        ]
+      },
+      {
+        "candidate_concept_id": "jaguar:vehicle",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:999a9bcff6d227e005c5a58e874802a6f38b609eaeb99c729e4cc4e82b18f5a3",
+        "last_updated": "2026-12-01T10:10:37.050584+00:00",
+        "probability": 0.4109012631346315,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "ACTIVE",
+        "supporting_evidence": [
+          "evidence:ed7e33ebf7ff87605ebfb9d4056b13087bafaeef71653ee5007eff2ace9ac483"
+        ]
+      },
+      {
+        "candidate_concept_id": "__unknown__",
+        "contradicting_evidence": [],
+        "evidence_confidence": 0.5,
+        "hypothesis_id": "hypothesis:2cd1615f88e4569c1433991916c33aebd18c348c27bc3bb93a981a3ec58d5017",
+        "last_updated": "2026-12-01T10:10:37.050592+00:00",
+        "probability": 0.18905448281429202,
+        "span_id": "span:4989cc8d3cce9a1dd1d89fa842743a0249e65e0dda8d2ecc380f00f0f4856bc0",
+        "status": "DEFERRED",
+        "supporting_evidence": [
+          "evidence:ed7e33ebf7ff87605ebfb9d4056b13087bafaeef71653ee5007eff2ace9ac483"
+        ]
+      }
+    ]
+  }
+]

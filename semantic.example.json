@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "database": ".semantic/state.sqlite3",
+  "extractor": {"kind": "conservative"},
+  "encoders": [],
+  "context_chars": 6000,
+  "context_messages": 8,
+  "context_output_chars": 4000,
+  "max_spans": 64,
+  "budget_seconds": 30,
+  "max_operations": 5,
+  "calibration_confidence": 0.0,
+  "transformations": []
+}
