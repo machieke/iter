@@ -91,3 +91,93 @@ def test_authoritative_owner_is_a_persistent_contract():
     with pytest.raises(ValueError):
         other.restore(snapshot)
     assert other.memory.version == 0
+
+
+def test_confident_encoder_does_not_skip_authoritative_withdrawal():
+    import asyncio
+
+    from perception.calibration import Calibrator
+    from perception.context import ConservativeExtractor
+    from perception.contracts import (
+        Concept,
+        ContextualEmbedding,
+        Message,
+        Prototype,
+        SemanticSpace,
+    )
+    from perception.memory import ConceptMemory
+    from perception.pipeline import PerceptionPipeline
+    from perception.scheduling import Budget
+
+    space = SemanticSpace("fixture", "1", "tokens", "mean", 2)
+
+    class Encoder:
+        def capabilities(self):
+            return {"fixture": True}
+
+        def encode_spans(self, context, spans):
+            return [
+                ContextualEmbedding(
+                    s.span_id, s.span_id, space, [1, 0], context.context_id
+                )
+                for s in spans
+            ]
+
+    class Runner:
+        async def call(self, component, method, args, budget):
+            budget.reserve()
+            return getattr(component, method)(*args)
+
+    class Reasoner:
+        calls = 0
+
+        async def refine(self, hypotheses, relations, budget):
+            assert any(h.status == "PROVISIONALLY_GROUNDED" for h in hypotheses)
+            self.calls += 1
+            return []
+
+    async def scenario():
+        extractor = ConservativeExtractor(["bank"])
+        message = Message("first", "test", "user", "now", "bank", "conversation")
+        concepts = ConceptMemory(
+            [
+                Concept(
+                    c,
+                    ["bank"],
+                    semantic_prototypes=[Prototype(space.space_id, v, ["definition"])],
+                )
+                for c, v in [("a", [1, 0]), ("b", [0, 1])]
+            ]
+        )
+        calibration = Calibrator(
+            ["score", "unknown"],
+            [20, -3],
+            ["train"],
+            ["cal"],
+            "fixture",
+            required_space_ids=[space.space_id],
+            candidate_policy="alias-gated-v1",
+        )
+        reasoner = Reasoner()
+        pipeline = PerceptionPipeline(
+            extractor,
+            concepts,
+            [Encoder()],
+            calibration,
+            reasoner=reasoner,
+            runner=Runner(),
+            calibration_confidence=0.99,
+            reasoner_snapshot_owner="owner",
+        )
+        span = next(
+            s for s in extractor.extract(message)[0] if s.span_type == "CONCEPT"
+        )
+        pipeline.memory.activate(span.span_id, ["a", "b"])
+        old = evidence("old", True)
+        old.span_id = span.span_id
+        reconcile_reasoner_snapshot(pipeline.memory, [old], [span.span_id], "owner")
+        updates = [u async for u in pipeline.perceive(message, [], Budget(10, 3))]
+        assert reasoner.calls == 1 and "reasoned" in [u.stage for u in updates]
+        assert not pipeline.memory.evidence["old"].active
+
+    asyncio.run(scenario())
