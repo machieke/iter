@@ -380,3 +380,14 @@ and sense metrics, with no fitted open-set probabilities or new selection. The
 main high-width cache retains its 512 calibration cases. Evaluate this optional
 cache only if it completes before the same 18:41:58 UTC deadline. No high-width
 50k gate is replaced by these bounded results.
+
+### Inventory diagnostic amendment — 2026-12-01 18:27 UTC
+
+Before final labels are opened, add an exploratory, inventory-only audit of
+same-head definition prototypes to explain the measured FP32 ranking sensitivity.
+For all repeated identical head strings, report quantiles of maximum absolute,
+relative L2 and cosine differences from the first prototype, for every selected
+native view and completed intended document-output cache. Causal first-token
+states cannot observe definitions placed after the head. This diagnostic uses
+existing caches, does not alter selection, inventory, calibration, thresholds or
+gates, and does not claim that distinct vectors establish semantic grounding.

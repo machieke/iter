@@ -319,3 +319,10 @@ checksum and all six 5k bidirectional map errors. Execute the recorded script
 from a clean checkout with the same ignored asset links and one BLAS thread.
 It reads cached training vectors, does not open final labels, and applies the
 same float64 absolute tolerance of `1e-8`. It does not repeat model inference.
+
+The inventory-only causal-context audit is reproducible without final labels:
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
+  -m experiments.semantic.cycle4_prototypes
+```

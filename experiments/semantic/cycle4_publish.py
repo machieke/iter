@@ -387,6 +387,7 @@ def run(root, output):
         "high-final-output-attempt": "high-final-output-attempt",
         "deadline-enforcement": "deadline-enforcement",
         "auxiliary-extraction-status": "auxiliary-extraction-status",
+        "prototype-context-audit": "prototype-context-audit",
     }
     for source, destination in copies.items():
         if (root / (source + ".json")).exists():
