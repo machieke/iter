@@ -191,3 +191,16 @@ def test_fresh_corpus_selection_does_not_read_final_labels(tmp_path):
     )
     with pytest.raises(ValueError, match="exactly cover"):
         load(tmp_path, final=True)
+
+
+def test_selection_macro_balances_senses_within_ambiguous_expressions():
+    import numpy as np
+
+    from experiments.semantic.cycle5_extract import macro
+
+    inventory = [dict(id=str(i), aliases=["a" if i < 2 else "b"]) for i in range(5)]
+    rows = [dict(expression="a" if i < 2 else "b", senses=[str(i)]) for i in range(5)]
+    prototypes = np.eye(5)
+    queries = prototypes[[0, 1, 2, 2, 2]]
+    value = macro(queries, prototypes, rows, inventory, {"a": [0, 1], "b": [2, 3, 4]})
+    assert abs(value - (1 + 1 / 3) / 2) < 1e-12

@@ -284,7 +284,7 @@ def extract(data, caches, ids, role, end, old_root, backend=None, batch_size=32)
 
 def macro(q, p, rows, inventory, aliases):
     scores = unit(q) @ unit(p).T
-    groups = defaultdict(list)
+    groups = defaultdict(lambda: defaultdict(list))
     concepts = {x["id"] for x in inventory}
     for i, row in enumerate(rows):
         gold = sorted(set(row.get("senses", [row.get("concept")])) & concepts)
@@ -296,8 +296,17 @@ def macro(q, p, rows, inventory, aliases):
             if candidates
             else None
         )
-        groups[gold[0]].append(float(pred in gold))
-    return float(np.mean([np.mean(v) for v in groups.values()])) if groups else None
+        groups[row["expression"]][gold[0]].append(float(pred in gold))
+    eligible = [senses for senses in groups.values() if len(senses) >= 2]
+    return (
+        float(
+            np.mean(
+                [np.mean([np.mean(v) for v in senses.values()]) for senses in eligible]
+            )
+        )
+        if eligible
+        else None
+    )
 
 
 def selection(root, old_root, model):
