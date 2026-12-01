@@ -272,3 +272,7 @@ cached inputs. Preserve earlier Cycle 1–3 reports and publish only derived,
 text-free research artifacts. Push the completed commits to `fork`, then compare
 local HEAD with `git ls-remote fork refs/heads/research/semantic-perception` and
 the available GitHub branch API.
+
+The recorded bounded Qwen 4B full extraction uses `--threads 2 --batch-size 64`;
+its preceding 5k pilot uses batch size 32. The dated protocol amendment records
+this batching change before high-width selection and final scoring.

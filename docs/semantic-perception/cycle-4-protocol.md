@@ -363,3 +363,9 @@ closed-set retrieval credit, avoiding arbitrary first-candidate tie credit for
 zero differences. Their calibrated posterior is retained rather than replaced
 by categorical unknown certainty. This decision eligibility rule is fixed before
 calibration/final scoring; the reported zero-row count makes it inspectable.
+
+2026-12-01 17:34 UTC, before high-width selection or final scoring: the bounded
+Qwen 4B full extraction uses batch size 64 rather than 32. The 5k pilot retains
+batch size 32. This is a compute mitigation within the same 18:41:58 UTC deadline;
+it does not change selected views, native width, query IDs, calibration size or
+gates. Full-forward/early-exit parity remains required before extraction.
