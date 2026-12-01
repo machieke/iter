@@ -1,0 +1,54 @@
+{
+  "status": "EXECUTED",
+  "runtime": "PeTTa PLN.Query",
+  "revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+  "dirty": true,
+  "program_hash": "483c962ff974aea8ac3d09567fd4ee9ff6eb108cf34c387fb48bfd44c08386b8",
+  "results": [
+    "(cycle4-result before ((stv 0.857 0.7200000000000001) (1 2)))",
+    "(cycle4-result alternative ())",
+    "(cycle4-result withdrawn ())",
+    "(cycle4-result corrected ((stv 0.9035 0.81) (3 4)))"
+  ],
+  "truth_values": {
+    "before": [
+      0.857,
+      0.7200000000000001
+    ],
+    "corrected": [
+      0.9035,
+      0.81
+    ]
+  },
+  "seconds": 0.3673093095421791,
+  "conversion": {
+    "calibration_id": "cycle4-authored-pln:22b4978e2f2edea242c69bf899346a576b0df4d5025c50986fa0e73eb94b4c5b",
+    "relationship_type": "authored-compatibility",
+    "slope": 4.268329016815835,
+    "intercept": -2.1676579129483713,
+    "training_dataset_hash": "6709ba129b8010b2dfdf3e913ba5aeb3ae9526c298b70657d810899d67a03eb6"
+  },
+  "calibration": {
+    "domain": "authored Bernoulli strength diagnostic only",
+    "training": 160,
+    "held_out": 80,
+    "held_out_brier": 0.1741729905804679,
+    "natural_language_calibrated": false,
+    "confidence_is_separate": true
+  },
+  "initial_posterior": {
+    "finance": 0.16839475925186365,
+    "riverbank": 0.7474078611222046,
+    "__unknown__": 0.08419737962593182
+  },
+  "corrected_posterior": {
+    "finance": 0.7830130664128965,
+    "riverbank": 0.14465795572473567,
+    "__unknown__": 0.07232897786236782
+  },
+  "retracted_packet_count": 1,
+  "replay_drift": 0.0,
+  "posterior_is_pln_truth": false,
+  "automatic_language_grounding": false,
+  "graph_retraction": "Rebuild explicit graph without withdrawn premises, then execute real inference again"
+}

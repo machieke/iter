@@ -215,6 +215,8 @@ OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
 .venv-semantic/bin/python -m experiments.semantic.cycle4_runtime worker
 .venv-semantic/bin/python -m experiments.semantic.cycle4_pln \
   --petta /home/purplezky/work/takopi/PeTTa
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-semantic/bin/python \
+  -m experiments.semantic.cycle4_latency
 OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
   -m experiments.semantic.cycle4_performance
 ```
@@ -222,7 +224,21 @@ OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
 The existing local PeTTa runtime is invoked, without installing a service. Its
 revision, working-tree state, authored program hash and actual PLN.Query outputs
 are recorded. The synthetic truth-value conversion is not natural-language truth
-calibration. Incremental fixtures have four calibration and four held-out authored
+calibration. The initial installed checkout was dirty. A second execution from a
+clean detached checkout at `ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8` reproduced
+the exact PLN truth values and corrected candidate posterior. It used the existing
+SWI-Prolog installation; no service or new runtime dependency was installed:
+
+```bash
+cycle4_petta_dir=$(mktemp -d)
+git -C /home/purplezky/work/takopi/PeTTa worktree add --detach \
+  "$cycle4_petta_dir" ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8
+mkdir -p .semantic/cycle-4/pln-clean
+.venv-semantic/bin/python -m experiments.semantic.cycle4_pln \
+  --root .semantic/cycle-4/pln-clean --petta "$cycle4_petta_dir"
+```
+
+Incremental fixtures have four calibration and four held-out authored
 expressions; gold coreference/retractions and the optional automatic adapter are
 separate arms. The worker diagnostic configures only a Qwen source encoder and
 fixed Mixedbread target prototypes, in a restricted two-concept inventory. It

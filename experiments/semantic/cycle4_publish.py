@@ -363,6 +363,7 @@ def run(root, output):
         "baseline-fit-reproduction": "baseline-fit-reproduction",
         "fresh-tests": "fresh-tests",
         "pln-results": "pln",
+        "pln-initial-installed-runtime": "pln-initial-installed-runtime",
         "highwidth-forecast": "highwidth-forecast",
         "highwidth-bounded-forecast": "highwidth-bounded-forecast",
         "highwidth-resource-amendment": "highwidth-resource-amendment",
