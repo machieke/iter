@@ -24,6 +24,7 @@ def run(root, old_root, model):
         (layer, pool) for layer in (6, 12, 18, 24) for pool in ("mean", "first", "last")
     ]
     encoder = make_encoder(old_root, model, "native", batch_size=24)
+    encoder.backend.inference_deadline = deadline
     started = time.perf_counter()
     queries = encoder.backend.encode_records(rows, views=views)
     if time.time() >= deadline:

@@ -9,6 +9,59 @@ from perception.readout import ContextAccess, TargetReadoutEncoder, carrier
 from perception.representations import RepresentationContract
 
 
+@pytest.mark.parametrize("expires_during_load", [False, True])
+def test_absolute_encoder_deadline_before_load_or_batch(
+    monkeypatch, expires_during_load
+):
+    import time
+
+    from perception.representations import LocalEmbeddingEncoder
+
+    encoder = LocalEmbeddingEncoder(
+        "unused",
+        RepresentationContract("fixture", "1", "tokens", 3, 3, 1, "mean"),
+        inference_deadline=time.time() + 60 if expires_during_load else 0,
+    )
+    calls = []
+
+    def load():
+        calls.append(True)
+        encoder.inference_deadline = 0
+
+    monkeypatch.setattr(encoder, "_load", load)
+    with pytest.raises(TimeoutError, match="Absolute inference deadline"):
+        encoder.encode_records([dict(text="bank", start=0, end=4)])
+    assert len(calls) == int(expires_during_load)
+    assert encoder.forward_passes == 0
+
+
+def test_deadline_expiring_during_tokenization_prevents_forward():
+    import time
+
+    from perception.representations import LocalEmbeddingEncoder
+
+    torch = pytest.importorskip("torch")
+    encoder = LocalEmbeddingEncoder(
+        "unused",
+        RepresentationContract("fixture", "1", "tokens", 3, 3, 1, "mean"),
+        inference_deadline=time.time() + 60,
+    )
+    encoder.model = SimpleNamespace(config=SimpleNamespace(model_type="bert"))
+
+    def tokenizer(texts, **kwargs):
+        encoder.inference_deadline = 0
+        return dict(
+            input_ids=torch.tensor([[1]]),
+            attention_mask=torch.tensor([[1]]),
+            offset_mapping=torch.tensor([[[0, 4]]]),
+        )
+
+    encoder.tokenizer = tokenizer
+    with pytest.raises(TimeoutError):
+        encoder.encode_records([dict(text="bank", start=0, end=4)])
+    assert encoder.forward_passes == 0 and encoder.tokens == 0
+
+
 class RecordBackend:
     def __init__(self, causal=True, pooling="last-token", max_tokens=1024):
         self.contract = RepresentationContract(

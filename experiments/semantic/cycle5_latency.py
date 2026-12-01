@@ -49,6 +49,7 @@ def run(root, old_root, model):
     rows, _ = fixtures()
     sample = rows[:4]
     enc = make_encoder(old_root, model, mode, batch_size=4)
+    enc.backend.inference_deadline = end
     times = []
     for _ in range(6):
         if time.time() >= end:

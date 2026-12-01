@@ -223,6 +223,7 @@ def extract(data, caches, ids, role, end, old_root, backend=None, batch_size=32)
         backend=backend,
     )
     enc.backend.batch_size = batch_size
+    enc.backend.inference_deadline = end
     views = [
         (c.identity["contract"]["layer"], c.identity["contract"]["pooling"])
         for c in caches

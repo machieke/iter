@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import time
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -113,7 +114,14 @@ class LocalEmbeddingEncoder:
     """Native library model, explicit local assets, no downloads or remote code."""
 
     def __init__(
-        self, path, contract, threads=4, max_tokens=512, batch_size=8, early_exit=False
+        self,
+        path,
+        contract,
+        threads=4,
+        max_tokens=512,
+        batch_size=8,
+        early_exit=False,
+        inference_deadline=None,
     ):
         self.path = path
         self.contract = (
@@ -133,6 +141,9 @@ class LocalEmbeddingEncoder:
             )
         self.threads, self.max_tokens, self.batch_size = threads, max_tokens, batch_size
         self.early_exit = early_exit
+        if inference_deadline is not None and not np.isfinite(inference_deadline):
+            raise ValueError("Inference deadline must be a finite epoch time")
+        self.inference_deadline = inference_deadline
         self._complete_layers = None
         self._complete_norm = None
         self.model, self.tokenizer = None, None
@@ -204,10 +215,18 @@ class LocalEmbeddingEncoder:
         ):
             raise ValueError("An output projection requires its own validated adapter")
 
+    def _check_deadline(self):
+        if (
+            self.inference_deadline is not None
+            and time.time() >= self.inference_deadline
+        ):
+            raise TimeoutError("Absolute inference deadline; no new model forward")
+
     def encode_records(self, records, views=None, role="query"):
         """Return [view, observation, width], preserving input ordering and offsets."""
         import torch
 
+        self._check_deadline()
         self._load()
         if role not in {"query", "document"}:
             raise ValueError("Embedding role must be query or document")
@@ -271,6 +290,7 @@ class LocalEmbeddingEncoder:
             )
         ordered = sorted(grouped, key=lambda text: (len(text), text))
         for start in range(0, len(ordered), self.batch_size):
+            self._check_deadline()
             texts = ordered[start : start + self.batch_size]
             inputs = self.tokenizer(
                 texts,
@@ -292,6 +312,7 @@ class LocalEmbeddingEncoder:
                 inputs["position_ids"] = (mask.cumsum(-1) - 1).clamp(min=0)
             if inputs["input_ids"].shape[1] > self.max_tokens:
                 raise ValueError("Context exceeds token budget; no implicit truncation")
+            self._check_deadline()
             self.tokens += int(mask.sum())
             self.forward_passes += 1
             with torch.inference_mode():

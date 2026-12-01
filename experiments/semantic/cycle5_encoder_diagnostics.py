@@ -26,6 +26,7 @@ def run(root, old_root, model):
         else "native"
     )
     encoder = make_encoder(old_root, model, mode, batch_size=8)
+    encoder.backend.inference_deadline = deadline(root, model)
     text = "Café 🐈: the bank lends money; the bank borders the river."
     second = text.rindex("bank")
     rows = [

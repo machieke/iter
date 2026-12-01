@@ -98,6 +98,7 @@ def run(root):
         )
         with (root / "resource-samples.jsonl").open("a") as f:
             f.write(json.dumps(sample) + "\n")
+        upcoming_deadlines = []
         for item in entries:
             if item["module"].rsplit(".", 1)[-1] not in {
                 "cycle5_visibility",
@@ -118,9 +119,11 @@ def run(root):
             deadline = (
                 datetime.fromisoformat(tier["deadline"]).timestamp() if tier else 0
             )
+            if deadline > time.time():
+                upcoming_deadlines.append(deadline)
             reason = (
-                "deadline"
-                if time.time() >= deadline
+                "deadline (2-second conservative guard)"
+                if time.time() >= deadline - 2
                 else "rss ceiling"
                 if rss * 1024 > 48 * 1024**3
                 else "disk ceiling"
@@ -141,7 +144,13 @@ def run(root):
                         scope="Identified Cycle 5 module roots and discovered descendants; sampled summed RSS may double-count shared pages, not a continuous cgroup peak",
                     ),
                 )
-        time.sleep(20)
+        # Wake for the deadline itself even when it falls between resource samples.
+        delay = (
+            min(20, max(0.05, min(upcoming_deadlines) - 2 - time.time()))
+            if upcoming_deadlines
+            else 20
+        )
+        time.sleep(delay)
     save(
         root / "deadline-enforcement.json",
         dict(

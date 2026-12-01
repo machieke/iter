@@ -403,6 +403,7 @@ def run(root, old_root, model, threads=1, batch_size=16, modes=None):
             continue
         encoder = make_encoder(old_root, model, mode, threads, batch_size, backend)
         backend = encoder.backend
+        backend.inference_deadline = deadline
         start = time.perf_counter()
         try:
             queries = encoder.encode_records(rows)[0]

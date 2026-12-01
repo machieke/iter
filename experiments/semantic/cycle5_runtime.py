@@ -142,6 +142,7 @@ def prepare(root):
                     threads=1,
                     batch_size=8,
                     early_exit=True,
+                    inference_deadline=deadline(root, source),
                     max_tokens=512,
                 ),
             )
