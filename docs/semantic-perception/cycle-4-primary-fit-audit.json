@@ -1,0 +1,76 @@
+{
+  "expected_cells": 321,
+  "verified_cells": 321,
+  "manifest_hash": "b8ec7601dab025c6ab4d2bc20fd9c8d2ccf951448340e5cb9cabaf3dbd71d5d2",
+  "fit_kinds": {
+    "primary": 90,
+    "uncentered": 6,
+    "proper": 6,
+    "scaled": 6,
+    "norm_scaled": 6,
+    "ridge": 6,
+    "identity": 6,
+    "random": 6,
+    "shuffled": 6,
+    "pca": 42,
+    "random_projection": 42,
+    "residual": 54,
+    "displacement": 6,
+    "shuffled_delta": 6,
+    "context_shuffled": 12,
+    "supervised": 3,
+    "canonical_joint": 18
+  },
+  "all_map_checksums_match": true,
+  "all_shapes_and_values_valid": true,
+  "primary_50k_rank_diagnostics": {
+    "0-1": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.634382101973253e-13,
+      "rank": 1023,
+      "effective_rank": 105.63175746774961,
+      "condition": null
+    },
+    "0-2": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.6797336949502403e-13,
+      "rank": 1023,
+      "effective_rank": 121.30918249957833,
+      "condition": null
+    },
+    "1-0": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.6455055858053887e-13,
+      "rank": 1023,
+      "effective_rank": 105.63175746774952,
+      "condition": null
+    },
+    "1-2": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.6401037155958704e-13,
+      "rank": 1023,
+      "effective_rank": 233.31726066908814,
+      "condition": null
+    },
+    "2-0": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.6371409176260475e-13,
+      "rank": 1023,
+      "effective_rank": 121.30918249957833,
+      "condition": null
+    },
+    "2-1": {
+      "rank_deficient": true,
+      "uniquely_identified": false,
+      "orthogonality_error": 1.6011760898996172e-13,
+      "rank": 1023,
+      "effective_rank": 233.31726066908814,
+      "condition": null
+    }
+  }
+}
