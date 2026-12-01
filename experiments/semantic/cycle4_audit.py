@@ -9,7 +9,7 @@ from nltk.stem import PorterStemmer
 
 from perception.contracts import digest
 
-from .cycle3_corpus import normalized, shingles
+from .cycle3_corpus import bucket, normalized, shingles
 from .cycle4_corpus import load, save
 
 
@@ -33,6 +33,16 @@ def run(root, previous):
     surfaces = {r["text"][r["start"] : r["end"]].casefold() for r in train}
     stems = {stemmer.stem(e) for e in expressions}
     aliases = {a for p in inventory for a in p["aliases"]}
+    reserved_aliases = {a for a in aliases if bucket(a, 37) == 0}
+    report["withheld_expression_alias_exposure"] = dict(
+        inventory_aliases=len(aliases),
+        reserved_aliases_retained=len(reserved_aliases),
+        final_reserved_expression_mentions_with_alias=sum(
+            r["split"] == "evaluation" and r["expression"] in reserved_aliases
+            for r in rows
+        ),
+        interpretation="Expression withholding removes annotated alignment targets; WordNet synonym aliases can still expose that expression. This is not a clean entirely-unseen-lexeme benchmark.",
+    )
     for split in ("train", "development", "calibration", "evaluation"):
         selected = [r for r in rows if r["split"] == split]
         report["partitions"][split] = dict(

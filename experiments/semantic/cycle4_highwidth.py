@@ -40,7 +40,13 @@ def select(root):
         )
         for m in range(3)
     }
-    for n in (5000, 25000):
+    sizes = [n for n in (5000, 25000) if set(order[:n]) <= set(metadata[3]["ids"])]
+    if not sizes:
+        raise ValueError("At least a complete nested 5k high-width pilot is required")
+    report["planned_sizes"] = {
+        str(n): "COMPLETED" if n in sizes else "BLOCKED_RESOURCE" for n in (5000, 25000)
+    }
+    for n in sizes:
         ids = order[:n]
         tr = [rows[i] for i in ids]
         ranked = []
@@ -107,7 +113,8 @@ def select(root):
             selected_view=metadata[3]["views"][selected],
             mean_scores={str(v): float(np.mean(s)) for v, s in objective.items()},
         )
-    report["selected_views"] = {"3": report["sizes"]["25000"]["selected_view"]}
+    report["selected_views"] = {"3": report["sizes"][str(max(sizes))]["selected_view"]}
+    report["selection_training_n"] = max(sizes)
     report["primary_selection_id"] = primary["selection_id"]
     report["selection_id"] = "cycle4-highwidth:" + digest(report)
     save(root / "highwidth-selection-lock.json", report)
@@ -127,8 +134,8 @@ def fit(root):
                     dict(
                         seed=seed,
                         n=n,
-                        status="DEFERRED",
-                        reason="Native 2560D cache covers seed-0 tier only; additional seed contexts exceed the prioritized extraction tier",
+                        status="BLOCKED" if seed == 0 else "DEFERRED",
+                        reason="Requested observations are absent from the completed native 2560D resource tier; this size/seed has no completed fit",
                     )
                 )
                 save(data.root / "highwidth-attempts.json", attempts)
@@ -158,7 +165,12 @@ def fit(root):
                     training_hash=digest([data.rows[i]["id"] for i in ids]),
                     independent_families=(a != 0 and b != 0),
                 )
-                if seed == 0 and n == 50000:
+                largest_available = max(
+                    size
+                    for size in SIZES
+                    if set(order[:size]) <= set(data.meta[3]["ids"])
+                )
+                if seed == 0 and n == largest_available:
                     linear, offset, info = fit_moments(
                         stats, ridge=0.01 * np.trace(stats.xx) / x[a].shape[1]
                     )
@@ -178,7 +190,8 @@ def fit(root):
                     )
     # Native high-width compression, retaining rectangular rather than invented
     # equal-width coordinates for the 1024D partner.
-    ids = data.order(0)[:50000]
+    available = set(data.meta[3]["ids"])
+    ids = np.array([i for i in data.order(0)[:50000] if i in available])
     x = {m: data.value(m, ids) for m in (1, 3)}
     means = {m: x[m].mean(0, dtype=np.float64) for m in x}
     high_cov = PairedMoments.from_arrays(x[3], x[3]).xx
@@ -192,7 +205,7 @@ def fit(root):
             }
             z = {m: (x[m] - means[m]) @ projection[m] for m in x}
             for a, b in ((3, 1), (1, 3)):
-                name = f"high-{kind}-{a}-{b}-{dimension}-0"
+                name = f"high-{kind}-{a}-{b}-{dimension}-{len(ids)}-0"
                 if name in data.registry:
                     continue
                 linear, offset, info = fit_moments(
@@ -213,7 +226,7 @@ def fit(root):
                     kind=kind,
                     dimension=dimension,
                     seed=0,
-                    n=50000,
+                    n=len(ids),
                     representation="absolute",
                     native_inventory=True,
                     source_query_passes=1,

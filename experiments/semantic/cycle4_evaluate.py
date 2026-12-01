@@ -7,22 +7,26 @@ All target prototypes are independent definitions or training-only examples.
 import argparse
 import json
 import time
-from collections import Counter, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 
 import numpy as np
 
 from perception.contracts import UNKNOWN, digest
 
 from .cycle3_corpus import bucket
+from .cycle3_metrics import binary_metrics
 from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_fit import Data
 from .cycle4_metrics import (
     fit_calibration,
     interval,
+    mask_for,
+    open_features,
     probabilities,
     probability_summary,
     rank_rows,
+    ranked_summary,
     summary,
 )
 
@@ -117,6 +121,8 @@ class Scorer:
                 self.methods[name + "-absolute-map"] = dict(
                     method,
                     file=self.methods[absolute]["file"],
+                    sha256=self.methods[absolute]["sha256"],
+                    diagnostics=self.methods[absolute]["diagnostics"],
                     kind="residual_absolute_map",
                     parent=absolute,
                 )
@@ -196,6 +202,10 @@ class Scorer:
         inventory_id = "inventory:" + digest(self.data.inventory)
         for method in self.methods.values():
             method["inventory_id"] = inventory_id
+            if method.get("family", method.get("representation")) == "displacement":
+                method["functional_application"] = (
+                    "Exploratory application of a context-transition linear map to centroid residuals; distinct from its typed displacement registry validation"
+                )
             for role in ("source", "target"):
                 model = method.get(role)
                 if model is not None:
@@ -208,8 +218,23 @@ class Scorer:
         lock = self.root / "calibration-lock.json"
         if lock.exists():
             self.hybrids = json.loads(lock.read_text())["hybrids"]
+        self._score_cache = OrderedDict()
+        self._score_bytes = 0
 
     def prediction(self, name, ids):
+        key = (name, tuple(ids))
+        if key in self._score_cache:
+            self._score_cache.move_to_end(key)
+            return self._score_cache[key]
+        value = self._prediction(name, ids)
+        self._score_cache[key] = value
+        self._score_bytes += value.nbytes
+        while self._score_bytes > 512 * 1024**2 and len(self._score_cache) > 1:
+            _, old = self._score_cache.popitem(last=False)
+            self._score_bytes -= old.nbytes
+        return value
+
+    def _prediction(self, name, ids):
         method = self.methods[name]
         kind = method["kind"]
         rows = [self.data.rows[i] for i in ids]
@@ -316,6 +341,9 @@ def decision_thresholds(p, rows, inventory):
 
 
 def calibration_names(scorer):
+    high_n = max(
+        (m["n"] for m in scorer.methods.values() if m["kind"] == "highwidth"), default=0
+    )
     return [
         name
         for name, m in scorer.methods.items()
@@ -329,10 +357,36 @@ def calibration_names(scorer):
             "lexical",
             "supervised",
         }
-        or (
-            m["kind"] in {"primary", "highwidth"} and m["n"] == 50000 and m["seed"] == 0
-        )
+        or (m["kind"] == "primary" and m["n"] == 50000 and m["seed"] == 0)
+        or (m["kind"] == "highwidth" and m["n"] == high_n and m["seed"] == 0)
     ]
+
+
+def simple_unknown_rules(scores, rows, inventory, gated):
+    """Development thresholds on raw compatibility, without calling it probability."""
+    x = open_features(scores, mask_for(rows, inventory, gated))
+    unknown = np.array([r["target"] == UNKNOWN for r in rows])
+    rules = {}
+    for column, name in ((0, "maximum"), (1, "margin"), (2, "neighborhood-mean")):
+        value = -x[:, column]
+        thresholds = sorted(set(np.quantile(value, np.linspace(0, 1, 101)).tolist()))
+        choices = []
+        for threshold in thresholds:
+            take = value >= threshold
+            precision = unknown[take].mean() if take.any() else 0
+            recall = take[unknown].mean() if unknown.any() else 0
+            if precision >= 0.8:
+                choices.append((float(recall), threshold))
+        best = max(choices, default=None)
+        rules[name] = dict(
+            column=column,
+            threshold=best[1] if best else None,
+            development_recall=best[0] if best else 0,
+            feasible=best is not None,
+            score_direction="negative raw feature",
+            probability=False,
+        )
+    return rules
 
 
 def calibrate(root):
@@ -397,6 +451,17 @@ def calibrate(root):
             report["methods"][key] = dict(
                 calibrator=fit, thresholds=thresholds, seconds=time.monotonic() - start
             )
+            method = scorer.methods[name]
+            if (
+                method["kind"] in {"native", "lexical", "highwidth"}
+                or method["kind"] == "primary"
+            ):
+                report["methods"][key]["simple_unknown_rules"] = simple_unknown_rules(
+                    scorer.prediction(name, dev), dr, data.inventory, gated
+                )
+                report["methods"][key]["calibration_unknown_prior"] = sum(
+                    r["target"] == UNKNOWN for r in cr
+                ) / len(cr)
             save(checkpoint, report)
             print("Calibrated", key, flush=True)
     report["method_manifest_hash"] = digest(scorer.methods)
@@ -484,6 +549,7 @@ def evaluate(root):
     ids = np.array([i for i in data.queries if data.rows[i]["split"] == "evaluation"])
     rows = [final_rows[i] for i in ids]
     training_expressions = {data.rows[i]["expression"] for i in data.train}
+    training_senses = Counter(data.rows[i]["target"] for i in data.order(0)[:50000])
 
     def unknown_kind(row):
         if row["target"] != UNKNOWN:
@@ -530,22 +596,32 @@ def evaluate(root):
             continue
         start = time.monotonic()
         value = scorer.prediction(name, ids)
+        gated, ungated = (
+            rank_rows(value, rows, data.inventory, True),
+            rank_rows(value, rows, data.inventory, False),
+        )
+
+        def summarize_subset(subset, ranked):
+            return ranked_summary(
+                {k: v[subset] for k, v in ranked.items()}, [rows[i] for i in subset]
+            )
+
         metrics = {}
         for track, subset in tracks.items():
             rr, ss = [rows[i] for i in subset], value[subset]
             metrics[track] = {
-                "gated": summary(ss, rr, data.inventory, True),
-                "ungated": summary(ss, rr, data.inventory, False),
+                "gated": summarize_subset(subset, gated),
+                "ungated": summarize_subset(subset, ungated),
             }
-            for gated in (True, False):
-                key = name + (":gated" if gated else ":ungated")
+            for use_gate in (True, False):
+                key = name + (":gated" if use_gate else ":ungated")
                 if key in lock["methods"]:
                     entry = lock["methods"][key]
                     calibrator, thresholds = entry["calibrator"], entry["thresholds"]
                     p = probabilities(
                         ss, rr, data.inventory, calibrator, calibrator["identity"]
                     )
-                    branch = metrics[track]["gated" if gated else "ungated"]
+                    branch = metrics[track]["gated" if use_gate else "ungated"]
                     branch["open_set"] = probability_summary(
                         p,
                         rr,
@@ -554,9 +630,50 @@ def evaluate(root):
                         thresholds["unknown"],
                     )
                     branch["fixed_08"] = probability_summary(p, rr, data.inventory, 0.8)
+                    if "simple_unknown_rules" in entry:
+                        features = open_features(
+                            ss, mask_for(rr, data.inventory, use_gate)
+                        )
+                        unknown = np.array([r["target"] == UNKNOWN for r in rr])
+                        branch["simple_unknown_baselines"] = {}
+                        for label, rule in entry["simple_unknown_rules"].items():
+                            raw = -features[:, rule["column"]]
+                            take = (
+                                raw >= rule["threshold"]
+                                if rule["threshold"] is not None
+                                else np.zeros(len(rr), bool)
+                            )
+                            branch["simple_unknown_baselines"][label] = dict(
+                                precision=float(unknown[take].mean())
+                                if take.any()
+                                else None,
+                                recall=float(take[unknown].mean())
+                                if unknown.any()
+                                else None,
+                                known_false_rejection=float(take[~unknown].mean())
+                                if (~unknown).any()
+                                else None,
+                                threshold=rule["threshold"],
+                                probability=False,
+                                discrimination=binary_metrics(raw, unknown),
+                            )
+                        prior = entry["calibration_unknown_prior"]
+                        branch["simple_unknown_baselines"][
+                            "constant-calibration-prior"
+                        ] = dict(
+                            probability=prior,
+                            brier=float(np.mean((prior - unknown) ** 2)),
+                            nll=float(
+                                np.mean(
+                                    -np.log(
+                                        np.where(unknown, prior, 1 - prior).clip(1e-300)
+                                    )
+                                )
+                            ),
+                        )
                     if (
                         track == "source_disjoint"
-                        and gated
+                        and use_gate
                         and (
                             name.startswith("native-")
                             or method["kind"] in {"primary", "highwidth"}
@@ -565,10 +682,29 @@ def evaluate(root):
                         branch["open_set_intervals"] = probability_intervals(
                             p, rr, data.inventory, thresholds
                         )
-        gated, ungated = (
-            rank_rows(value, rows, data.inventory, True),
-            rank_rows(value, rows, data.inventory, False),
-        )
+                    if use_gate and (
+                        method["kind"] in {"native", "lexical", "highwidth"}
+                        or method["kind"] == "primary"
+                        and method["n"] == 50000
+                        and method["seed"] == 0
+                    ):
+                        branch["unknown_strata"] = {}
+                        for label in sorted(strata):
+                            select = np.array(
+                                [
+                                    j
+                                    for j, row in enumerate(rr)
+                                    if unknown_kind(row) == label
+                                ]
+                            )
+                            if len(select):
+                                branch["unknown_strata"][label] = probability_summary(
+                                    p[select],
+                                    [rr[j] for j in select],
+                                    data.inventory,
+                                    thresholds["known"],
+                                    thresholds["unknown"],
+                                )
         np.savez(
             rank_dir / (name + ".npz"),
             correct=gated["correct"],
@@ -583,6 +719,7 @@ def evaluate(root):
             "hybrid",
             "supervised",
             "lexical",
+            "highwidth",
         }:
             metrics["subgroups"] = {}
             for field in ("source", "pos"):
@@ -594,18 +731,34 @@ def evaluate(root):
                             if str(r.get(field, "missing")) == label
                         ]
                     )
-                    metrics["subgroups"][field + ":" + label] = summary(
-                        value[select], [rows[i] for i in select], data.inventory, True
+                    metrics["subgroups"][field + ":" + label] = summarize_subset(
+                        select, gated
                     )
             for label, select in (
                 (
                     "multiword",
                     [i for i, r in enumerate(rows) if " " in r["expression"]],
                 ),
+                (
+                    "rare-known-sense-training-count-at-most-5",
+                    [
+                        i
+                        for i, r in enumerate(rows)
+                        if r["target"] != UNKNOWN and training_senses[r["target"]] <= 5
+                    ],
+                ),
+                (
+                    "unseen-training-expression",
+                    [
+                        i
+                        for i, r in enumerate(rows)
+                        if r["expression"] not in training_expressions
+                    ],
+                ),
             ):
                 if select:
-                    metrics["subgroups"][label] = summary(
-                        value[select], [rows[i] for i in select], data.inventory, True
+                    metrics["subgroups"][label] = summarize_subset(
+                        np.array(select), gated
                     )
         report["methods"][name] = dict(
             method=method, metrics=metrics, score_seconds=time.monotonic() - start
@@ -671,6 +824,17 @@ def evaluate(root):
         pretraining_exposure="unknown",
         unknown_strata={key: len(value) for key, value in strata.items()},
         unknown_stratum_priority="withheld expression, then any withheld acceptable sense, then unseen expression, then outside selected inventory",
+        tracks={
+            track: dict(
+                mentions=len(subset),
+                documents=len({rows[i]["document"] for i in subset}),
+                expressions=len({rows[i]["expression"] for i in subset}),
+                multiword=sum(" " in rows[i]["expression"] for i in subset),
+                unknown=sum(rows[i]["target"] == UNKNOWN for i in subset),
+                unknown_strata=dict(Counter(unknown_kind(rows[i]) for i in subset)),
+            )
+            for track, subset in tracks.items()
+        },
     )
     save(path, report)
 

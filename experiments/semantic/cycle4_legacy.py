@@ -16,7 +16,7 @@ from .cycle3_extract import VIEWS
 from .cycle4 import PAIRS, scores
 from .cycle4_corpus import load, save
 from .cycle4_extra import cached
-from .cycle4_metrics import summary
+from .cycle4_metrics import rank_rows, summary
 
 
 def extract(root, previous, model):
@@ -47,6 +47,15 @@ def extract(root, previous, model):
     )
     encoder = LocalEmbeddingEncoder(str(local), contract, threads=2, batch_size=16)
     rows, inventory = load(root)
+    parity_rows = rows[:3]
+    full_forward = encoder.encode_records(parity_rows)[0]
+    encoder.early_exit = True
+    partial_forward = encoder.encode_records(parity_rows)[0]
+    parity_error = float(np.max(abs(full_forward - partial_forward)))
+    if parity_error > 1e-5:
+        raise AssertionError(
+            "Early-layer execution differs from the frozen full-forward representation"
+        )
     train = np.array([i for i, r in enumerate(rows) if r["split"] == "train"])
     order = train[nested_order([rows[i] for i in train], 0)][:50000]
     ids = sorted(
@@ -76,6 +85,8 @@ def extract(root, previous, model):
             training_n=50000,
             training_hash=digest([rows[i]["id"] for i in order]),
             seconds=sum(times + ptimes),
+            execution="Stop after the frozen selected layer; preceding computation is unchanged",
+            full_forward_parity_max_absolute_error=parity_error,
         ),
     )
 
@@ -98,6 +109,18 @@ def fit(root):
             file=str(path),
             diagnostics=info,
             training_hash=digest([rows[i]["id"] for i in ids]),
+            n=len(ids),
+        )
+        linear, offset, info = fit_moments(
+            PairedMoments.from_arrays(x[:5000], y[:5000])
+        )
+        path = root / "legacy-cache" / f"map-{a}-{b}-5000.npz"
+        np.savez(path, linear=linear, offset=offset)
+        report[f"{a}-{b}-5000"] = dict(
+            file=str(path),
+            diagnostics=info,
+            n=5000,
+            training_hash=digest([rows[i]["id"] for i in ids[:5000]]),
         )
     save(root / "legacy-fit-manifest.json", report)
 
@@ -122,8 +145,27 @@ def evaluate(root):
             + map["offset"]
         )
         methods[f"transfer-{a}-{b}"] = scores(q, cache[b]["prototypes"])
+        fit = np.load(root / "legacy-cache" / f"map-{a}-{b}-5000.npz")
+        q = (
+            cache[a]["vectors"][np.searchsorted(cache[a]["ids"], ids)] @ fit["linear"]
+            + fit["offset"]
+        )
+        methods[f"transfer-{a}-{b}-5000"] = scores(q, cache[b]["prototypes"])
     report = {}
+    rank_dir = root / "legacy-ranks"
+    rank_dir.mkdir(exist_ok=True)
     for name, value in methods.items():
+        gated, ungated = (
+            rank_rows(value, rr, inventory, True),
+            rank_rows(value, rr, inventory, False),
+        )
+        np.savez(
+            rank_dir / (name + ".npz"),
+            correct=gated["correct"],
+            mrr=ungated["mrr"],
+            best=gated["best"],
+            known=gated["known"],
+        )
         report[name] = {
             track: {
                 policy: summary(
@@ -141,7 +183,7 @@ def evaluate(root):
         dict(
             width=768,
             fresh_inputs=True,
-            training_n=50000,
+            training_sizes=[5000, 50000],
             selection="Frozen Cycle 3 views",
             methods=report,
         ),

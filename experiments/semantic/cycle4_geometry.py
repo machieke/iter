@@ -29,12 +29,19 @@ def run(root):
     ]
     first, second = np.array(transitions).T
     report = {}
+    high_n = max(
+        (m["n"] for m in scorer.methods.values() if m["kind"] == "highwidth"), default=0
+    )
     for name, method in scorer.methods.items():
         kind = method["kind"]
         if not (
-            kind in {"primary", "highwidth"}
+            kind == "primary"
             and method["n"] == 50000
             and method["seed"] == 0
+            or kind == "highwidth"
+            and method["n"] == high_n
+            and method["seed"] == 0
+            or kind == "canonical_joint"
             or kind == "path"
             or kind in {"displacement", "shuffled_delta"}
             or kind == "residual"
@@ -104,7 +111,7 @@ def run(root):
             target_width=linear.shape[1],
             target_query_oracle_used=True,
             source_only_retrieval_changed=False,
-            independent_pairwise_maps=True,
+            independent_pairwise_maps=kind != "canonical_joint",
             routing_enabled=False,
         )
         print("Geometry", name, flush=True)

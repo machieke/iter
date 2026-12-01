@@ -8,8 +8,10 @@ from experiments.semantic.cycle4_corpus import load
 from experiments.semantic.cycle4_metrics import (
     balanced_weights,
     fit_calibration,
+    open_features,
     probabilities,
     rank_rows,
+    ranked_summary,
     summary,
 )
 from perception.alignment import Transformation
@@ -19,6 +21,36 @@ from perception.representations import (
     apply_difference,
     context_difference,
 )
+
+
+def test_cached_rank_subgroups_preserve_acceptable_senses_and_candidate_margins():
+    inventory = [
+        {"id": "a", "aliases": ["bank"]},
+        {"id": "b", "aliases": ["bank"]},
+        {"id": "c", "aliases": ["other"]},
+    ]
+    rows = [
+        dict(id="0", expression="bank", target="a", targets=["a", "b"]),
+        dict(id="1", expression="bank", target="b"),
+        dict(id="2", expression="other", target=UNKNOWN),
+    ]
+    scores = np.array([[0.2, 0.8, 0.9], [0.6, 0.3, 0.7], [0.1, 0.2, 0.3]])
+    ranked = rank_rows(scores, rows, inventory, True)
+    subset = np.array([0, 1])
+    actual = ranked_summary({k: v[subset] for k, v in ranked.items()}, rows[:2])
+    assert actual == summary(scores[:2], rows[:2], inventory, True)
+    assert ranked["correct"].tolist()[:2] == [1, 0]
+    assert np.isnan(ranked["margin"][0])  # Both candidates are acceptable.
+    assert ranked["margin"][1] == pytest.approx(-0.3)
+
+
+def test_density_feature_averages_only_available_candidates():
+    features = open_features(
+        np.array([[0.6, 0.2, 0.9], [0.4, 0.3, 0.2]]),
+        np.array([[True, True, False], [False, False, False]]),
+    )
+    assert features[0, 2] == pytest.approx(0.4)
+    assert features[1, 2] == 0
 
 
 def contract(**kwargs):
@@ -500,6 +532,20 @@ def test_single_candidate_calibration_has_finite_margin_features():
     x = open_features(np.array([[0.5], [0.1]]), np.array([[True], [False]]))
     assert np.isfinite(x).all()
     assert x[1, 0] == 0
+
+
+def test_calibration_metrics_count_boundary_bins_once_and_penalize_spurious_classes():
+    from experiments.semantic.cycle4_metrics import probability_summary
+
+    data = [dict(target="a", expression="bank")]
+    boundary = probability_summary(np.array([[0.3, 0.3, 0.2, 0.2]]), data, inventory())
+    assert boundary["ece"] == pytest.approx(0.7)
+    result = probability_summary(
+        np.array([[0.8, 0.1, 0.05, 0.05], [0.1, 0.8, 0.05, 0.05]]),
+        data * 2,
+        inventory(),
+    )
+    assert result["macro_f1_canonical_label"] == pytest.approx(1 / 3)
 
 
 def test_fresh_authored_incremental_templates_keep_labels_out_of_encoding():

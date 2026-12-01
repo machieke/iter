@@ -112,7 +112,9 @@ def apply_difference(transform, delta, source_space_id):
 class LocalEmbeddingEncoder:
     """Native library model, explicit local assets, no downloads or remote code."""
 
-    def __init__(self, path, contract, threads=4, max_tokens=512, batch_size=8):
+    def __init__(
+        self, path, contract, threads=4, max_tokens=512, batch_size=8, early_exit=False
+    ):
         self.path = path
         self.contract = (
             RepresentationContract(**contract)
@@ -130,6 +132,8 @@ class LocalEmbeddingEncoder:
                 "Subtraction normalization belongs to a difference representation"
             )
         self.threads, self.max_tokens, self.batch_size = threads, max_tokens, batch_size
+        self.early_exit = early_exit
+        self._complete_layers = None
         self.model, self.tokenizer = None, None
         self.forward_passes, self.tokens = 0, 0
 
@@ -180,13 +184,16 @@ class LocalEmbeddingEncoder:
         )
         if not self.tokenizer.is_fast:
             raise ValueError("Exact offsets require a fast tokenizer")
+        model_type = json.loads((Path(self.path) / "config.json").read_text())[
+            "model_type"
+        ]
         self.model = AutoModel.from_pretrained(
             self.path,
             local_files_only=True,
             trust_remote_code=False,
             weights_only=True,
             torch_dtype=torch.float32,
-            attn_implementation="sdpa",
+            attn_implementation="eager" if model_type == "mpnet" else "sdpa",
         ).eval()
         if self.model.config.hidden_size != self.contract.hidden_width:
             raise ValueError("Checkpoint hidden width differs from contract")
@@ -204,6 +211,19 @@ class LocalEmbeddingEncoder:
         if role not in {"query", "document"}:
             raise ValueError("Embedding role must be query or document")
         views = views or [(self.contract.layer, self.contract.pooling)]
+        if self.early_exit:
+            if self.model.config.model_type not in {"bert", "roberta", "mpnet"}:
+                raise ValueError(
+                    "Early exit is only validated for the frozen encoder controls"
+                )
+            if self._complete_layers is None:
+                self._complete_layers = self.model.encoder.layer
+            needed = max(layer for layer, _ in views)
+            if not 1 <= needed <= len(self._complete_layers):
+                raise ValueError("Requested layer is outside the checkpoint")
+            self.model.encoder.layer = self._complete_layers[:needed]
+        elif self._complete_layers is not None:
+            self.model.encoder.layer = self._complete_layers
         result = np.empty(
             (len(views), len(records), self.contract.output_width), dtype=np.float32
         )
@@ -246,8 +266,13 @@ class LocalEmbeddingEncoder:
             self.tokens += int(mask.sum())
             self.forward_passes += 1
             with torch.inference_mode():
+                forward_options = (
+                    {}
+                    if self.model.config.model_type == "mpnet"
+                    else {"use_cache": False}
+                )
                 output = self.model(
-                    **inputs, output_hidden_states=True, use_cache=False
+                    **inputs, output_hidden_states=True, **forward_options
                 )
             for b, text in enumerate(texts):
                 for index, left, right in grouped[text]:

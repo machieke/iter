@@ -66,7 +66,16 @@ def contract_for(
     )
 
 
-def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size=8):
+def extract(
+    root,
+    model,
+    phase="pilot",
+    max_seconds=14400,
+    threads=4,
+    batch_size=8,
+    training_size=50000,
+    reuse_partial=None,
+):
     root = Path(root)
     spec = specs()[model]
     rows, inventory = load(root)
@@ -74,7 +83,10 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
     train_ids = [i for i, r in enumerate(rows) if r["split"] == "train"]
     order = nested_order([rows[i] for i in train_ids], 0)
     pilot_ids = (
-        [train_ids[i] for i in order[:25000]]
+        [
+            train_ids[i]
+            for i in order[: min(training_size, 25000) if model == 3 else 25000]
+        ]
         + [i for i, r in enumerate(rows) if r["split"] == "development"]
         + list(range(len(rows), len(items)))
     )
@@ -92,7 +104,7 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
             # The high-width tier prioritizes every size through 50k in both
             # directions. Additional seeds require a separately budgeted cache.
             ids = sorted(
-                [train_ids[i] for i in order[:50000]]
+                [train_ids[i] for i in order[:training_size]]
                 + [i for i, r in enumerate(rows) if r["split"] != "train"]
                 + list(range(len(rows), len(items)))
             )
@@ -111,6 +123,16 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
     )
     out = root / "representations" / key
     out.mkdir(parents=True, exist_ok=True)
+    save(
+        out / "extraction-plan.json",
+        dict(
+            ids=ids,
+            views=views,
+            contracts=[asdict(c) for c in contracts],
+            cache_key=key,
+            phase=phase,
+        ),
+    )
     summary_path = root / f"{phase}-{model}.json"
     if (out / "complete.json").exists():
         summary_path.write_text((out / "complete.json").read_text())
@@ -134,6 +156,77 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
         if hashlib.sha256(subset.tobytes()).hexdigest() != meta["sha256"]:
             raise ValueError("Corrupt completed extraction shard")
         completed.update(meta["ids"])
+    reused_partial_rows = 0
+    if reuse_partial:
+        prior = Path(reuse_partial)
+        plan = json.loads((prior / "extraction-plan.json").read_text())
+        expected = digest(
+            [
+                digest(items),
+                plan["contracts"],
+                plan["ids"],
+                plan["phase"],
+                "float32-cache-v2",
+            ]
+        )
+        if expected != plan["cache_key"] or plan["contracts"] != [
+            asdict(c) for c in contracts
+        ]:
+            raise ValueError("Partial cache identity mismatch")
+        old = np.load(prior / "vectors.npy", mmap_mode="r")
+        old_positions = {
+            identifier: index for index, identifier in enumerate(plan["ids"])
+        }
+        for path in sorted(prior.glob("shard-*.json")):
+            meta = json.loads(path.read_text())
+            subset = old[:, [old_positions[i] for i in meta["ids"]]]
+            if hashlib.sha256(subset.tobytes()).hexdigest() != meta["sha256"]:
+                raise ValueError("Corrupt partial cache shard")
+            common_ids = [
+                i for i in meta["ids"] if i in positions and i not in completed
+            ]
+            if not common_ids:
+                continue
+            copied = old[:, [old_positions[i] for i in common_ids]]
+            array[:, [positions[i] for i in common_ids]] = copied
+            array.flush()
+            save(
+                out / ("shard-reused-" + digest(common_ids)[:20] + ".json"),
+                dict(
+                    ids=common_ids,
+                    sha256=hashlib.sha256(copied.tobytes()).hexdigest(),
+                    seconds=0,
+                    tokens=0,
+                    forward_batches=0,
+                    contexts=0,
+                    reused_from=str(path),
+                    original_seconds=meta["seconds"],
+                ),
+            )
+            completed.update(common_ids)
+            reused_partial_rows += len(common_ids)
+        del old
+    # A fully validated bounded high-width tier can be expanded without repeating
+    # its query and prototype work. Never publish an incomplete larger cache.
+    previous_full = None
+    if phase == "full" and summary_path.exists():
+        candidate = json.loads(summary_path.read_text())
+        if candidate["cache_key"] != key and candidate["views"] == [
+            list(v) for v in views
+        ]:
+            previous_full = candidate
+    if previous_full:
+        old = np.load(previous_full["array"], mmap_mode="r")
+        common = [i for i in previous_full["ids"] if i in positions]
+        old_positions = (
+            np.searchsorted(previous_full["ids"], common)
+            if previous_full.get("compact", False)
+            else common
+        )
+        for v in range(len(views)):
+            array[v, [positions[i] for i in common]] = old[v, old_positions]
+        completed.update(common)
+        del old
     if phase == "full" and (root / f"pilot-{model}.json").exists():
         pilot = json.loads((root / f"pilot-{model}.json").read_text())
         old = np.load(pilot["array"], mmap_mode="r")
@@ -223,6 +316,11 @@ def extract(root, model, phase="pilot", max_seconds=14400, threads=4, batch_size
         forward_batches=sum(x["forward_batches"] for x in metas),
         peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         reused_pilot_rows=len(pilot_ids) if phase == "full" else 0,
+        reused_previous_full_rows=len(common) if previous_full else 0,
+        reused_partial_rows=reused_partial_rows,
+        threads=threads,
+        batch_size=batch_size,
+        highwidth_training_size=training_size if model == 3 else None,
     )
     save(out / "complete.json", summary)
     save(summary_path, summary)
@@ -237,6 +335,10 @@ if __name__ == "__main__":
     p.add_argument("--max-seconds", type=int, default=14400)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument(
+        "--training-size", type=int, choices=[5000, 25000, 50000], default=50000
+    )
+    p.add_argument("--reuse-partial")
     args = p.parse_args()
     extract(
         args.root,
@@ -245,4 +347,6 @@ if __name__ == "__main__":
         args.max_seconds,
         args.threads,
         args.batch_size,
+        args.training_size,
+        args.reuse_partial,
     )

@@ -31,6 +31,7 @@ def rank_rows(scores, rows, inventory, gated=False):
     visible = np.where(mask, scores, -np.inf)
     known = np.array([r["target"] != UNKNOWN for r in rows])
     ranks, correct = np.full(len(rows), np.nan), np.full(len(rows), np.nan)
+    margins = np.full(len(rows), np.nan)
     best = np.argmax(visible, axis=1)
     best = np.where(mask.any(1), best, len(inventory))
     for i, row in enumerate(rows):
@@ -40,6 +41,10 @@ def rank_rows(scores, rows, inventory, gated=False):
         if not gold:
             raise ValueError("Known label missing from inventory")
         candidates = [g for g in gold if mask[i, g]]
+        alternatives = visible[i].copy()
+        alternatives[gold] = -np.inf
+        if candidates and np.isfinite(alternatives).any():
+            margins[i] = max(visible[i, candidates]) - np.max(alternatives)
         rank = min(
             (
                 1
@@ -53,7 +58,14 @@ def rank_rows(scores, rows, inventory, gated=False):
         )
         ranks[i] = rank
         correct[i] = best[i] in gold
-    return dict(known=known, ranks=ranks, correct=correct, mrr=1 / ranks, best=best)
+    return dict(
+        known=known,
+        ranks=ranks,
+        correct=correct,
+        mrr=1 / ranks,
+        best=best,
+        margin=margins,
+    )
 
 
 def balanced_weights(rows, known):
@@ -77,6 +89,11 @@ def balanced_weights(rows, known):
 
 def summary(scores, rows, inventory, gated=False):
     values = rank_rows(scores, rows, inventory, gated)
+    return ranked_summary(values, rows)
+
+
+def ranked_summary(values, rows):
+    """Aggregate already ranked observations without repeating dense retrieval."""
     known = values["known"]
     weights, groups = balanced_weights(rows, known)
     return dict(
@@ -87,6 +104,10 @@ def summary(scores, rows, inventory, gated=False):
         if weights.any()
         else None,
         balanced_groups=groups,
+        mean_gold_minus_best_alternative=float(np.nanmean(values["margin"]))
+        if np.isfinite(values["margin"]).any()
+        else None,
+        margin_observations=int(np.isfinite(values["margin"]).sum()),
         **{
             f"recall_at_{k}": float(np.mean(values["ranks"][known] <= k))
             if known.any()
@@ -157,7 +178,7 @@ def open_features(scores, mask):
         [
             top[:, -1],
             top[:, -1] - (top[:, -2] if k > 1 else 0),
-            top.mean(1),
+            top.sum(1) / np.maximum(np.minimum(count, k), 1),
             np.log1p(count),
             np.ones(len(scores)),
         ]
@@ -258,10 +279,9 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
     pu = pred == len(inventory)
     accepted = (~pu) & (confidence >= threshold)
     ece = 0.0
-    for lo in np.arange(10) / 10:
-        use = (confidence >= lo) & (
-            confidence < lo + 0.1 if lo < 0.9 else confidence <= 1
-        )
+    edges = np.linspace(0, 1, 11)
+    for i, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+        use = (confidence >= lo) & (confidence < hi if i < 9 else confidence <= hi)
         if use.any():
             ece += use.mean() * abs(confidence[use].mean() - correct[use].mean())
     risks = []
@@ -278,7 +298,7 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
             )
         )
     f1 = []
-    for label in np.unique(y):
+    for label in np.union1d(y, pred):
         tp = np.sum((pred == label) & (y == label))
         denominator = np.sum(pred == label) + np.sum(y == label)
         f1.append(2 * tp / denominator)
@@ -286,6 +306,7 @@ def probability_summary(p, rows, inventory, threshold=0.8, unknown_threshold=Non
         samples=len(rows),
         accuracy=float(correct.mean()),
         macro_f1_canonical_label=float(np.mean(f1)),
+        proper_score_target="first acceptable in-inventory label; accuracy accepts any annotated in-inventory label",
         decision_thresholds=dict(known=threshold, unknown=unknown_threshold),
         unknown_precision=float(unknown[pu].mean()) if pu.any() else None,
         unknown_recall=float(pu[unknown].mean()) if unknown.any() else None,

@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import os
+import re
 import resource
 import time
 from collections import defaultdict
 from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -51,7 +54,15 @@ def cached(encoder, rows, path, role="query"):
     )
     output = np.empty((len(rows), encoder.contract.output_width), dtype=np.float32)
     times = []
+    deadline = os.environ.get("ITER_CYCLE4_EXTRACTION_DEADLINE")
+    deadline = (
+        datetime.fromisoformat(deadline).timestamp() if deadline else float("inf")
+    )
     for start in range(0, len(groups), 128):
+        if time.time() >= deadline:
+            raise TimeoutError(
+                "Preregistered extraction wall-time tier exhausted; completed shards retained"
+            )
         ids = [i for group in groups[start : start + 128] for i in group]
         shard = path / f"{start}.npz"
         if shard.exists():
@@ -226,6 +237,62 @@ def diagnostic(root, model):
             right_padding_batch_max_error=float(np.max(abs(batched - singles))),
             left_padding_max_error=float(np.max(abs(batched - left))),
         )
+        if representation == "native-span":
+            corpus, _ = load(root)
+            selected = sorted(
+                (
+                    r
+                    for r in corpus
+                    if r["split"] == "development" and r["text"].isascii()
+                ),
+                key=lambda r: digest(r["id"]),
+            )[:24]
+            full = encoder.encode_records(selected)[0]
+            controls = {
+                "lowercase": [r | {"text": r["text"].lower()} for r in selected]
+            }
+            for window in (4, 8):
+                subset = []
+                for row in selected:
+                    tokens = list(re.finditer(r"\S+", row["text"]))
+                    inside = [
+                        i
+                        for i, t in enumerate(tokens)
+                        if t.start() < row["end"] and t.end() > row["start"]
+                    ]
+                    left = tokens[max(0, inside[0] - window)].start()
+                    right = tokens[min(len(tokens) - 1, inside[-1] + window)].end()
+                    subset.append(
+                        row
+                        | dict(
+                            text=row["text"][left:right],
+                            start=row["start"] - left,
+                            end=row["end"] - left,
+                        )
+                    )
+                controls[f"window-{window}"] = subset
+            result[representation]["natural_development_controls"] = dict(
+                observations=len(selected),
+                ids_hash=digest([r["id"] for r in selected]),
+                view="final layer mean span, separate from selected functional view",
+                position_matched=False,
+                window_note="Cropping also changes absolute token position; not a matched-position causal effect",
+                comparisons={
+                    name: dict(
+                        mean_cosine=float(
+                            np.mean(
+                                np.sum(
+                                    unit(full)
+                                    * unit(encoder.encode_records(records)[0]),
+                                    axis=1,
+                                )
+                            )
+                        )
+                    )
+                    for name, records in controls.items()
+                },
+                multiword_count=sum(" " in row["expression"] for row in selected),
+            )
         del encoder
     save(
         root / "extras" / f"diagnostic-{model}.json",
@@ -242,6 +309,6 @@ if __name__ == "__main__":
     p.add_argument("--model", type=int, required=True)
     args = p.parse_args()
     Path(args.root, "extras").mkdir(exist_ok=True)
-    for stage in ("references", "outputs", "wic", "diagnostic"):
+    for stage in ("references", "wic", "outputs", "diagnostic"):
         if args.stage in (stage, "all"):
             globals()[stage](args.root, args.model)

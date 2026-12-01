@@ -298,3 +298,28 @@ The additional WiC five-shingle audit found zero near-duplicate pairs after the
 original exact/context/expression exclusions: 2580 development, 557 calibration
 and 773 evaluation pairs remain. WiC selection labels are written to a separate
 development/calibration-only file. No final WiC labels enter threshold selection.
+
+## Bounded high-width tier amendment, 2026-12-01, before final scoring
+
+At 15:51 UTC, the measured recent high-width throughput was 15.25 unpadded
+tokens/second. Completing the remaining 25k pilot was projected to require
+12,197 seconds, compared with 10,209 seconds remaining until the high-width
+tier deadline, 18:41:58 UTC. Completing even a 25k final cache required an
+estimated 16,756 seconds. These are forecasts under shared CPU load.
+
+Preserve the interrupted 25k cache and verify every reused shard checksum.
+Complete the predefined nested 5k seed-0 pilot, retaining all 15 native views,
+development inputs and inventory. Select its view by the original six-direction
+functional development objective, then attempt all final/calibration inputs at
+native 2560 width. Use batches of 32 to amortize weight access. The original
+four-hour deadline includes the interrupted work; restarting does not reset it.
+Report 1k/5k rectangular fits and matched-size controls separately if completed.
+The 10k/25k/50k high-width cells and additional seeds remain blocked/deferred
+unless their exact predefined samples actually finish within the tier. A 5k
+result cannot pass the original 50k high-width gate. The three-model primary
+1024D grid and its committed representation choices are unchanged.
+
+The frozen inventory audit also found 200 hash-reserved expression aliases in
+WordNet synonym lists, affecting 66 final mentions. Preserve the frozen inventory
+and label this exposure; this benchmark cannot establish entirely unseen-lexeme
+generalization. No final scores or labels motivated either amendment.

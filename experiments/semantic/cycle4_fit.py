@@ -137,6 +137,10 @@ def primary(data):
         order = data.order(seed)
         for n in SIZES:
             ids = order[:n]
+            if len(ids) != n:
+                raise ValueError(
+                    "Insufficient training observations for the declared primary grid cell"
+                )
             provenance = dict(
                 n=n,
                 seed=seed,
@@ -299,9 +303,11 @@ def centroid_references(data):
     path = data.root / "references"
     path.mkdir(exist_ok=True)
     ids = data.order(0)[:50000]
-    rows = [data.rows[i] for i in ids]
     for m in data.meta:
-        x = data.value(m, ids)
+        present = set(data.meta[m]["ids"]) if m == 3 else set(ids)
+        model_ids = np.array([i for i in ids if i in present])
+        rows = [data.rows[i] for i in model_ids]
+        x = data.value(m, model_ids)
         groups = defaultdict(list)
         for i, row in enumerate(rows):
             groups[row["expression"]].append(i)
@@ -319,6 +325,7 @@ def centroid_references(data):
             path / f"centroid-{m}.json",
             dict(
                 training_hash=digest([r["id"] for r in rows]),
+                training_n=len(rows),
                 expressions=len(groups),
                 fallback="global training mean for unseen expression",
                 training_senses=count,
@@ -451,6 +458,90 @@ def supervised(data):
         )
 
 
+def canonical(data):
+    ids = data.order(0)[:50000]
+    rows = [data.rows[i] for i in ids]
+    absolute = {m: np.asarray(data.value(m, ids), float) for m in range(3)}
+    groups = defaultdict(list)
+    for i, row in enumerate(rows):
+        groups[row["expression"]].append(i)
+    transitions = []
+    for group in groups.values():
+        ordered = sorted(group, key=lambda i: rows[i]["id"])
+        transitions.extend(zip(ordered[:-1], ordered[1:]))
+    before, after = np.array(transitions).T
+    for family in ("absolute", "residual", "displacement"):
+        if all(f"canonical-{family}-{a}-{b}" in data.registry for a, b in PAIRS):
+            continue
+        if family == "absolute":
+            means = {m: absolute[m].mean(0) for m in range(3)}
+            x = {m: absolute[m] - means[m] for m in range(3)}
+        elif family == "residual":
+            means = {m: np.zeros(1024) for m in range(3)}
+            x = {
+                m: data.subtract(m, absolute[m], rows, "centroid", "none")
+                for m in range(3)
+            }
+        else:
+            means = {m: np.zeros(1024) for m in range(3)}
+            x = {m: absolute[m][after] - absolute[m][before] for m in range(3)}
+        covariance = {(a, b): x[a].T @ x[b] for a in range(3) for b in range(a, 3)}
+        covariance.update(
+            {(a, b): covariance[b, a].T for a in range(3) for b in range(a)}
+        )
+        rotations = {0: np.eye(1024)}
+        for m in (1, 2):
+            u, _, vt = np.linalg.svd(covariance[m, 0], full_matrices=False)
+            rotations[m] = u @ vt
+        history = []
+        for iteration in range(10):
+            updated = {}
+            for m in range(3):
+                cross = sum(covariance[m, j] @ rotations[j] for j in range(3)) / 3
+                u, _, vt = np.linalg.svd(cross, full_matrices=False)
+                updated[m] = u @ vt
+            gauge = updated[0].T
+            rotations = {m: updated[m] @ gauge for m in range(3)}
+            objective = float(
+                sum(
+                    np.sum(rotations[a] * (covariance[a, b] @ rotations[b]))
+                    for a in range(3)
+                    for b in range(3)
+                )
+            )
+            history.append(objective)
+            if len(history) > 1 and abs(history[-1] - history[-2]) <= 1e-6 * max(
+                abs(history[-2]), 1
+            ):
+                break
+        for a, b in PAIRS:
+            linear = rotations[a] @ rotations[b].T
+            offset = means[b] - means[a] @ linear
+            data.save_map(
+                f"canonical-{family}-{a}-{b}",
+                linear,
+                offset,
+                dict(
+                    iterations=len(history),
+                    training_objective=history,
+                    orthogonality_error=float(
+                        np.linalg.norm(linear.T @ linear - np.eye(1024))
+                    ),
+                    cycle_consistent_by_construction=True,
+                ),
+                source=a,
+                target=b,
+                kind="canonical_joint",
+                representation=family,
+                n=len(x[a]),
+                seed=0,
+                source_query_passes=1,
+                target_query_passes=0,
+                reference="centroid" if family != "absolute" else None,
+                subtraction="none",
+            )
+
+
 def run(root, stage):
     data = Data(root)
     if stage in ("primary", "all"):
@@ -469,11 +560,23 @@ def run(root, stage):
         residuals(data, kinds)
         displacement(data)
         supervised(data)
+    if stage in ("canonical", "all"):
+        canonical(data)
+    save(
+        data.root / f"stage-{stage}-complete.json",
+        dict(
+            stage=stage,
+            registered_maps=len(data.registry),
+            manifest_hash=digest(data.registry),
+        ),
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["primary", "dimensions", "residuals", "all"])
+    parser.add_argument(
+        "stage", choices=["primary", "dimensions", "residuals", "canonical", "all"]
+    )
     parser.add_argument("--root", default=".semantic/cycle-4")
     args = parser.parse_args()
     run(args.root, args.stage)

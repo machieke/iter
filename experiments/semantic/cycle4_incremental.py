@@ -371,7 +371,7 @@ def replay(rows, examples, fitted, mode):
         latency_p50=float(np.quantile(latency, 0.5)),
         latency_p95=float(np.quantile(latency, 0.95)),
         memory_bytes=sum(len(json.dumps(m.snapshot())) for m in memories.values()),
-        packet_count=sum(len(l.packets) for l in ledgers.values()),
+        packet_count=sum(len(ledger.packets) for ledger in ledgers.values()),
         automatic_annotations=auto,
         conditional_independence_assumed=False,
         coreference="unresolved automatic alternatives"
