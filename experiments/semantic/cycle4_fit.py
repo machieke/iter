@@ -43,6 +43,25 @@ class Data:
         self.arrays = {
             m: np.load(meta["array"], mmap_mode="r") for m, meta in self.meta.items()
         }
+        self.extraction_items_hash = None
+        if any("cache_key" in meta for meta in self.meta.values()):
+            items = self.rows + [
+                p | {"context_id": "inventory:" + p["id"]} for p in self.inventory
+            ]
+            self.extraction_items_hash = digest(items)
+            repair_path = self.root / "corpus-id-repair.json"
+            if repair_path.exists():
+                repair = json.loads(repair_path.read_text())
+                if (
+                    self.extraction_items_hash
+                    != repair["corrected_extraction_items_hash"]
+                ):
+                    raise ValueError(
+                        "Corrected corpus does not match the explicit cache binding"
+                    )
+                self.extraction_items_hash = repair["original_extraction_items_hash"]
+            for meta in self.meta.values():
+                self.validate_cache_binding(meta)
         self.lock = json.loads((self.root / "selection-lock.json").read_text())
         for m, meta in self.meta.items():
             selection = (
@@ -64,6 +83,22 @@ class Data:
 
     def value(self, model, ids, view=0):
         return vectors(self.meta[model], self.arrays[model], view, ids)
+
+    def validate_cache_binding(self, meta):
+        if "cache_key" in meta:
+            expected = digest(
+                [
+                    self.extraction_items_hash,
+                    meta["contracts"],
+                    meta["ids"],
+                    "full",
+                    "float32-cache-v2",
+                ]
+            )
+            if meta["cache_key"] != expected:
+                raise ValueError(
+                    "Representation cache belongs to different observation inputs"
+                )
 
     def prototypes(self, model, view=0):
         return self.value(

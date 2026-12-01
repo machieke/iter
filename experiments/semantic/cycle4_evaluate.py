@@ -86,6 +86,7 @@ class Scorer:
                 ]:
                     raise ValueError("Auxiliary high-width output contract mismatch")
         if self.mrl_metadata is not None:
+            self.data.validate_cache_binding(self.mrl_metadata)
             self.mrl_array = np.load(self.mrl_metadata["array"], mmap_mode="r")
             for dimension in (64, 128, 256, 512, 768, 1024, 1536, 2048, 2560):
                 self.methods[f"unprompted-final-MRL-3-{dimension}"] = dict(

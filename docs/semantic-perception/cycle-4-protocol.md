@@ -391,3 +391,25 @@ native view and completed intended document-output cache. Causal first-token
 states cannot observe definitions placed after the head. This diagnostic uses
 existing caches, does not alter selection, inventory, calibration, thresholds or
 gates, and does not claim that distinct vectors establish semantic grounding.
+
+### Final-label integrity correction — 2026-12-01 18:48 UTC
+
+The first scoring attempt at `e13c3e3` revealed reused raw WSD IDs across source
+archives. There were 1,274 duplicated identifiers and 1,929 excess observations;
+a dictionary keyed by raw ID had overwritten 1,928 label records. The attempt
+was stopped and retained locally as invalid. Its scores are not Cycle 4 results.
+
+Rebuild from the same pinned archives with source-prefixed observation and context
+IDs. Require unique observations, consistent contexts and exact final-label
+coverage. Every non-final row, inventory entry, query text/span and row position
+is byte/structure-equivalent to the original input. Cached vectors and all fitted
+matrices therefore remain valid under an explicit, verified ID binding. The
+776-method manifest, primary calibration input hash and every auxiliary locked
+artifact checksum are unchanged. Retain the original selection/calibration locks;
+there is no new model selection, threshold, inventory or gate choice. WiC data
+and its rerun near-duplicate exclusions are unchanged.
+
+The corrected corpus and binding report are committed before rescoring. This is
+an openly documented integrity repair after an invalid final attempt, not a
+claim that no final scores had ever been observed. The final report uses only
+corrected scores. See `cycle-4-corpus-id-repair.json` for hashes and invariants.

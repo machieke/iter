@@ -23,6 +23,85 @@ from perception.representations import (
 )
 
 
+def test_wsd_source_namespaces_preserve_labels_for_reused_archive_ids(tmp_path):
+    from experiments.semantic.cycle4_corpus import save, wsd_identifier
+
+    rows = [
+        dict(
+            id=wsd_identifier(source, "d000.s000.t000"),
+            context_id=wsd_identifier(source, "d000.s000"),
+            document=source + ":d000",
+            source=source,
+            text=text,
+            split="evaluation",
+        )
+        for source, text in (
+            ("semeval2013", "first context"),
+            ("senseval3", "second context"),
+        )
+    ]
+    (tmp_path / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    save(tmp_path / "inventory.json", [])
+    save(tmp_path / "selection-lock.json", {})
+    save(
+        tmp_path / "sealed-final-labels.json",
+        {r["id"]: {"target": r["source"]} for r in rows},
+    )
+    loaded, _ = load(tmp_path, final=True)
+    assert [r["target"] for r in loaded] == ["semeval2013", "senseval3"]
+    rows[1]["id"] = rows[0]["id"]
+    (tmp_path / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    with pytest.raises(ValueError, match="Duplicate observation ID"):
+        load(tmp_path)
+
+
+def test_corpus_loader_rejects_context_collisions_and_missing_final_labels(tmp_path):
+    from experiments.semantic.cycle4_corpus import save, validate_observations
+
+    rows = [
+        dict(
+            id=str(i),
+            context_id="same",
+            document=str(i),
+            text="text",
+            split="evaluation",
+        )
+        for i in range(2)
+    ]
+    with pytest.raises(ValueError, match="Context ID"):
+        validate_observations(rows)
+    for row in rows:
+        row["context_id"] = row["id"]
+    (tmp_path / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    save(tmp_path / "inventory.json", [])
+    save(tmp_path / "selection-lock.json", {})
+    save(tmp_path / "sealed-final-labels.json", {"0": {"target": "a"}})
+    with pytest.raises(ValueError, match="Final label IDs"):
+        load(tmp_path, final=True)
+
+
+def test_cached_representations_cannot_be_rebound_to_changed_input_identity():
+    from experiments.semantic.cycle4_fit import Data
+    from perception.contracts import digest
+
+    data = Data.__new__(Data)
+    data.extraction_items_hash = digest(["original text and spans"])
+    metadata = dict(contracts=[{"output_width": 4}], ids=[0, 1])
+    metadata["cache_key"] = digest(
+        [
+            data.extraction_items_hash,
+            metadata["contracts"],
+            metadata["ids"],
+            "full",
+            "float32-cache-v2",
+        ]
+    )
+    data.validate_cache_binding(metadata)
+    data.extraction_items_hash = digest(["changed text or spans"])
+    with pytest.raises(ValueError, match="different observation inputs"):
+        data.validate_cache_binding(metadata)
+
+
 def test_cached_rank_subgroups_preserve_acceptable_senses_and_candidate_margins():
     inventory = [
         {"id": "a", "aliases": ["bank"]},

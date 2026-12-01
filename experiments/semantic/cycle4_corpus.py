@@ -30,6 +30,26 @@ def withheld(expression, sense):
     return bucket(expression, 37) == 0 or bucket(sense, 7) == 0
 
 
+def wsd_identifier(source, identifier):
+    """The unified WSD archives reuse document/sentence/token IDs per source."""
+    return f"{source}:{identifier}"
+
+
+def validate_observations(rows):
+    seen, contexts = set(), {}
+    for row in rows:
+        if row["id"] in seen:
+            raise ValueError("Duplicate observation ID; namespace IDs by corpus source")
+        seen.add(row["id"])
+        if "context_id" in row:
+            identity = (row.get("document"), row.get("text"))
+            previous = contexts.setdefault(row["context_id"], identity)
+            if previous != identity:
+                raise ValueError(
+                    "Context ID refers to different source documents or text"
+                )
+
+
 def spans(sentence, lookup):
     parts, mentions, offset = [], [], 0
     for token in sentence:
@@ -237,14 +257,18 @@ def build(root, old_root):
                         for key in gold[token.get("id")]
                     }
                 )
-                return token.get("lemma"), senses, token.get("id")
+                return (
+                    token.get("lemma"),
+                    senses,
+                    wsd_identifier(dataset, token.get("id")),
+                )
 
             tree = ET.fromstring(archive.read(base + ".data.xml"))
             for document in tree.findall("text"):
                 for sentence in document.findall("sentence"):
                     text, mentions = spans(sentence, lookup)
                     context = dict(
-                        context_id=sentence.get("id"),
+                        context_id=wsd_identifier(dataset, sentence.get("id")),
                         document=dataset + ":" + document.get("id"),
                         source=dataset,
                         split="evaluation",
@@ -324,6 +348,9 @@ def build(root, old_root):
                         )
                     )
                 wic_labels[pair_id] = label == "T"
+    validate_observations(rows)
+    if set(sealed) != {r["id"] for r in rows if r["split"] == "evaluation"}:
+        raise ValueError("Final labels do not cover the unique evaluation observations")
     save(root / "inventory.json", inventory)
     (root / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     save(root / "sealed-final-labels.json", sealed)
@@ -370,10 +397,13 @@ def build(root, old_root):
 def load(root, final=False):
     root = Path(root)
     rows = [json.loads(line) for line in (root / "rows.jsonl").open()]
+    validate_observations(rows)
     if final:
         if not (root / "selection-lock.json").exists():
             raise ValueError("Selection must be locked before final labels are opened")
         labels = json.loads((root / "sealed-final-labels.json").read_text())
+        if set(labels) != {r["id"] for r in rows if r["split"] == "evaluation"}:
+            raise ValueError("Final label IDs differ from evaluation observation IDs")
         rows = [row | labels.get(row["id"], {}) for row in rows]
     return rows, json.loads((root / "inventory.json").read_text())
 

@@ -388,6 +388,7 @@ def run(root, output):
         "deadline-enforcement": "deadline-enforcement",
         "auxiliary-extraction-status": "auxiliary-extraction-status",
         "prototype-context-audit": "prototype-context-audit",
+        "corpus-id-repair": "corpus-id-repair",
     }
     for source, destination in copies.items():
         if (root / (source + ".json")).exists():

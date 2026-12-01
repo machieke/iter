@@ -1,0 +1,56 @@
+{
+  "status": "CORRECTED_DETERMINISTIC_SOURCE_NAMESPACE",
+  "initial_attempt_invalid": true,
+  "initial_evaluation_revision": "e13c3e3a84493c4a20f18639d2f734bd7de32c7b",
+  "original_duplicate_observation_ids": 1274,
+  "original_duplicate_observation_excess": 1929,
+  "row_count": 120047,
+  "final_observations": 6791,
+  "final_label_entries_before": 4862,
+  "final_label_entries_after": 6791,
+  "changed_label_records_by_source": {
+    "semeval2013": 400,
+    "semeval2015": 663,
+    "senseval2": 865
+  },
+  "all_nonfinal_rows_exactly_unchanged": true,
+  "all_inventory_entries_exactly_unchanged": true,
+  "all_query_text_spans_and_row_positions_exactly_unchanged": true,
+  "only_row_changes": [
+    "evaluation observation ID prefixed by source",
+    "evaluation context ID prefixed by source"
+  ],
+  "all_wic_data_and_labels_exactly_unchanged": true,
+  "nonfinal_rows_hash": "802f3c2b5b661def490b2c9ebac07c6f7b28f4b5c9fd10f7a8a119f597d8a617",
+  "cache_reuse": "Integer row positions, text and spans unchanged; cached vectors, fitted matrices, selected views, prototype definitions and calibration parameters are retained. Cache keys record the original extraction; this explicit binding records the corrected corpus IDs.",
+  "original_selection_locks_retained": true,
+  "no_model_or_threshold_reselection": true,
+  "invalid_attempt_retained_locally": ".semantic/cycle-4/invalid-id-collision-attempt",
+  "files": {
+    "rows.jsonl": {
+      "before_sha256": "d29b374f0061f9c110cc931ad4e9f1bc9dc56c01ac3c5cfd18e58bae9711f107",
+      "after_sha256": "a5e8dfc59d9bef0fb7e9d55a719a04cd62dd02b89d14ada76a1c7243e54b902b"
+    },
+    "sealed-final-labels.json": {
+      "before_sha256": "e0c0a0e277855a6150b9e05438ad883ccbf1006effbad643e4be6af50354ae1f",
+      "after_sha256": "d3e1bd7e53765075a9245aebf60f2a687f1e3c9afeb318c233030370bea8231b"
+    },
+    "manifest.json.gz": {
+      "before_sha256": "ca0e8bae09da651ff0706f21ab2e36dc61b124e30286d7df05a2a0ff71f91b0d",
+      "after_sha256": "5f77cfb7ec0ab97c2788fb9a703de17df5e20371d3590aae4ffaed60b1b849bd"
+    },
+    "corpus-summary.json": {
+      "before_sha256": "cfdd2f0db49926deedf7ab0ebbfd9706b1428b096cc54701c740ca3753f8ce51",
+      "after_sha256": "07818d5e7c8416bf9f7282f9e7c87f0e3ea02269f8c04ce3acaa067f9f131c79"
+    }
+  },
+  "corrected_rows_hash": "a975e06c47cb8c265157b8895cbe36d84f6e0ea8ca7c4045a45f382a61c39a4d",
+  "corrected_unknown_count": 3607,
+  "original_extraction_items_hash": "fbe7f7361576c4964bc78fde20d0f1f16efe5a522fd0a2d862e2192c3d0ee3da",
+  "corrected_extraction_items_hash": "df6b169abca3bb9eff098c928372673b4e944871cfc0181d8663d37faffe106c",
+  "wic_near_exclusion_artifact_exactly_unchanged": true,
+  "primary_method_manifest_exactly_matches_committed_lock": true,
+  "primary_calibration_inputs_exactly_match_committed_lock": true,
+  "all_auxiliary_locked_artifact_checksums_unchanged": true,
+  "all_five_native_cache_keys_match_explicit_original_input_binding": true
+}

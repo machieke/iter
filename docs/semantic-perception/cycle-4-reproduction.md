@@ -326,3 +326,23 @@ The inventory-only causal-context audit is reproducible without final labels:
 OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
   -m experiments.semantic.cycle4_prototypes
 ```
+
+### Corrected WSD observation identities
+
+The recorded first scoring attempt is invalid because different WSD archives
+reuse raw token IDs. Current corpus preparation prefixes observation/context IDs
+with the source and rejects duplicates or incomplete labels. Fresh reproduction
+uses this corrected builder directly. The recorded run retains existing caches
+only through the explicit [ID repair binding](cycle-4-corpus-id-repair.json): text,
+spans and integer row positions are unchanged. Do not copy this run-specific
+binding into a newly extracted cache. Current cache readers validate either the
+fresh input identity or the recorded original identity under that binding.
+
+Original selection/calibration locks remain intact: all non-final inputs, model
+methods and auxiliary artifact hashes match those locks exactly. Their original
+whole-corpus hashes refer to the pre-repair IDs; the binding connects those hashes
+to the corrected corpus. Final scoring is rerun from empty result checkpoints;
+invalid results and the old corpus are retained locally under
+`.semantic/cycle-4/invalid-id-collision-attempt/`. No extra encoder inference is
+needed. Reproduce the corrected corpus and selected fits from a fresh checkout
+again using `cycle4_verify` before interpreting final results.
