@@ -1,0 +1,127 @@
+{
+  "source_model": "google-bert/bert-base-uncased",
+  "target_model": "FacebookAI/roberta-base",
+  "source_encoder_passes": 1,
+  "target_query_encoder_passes": 0,
+  "query_observation_id": "br-j17:76:21",
+  "encoder_seconds": 0.10718910209834576,
+  "map_and_inventory_seconds": 0.6560754012316465,
+  "batch_vs_single_max_vector_error": 7.748603820800781e-07,
+  "replay_posterior_drift": 0.0,
+  "original_vector_preserved": true,
+  "transform_id": "transform:4d91d0ab5beda4e24c2c6bbcc63f561942b6e1a09451e1eb0edb8290eda581cb",
+  "calibration_id": "cycle3-calibration:1689e5f95de544052b7af48d1b6c4de66b3ddfcbf67500e5f118295218a4c5fe",
+  "graph_id": "graph:32e68bd88f239f85fd7d35e60f8fa30346186614f4ab49ee81c0c45bc75101eb",
+  "graph_edges": [
+    {
+      "source": "space:a6e323eeb860df2adf3e9d4934c28f64dc10d4f58a557e8fa5a387a55ea9b279",
+      "target": "space:fde268d2069ca2056671b9d33b184d1aed93094cadcacc0d61360ee69161ceec",
+      "transform_id": "transform:4d91d0ab5beda4e24c2c6bbcc63f561942b6e1a09451e1eb0edb8290eda581cb",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.29632662290536393,
+      "uncertainty": {
+        "difference": 0.29632662290536393,
+        "low": 0.2791985281506826,
+        "high": 0.31161705190843375,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    },
+    {
+      "source": "space:a6e323eeb860df2adf3e9d4934c28f64dc10d4f58a557e8fa5a387a55ea9b279",
+      "target": "space:975b4df890abba03ccd0db95bb4312d6030c98e2e59d1cd3bc28930bd7e78ea1",
+      "transform_id": "transform:c1e6b79c055d910f6a6df5a59bb7e742a9a13ca2258b276f05da967ebb7bd01f",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.2874250351474139,
+      "uncertainty": {
+        "difference": 0.2874250351474139,
+        "low": 0.2688679896471029,
+        "high": 0.3030822352768256,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    },
+    {
+      "source": "space:fde268d2069ca2056671b9d33b184d1aed93094cadcacc0d61360ee69161ceec",
+      "target": "space:a6e323eeb860df2adf3e9d4934c28f64dc10d4f58a557e8fa5a387a55ea9b279",
+      "transform_id": "transform:5f5fc3bd0b64515d523f477851b70694f44a8ea7297fced4cfe4949f0c40f181",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.2890072599494709,
+      "uncertainty": {
+        "difference": 0.2890072599494709,
+        "low": 0.272342693867315,
+        "high": 0.30502763368295094,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    },
+    {
+      "source": "space:fde268d2069ca2056671b9d33b184d1aed93094cadcacc0d61360ee69161ceec",
+      "target": "space:975b4df890abba03ccd0db95bb4312d6030c98e2e59d1cd3bc28930bd7e78ea1",
+      "transform_id": "transform:63634dc7bea229ab3c773e42067d219656d288cc2c7733ccd8a957180fa6faf5",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.2891527208264438,
+      "uncertainty": {
+        "difference": 0.2891527208264438,
+        "low": 0.2726879418610443,
+        "high": 0.30384899595060927,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    },
+    {
+      "source": "space:975b4df890abba03ccd0db95bb4312d6030c98e2e59d1cd3bc28930bd7e78ea1",
+      "target": "space:a6e323eeb860df2adf3e9d4934c28f64dc10d4f58a557e8fa5a387a55ea9b279",
+      "transform_id": "transform:996289577b756fd3e63d1870017d2c7b9e952a7529ec9ea6c1ce0b1b37ea4f5d",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.302327981181844,
+      "uncertainty": {
+        "difference": 0.30232798118184395,
+        "low": 0.2835099174874063,
+        "high": 0.3192814341562004,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    },
+    {
+      "source": "space:975b4df890abba03ccd0db95bb4312d6030c98e2e59d1cd3bc28930bd7e78ea1",
+      "target": "space:fde268d2069ca2056671b9d33b184d1aed93094cadcacc0d61360ee69161ceec",
+      "transform_id": "transform:542ef1ba196a72bd3d6d8fea13bcedab6873f0740c880b0a15830cec86b60d52",
+      "validation_domain": "semcor-development",
+      "development_mrr": 0.27305372722141147,
+      "uncertainty": {
+        "difference": 0.2730537229149885,
+        "low": 0.2515852243703826,
+        "high": 0.2930543022920529,
+        "groups": 34,
+        "observations": 2063,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "matrix_multiplications": 1
+    }
+  ],
+  "graph_routing_enabled_by_default": false,
+  "actual_pln_executed": false
+}

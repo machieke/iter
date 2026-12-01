@@ -1,0 +1,3075 @@
+{
+  "preprocessing_controls": {
+    "0": {
+      "full_context": {
+        "known_count": 200,
+        "known_mrr": 0.32746969945955057,
+        "known_accuracy": 0.14,
+        "recall_at_1": 0.14,
+        "recall_at_5": 0.595,
+        "recall_at_10": 0.745
+      },
+      "isolated": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.38088739002201083,
+          "known_accuracy": 0.21,
+          "recall_at_1": 0.21,
+          "recall_at_5": 0.56,
+          "recall_at_10": 0.77
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.4371206681480575,
+          "known_accuracy": 0.24,
+          "recall_at_1": 0.24,
+          "recall_at_5": 0.65,
+          "recall_at_10": 0.875
+        },
+        "timing": {
+          "cache_key": "2ef88ddb38b6034ec3596295516092f13692352846cdc9739c1e56f57c1ae7e9",
+          "seconds": 2.064346542581916,
+          "contexts": 236,
+          "examples": 1717,
+          "model": "google-bert/bert-base-uncased",
+          "view": 0,
+          "preprocessing": "isolated"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      },
+      "marked": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.321954532031598,
+          "known_accuracy": 0.13,
+          "recall_at_1": 0.13,
+          "recall_at_5": 0.595,
+          "recall_at_10": 0.77
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.359164011570047,
+          "known_accuracy": 0.145,
+          "recall_at_1": 0.145,
+          "recall_at_5": 0.665,
+          "recall_at_10": 0.87
+        },
+        "timing": {
+          "cache_key": "2a4fdcc848f20500e9daba218789f6ed07c76e8f3570a1ec5cdf2194f87fb8d7",
+          "seconds": 38.51186625659466,
+          "contexts": 1717,
+          "examples": 1717,
+          "model": "google-bert/bert-base-uncased",
+          "view": 0,
+          "preprocessing": "marked"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      }
+    },
+    "1": {
+      "full_context": {
+        "known_count": 200,
+        "known_mrr": 0.3646831865123677,
+        "known_accuracy": 0.215,
+        "recall_at_1": 0.215,
+        "recall_at_5": 0.565,
+        "recall_at_10": 0.72
+      },
+      "isolated": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.33850850236881924,
+          "known_accuracy": 0.18,
+          "recall_at_1": 0.18,
+          "recall_at_5": 0.5,
+          "recall_at_10": 0.7
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.4370608023602506,
+          "known_accuracy": 0.24,
+          "recall_at_1": 0.24,
+          "recall_at_5": 0.65,
+          "recall_at_10": 0.88
+        },
+        "timing": {
+          "cache_key": "55302cb6c825edc430803dfe434c248017c9481e386a658c0ba40fe3fed205f1",
+          "seconds": 2.1220460571348667,
+          "contexts": 236,
+          "examples": 1717,
+          "model": "FacebookAI/roberta-base",
+          "view": 0,
+          "preprocessing": "isolated"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      },
+      "marked": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.3315238803201535,
+          "known_accuracy": 0.155,
+          "recall_at_1": 0.155,
+          "recall_at_5": 0.56,
+          "recall_at_10": 0.71
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.40619015859011987,
+          "known_accuracy": 0.195,
+          "recall_at_1": 0.195,
+          "recall_at_5": 0.7,
+          "recall_at_10": 0.885
+        },
+        "timing": {
+          "cache_key": "c4a6a34f0a5a99406ee9875a9b00e60fd6f00ffa5a257fe5f9f1096c90a846b0",
+          "seconds": 37.17208346351981,
+          "contexts": 1717,
+          "examples": 1717,
+          "model": "FacebookAI/roberta-base",
+          "view": 0,
+          "preprocessing": "marked"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      }
+    },
+    "2": {
+      "full_context": {
+        "known_count": 200,
+        "known_mrr": 0.35128999285513807,
+        "known_accuracy": 0.175,
+        "recall_at_1": 0.175,
+        "recall_at_5": 0.58,
+        "recall_at_10": 0.78
+      },
+      "isolated": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.38223818247629,
+          "known_accuracy": 0.21,
+          "recall_at_1": 0.21,
+          "recall_at_5": 0.56,
+          "recall_at_10": 0.76
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.4372929452173934,
+          "known_accuracy": 0.24,
+          "recall_at_1": 0.24,
+          "recall_at_5": 0.65,
+          "recall_at_10": 0.88
+        },
+        "timing": {
+          "cache_key": "bbdbfe4545a14588fda057402fa546be2fe37b5f07b7d4a19a78f61da554cac9",
+          "seconds": 1.8593811113387346,
+          "contexts": 236,
+          "examples": 1717,
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "view": 1,
+          "preprocessing": "isolated"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      },
+      "marked": {
+        "ungated": {
+          "known_count": 200,
+          "known_mrr": 0.3720548876529399,
+          "known_accuracy": 0.21,
+          "recall_at_1": 0.21,
+          "recall_at_5": 0.585,
+          "recall_at_10": 0.76
+        },
+        "gated": {
+          "known_count": 200,
+          "known_mrr": 0.3974921948206832,
+          "known_accuracy": 0.21,
+          "recall_at_1": 0.21,
+          "recall_at_5": 0.655,
+          "recall_at_10": 0.87
+        },
+        "timing": {
+          "cache_key": "47c42f6c28dcc1509d988991c3b4199205aeb3518dc3fb3b4e24647d0f8566c0",
+          "seconds": 38.784578235819936,
+          "contexts": 1717,
+          "examples": 1717,
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "view": 1,
+          "preprocessing": "marked"
+        },
+        "separate_space": true,
+        "cross_model_map_applied": false
+      }
+    }
+  },
+  "historical_progressive": {
+    "native-0": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8473035187649358,
+        "brier_to_target": 0.3879746438646474
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6136363636363636,
+        "macro_f1": 0.6003045973634209,
+        "negative_log_likelihood": 0.8803708699651978,
+        "brier_score": 0.5254441716612138,
+        "expected_calibration_error": 0.11172205766734218,
+        "mrr": 0.7916666666666665,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.6704545454545454,
+          "known_risk": 0.30508474576271183,
+          "accepted": 59
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.022727272727272728,
+          "known_risk": 0.0,
+          "accepted": 2
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7566605122945065,
+          "brier_to_target": 0.008625026537056522,
+          "mean_entropy": 0.86971103760581,
+          "mean_unknown_probability": 0.0576706570264493,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6399595706989949,
+          "brier_to_target": 0.40092633525004046,
+          "mean_entropy": 0.8587375548306369,
+          "mean_unknown_probability": 0.05581345700384589,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.6399595706989949,
+            "brier_score": 0.40092633525004046,
+            "expected_calibration_error": 0.3395085122372883,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6031361824742201,
+          "brier_to_target": 0.3664646734264314,
+          "mean_entropy": 0.8548235561041639,
+          "mean_unknown_probability": 0.056290481099548054,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6031361824742201,
+            "brier_score": 0.3664646734264314,
+            "expected_calibration_error": 0.45164834556787553,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.6031361824742201,
+          "brier_to_target": 0.3664646734264314,
+          "mean_entropy": 0.8548235561041639,
+          "mean_unknown_probability": 0.056290481099548054,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6031361824742201,
+            "brier_score": 0.3664646734264314,
+            "expected_calibration_error": 0.45164834556787553,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7560760936339246,
+          "brier_to_target": 0.011241858311123282,
+          "mean_entropy": 0.8574380225866349,
+          "mean_unknown_probability": 0.05355961390465575,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.8126558729529603,
+          "brier_to_target": 0.565331425222155,
+          "mean_entropy": 0.8598717740856218,
+          "mean_unknown_probability": 0.05291659159418192,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.125,
+            "macro_f1": 0.08333333333333333,
+            "negative_log_likelihood": 0.8126558729529603,
+            "brier_score": 0.565331425222155,
+            "expected_calibration_error": 0.38192913268065415,
+            "mrr": 0.5625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7711947004201344,
+          "brier_to_target": 0.5258091457589715,
+          "mean_entropy": 0.860455279986803,
+          "mean_unknown_probability": 0.053434476022203026,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 0.7711947004201344,
+            "brier_score": 0.5258091457589715,
+            "expected_calibration_error": 0.13263591116397067,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.823914551576115,
+          "brier_to_target": 1.3298933821052923,
+          "mean_entropy": 0.8738797407514411,
+          "mean_unknown_probability": 0.059608572766809656,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.823914551576115,
+            "brier_score": 1.3298933821052923,
+            "expected_calibration_error": 0.5018114520422035,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.019285386428373307,
+      "correction_mean_probability_change": 0.04929239029794366,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "native-1": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8887193206810803,
+        "brier_to_target": 0.4236283592543612
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.5795454545454546,
+        "macro_f1": 0.5273471626412802,
+        "negative_log_likelihood": 0.9315152196791678,
+        "brier_score": 0.5743004751413198,
+        "expected_calibration_error": 0.10181023302157607,
+        "mrr": 0.774621212121212,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.1590909090909091,
+          "known_risk": 0.4285714285714286,
+          "accepted": 14
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7710390250533921,
+          "brier_to_target": 0.009312667040404165,
+          "mean_entropy": 0.9037734294793922,
+          "mean_unknown_probability": 0.07365680737178297,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.758379827179562,
+          "brier_to_target": 0.4977331316566984,
+          "mean_entropy": 0.9035071799647902,
+          "mean_unknown_probability": 0.07349371435121482,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.758379827179562,
+            "brier_score": 0.4977331316566984,
+            "expected_calibration_error": 0.2714811310684863,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7574172837728996,
+          "brier_to_target": 0.49635077437177194,
+          "mean_entropy": 0.9046817483968759,
+          "mean_unknown_probability": 0.07413725587763709,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7574172837728996,
+            "brier_score": 0.49635077437177194,
+            "expected_calibration_error": 0.39663345704786207,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7574172837728996,
+          "brier_to_target": 0.49635077437177194,
+          "mean_entropy": 0.9046817483968759,
+          "mean_unknown_probability": 0.07413725587763709,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7574172837728996,
+            "brier_score": 0.49635077437177194,
+            "expected_calibration_error": 0.39663345704786207,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7710221718192869,
+          "brier_to_target": 0.009247414090046141,
+          "mean_entropy": 0.903989399762483,
+          "mean_unknown_probability": 0.07372840844736722,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7754247962914054,
+          "brier_to_target": 0.5134952031995995,
+          "mean_entropy": 0.903649899284299,
+          "mean_unknown_probability": 0.07351332453051661,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 0.7754247962914054,
+            "brier_score": 0.5134952031995995,
+            "expected_calibration_error": 0.1639656523692044,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7729044836163974,
+          "brier_to_target": 0.5112038864756848,
+          "mean_entropy": 0.9033755401920338,
+          "mean_unknown_probability": 0.07343749897982148,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 0.7729044836163974,
+            "brier_score": 0.5112038864756848,
+            "expected_calibration_error": 0.10214695289896202,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.6035800672045184,
+          "brier_to_target": 1.287037686403464,
+          "mean_entropy": 0.9047089962374981,
+          "mean_unknown_probability": 0.07405985040543032,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.6035800672045184,
+            "brier_score": 1.287037686403464,
+            "expected_calibration_error": 0.47735831655475114,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0004427358409478978,
+      "correction_mean_probability_change": 0.004657586051472071,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "native-2": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8659982837886291,
+        "brier_to_target": 0.40452747214988277
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6363636363636364,
+        "macro_f1": 0.6271013300425065,
+        "negative_log_likelihood": 0.9054041817449956,
+        "brier_score": 0.5490814739087062,
+        "expected_calibration_error": 0.13908357153406786,
+        "mrr": 0.8030303030303029,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.32954545454545453,
+          "known_risk": 0.13793103448275867,
+          "accepted": 29
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7576355892372519,
+          "brier_to_target": 0.0064017930837764895,
+          "mean_entropy": 0.8812873362010241,
+          "mean_unknown_probability": 0.06172196792527887,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6878255231055859,
+          "brier_to_target": 0.441344393396484,
+          "mean_entropy": 0.8778800476307664,
+          "mean_unknown_probability": 0.06129519873882407,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6878255231055859,
+            "brier_score": 0.441344393396484,
+            "expected_calibration_error": 0.49697491854854803,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6783098028771706,
+          "brier_to_target": 0.4320221098967947,
+          "mean_entropy": 0.8782656927871989,
+          "mean_unknown_probability": 0.06195275435353305,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6783098028771706,
+            "brier_score": 0.4320221098967947,
+            "expected_calibration_error": 0.49217016544821873,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.6783098028771706,
+          "brier_to_target": 0.4320221098967947,
+          "mean_entropy": 0.8782656927871989,
+          "mean_unknown_probability": 0.06195275435353305,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6783098028771706,
+            "brier_score": 0.4320221098967947,
+            "expected_calibration_error": 0.49217016544821873,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7576285395799907,
+          "brier_to_target": 0.00760614154246064,
+          "mean_entropy": 0.8763558884746705,
+          "mean_unknown_probability": 0.06010246228652816,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7908962748565385,
+          "brier_to_target": 0.5393012173212071,
+          "mean_entropy": 0.8761296324935464,
+          "mean_unknown_probability": 0.05953410356564329,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.25,
+            "macro_f1": 0.16666666666666666,
+            "negative_log_likelihood": 0.7908962748565385,
+            "brier_score": 0.5393012173212071,
+            "expected_calibration_error": 0.24033938722677625,
+            "mrr": 0.625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7671941006579509,
+          "brier_to_target": 0.5175989241651544,
+          "mean_entropy": 0.8754701464793004,
+          "mean_unknown_probability": 0.05898083471357192,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.25,
+            "macro_f1": 0.16666666666666666,
+            "negative_log_likelihood": 0.7671941006579509,
+            "brier_score": 0.5175989241651544,
+            "expected_calibration_error": 0.23559449307726318,
+            "mrr": 0.625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.754374990446118,
+          "brier_to_target": 1.3153187036428986,
+          "mean_entropy": 0.8854962955702671,
+          "mean_unknown_probability": 0.06376726858719944,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.754374990446118,
+            "brier_score": 1.3153187036428986,
+            "expected_calibration_error": 0.48084345140714624,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.004804753100329361,
+      "correction_mean_probability_change": 0.023680932560232328,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "native-fusion": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8690726984902715,
+        "brier_to_target": 0.40711992382019346
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.625,
+        "macro_f1": 0.5906441597618068,
+        "negative_log_likelihood": 0.9072381305519507,
+        "brier_score": 0.550777923171518,
+        "expected_calibration_error": 0.11172758646857973,
+        "mrr": 0.7973484848484848,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.5568181818181818,
+          "known_risk": 0.2857142857142857,
+          "accepted": 49
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.06818181818181818,
+          "known_risk": 0.33333333333333337,
+          "accepted": 6
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7644506352797222,
+          "brier_to_target": 0.011834500953531153,
+          "mean_entropy": 0.8763946162207512,
+          "mean_unknown_probability": 0.062202951364745476,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6909069927906621,
+          "brier_to_target": 0.44423201203922824,
+          "mean_entropy": 0.87260443325895,
+          "mean_unknown_probability": 0.06136642893540623,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.6909069927906621,
+            "brier_score": 0.44423201203922824,
+            "expected_calibration_error": 0.29537320794767813,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6763733119391253,
+          "brier_to_target": 0.42991256740072054,
+          "mean_entropy": 0.8746556488135058,
+          "mean_unknown_probability": 0.0627223949659447,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.6763733119391253,
+            "brier_score": 0.42991256740072054,
+            "expected_calibration_error": 0.4164159196028632,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.6763733119391253,
+          "brier_to_target": 0.42991256740072054,
+          "mean_entropy": 0.8746556488135058,
+          "mean_unknown_probability": 0.0627223949659447,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.6763733119391253,
+            "brier_score": 0.42991256740072054,
+            "expected_calibration_error": 0.4164159196028632,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7637848853615854,
+          "brier_to_target": 0.01228635025457164,
+          "mean_entropy": 0.8726257492641061,
+          "mean_unknown_probability": 0.0607424828197788,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7960595426271609,
+          "brier_to_target": 0.5429012814598423,
+          "mean_entropy": 0.872510122565421,
+          "mean_unknown_probability": 0.06006023642644283,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 0.7960595426271609,
+            "brier_score": 0.5429012814598423,
+            "expected_calibration_error": 0.1926014906547664,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7746908787400947,
+          "brier_to_target": 0.5231108180090545,
+          "mean_entropy": 0.8712240538153366,
+          "mean_unknown_probability": 0.05985859131612646,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7746908787400947,
+            "brier_score": 0.5231108180090545,
+            "expected_calibration_error": 0.0693267359000465,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.750811359999121,
+          "brier_to_target": 1.3184186622675649,
+          "mean_entropy": 0.881673954276383,
+          "mean_unknown_probability": 0.06411097465110491,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.750811359999121,
+            "brier_score": 1.3184186622675649,
+            "expected_calibration_error": 0.5035501900428059,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.006911084219288599,
+      "correction_mean_probability_change": 0.027643668822077368,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-0-1": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8891624390383162,
+        "brier_to_target": 0.4241021076214943
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.5568181818181818,
+        "macro_f1": 0.4829959256429845,
+        "negative_log_likelihood": 0.9328092515573242,
+        "brier_score": 0.5752307456423512,
+        "expected_calibration_error": 0.0949312787450183,
+        "mrr": 0.7632575757575757,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.125,
+          "known_risk": 0.5454545454545454,
+          "accepted": 11
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7694425899695198,
+          "brier_to_target": 0.008564007157464595,
+          "mean_entropy": 0.9027050748351649,
+          "mean_unknown_probability": 0.07281873763937248,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7609337843881624,
+          "brier_to_target": 0.5008281014692764,
+          "mean_entropy": 0.9023183314602244,
+          "mean_unknown_probability": 0.07262250621578775,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.625,
+            "macro_f1": 0.5,
+            "negative_log_likelihood": 0.7609337843881624,
+            "brier_score": 0.5008281014692764,
+            "expected_calibration_error": 0.15177976147189942,
+            "mrr": 0.8125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7581228576445561,
+          "brier_to_target": 0.49814915909886837,
+          "mean_entropy": 0.9024644235790713,
+          "mean_unknown_probability": 0.07271445027061951,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.7581228576445561,
+            "brier_score": 0.49814915909886837,
+            "expected_calibration_error": 0.33876905433074056,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7581228576445561,
+          "brier_to_target": 0.49814915909886837,
+          "mean_entropy": 0.9024644235790713,
+          "mean_unknown_probability": 0.07271445027061951,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.7581228576445561,
+            "brier_score": 0.49814915909886837,
+            "expected_calibration_error": 0.33876905433074056,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7688248192525687,
+          "brier_to_target": 0.008432698970811538,
+          "mean_entropy": 0.9016722189306202,
+          "mean_unknown_probability": 0.07225494373041128,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7728759495140599,
+          "brier_to_target": 0.5122170005275904,
+          "mean_entropy": 0.9016296790202987,
+          "mean_unknown_probability": 0.07222135531397832,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 0.7728759495140599,
+            "brier_score": 0.5122170005275904,
+            "expected_calibration_error": 0.09856335070601513,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7699428596265693,
+          "brier_to_target": 0.5095748890226213,
+          "mean_entropy": 0.9014465071191697,
+          "mean_unknown_probability": 0.07212546077341468,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7699428596265693,
+            "brier_score": 0.5095748890226213,
+            "expected_calibration_error": 0.036217387917865544,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.6209051494947584,
+          "brier_to_target": 1.2897015836314136,
+          "mean_entropy": 0.9029948931377538,
+          "mean_unknown_probability": 0.07294531164942372,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.6209051494947584,
+            "brier_score": 1.2897015836314136,
+            "expected_calibration_error": 0.47294418967924967,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0013206229720155414,
+      "correction_mean_probability_change": 0.003564055854833499,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-0-2": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8808315957584195,
+        "brier_to_target": 0.41216574048556076
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6704545454545454,
+        "macro_f1": 0.6563857710916535,
+        "negative_log_likelihood": 0.9215294117087685,
+        "brier_score": 0.5583873887655897,
+        "expected_calibration_error": 0.18642611551964927,
+        "mrr": 0.8200757575757575,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.2159090909090909,
+          "known_risk": 0.1578947368421053,
+          "accepted": 19
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7705152872460067,
+          "brier_to_target": 0.010333776767599008,
+          "mean_entropy": 0.8955401089959784,
+          "mean_unknown_probability": 0.07312552258583419,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7218486166831468,
+          "brier_to_target": 0.466710475278311,
+          "mean_entropy": 0.8924097312328203,
+          "mean_unknown_probability": 0.07154155197672102,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.7218486166831468,
+            "brier_score": 0.466710475278311,
+            "expected_calibration_error": 0.45041444040271295,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7107610303656873,
+          "brier_to_target": 0.45600212179373845,
+          "mean_entropy": 0.8930182572236292,
+          "mean_unknown_probability": 0.07216834033972612,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.7107610303656873,
+            "brier_score": 0.45600212179373845,
+            "expected_calibration_error": 0.5084120588342318,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7107610303656873,
+          "brier_to_target": 0.45600212179373845,
+          "mean_entropy": 0.8930182572236292,
+          "mean_unknown_probability": 0.07216834033972612,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.7107610303656873,
+            "brier_score": 0.45600212179373845,
+            "expected_calibration_error": 0.5084120588342318,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7673099165439135,
+          "brier_to_target": 0.009778638663364248,
+          "mean_entropy": 0.8897782277378129,
+          "mean_unknown_probability": 0.06984762745905461,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7888812582964744,
+          "brier_to_target": 0.529870242377853,
+          "mean_entropy": 0.8894828737132434,
+          "mean_unknown_probability": 0.06951633317929343,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 0.7888812582964744,
+            "brier_score": 0.529870242377853,
+            "expected_calibration_error": 0.1662135366613538,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.773462544655674,
+          "brier_to_target": 0.5155384212626887,
+          "mean_entropy": 0.8901577976638919,
+          "mean_unknown_probability": 0.06984601073545044,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.773462544655674,
+            "brier_score": 0.5155384212626887,
+            "expected_calibration_error": 0.03797727712457226,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.725394568063115,
+          "brier_to_target": 1.2940145114088257,
+          "mean_entropy": 0.8943191159441657,
+          "mean_unknown_probability": 0.07186748727246614,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.725394568063115,
+            "brier_score": 1.2940145114088257,
+            "expected_calibration_error": 0.47540821785435905,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.005413490422054187,
+      "correction_mean_probability_change": 0.01874080124687721,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-1-0": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8697510816120809,
+        "brier_to_target": 0.4061647587711305
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6363636363636364,
+        "macro_f1": 0.6249760043877691,
+        "negative_log_likelihood": 0.9107993121011124,
+        "brier_score": 0.5511326004076461,
+        "expected_calibration_error": 0.1407031476057705,
+        "mrr": 0.8030303030303029,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.4431818181818182,
+          "known_risk": 0.20512820512820518,
+          "accepted": 39
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7601359902231477,
+          "brier_to_target": 0.007955520705672181,
+          "mean_entropy": 0.8792756733335053,
+          "mean_unknown_probability": 0.06331920012489876,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6964932875044771,
+          "brier_to_target": 0.45143253626490504,
+          "mean_entropy": 0.8709027068689721,
+          "mean_unknown_probability": 0.05953297197426333,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.6964932875044771,
+            "brier_score": 0.45143253626490504,
+            "expected_calibration_error": 0.4386042833035062,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6819882015190805,
+          "brier_to_target": 0.4382708558606997,
+          "mean_entropy": 0.8693023856749625,
+          "mean_unknown_probability": 0.05896597369641918,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6819882015190805,
+            "brier_score": 0.4382708558606997,
+            "expected_calibration_error": 0.4940514468157032,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.6819882015190805,
+          "brier_to_target": 0.4382708558606997,
+          "mean_entropy": 0.8693023856749625,
+          "mean_unknown_probability": 0.05896597369641918,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6819882015190805,
+            "brier_score": 0.4382708558606997,
+            "expected_calibration_error": 0.4940514468157032,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7536009053113399,
+          "brier_to_target": 0.007050867835752893,
+          "mean_entropy": 0.8663085493660825,
+          "mean_unknown_probability": 0.056629497095707984,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.777260064806145,
+          "brier_to_target": 0.5301080405531633,
+          "mean_entropy": 0.8648379065575081,
+          "mean_unknown_probability": 0.05559119744285507,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.1875,
+            "macro_f1": 0.125,
+            "negative_log_likelihood": 0.777260064806145,
+            "brier_score": 0.5301080405531633,
+            "expected_calibration_error": 0.3019257005905813,
+            "mrr": 0.59375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7639156355769414,
+          "brier_to_target": 0.5161196763469348,
+          "mean_entropy": 0.8690079299071418,
+          "mean_unknown_probability": 0.057461170539013964,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.375,
+            "macro_f1": 0.25,
+            "negative_log_likelihood": 0.7639156355769414,
+            "brier_score": 0.5161196763469348,
+            "expected_calibration_error": 0.11139255679757112,
+            "mrr": 0.6875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.8155016512607878,
+          "brier_to_target": 1.3140546747113029,
+          "mean_entropy": 0.8821079132189698,
+          "mean_unknown_probability": 0.0645423004185964,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.8155016512607878,
+            "brier_score": 1.3140546747113029,
+            "expected_calibration_error": 0.4790432154300444,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.007175143435389133,
+      "correction_mean_probability_change": 0.025200368213381827,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-1-2": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8824273041873613,
+        "brier_to_target": 0.41641397946010567
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6477272727272727,
+        "macro_f1": 0.6098298760063466,
+        "negative_log_likelihood": 0.9287421185396657,
+        "brier_score": 0.5656380499375216,
+        "expected_calibration_error": 0.1614682351796735,
+        "mrr": 0.8087121212121211,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.10227272727272728,
+          "known_risk": 0.11111111111111116,
+          "accepted": 9
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.755403452173775,
+          "brier_to_target": 0.005947633410653578,
+          "mean_entropy": 0.8766796794936387,
+          "mean_unknown_probability": 0.05991091100673726,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7234588370206398,
+          "brier_to_target": 0.47600177591244575,
+          "mean_entropy": 0.8759174717001872,
+          "mean_unknown_probability": 0.05989970167449797,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.75,
+            "macro_f1": 0.6666666666666666,
+            "negative_log_likelihood": 0.7234588370206398,
+            "brier_score": 0.47600177591244575,
+            "expected_calibration_error": 0.26270854158791745,
+            "mrr": 0.875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7196990914387387,
+          "brier_to_target": 0.47186659974938505,
+          "mean_entropy": 0.8774901694314852,
+          "mean_unknown_probability": 0.060655651968745075,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.7196990914387387,
+            "brier_score": 0.47186659974938505,
+            "expected_calibration_error": 0.44943364422972,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7196990914387387,
+          "brier_to_target": 0.47186659974938505,
+          "mean_entropy": 0.8774901694314852,
+          "mean_unknown_probability": 0.060655651968745075,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.7196990914387387,
+            "brier_score": 0.47186659974938505,
+            "expected_calibration_error": 0.44943364422972,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7547196772632725,
+          "brier_to_target": 0.0061479378837697605,
+          "mean_entropy": 0.874090789129025,
+          "mean_unknown_probability": 0.0588213528151155,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7653500466424394,
+          "brier_to_target": 0.5171385907910093,
+          "mean_entropy": 0.8716197942601625,
+          "mean_unknown_probability": 0.05757070531676816,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7653500466424394,
+            "brier_score": 0.5171385907910093,
+            "expected_calibration_error": 0.048239577030106104,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7585006413078235,
+          "brier_to_target": 0.5105323845859195,
+          "mean_entropy": 0.8722927874203981,
+          "mean_unknown_probability": 0.05785464519038599,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7585006413078235,
+            "brier_score": 0.5105323845859195,
+            "expected_calibration_error": 0.014888010227653126,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.842747888239565,
+          "brier_to_target": 1.3272066477364495,
+          "mean_entropy": 0.8759548156812196,
+          "mean_unknown_probability": 0.0595314966191581,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.842747888239565,
+            "brier_score": 1.3272066477364495,
+            "expected_calibration_error": 0.48029793951339983,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0018006721413000963,
+      "correction_mean_probability_change": 0.013333101877344492,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-2-0": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8819427472112064,
+        "brier_to_target": 0.4165581746881107
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6022727272727273,
+        "macro_f1": 0.5542295939354763,
+        "negative_log_likelihood": 0.9254009528956225,
+        "brier_score": 0.565202184160885,
+        "expected_calibration_error": 0.11917093706917617,
+        "mrr": 0.7859848484848484,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.10227272727272728,
+          "known_risk": 0.11111111111111116,
+          "accepted": 9
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7631440745559631,
+          "brier_to_target": 0.007861880415198598,
+          "mean_entropy": 0.8882127893539865,
+          "mean_unknown_probability": 0.06683314146256102,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.731309867480544,
+          "brier_to_target": 0.4787915982398862,
+          "mean_entropy": 0.8863714369746869,
+          "mean_unknown_probability": 0.06611250495934817,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.731309867480544,
+            "brier_score": 0.4787915982398862,
+            "expected_calibration_error": 0.32686209392770293,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7228280582393622,
+          "brier_to_target": 0.4709734715270878,
+          "mean_entropy": 0.8860307134769273,
+          "mean_unknown_probability": 0.06611523682406995,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7228280582393622,
+            "brier_score": 0.4709734715270878,
+            "expected_calibration_error": 0.38729778108287227,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7228280582393622,
+          "brier_to_target": 0.4709734715270878,
+          "mean_entropy": 0.8860307134769273,
+          "mean_unknown_probability": 0.06611523682406995,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7228280582393622,
+            "brier_score": 0.4709734715270878,
+            "expected_calibration_error": 0.38729778108287227,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7617212886021616,
+          "brier_to_target": 0.007712416860764221,
+          "mean_entropy": 0.8851516707385187,
+          "mean_unknown_probability": 0.06530623259860094,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7779962274920369,
+          "brier_to_target": 0.5231779128324384,
+          "mean_entropy": 0.8847497553273131,
+          "mean_unknown_probability": 0.064899977068586,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 0.7779962274920369,
+            "brier_score": 0.5231779128324384,
+            "expected_calibration_error": 0.16749217864510318,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7671017373310558,
+          "brier_to_target": 0.5127955737162035,
+          "mean_entropy": 0.8854686746290031,
+          "mean_unknown_probability": 0.06524933085315415,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7671017373310558,
+            "brier_score": 0.5127955737162035,
+            "expected_calibration_error": 0.04111831921949893,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.7352825842871242,
+          "brier_to_target": 1.303799970084327,
+          "mean_entropy": 0.890669555934333,
+          "mean_unknown_probability": 0.06804751250509711,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.7352825842871242,
+            "brier_score": 1.303799970084327,
+            "expected_calibration_error": 0.47481400869675205,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.0040498434697289025,
+      "correction_mean_probability_change": 0.011427022282119021,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    },
+    "transfer-2-1": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8906341234323544,
+        "brier_to_target": 0.4256905674124918
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.48863636363636365,
+        "macro_f1": 0.34671945701357465,
+        "negative_log_likelihood": 0.9373227035475211,
+        "brier_score": 0.5777841850797052,
+        "expected_calibration_error": 0.00718443030277608,
+        "mrr": 0.7291666666666665,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.2159090909090909,
+          "known_risk": 0.4736842105263158,
+          "accepted": 19
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.7623120231769251,
+          "brier_to_target": 0.007455176872133778,
+          "mean_entropy": 0.8890367405463204,
+          "mean_unknown_probability": 0.06580654841288992,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.756877212321982,
+          "brier_to_target": 0.5023992554817883,
+          "mean_entropy": 0.889100251728645,
+          "mean_unknown_probability": 0.06580487229241486,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5625,
+            "macro_f1": 0.41666666666666663,
+            "negative_log_likelihood": 0.756877212321982,
+            "brier_score": 0.5023992554817883,
+            "expected_calibration_error": 0.08333934016228216,
+            "mrr": 0.78125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.755785782618083,
+          "brier_to_target": 0.5013464764477374,
+          "mean_entropy": 0.8891837262600957,
+          "mean_unknown_probability": 0.06585797254842635,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5625,
+            "macro_f1": 0.41666666666666663,
+            "negative_log_likelihood": 0.755785782618083,
+            "brier_score": 0.5013464764477374,
+            "expected_calibration_error": 0.0813761399024812,
+            "mrr": 0.78125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.755785782618083,
+          "brier_to_target": 0.5013464764477374,
+          "mean_entropy": 0.8891837262600957,
+          "mean_unknown_probability": 0.06585797254842635,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5625,
+            "macro_f1": 0.41666666666666663,
+            "negative_log_likelihood": 0.755785782618083,
+            "brier_score": 0.5013464764477374,
+            "expected_calibration_error": 0.0813761399024812,
+            "mrr": 0.78125,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7621690330543666,
+          "brier_to_target": 0.007411060783175867,
+          "mean_entropy": 0.8888453438949584,
+          "mean_unknown_probability": 0.0656964803967805,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7648647846297636,
+          "brier_to_target": 0.5099512477292829,
+          "mean_entropy": 0.8887190919754153,
+          "mean_unknown_probability": 0.06565196035968925,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7648647846297636,
+            "brier_score": 0.5099512477292829,
+            "expected_calibration_error": 0.02106914240466247,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7630416409450848,
+          "brier_to_target": 0.5083067322783165,
+          "mean_entropy": 0.8886474173571882,
+          "mean_unknown_probability": 0.06559421625995279,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "negative_log_likelihood": 0.7630416409450848,
+            "brier_score": 0.5083067322783165,
+            "expected_calibration_error": 0.020918937574150226,
+            "mrr": 0.75,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.7178393327567387,
+          "brier_to_target": 1.3089256591070315,
+          "mean_entropy": 0.8898586498175821,
+          "mean_unknown_probability": 0.0661562354299444,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.7178393327567387,
+            "brier_score": 1.3089256591070315,
+            "expected_calibration_error": 0.4815629816117166,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.000515199139711979,
+      "correction_mean_probability_change": 0.0018859888311511738,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0,
+      "memory": {
+        "sequences": 60,
+        "maximum_evidence_confidence": 0.5,
+        "maximum_active_snapshots_per_sequence": 1
+      }
+    }
+  },
+  "automatic_extraction": {
+    "gold_mentions": 2400,
+    "exact_span_recall": 0.9945833333333334,
+    "multiword_mentions": 13,
+    "multiword_recall": 0.0,
+    "precision": null,
+    "precision_reason": "SemCor annotation is incomplete; unannotated predicted spans are not established false positives",
+    "coreference_or_relations_inferred": false
+  },
+  "authentic_cross_sentence": {
+    "queries": 237,
+    "excluded": 3,
+    "methods": {
+      "native-0": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3280854252832437,
+          "known_accuracy": 0.14213197969543148,
+          "recall_at_1": 0.14213197969543148,
+          "recall_at_5": 0.5939086294416244,
+          "recall_at_10": 0.7411167512690355
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3336554263320762,
+          "known_accuracy": 0.14213197969543148,
+          "recall_at_1": 0.14213197969543148,
+          "recall_at_5": 0.583756345177665,
+          "recall_at_10": 0.7461928934010152
+        }
+      },
+      "native-1": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.35906922488565257,
+          "known_accuracy": 0.20812182741116753,
+          "recall_at_1": 0.20812182741116753,
+          "recall_at_5": 0.5583756345177665,
+          "recall_at_10": 0.7157360406091371
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3535860294825091,
+          "known_accuracy": 0.19796954314720813,
+          "recall_at_1": 0.19796954314720813,
+          "recall_at_5": 0.5685279187817259,
+          "recall_at_10": 0.7106598984771574
+        }
+      },
+      "native-2": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.35385155404459495,
+          "known_accuracy": 0.17766497461928935,
+          "recall_at_1": 0.17766497461928935,
+          "recall_at_5": 0.583756345177665,
+          "recall_at_10": 0.7817258883248731
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3653325227978386,
+          "known_accuracy": 0.18781725888324874,
+          "recall_at_1": 0.18781725888324874,
+          "recall_at_5": 0.6091370558375635,
+          "recall_at_10": 0.7817258883248731
+        }
+      },
+      "transfer-0-1": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3437880052710835,
+          "known_accuracy": 0.19796954314720813,
+          "recall_at_1": 0.19796954314720813,
+          "recall_at_5": 0.5329949238578681,
+          "recall_at_10": 0.7258883248730964
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.34374945750924746,
+          "known_accuracy": 0.19289340101522842,
+          "recall_at_1": 0.19289340101522842,
+          "recall_at_5": 0.5329949238578681,
+          "recall_at_10": 0.7258883248730964
+        }
+      },
+      "transfer-0-2": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.31352135331636216,
+          "known_accuracy": 0.13705583756345177,
+          "recall_at_1": 0.13705583756345177,
+          "recall_at_5": 0.5736040609137056,
+          "recall_at_10": 0.7614213197969543
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3177652772050986,
+          "known_accuracy": 0.1319796954314721,
+          "recall_at_1": 0.1319796954314721,
+          "recall_at_5": 0.5329949238578681,
+          "recall_at_10": 0.7614213197969543
+        }
+      },
+      "transfer-1-0": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.313532511740208,
+          "known_accuracy": 0.116751269035533,
+          "recall_at_1": 0.116751269035533,
+          "recall_at_5": 0.5786802030456852,
+          "recall_at_10": 0.766497461928934
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3142190058318229,
+          "known_accuracy": 0.1319796954314721,
+          "recall_at_1": 0.1319796954314721,
+          "recall_at_5": 0.5634517766497462,
+          "recall_at_10": 0.7461928934010152
+        }
+      },
+      "transfer-1-2": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3288530013942284,
+          "known_accuracy": 0.13705583756345177,
+          "recall_at_1": 0.13705583756345177,
+          "recall_at_5": 0.5431472081218274,
+          "recall_at_10": 0.7563451776649747
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.35427163550158564,
+          "known_accuracy": 0.17766497461928935,
+          "recall_at_1": 0.17766497461928935,
+          "recall_at_5": 0.5736040609137056,
+          "recall_at_10": 0.7715736040609137
+        }
+      },
+      "transfer-2-0": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3476374401750214,
+          "known_accuracy": 0.18274111675126903,
+          "recall_at_1": 0.18274111675126903,
+          "recall_at_5": 0.5888324873096447,
+          "recall_at_10": 0.7766497461928934
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3450809812906573,
+          "known_accuracy": 0.16751269035532995,
+          "recall_at_1": 0.16751269035532995,
+          "recall_at_5": 0.583756345177665,
+          "recall_at_10": 0.7715736040609137
+        }
+      },
+      "transfer-2-1": {
+        "single_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.3289882934620792,
+          "known_accuracy": 0.18274111675126903,
+          "recall_at_1": 0.18274111675126903,
+          "recall_at_5": 0.5532994923857868,
+          "recall_at_10": 0.6395939086294417
+        },
+        "preceding_sentence": {
+          "known_count": 197,
+          "known_mrr": 0.33153923895934456,
+          "known_accuracy": 0.18274111675126903,
+          "recall_at_1": 0.18274111675126903,
+          "recall_at_5": 0.5482233502538071,
+          "recall_at_10": 0.6395939086294417
+        }
+      }
+    }
+  },
+  "historical_progressive_timing": [
+    {
+      "cache_key": "8c08ab4e4e7722db07bcf052697e2bafeae012c86fe5769d8743a2b618c4b5e6",
+      "seconds": 6.060945123434067,
+      "contexts": 168,
+      "examples": 204,
+      "model": "google-bert/bert-base-uncased",
+      "view": 0,
+      "preprocessing": "unaltered-progressive-context"
+    },
+    {
+      "cache_key": "bdcf9f045daf18d7c177215b251a22aad7e92a5003b2506622ce1e42d8e50eb8",
+      "seconds": 6.4174243826419115,
+      "contexts": 168,
+      "examples": 204,
+      "model": "FacebookAI/roberta-base",
+      "view": 0,
+      "preprocessing": "unaltered-progressive-context"
+    },
+    {
+      "cache_key": "38af2fe5b52a7a55e8b0d38ef3010f24137e480be1059a4e1a16bf7d5eb44393",
+      "seconds": 6.16119022294879,
+      "contexts": 168,
+      "examples": 204,
+      "model": "sentence-transformers/all-mpnet-base-v2",
+      "view": 1,
+      "preprocessing": "unaltered-progressive-context"
+    }
+  ],
+  "incremental_evidence": {
+    "0": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.7721233605002699,
+        "brier_to_target": 0.3285580166081625
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.7954545454545454,
+        "macro_f1": 0.7855043649161296,
+        "negative_log_likelihood": 0.7476737157157207,
+        "brier_score": 0.427496070828439,
+        "expected_calibration_error": 0.22086744510632655,
+        "mrr": 0.8825757575757575,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.7613636363636364,
+          "known_risk": 0.14925373134328357,
+          "accepted": 67
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.3068181818181818,
+          "known_risk": 0.0,
+          "accepted": 27
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.11363636363636363,
+          "known_risk": 0.0,
+          "accepted": 10
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.916290731874155,
+          "brier_to_target": 0.06,
+          "mean_entropy": 1.0549201679861442,
+          "mean_unknown_probability": 0.2,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6068721968254034,
+          "brier_to_target": 0.3573060340198722,
+          "mean_entropy": 0.8893037963717944,
+          "mean_unknown_probability": 0.07736288222924613,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6068721968254034,
+            "brier_score": 0.3573060340198722,
+            "expected_calibration_error": 0.4530072609111465,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.41228276769693695,
+          "brier_to_target": 0.21879283397646068,
+          "mean_entropy": 0.7114205407397123,
+          "mean_unknown_probability": 0.027028061687423836,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.41228276769693695,
+            "brier_score": 0.21879283397646068,
+            "expected_calibration_error": 0.3325279126720158,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.41228276769693695,
+          "brier_to_target": 0.21879283397646068,
+          "mean_entropy": 0.7114205407397123,
+          "mean_unknown_probability": 0.027028061687423836,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.41228276769693695,
+            "brier_score": 0.21879283397646068,
+            "expected_calibration_error": 0.3325279126720158,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7624290354414058,
+          "brier_to_target": 0.052956735004804134,
+          "mean_entropy": 0.6851062535189298,
+          "mean_unknown_probability": 0.009713641312359276,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.6414633403739678,
+          "brier_to_target": 0.3891500760838919,
+          "mean_entropy": 0.8940260803688745,
+          "mean_unknown_probability": 0.0754466362213142,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.9375,
+            "macro_f1": 0.9166666666666666,
+            "negative_log_likelihood": 0.6414633403739678,
+            "brier_score": 0.3891500760838919,
+            "expected_calibration_error": 0.4069307043714582,
+            "mrr": 0.96875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7956218983690073,
+          "brier_to_target": 0.5348243739147895,
+          "mean_entropy": 0.8943729960057893,
+          "mean_unknown_probability": 0.06993700866860753,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7956218983690073,
+            "brier_score": 0.5348243739147895,
+            "expected_calibration_error": 0.20668425931323886,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.4873649309484227,
+          "brier_to_target": 1.2647244751698796,
+          "mean_entropy": 0.9162613552821599,
+          "mean_unknown_probability": 0.0838141401505136,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.4873649309484227,
+            "brier_score": 1.2647244751698796,
+            "expected_calibration_error": 0.49915953710852135,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.1204793482391306,
+      "correction_mean_probability_change": 0.22270073284680295,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0
+    },
+    "1": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8849312511578457,
+        "brier_to_target": 0.426524068946064
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.6818181818181818,
+        "macro_f1": 0.6365338909456557,
+        "negative_log_likelihood": 0.9100462132752525,
+        "brier_score": 0.5701119948154547,
+        "expected_calibration_error": 0.2159637103654404,
+        "mrr": 0.8257575757575757,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.045454545454545456,
+          "known_risk": 0.5,
+          "accepted": 4
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.916290731874155,
+          "brier_to_target": 0.06,
+          "mean_entropy": 1.0549201679861442,
+          "mean_unknown_probability": 0.2,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7890298898224136,
+          "brier_to_target": 0.5088215575254886,
+          "mean_entropy": 0.9433664323282028,
+          "mean_unknown_probability": 0.09658933485749605,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7890298898224136,
+            "brier_score": 0.5088215575254886,
+            "expected_calibration_error": 0.41653515343042896,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.7283236302494271,
+          "brier_to_target": 0.49369958133807296,
+          "mean_entropy": 0.841033396015407,
+          "mean_unknown_probability": 0.04370924745567503,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7283236302494271,
+            "brier_score": 0.49369958133807296,
+            "expected_calibration_error": 0.39472870012915945,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.7283236302494271,
+          "brier_to_target": 0.49369958133807296,
+          "mean_entropy": 0.841033396015407,
+          "mean_unknown_probability": 0.04370924745567503,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.875,
+            "macro_f1": 0.8333333333333333,
+            "negative_log_likelihood": 0.7283236302494271,
+            "brier_score": 0.49369958133807296,
+            "expected_calibration_error": 0.39472870012915945,
+            "mrr": 0.9375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7154394787957997,
+          "brier_to_target": 0.0033145456104785157,
+          "mean_entropy": 0.77176191422711,
+          "mean_unknown_probability": 0.019177685827193168,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7918681819115105,
+          "brier_to_target": 0.5114018816736334,
+          "mean_entropy": 0.9433345222030504,
+          "mean_unknown_probability": 0.09656938683061021,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.6875,
+            "macro_f1": 0.5833333333333333,
+            "negative_log_likelihood": 0.7918681819115105,
+            "brier_score": 0.5114018816736334,
+            "expected_calibration_error": 0.23006299026643495,
+            "mrr": 0.84375,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7956303570949252,
+          "brier_to_target": 0.5148970984333984,
+          "mean_entropy": 0.9431580716766729,
+          "mean_unknown_probability": 0.09644344108809286,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.4375,
+            "macro_f1": 0.29166666666666663,
+            "negative_log_likelihood": 0.7956303570949252,
+            "brier_score": 0.5148970984333984,
+            "expected_calibration_error": 0.019325675048285862,
+            "mrr": 0.71875,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.3441569673723697,
+          "brier_to_target": 1.2261925423526696,
+          "mean_entropy": 0.9424261233660043,
+          "mean_unknown_probability": 0.09596358530685582,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.3441569673723697,
+            "brier_score": 1.2261925423526696,
+            "expected_calibration_error": 0.45785892379394943,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.028914533668716148,
+      "correction_mean_probability_change": -0.01978134916221488,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0
+    },
+    "2": {
+      "soft_targets": {
+        "samples": 120,
+        "cross_entropy": 0.8326245748853903,
+        "brier_to_target": 0.3806681975454749
+      },
+      "hard_targets": {
+        "samples": 88,
+        "accuracy": 0.75,
+        "macro_f1": 0.7404657434069198,
+        "negative_log_likelihood": 0.838785766400565,
+        "brier_score": 0.5065263152422917,
+        "expected_calibration_error": 0.23875675394498466,
+        "mrr": 0.8598484848484848,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_recall": 0.0
+      },
+      "unknown_precision": null,
+      "selective_risk": [
+        {
+          "threshold": 0.5,
+          "known_coverage": 0.45454545454545453,
+          "known_risk": 0.0,
+          "accepted": 40
+        },
+        {
+          "threshold": 0.6,
+          "known_coverage": 0.045454545454545456,
+          "known_risk": 0.0,
+          "accepted": 4
+        },
+        {
+          "threshold": 0.7,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.8,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.9,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        },
+        {
+          "threshold": 0.95,
+          "known_coverage": 0.0,
+          "known_risk": null,
+          "accepted": 0
+        }
+      ],
+      "per_stage": {
+        "ambiguous": {
+          "samples": 16,
+          "cross_entropy": 0.916290731874155,
+          "brier_to_target": 0.06,
+          "mean_entropy": 1.0549201679861442,
+          "mean_unknown_probability": 0.2,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "first_clue": {
+          "samples": 16,
+          "cross_entropy": 0.6986284760952414,
+          "brier_to_target": 0.43484016735458186,
+          "mean_entropy": 0.9200776188716558,
+          "mean_unknown_probability": 0.08463465435610318,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.6986284760952414,
+            "brier_score": 0.43484016735458186,
+            "expected_calibration_error": 0.502412802433736,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "additional_clue": {
+          "samples": 16,
+          "cross_entropy": 0.5831286117265142,
+          "brier_to_target": 0.3643610312743606,
+          "mean_entropy": 0.799838820055423,
+          "mean_unknown_probability": 0.033069204601716626,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.5831286117265142,
+            "brier_score": 0.3643610312743606,
+            "expected_calibration_error": 0.44051374636636564,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "repeat": {
+          "samples": 16,
+          "cross_entropy": 0.5831286117265142,
+          "brier_to_target": 0.3643610312743606,
+          "mean_entropy": 0.799838820055423,
+          "mean_unknown_probability": 0.033069204601716626,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "negative_log_likelihood": 0.5831286117265142,
+            "brier_score": 0.3643610312743606,
+            "expected_calibration_error": 0.44051374636636564,
+            "mrr": 1.0,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "conflict": {
+          "samples": 16,
+          "cross_entropy": 0.7150718645631653,
+          "brier_to_target": 0.009116747758457007,
+          "mean_entropy": 0.7426572250003712,
+          "mean_unknown_probability": 0.012536807732303082,
+          "known_commitment_rate_at_0.8": 0.0
+        },
+        "correction": {
+          "samples": 16,
+          "cross_entropy": 0.7426811648366782,
+          "brier_to_target": 0.4746076682336974,
+          "mean_entropy": 0.922798918355377,
+          "mean_unknown_probability": 0.08549043784124298,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.8125,
+            "macro_f1": 0.75,
+            "negative_log_likelihood": 0.7426811648366782,
+            "brier_score": 0.4746076682336974,
+            "expected_calibration_error": 0.32682604599606624,
+            "mrr": 0.90625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "negated_contrast": {
+          "samples": 16,
+          "cross_entropy": 0.7939223792425176,
+          "brier_to_target": 0.5246304772794863,
+          "mean_entropy": 0.9176219037998656,
+          "mean_unknown_probability": 0.08113230761660534,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 16,
+            "accuracy": 0.3125,
+            "macro_f1": 0.20833333333333331,
+            "negative_log_likelihood": 0.7939223792425176,
+            "brier_score": 0.5246304772794863,
+            "expected_calibration_error": 0.16216260482395273,
+            "mrr": 0.65625,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": null
+          }
+        },
+        "withheld_sense": {
+          "samples": 8,
+          "cross_entropy": 2.4236649431512842,
+          "brier_to_target": 1.2461887168322356,
+          "mean_entropy": 0.9303912578727932,
+          "mean_unknown_probability": 0.08877905144916723,
+          "known_commitment_rate_at_0.8": 0.0,
+          "classification": {
+            "samples": 8,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "negative_log_likelihood": 2.4236649431512842,
+            "brier_score": 1.2461887168322356,
+            "expected_calibration_error": 0.46988317928233,
+            "mrr": 0.3333333333333333,
+            "coverage": 0.0,
+            "selective_accuracy": null,
+            "unknown_recall": 0.0
+          }
+        }
+      },
+      "additional_clue_mean_probability_change": 0.06189905606737037,
+      "correction_mean_probability_change": 0.0693084521075481,
+      "maximum_replay_probability_drift": 0.0,
+      "maximum_replay_posterior_drift": 0.0
+    }
+  },
+  "incremental_annotation_hash": "3489ecd0a5cdbb0ed1b53a087b299d13d7935f9f6d86e4e614de40f9b4195fcd",
+  "limitations": [
+    "No fresh progressive labels; these are Cycle 2 regression fixtures.",
+    "No parser-derived relation/coreference or actual PeTTa/PLN inference.",
+    "Incremental clues use gold coreference and an explicit conditional-independence assumption; this assumption is not established by natural-language evidence.",
+    "Native preprocessing controls do not establish transfer across differently preprocessed spaces."
+  ]
+}

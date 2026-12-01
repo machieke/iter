@@ -24,6 +24,7 @@ available results visible to Iter on subsequent cycles.
 - [Work-package status and remaining acceptance criteria](docs/semantic-perception/status.md)
 - [Initial three-model smoke results and limitations](docs/semantic-perception/results.md)
 - [Cycle 2: contextual evidence, calibration and alignment quality](docs/semantic-perception/cycle-2-results.md)
+- [Cycle 3: full-width transfer, 50k training and grounding limits](docs/semantic-perception/cycle-3-results.md)
 
 Run the optional tests in a separate environment:
 

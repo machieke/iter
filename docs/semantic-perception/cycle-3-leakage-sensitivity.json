@@ -1,0 +1,263 @@
+{
+  "status": "exploratory sensitivity after surface audit; frozen layers, no confidence model reused",
+  "reserved_expressions": [
+    "believe",
+    "industry",
+    "point",
+    "represent"
+  ],
+  "excluded_training_contexts": 219,
+  "excluded_training_mentions": 935,
+  "eligible_mentions": 76497,
+  "training_mentions": 50000,
+  "training_documents": 131,
+  "training_hash": "3b599431826dc4561f5182af780366bff218dfbb9f3baf0b5a88c9aa7c199319",
+  "heldout_expression_queries": 60,
+  "methods": {
+    "0->1": {
+      "transform_id": "transform:4c8a4ea6d46bd1aac4c54309ea4940bd41cf906500d60706552a0c51b3d64cb1",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.3924907327521097,
+        "known_accuracy": 0.2109073359073359,
+        "recall_at_1": 0.2109073359073359,
+        "recall_at_5": 0.638030888030888,
+        "recall_at_10": 0.8016409266409267
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.6491041366041366,
+        "known_accuracy": 0.45454545454545453,
+        "recall_at_1": 0.45454545454545453,
+        "recall_at_5": 0.9090909090909091,
+        "recall_at_10": 0.9454545454545454
+      },
+      "paired_all": {
+        "difference": 0.002030205776379414,
+        "low": 0.0005381932226969405,
+        "high": 0.003657356814625446,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": 0.02067756317756318,
+        "low": -0.0009523809523809524,
+        "high": 0.05249821937321938,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    },
+    "0->2": {
+      "transform_id": "transform:6596f02d901abf54c60097db7034257299fd9bf66bb2df82828b1bfe2289b701",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.3869409885768797,
+        "known_accuracy": 0.19256756756756757,
+        "recall_at_1": 0.19256756756756757,
+        "recall_at_5": 0.6655405405405406,
+        "recall_at_10": 0.8431467181467182
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.4607102355264411,
+        "known_accuracy": 0.2545454545454545,
+        "recall_at_1": 0.2545454545454545,
+        "recall_at_5": 0.7090909090909091,
+        "recall_at_10": 0.8181818181818182
+      },
+      "paired_all": {
+        "difference": -0.0011964521463936606,
+        "low": -0.0036882999883881733,
+        "high": 0.0012674714491356643,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": -0.020827973739040932,
+        "low": -0.06666666666666667,
+        "high": 0.0,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    },
+    "1->0": {
+      "transform_id": "transform:4ea9e4c552051d621b5636bef5512c23abe1248e58c37f1ec1f2593669328e91",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.40200154001582594,
+        "known_accuracy": 0.20125482625482624,
+        "recall_at_1": 0.20125482625482624,
+        "recall_at_5": 0.6756756756756757,
+        "recall_at_10": 0.8388030888030888
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.6087470862470862,
+        "known_accuracy": 0.43636363636363634,
+        "recall_at_1": 0.43636363636363634,
+        "recall_at_5": 0.8545454545454545,
+        "recall_at_10": 0.9454545454545454
+      },
+      "paired_all": {
+        "difference": 0.000913588662562911,
+        "low": -0.0008718738462173704,
+        "high": 0.0029143657796675817,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": 0.00998137483431601,
+        "low": 0.0,
+        "high": 0.01829918719624602,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    },
+    "1->2": {
+      "transform_id": "transform:2c7236522903057496bf5622308f1111deee9b63a9851c42aa35b031f85ace3b",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.3900626234715155,
+        "known_accuracy": 0.1916023166023166,
+        "recall_at_1": 0.1916023166023166,
+        "recall_at_5": 0.6631274131274131,
+        "recall_at_10": 0.8421814671814671
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.5277484636575546,
+        "known_accuracy": 0.3090909090909091,
+        "recall_at_1": 0.3090909090909091,
+        "recall_at_5": 0.7272727272727273,
+        "recall_at_10": 0.8909090909090909
+      },
+      "paired_all": {
+        "difference": -0.00031240730484786045,
+        "low": -0.002204892416062694,
+        "high": 0.0015518664149037189,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": 0.010426645937481853,
+        "low": 0.0,
+        "high": 0.019115517552050057,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    },
+    "2->0": {
+      "transform_id": "transform:ed6bc9c5e4e4be1a4ea880fbd0d6ca15af384cb514d02fb273ab6ba7f392f8ba",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.4083318924592787,
+        "known_accuracy": 0.2195945945945946,
+        "recall_at_1": 0.2195945945945946,
+        "recall_at_5": 0.6708494208494209,
+        "recall_at_10": 0.8431467181467182
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.6178535353535354,
+        "known_accuracy": 0.45454545454545453,
+        "recall_at_1": 0.45454545454545453,
+        "recall_at_5": 0.8545454545454545,
+        "recall_at_10": 0.9636363636363636
+      },
+      "paired_all": {
+        "difference": 0.00011451660777189131,
+        "low": -0.001655985335737836,
+        "high": 0.0019170630435816685,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": 0.01967171717171717,
+        "low": 0.0,
+        "high": 0.05303240740740741,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    },
+    "2->1": {
+      "transform_id": "transform:2034d9c8add45b990b1810ada5cf6655ebbfde90ba2b95175f6ce19318c3e794",
+      "all_final": {
+        "known_count": 2072,
+        "known_mrr": 0.3667542268429324,
+        "known_accuracy": 0.18484555984555984,
+        "recall_at_1": 0.18484555984555984,
+        "recall_at_5": 0.612934362934363,
+        "recall_at_10": 0.7804054054054054
+      },
+      "heldout_expression": {
+        "known_count": 55,
+        "known_mrr": 0.48398328943783486,
+        "known_accuracy": 0.3090909090909091,
+        "recall_at_1": 0.3090909090909091,
+        "recall_at_5": 0.6909090909090909,
+        "recall_at_10": 0.7272727272727273
+      },
+      "paired_all": {
+        "difference": -0.00020206542410701895,
+        "low": -0.001716355173926405,
+        "high": 0.0012598648279467579,
+        "groups": 80,
+        "observations": 2072,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "paired_heldout_expression": {
+        "difference": -0.0027703609521791336,
+        "low": -0.006546231546231546,
+        "high": 0.0,
+        "groups": 4,
+        "observations": 55,
+        "repetitions": 1000,
+        "seed": 0,
+        "method": "paired cluster bootstrap, observation-weighted"
+      },
+      "cross_rank": 767
+    }
+  },
+  "limitations": [
+    "Targets and documents were already disjoint in the primary experiment; this additionally removes incidental stem-matched context exposure.",
+    "No claim of zero pretraining, synonym or semantic exposure. Original development selection is retained.",
+    "Only four held-out expressions; no independent new labels. Calibration and routing are not reused for these new transforms."
+  ]
+}

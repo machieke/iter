@@ -1,0 +1,89 @@
+{
+  "status": "supplementary control added after primary width results; never used for selection",
+  "query_encoders": 0,
+  "policy": "gated only; gold lemma aliases supplied just as in gated neural controls",
+  "training_mentions": 50000,
+  "training_hash": "c065e7ae453319c5a7609713fba656827da09761082d38fa3d81344c37a9ab7e",
+  "final_known": 2072,
+  "retrieval": {
+    "known_count": 2072,
+    "known_mrr": 0.686731337771392,
+    "known_accuracy": 0.5284749034749034,
+    "recall_at_1": 0.5284749034749034,
+    "recall_at_5": 0.8996138996138996,
+    "recall_at_10": 0.9657335907335908
+  },
+  "calibration": {
+    "score_mean": 1.1103018279491927,
+    "score_scale": 1.4089687219514455,
+    "weights": [
+      1.5163776836584744,
+      1.2263638897369815
+    ],
+    "gated": true,
+    "identity": "c065e7ae453319c5a7609713fba656827da09761082d38fa3d81344c37a9ab7e",
+    "training_ids_hash": "c89c9eb3b491a69c8f881f10fffcfaed9582dda568e465f71a7a1026a6d34d9a",
+    "samples": 2362,
+    "excluded_reserved_targets": 38,
+    "unknown_count": 310,
+    "regularization": 0.001,
+    "iterations": 5,
+    "objective": 1.415294366334461,
+    "calibration_id": "cycle3-calibration:f781e0775996f395fc3a7ba765ed78347d84efaba0857c15be3c6531afbafffc"
+  },
+  "probability": {
+    "samples": 2400,
+    "accuracy": 0.42791666666666667,
+    "macro_f1": 0.13737889703498346,
+    "known_accuracy": 0.41167953667953666,
+    "nll": 1.640054036507132,
+    "brier": 0.7031400038473964,
+    "ece": 0.08171602419403448,
+    "unknown_precision": 0.232,
+    "unknown_recall": 0.5304878048780488,
+    "false_grounding_rate": 0.4695121951219512,
+    "confident_false_grounding_rate": 0.04878048780487805,
+    "wrong_known_sense_rate": 0.31032818532818535,
+    "unknown_detection": {
+      "auroc": 0.6749259876165363,
+      "average_precision": 0.4471798673596133
+    },
+    "risk_coverage": [
+      {
+        "threshold": 0.0,
+        "coverage": 0.6875,
+        "risk": 0.48303030303030303
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.3125,
+        "risk": 0.3
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.13125,
+        "risk": 0.2
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.075,
+        "risk": 0.1388888888888889
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.01875,
+        "risk": 0.0
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.0125,
+        "risk": 0.0
+      },
+      {
+        "threshold": 0.99,
+        "coverage": 0.0,
+        "risk": null
+      }
+    ]
+  }
+}

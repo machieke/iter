@@ -1,0 +1,1423 @@
+{
+  "native-0": {
+    "counts": {
+      "unknown_false_grounding": 157,
+      "known_abstention": 688,
+      "correct": 512,
+      "wrong_lexical_concept": 7,
+      "wrong_sense_same_alias": 1036
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j14:80:19",
+        "gold": "__unknown__",
+        "predicted": "activity.n.04",
+        "confidence": 0.28304157016673315,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.1946425850918225,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.18721849633808488,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "former.s.02",
+        "confidence": 0.10770450050790567,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.n.01",
+        "confidence": 0.15753736867498436,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.09363826666754042,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2359676740174017,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.02",
+        "confidence": 0.1411489522992757,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "charge.v.17",
+        "confidence": 0.09768513005641775,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.40814892268923986,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "determine.v.02",
+        "confidence": 0.1594339086763915,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.03",
+        "confidence": 0.2973309293911422,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "native-1": {
+    "counts": {
+      "unknown_false_grounding": 152,
+      "wrong_sense_same_alias": 1001,
+      "known_abstention": 793,
+      "wrong_lexical_concept": 15,
+      "correct": 439
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j14:80:19",
+        "gold": "__unknown__",
+        "predicted": "activeness.n.02",
+        "confidence": 0.236894327871904,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "coat.v.01",
+        "confidence": 0.13649761952405692,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.2169851134723066,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:54:2",
+        "gold": "expect.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.3372246239511509,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "late.s.02",
+        "confidence": 0.1264324973994297,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.r.03",
+        "confidence": 0.1958904500258886,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "come.v.03",
+        "confidence": 0.061762955697975123,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.5134673928110142,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.03",
+        "confidence": 0.1891433453358628,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "level.s.02",
+        "confidence": 0.1225513041117341,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.6419645397335584,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.10876303707698788,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "native-2": {
+    "counts": {
+      "unknown_false_grounding": 175,
+      "wrong_sense_same_alias": 1132,
+      "known_abstention": 571,
+      "correct": 509,
+      "wrong_lexical_concept": 13
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j14:80:19",
+        "gold": "__unknown__",
+        "predicted": "activeness.n.02",
+        "confidence": 0.24137328005421246,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "airfoil.n.01",
+        "confidence": 0.09255807107660391,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.17661866709816537,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "late.a.05",
+        "confidence": 0.10217838042560759,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.n.01",
+        "confidence": 0.16095021639365875,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.11452478085978955,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2375746833373861,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "floor.n.02",
+        "confidence": 0.08616746476892316,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.36126133792118015,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "determine.v.02",
+        "confidence": 0.1631981951883551,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.3182562915998942,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j33:38:1",
+        "gold": "thing.n.02",
+        "predicted": "__unknown__",
+        "confidence": 0.23313569564096795,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-0-1": {
+    "counts": {
+      "correct": 427,
+      "known_abstention": 1077,
+      "wrong_lexical_concept": 13,
+      "wrong_sense_same_alias": 771,
+      "unknown_false_grounding": 112
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.34036449895130744,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.2943448853697623,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:54:2",
+        "gold": "expect.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.3704808940415899,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "former.s.02",
+        "confidence": 0.10933948028466854,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.r.01",
+        "confidence": 0.19146245060963243,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.06787448070938391,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.3087177404736184,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.03",
+        "confidence": 0.16664432733595633,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "level.s.02",
+        "confidence": 0.0905993086317682,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.43266155835025616,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.13257110581878703,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.23775911522443377,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-0-2": {
+    "counts": {
+      "correct": 380,
+      "known_abstention": 1055,
+      "wrong_lexical_concept": 13,
+      "wrong_sense_same_alias": 816,
+      "unknown_false_grounding": 136
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.33127989918306844,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.24925260444745032,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "late.a.05",
+        "confidence": 0.09647914523270171,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.n.01",
+        "confidence": 0.1614263915729865,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.07273280221263001,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.21730984545092266,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.09",
+        "confidence": 0.11665549670032913,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.07822827776520377,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.22833560459575653,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "settle.v.03",
+        "confidence": 0.1179130061799082,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.2686436818195917,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j33:38:1",
+        "gold": "thing.n.02",
+        "predicted": "__unknown__",
+        "confidence": 0.22665124526376335,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-1-0": {
+    "counts": {
+      "correct": 352,
+      "known_abstention": 1021,
+      "wrong_sense_same_alias": 884,
+      "unknown_false_grounding": 140,
+      "wrong_lexical_concept": 3
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.3135398568611955,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.267045377844883,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:54:2",
+        "gold": "expect.v.01",
+        "predicted": "expect.v.03",
+        "confidence": 0.16254107368972656,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "by_and_by.r.01",
+        "confidence": 0.09709812500315744,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.r.03",
+        "confidence": 0.13982797063261238,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.05920207620291489,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2599166027462012,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.09",
+        "confidence": 0.13461554203328507,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.09641959099788519,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.3179254606973796,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.11072124510808529,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.03",
+        "confidence": 0.26782722107030554,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-1-2": {
+    "counts": {
+      "correct": 370,
+      "known_abstention": 1014,
+      "wrong_lexical_concept": 13,
+      "wrong_sense_same_alias": 859,
+      "unknown_false_grounding": 144
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.23246476772047614,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.2578721382584952,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "late.s.03",
+        "confidence": 0.09432428621678995,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.n.01",
+        "confidence": 0.14232753169778323,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.06346908901764287,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.28544813313498235,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.08346427533891,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.21731345536606683,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "determine.v.02",
+        "confidence": 0.1226580861406383,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.2928748132784977,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j33:38:1",
+        "gold": "thing.n.02",
+        "predicted": "__unknown__",
+        "confidence": 0.21826217585097746,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j21:57:0",
+        "gold": "necessitate.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.276955320242131,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-2-0": {
+    "counts": {
+      "correct": 385,
+      "known_abstention": 1040,
+      "wrong_sense_same_alias": 843,
+      "unknown_false_grounding": 130,
+      "wrong_lexical_concept": 2
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.349766836552903,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.23332852651250782,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "by_and_by.r.01",
+        "confidence": 0.10419378740795744,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.r.03",
+        "confidence": 0.15816126914599665,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.07386730865320165,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.1805598004849457,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.03",
+        "confidence": 0.11946807800882996,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.11497923202126024,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.31417447321871594,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "determine.v.03",
+        "confidence": 0.12500651091385256,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.03",
+        "confidence": 0.2600466650339675,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j33:38:1",
+        "gold": "thing.n.02",
+        "predicted": "__unknown__",
+        "confidence": 0.24657224614504417,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "transfer-d768-2-1": {
+    "counts": {
+      "unknown_false_grounding": 151,
+      "known_abstention": 960,
+      "wrong_sense_same_alias": 861,
+      "wrong_lexical_concept": 22,
+      "correct": 406
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j14:80:19",
+        "gold": "__unknown__",
+        "predicted": "activeness.n.02",
+        "confidence": 0.25510964614885745,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.20085505687916946,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "increase.n.03",
+        "confidence": 0.22491050294192558,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:54:2",
+        "gold": "expect.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.30172788076626633,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "late.a.01",
+        "confidence": 0.14077970834092704,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.09634982125487478,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2749087302356185,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.07",
+        "confidence": 0.24393995454666448,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j14:53:5",
+        "gold": "degree.n.01",
+        "predicted": "flat.s.01",
+        "confidence": 0.12343392025583019,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.5705237880677826,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "__unknown__",
+        "confidence": 0.16853408515768542,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.2493872280176782,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  },
+  "native-fusion": {
+    "counts": {
+      "unknown_false_grounding": 169,
+      "known_abstention": 640,
+      "correct": 539,
+      "wrong_lexical_concept": 11,
+      "wrong_sense_same_alias": 1041
+    },
+    "examples_without_corpus_text": [
+      {
+        "observation_id": "br-j14:80:19",
+        "gold": "__unknown__",
+        "predicted": "activity.n.04",
+        "confidence": 0.2619751946849467,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j07:51:7",
+        "gold": "surface.n.01",
+        "predicted": "__unknown__",
+        "confidence": 0.10698314599647499,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j41:48:14",
+        "gold": "addition.n.03",
+        "predicted": "__unknown__",
+        "confidence": 0.194629923091797,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j56:57:7",
+        "gold": "subsequently.r.01",
+        "predicted": "former.s.02",
+        "confidence": 0.10455042791836253,
+        "category": "wrong_lexical_concept",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-g21:60:3",
+        "gold": "no.a.01",
+        "predicted": "no.r.03",
+        "confidence": 0.16354838885959008,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document"
+        ]
+      },
+      {
+        "observation_id": "br-j38:64:3",
+        "gold": "come.v.05",
+        "predicted": "__unknown__",
+        "confidence": 0.09301948211906202,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j17:76:21",
+        "gold": "witness.v.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2913066926563266,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j70:28:6",
+        "gold": "day.n.01",
+        "predicted": "day.n.07",
+        "confidence": 0.1351915752124023,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j20:58:1",
+        "gold": "three.s.01",
+        "predicted": "trey.n.02",
+        "confidence": 0.4779881704053511,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j34:78:3",
+        "gold": "determine.v.01",
+        "predicted": "determine.v.02",
+        "confidence": 0.13242568711007538,
+        "category": "wrong_sense_same_alias",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j13:9:2",
+        "gold": "__unknown__",
+        "predicted": "child.n.04",
+        "confidence": 0.3150656035405645,
+        "category": "unknown_false_grounding",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      },
+      {
+        "observation_id": "br-j33:38:1",
+        "gold": "thing.n.02",
+        "predicted": "__unknown__",
+        "confidence": 0.2701404132205066,
+        "category": "known_abstention",
+        "tracks": [
+          "document",
+          "heldout_domain"
+        ]
+      }
+    ]
+  }
+}

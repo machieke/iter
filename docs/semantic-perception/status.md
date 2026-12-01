@@ -13,6 +13,17 @@ The cycle adds 180 progressive contexts (60 calibration, 120 fresh evaluation)
 and native/PCA/aligned comparisons. Unknown-sense detection and correction remain
 weak; this does not close the original research acceptance criteria below.
 
+Cycle 3 completed the 50k/native-768D experiment with BERT, RoBERTa and MPNet,
+600 development layer/pooling comparisons and 630 directed scaling fits. Full
+width substantially improves transfer over 16D, but native retrieval and score
+fusion remain stronger and calibrated known-commitment coverage at .8 is zero.
+See [results](cycle-3-results.md) and the separate
+[Cycle 3 package matrix](cycle-3-package-matrix.md) for completed work, exploratory
+supplements, leakage limits and unmet research gates. Ontology discovery,
+automatic grounding and reliability routing remain deferred. The original
+specification coverage below is retained as historical context rather than
+rewritten as if Cycle 3 closed every acceptance criterion.
+
 | Work package | Implemented and checked | Still open |
 | --- | --- | --- |
 | WP01 | Inspected actual Iter runtime, plugin lifetimes, memory and channels; recorded integration decisions | Validate against an actual Omega deployment if that becomes the target |

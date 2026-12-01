@@ -1,0 +1,177 @@
+{
+  "source_commit": "cee966031af2e848da0cbdea90e8ed72f6e87e41",
+  "baseline_commit": "17e4fae62e6a3a13ea9df4d2bf076e0250c7f9ce",
+  "environment": "cycle-3-environment.json",
+  "checks": [
+    {
+      "name": "local_pytest",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................ [ 86%]\n...........                                                              [100%]\n83 passed in 3.64s\n",
+      "seconds": 3.8701353650540113
+    },
+    {
+      "name": "lint",
+      "command": [
+        "uvx",
+        "--from",
+        "ruff",
+        "ruff",
+        "check",
+        "--isolated",
+        "--select",
+        "F,I,E9",
+        "perception",
+        "experiments/semantic/cycle3.py",
+        "experiments/semantic/cycle3_audit.py",
+        "experiments/semantic/cycle3_corpus.py",
+        "experiments/semantic/cycle3_diagnostics.py",
+        "experiments/semantic/cycle3_extract.py",
+        "experiments/semantic/cycle3_figures.py",
+        "experiments/semantic/cycle3_leakage_sensitivity.py",
+        "experiments/semantic/cycle3_lexical.py",
+        "experiments/semantic/cycle3_metrics.py",
+        "experiments/semantic/cycle3_prepare.py",
+        "experiments/semantic/cycle3_projection_controls.py",
+        "experiments/semantic/cycle3_verify.py",
+        "tests/test_semantic_transfer.py"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n",
+      "seconds": 0.07098330557346344
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "perception",
+        "experiments/semantic"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "seconds": 0.04704153724014759
+    },
+    {
+      "name": "diff_whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "seconds": 0.005124414339661598
+    },
+    {
+      "name": "fresh_checkout_pytest",
+      "commit": "cee966031af2e848da0cbdea90e8ed72f6e87e41",
+      "checkout": "/tmp/iter-cycle3-final-0a5yejg4",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................ [ 86%]\n...........                                                              [100%]\n83 passed in 3.73s\n",
+      "seconds": 3.95203859731555
+    }
+  ],
+  "test_count": 83,
+  "baseline_test_count": 59,
+  "baseline_reproduction": {
+    "passed": true,
+    "maximum_absolute_numeric_difference": 2.220446049250313e-16,
+    "prior_reports_unchanged": true
+  },
+  "corpus_rebuild": {
+    "passed": true,
+    "command": ".venv-semantic/bin/python -m experiments.semantic.cycle3_corpus --root .semantic/cycle-3-rebuild --download",
+    "matching_hashes": {
+      "rows_hash": "3e150d04703ddff2823b23a47525c3725deb625c336bebbbfff513d22b292e18",
+      "inventory_hash": "1ccb36566d4e0f616e04c0f1c4515af08dd30cc5d8363e05676bfe62b37e9a47",
+      "manifest_hash": "dde704d7743960461f3037e85ba7fa651cec57e4feacf73f0c05ec91d10bdf52"
+    }
+  },
+  "research_grid": {
+    "completed_directed_fits": 630,
+    "calibrated_methods": 128,
+    "grouped_seeds": [
+      0,
+      1,
+      2
+    ],
+    "training_sizes": [
+      1000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "dimensions": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      768
+    ],
+    "all_configurations_present": true,
+    "all_attempts_completed": true,
+    "rank_and_orthogonality_checks": "pass",
+    "absolute_document_expression_intervals": "all 128 methods, both candidate policies"
+  },
+  "pinned_model_verification": {
+    "passed": true,
+    "command": ".venv-semantic/bin/python -m experiments.semantic.cycle3_prepare --allow-downloads",
+    "specification": "../../experiments/semantic/cycle3-models.json"
+  },
+  "array_integrity": {
+    "representation_arrays": [
+      {
+        "model": "google-bert/bert-base-uncased",
+        "sha256": "15fbaf5c3596c7ac15fe1f4ed4cea10e283c3b63f534e733d907401f6bacdf93",
+        "bytes": 2909795456
+      },
+      {
+        "model": "FacebookAI/roberta-base",
+        "sha256": "e157436e1f7bb160f15013371e7a0267054d2e68d2e8c760d4e776e6d508d3d0",
+        "bytes": 2909795456
+      },
+      {
+        "model": "sentence-transformers/all-mpnet-base-v2",
+        "sha256": "8b47bcc632987c7863ba24dd69a4dbd031edd755a6369e01dc75e4652094977b",
+        "bytes": 2909795456
+      }
+    ],
+    "document_and_annotated_target_partitions": "pass",
+    "surface_exposure_caveat": "See leakage-audit.json and the explicitly exploratory stem-filtered sensitivity.",
+    "large_artifacts_in_git": false
+  },
+  "live_source_only_transfer": {
+    "source_encoder_passes": 1,
+    "target_query_encoder_passes": 0,
+    "replay_posterior_drift": 0.0,
+    "original_vector_preserved": true
+  },
+  "published_artifacts": {
+    "manifest_has_no_raw_context_text": true,
+    "public_reports_match_completed_runs": true,
+    "tracked_weights_vectors_or_local_cache": false
+  },
+  "limits": [
+    "Fresh checkout exports committed source with git archive and reuses the recorded Python environment on this host.",
+    "Full dependency reinstall and every model forward pass were not repeated on a second machine.",
+    "Research limitations and unmet decision gates are recorded in cycle-3-package-matrix.md.",
+    "Publication SHA is verified separately after the final report commit; this record does not assert a future push."
+  ]
+}

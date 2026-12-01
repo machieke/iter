@@ -36,10 +36,14 @@ def figures(root, destination):
 
     def finish(fig, name):
         fig.tight_layout()
+        svg = destination / ("cycle-3-" + name + ".svg")
         fig.savefig(
-            destination / ("cycle-3-" + name + ".svg"),
+            svg,
             metadata={"Date": None},
             bbox_inches="tight",
+        )
+        svg.write_text(
+            "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
         )
         preview = root / "figure-previews"
         preview.mkdir(exist_ok=True)

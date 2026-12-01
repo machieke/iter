@@ -238,3 +238,38 @@ offset mappings. Unmarked identical text is preserved, since recurring events
 may be legitimate new observations. Paraphrases and syndicated claims need a
 separate provenance/deduplication policy. Context limits still apply and can evict
 older evidence; this change does not add unbounded episodic recall.
+
+## Cycle 3 research and explicit raw spaces
+
+The [Cycle 3 reproduction guide](cycle-3-reproduction.md) runs pinned 768-wide
+models, a frozen SemCor/WordNet manifest, development layer selection, all
+dimension/sample-size sweeps, transfer/path/open-set controls, memory diagnostics
+and a live source-only query check. It requires the optional research dependencies
+and Python 3.11. Large caches and weights remain under `.semantic/cycle-3/`.
+No experiment is enabled through ordinary Iter startup.
+
+`TransformerEncoder` accepts explicit `normalization="none"` and a preprocessing
+identity for raw native-state experiments. Its defaults remain `"l2"` and
+`"unaltered-text-v1"`. A raw-space transformation must match the exact model,
+revision, layer, pooling, normalization and preprocessing identity; normalized
+legacy embeddings cannot be substituted. Source vectors are preserved and
+transformed copies retain canonical observation provenance.
+
+`perception.transfer.TransferMemory` queries a fixed target inventory from one
+source embedding and an exact-space registered transform. It exposes the unknown
+candidate and never treats the transformed copy as independent evidence.
+`TransformationGraph` requires validation of complete simple paths in a named
+domain; edge accuracy products are not a routing score. These are experimental
+contracts, not automatically selected worker backends.
+
+Cycle 3's array calibration is specific to its complete 1,477-concept inventory
+and declared candidate policy. It must not be copied into the existing worker's
+default top-eight retrieval policy. The live verification uses the complete
+inventory, a matching calibration identity and `WorkingMemory` explicitly.
+No calibrated Cycle 3 worker configuration is activated by these experiments.
+
+`WorkingMemory.replace_evidence(..., retract_ids=[...])` can atomically replace
+several explicitly superseded clue records. Every supplied ID must already belong
+to the same span. Retractions remain in history and dependent beliefs revise
+once, without an intermediate prior reset. This does not infer correction scope
+or observational independence from natural language.
