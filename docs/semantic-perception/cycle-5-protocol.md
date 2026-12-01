@@ -294,3 +294,10 @@ three-seed 10k/25k/50k unions. Nested observation identities, methods, threshold
 multiplicity families and both absolute deadlines remain unchanged. Other
 seeds retain their planned cells and cannot inherit seed-0 results. This is a
 compute-order amendment motivated by measured CPU throughput, not final scores.
+
+At 23:56 UTC, correct the scheduling prerequisite: prototype selection requires
+the exact **seed-0** 5k pool, not completion of all three seeds. Complete seed-0
+1k/5k/10k/25k/50k first, then the three-seed unions at all five sizes. This removes
+an unnecessary wait before the prototype lock and prioritizes the registered
+50k seed-0 gate under measured throughput. No WSD final labels have been opened;
+all sample identities, comparisons, other planned cells and deadlines are intact.

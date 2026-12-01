@@ -33,9 +33,13 @@ def run(root):
                     ("cycle5_calibrate", f"calibration-{model}.json", 1000),
                     ("cycle5_prototypes", f"prototype-lock-{model}.json", 5000),
                 ]:
-                    if (root / f"full-{model}-n{size}.json").exists() and not (
-                        root / output
-                    ).exists():
+                    if (
+                        any(
+                            (root / f"{prefix}-{model}-n{size}.json").exists()
+                            for prefix in ("full", "seed0")
+                        )
+                        and not (root / output).exists()
+                    ):
                         with (root / f"scheduled-{module}-{model}.log").open(
                             "a"
                         ) as log:

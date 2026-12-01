@@ -461,11 +461,13 @@ def full(root, old_root, model):
     # Finish the locked 50k/seed-0 comparison before spending the remaining tier
     # on cross-seed scaling. Every exact nested sample stays unchanged.
     schedule = [
-        (1000, None),
-        (5000, None),
+        (1000, 0),
+        (5000, 0),
         (10000, 0),
         (25000, 0),
         (50000, 0),
+        (1000, None),
+        (5000, None),
         (10000, None),
         (25000, None),
         (50000, None),
