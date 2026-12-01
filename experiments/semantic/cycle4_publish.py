@@ -297,6 +297,8 @@ def run(root, output):
         "voyage-compatible-identity-control": "Requires authorized live API or reviewed local projected implementation",
         "neutral-matched-position-carrier": "Executed fixed neutral carrier does not match each original target position",
         "syntactic-head-pooling": "No syntactic-head annotation; mean/first/last pools are separate executed views",
+        "controlled-minimal-edit-pairs": "Natural WiC pairs are executed separately and do not establish the requested controlled minimal-edit coverage",
+        "isolated-target-length-intervention": "Multiword subgroups and token pooling are evaluated; no matched intervention isolates span length from lexical content",
         "natural-progressive-corrections": "Authored fixtures do not establish natural dialogue correction",
         "natural-source-reliability": "Metadata separation implemented; no naturally calibrated source-reliability dataset",
         "prototype-dispersion-open-set-feature": "Open-set classifier uses maximum, margin, neighborhood mean and candidate count; residual compatibility is a separate calibrated method, not a fitted prototype-covariance feature",
