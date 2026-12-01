@@ -1,15 +1,19 @@
 {
-  "checkout": "/tmp/iter-cycle4-fresh-5fh5snyy",
-  "revision": "6e7067eef17dc70ab1b9c070b3286cd6b94262e8",
+  "checkout": "/tmp/iter-cycle4-published-8rg7ffld",
+  "revision": "9498a33226401353059b855bdad6f05316ab1a19",
   "command": [
     "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
     "-m",
     "pytest",
     "-q"
   ],
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
   "exit_code": 0,
-  "output": "........................................................................ [ 54%]\n.............................................................            [100%]\n133 passed in 9.08s\n",
-  "seconds": 10.971834439784288,
+  "output": "........................................................................ [ 54%]\n.............................................................            [100%]\n133 passed in 7.93s\n",
+  "seconds": 9.32695021852851,
   "reused_environment": true,
   "clean_checkout_before_and_after": true
 }

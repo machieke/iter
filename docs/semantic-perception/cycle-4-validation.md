@@ -7,7 +7,7 @@ recorded environment. They do not turn an unmet research gate into a pass.
 | --- | --- | --- |
 | Frozen Cycle 3 suite | 83 passed | Isolated checkout at `22ad7e194683483b33b6f5c9d53d533df4f4ac30`; existing semantic environment. |
 | Frozen selected 768D fit | Passed at 1e-6; maximum score error 2.98e-8 | [Baseline reproduction](cycle-4-baseline-fit-reproduction.json). |
-| Latest clean source checkout suite | 133 passed in 9.08 s | Revision `6e7067e`; [fresh test log](cycle-4-fresh-tests.json). |
+| Latest clean source checkout suite | 133 passed in 7.93 s | Publication revision `9498a33`; [fresh test log](cycle-4-fresh-tests.json). |
 | Archive-backed corpus reproduction | Exact manifests, row/inventory/label hashes and WiC package hashes | Corrected fresh checkout at `6e7067e`; [reproduction](cycle-4-fresh-reproduction.json). Preparation reads labels only to rebuild deterministic packages. |
 | Six selected native 1024D, 50k fits | All exact, error 0; tolerance 1e-8 | Same fresh checkout, cached training inputs; model forwards were not repeated. |
 | Six selected native 2560D, 5k fits | All exact, error 0; tolerance 1e-8 | Clean checkout at `a64da12`; [high-width reproduction](cycle-4-highwidth-reproduction.json). |
@@ -21,6 +21,9 @@ recorded environment. They do not turn an unmet research gate into a pass.
 | Offline API adapters | Mocked contract tests pass in the full suite | **No live calls or empirical provider quality validation.** |
 | Final scoring completeness | 776 main methods / 114 paired comparisons; 19 auxiliary methods, nine WiC methods and 15 legacy methods | Publisher requires primary method-manifest equality, auxiliary lock/method/WiC equality and all 15 legacy scored methods. |
 | Static validation and artifacts | Passed; 51 strict JSON/GZip files, 879 unique cell records and nine reviewed SVG/PNG figure pairs | Lint, compilation, whitespace, local document links and visual inspection. The complete result archive matches numeric scoring after replacing repeated spectra with references to the full fit manifest. |
+
+The final validation-log commit changes only this record and its JSON test log;
+the tested source is the publication revision above.
 
 The 50 tests added since the frozen baseline cover exact representation identity,
 local-only loading, tensor/pooling behavior, covariance/rectangular math, residual
