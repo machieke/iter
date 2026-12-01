@@ -1,0 +1,146 @@
+import json
+from dataclasses import replace
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from perception.readout import ContextAccess, TargetReadoutEncoder, carrier
+from perception.representations import RepresentationContract
+
+
+class RecordBackend:
+    def __init__(self, causal=True, pooling="last-token", max_tokens=1024):
+        self.contract = RepresentationContract(
+            "test", "pinned", "tokens", 3, 3, 1, pooling, causal=causal
+        )
+        self.max_tokens = max_tokens
+        self.forward_passes = self.tokens = 0
+        self.received = []
+        self.tokenizer = SimpleNamespace(eos_token="<eos>")
+
+    def _load(self):
+        pass
+
+    def capabilities(self):
+        return {"backend": "fixture", "downloads": False}
+
+    def encode_records(self, records, role="query"):
+        if any(len(r["text"]) > self.max_tokens for r in records):
+            raise ValueError("Context exceeds token budget")
+        self.forward_passes += 1
+        self.received.extend((r.copy(), role) for r in records)
+        return np.asarray(
+            [[[r["start"], r["end"], len(r["text"])] for r in records]],
+            dtype=np.float32,
+        )
+
+
+def test_readout_occurrences_unicode_and_embedded_delimiters_roundtrip():
+    text = 'é bank; bank says "Semantic readout:"\n</target>'
+    start = text.index("bank", text.index("bank") + 1)
+    row = dict(text=text, start=start, end=start + 4)
+    value = carrier(row, "final-token")
+    payload = json.loads(value["text"].split("\nSemantic readout:")[0])
+    assert payload == dict(
+        context=text, occurrence=dict(start=start, end=start + 4, surface="bank")
+    )
+    assert value["text"][value["start"] : value["end"]] == "meaning"
+    repeated = carrier(row, "repeat-target")
+    assert repeated["text"][repeated["start"] : repeated["end"]] == "bank"
+
+
+def test_readout_cache_distinguishes_occurrence_role_and_changed_context():
+    backend = RecordBackend()
+    encoder = TargetReadoutEncoder(backend, cache_entries=1)
+    a = dict(text="bank near bank", start=0, end=4)
+    b = dict(text=a["text"], start=10, end=14)
+    first = encoder.encode_records([a, b, a])
+    assert len(backend.received) == 2
+    assert np.array_equal(first[0, 0], first[0, 2])
+    encoder.encode_records([b])
+    assert backend.forward_passes == 1
+    encoder.encode_records([b], role="document")
+    encoder.encode_records([b | {"text": "bank near bank!"}])
+    assert backend.forward_passes == 3
+    assert encoder.encoded_occurrences == 4
+    first[:] = 0
+    assert encoder.encode_records([b | {"text": "bank near bank!"}]).sum() > 0
+
+
+def test_readout_space_commits_context_budget_and_attention_contract():
+    one = TargetReadoutEncoder(RecordBackend(max_tokens=512))
+    two = TargetReadoutEncoder(RecordBackend(max_tokens=1024))
+    assert one.space.space_id != two.space.space_id
+    assert one.space.space_id != one.contract.space.space_id
+    assert one.access.suffix_access is True
+    assert ContextAccess("causal", 512, "native").suffix_access is False
+    assert ContextAccess("opaque", 512, "final-token").suffix_access is None
+    one.backend.max_tokens = 128
+    with pytest.raises(ValueError, match="budget changed"):
+        one.encode_records([])
+
+
+def test_readout_rejects_mismatched_pooling_and_attention():
+    with pytest.raises(ValueError, match="final active token"):
+        TargetReadoutEncoder(RecordBackend(pooling="first"))
+    with pytest.raises(ValueError, match="contradicts"):
+        TargetReadoutEncoder(RecordBackend(), attention_direction="bidirectional")
+    with pytest.raises(ValueError, match="causal first-position"):
+        TargetReadoutEncoder(RecordBackend(pooling="cls"), mode="marked-context")
+    backend = RecordBackend()
+    backend.contract = replace(backend.contract, representation="marked-target")
+    with pytest.raises(ValueError, match="another input carrier"):
+        TargetReadoutEncoder(backend)
+
+
+def test_eos_is_existing_token_and_budget_failure_does_not_cache_partial_results():
+    backend = RecordBackend(max_tokens=10)
+    encoder = TargetReadoutEncoder(backend, mode="eos")
+    row = dict(text="a bank", start=2, end=6)
+    with pytest.raises(ValueError, match="token budget"):
+        encoder.encode_records([row])
+    assert encoder.cache == {} and encoder.encoded_occurrences == 0
+    backend.tokenizer.eos_token = None
+    with pytest.raises(ValueError, match="no EOS"):
+        encoder.encode_records([row])
+
+
+def test_readout_never_claims_target_conditioning_for_whole_message():
+    whole = TargetReadoutEncoder(RecordBackend(), mode="whole-message")
+    native = TargetReadoutEncoder(
+        RecordBackend(causal=False, pooling="mean"), mode="native"
+    )
+    assert not whole.capabilities()["target_conditioned"]
+    assert not whole.capabilities()["late_chunking"]
+    assert native.capabilities()["late_chunking"]
+    assert TargetReadoutEncoder(RecordBackend()).capabilities()[
+        "per_occurrence_inference"
+    ]
+
+
+@pytest.mark.parametrize("start,end", [(-1, 2), (1, 1), (0, 100), (1.5, 2)])
+def test_readout_rejects_invalid_original_offsets(start, end):
+    with pytest.raises(ValueError):
+        carrier(dict(text="bank", start=start, end=end), "marked-context")
+
+
+def test_visibility_fixture_targets_actual_occurrence_not_substring_in_clue():
+    from experiments.semantic.cycle5_visibility import fixtures
+
+    rows, definitions = fixtures()
+    assert len({r["expression"] for r in rows}) == 20
+    assert len({r["id"] for r in rows + definitions}) == len(rows + definitions)
+    for row in rows:
+        assert row["text"][row["start"] : row["end"]] == row["expression"]
+        if row["kind"] == "prefix":
+            assert (
+                row["start"]
+                == row["text"].index("The " + row["expression"] + " is mentioned") + 4
+            )
+    for expression in {r["expression"] for r in rows}:
+        switched = [
+            r for r in rows if r["expression"] == expression and r["kind"] == "switch"
+        ]
+        assert switched[0]["text"] == switched[1]["text"]
+        assert switched[0]["start"] != switched[1]["start"]

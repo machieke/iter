@@ -49,6 +49,12 @@ def build_pipeline(config):
             from .representations import LocalEmbeddingEncoder
 
             encoders.append(LocalEmbeddingEncoder(**item))
+        elif kind == "target-readout":
+            from .readout import TargetReadoutEncoder
+            from .representations import LocalEmbeddingEncoder
+
+            backend = LocalEmbeddingEncoder(**item.pop("backend"))
+            encoders.append(TargetReadoutEncoder(backend, **item))
         else:
             raise ValueError("Unknown encoder kind: " + kind)
     calibration_path = config_path(config, "calibration")
