@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-02T00:49:00.175621+00:00",
+  "lock_commit": "0b565099acf73cfcebdb8a3ee8d83880f840c5fb",
+  "audited_through_commit": "7060a04426908321fdaf297b012c45ed037c232a",
+  "scope": "WSD final lock chronology; natural dialogue has a separate earlier lock",
+  "unchanged_rule_file_sha256": {
+    "experiments/semantic/cycle5_calibrate.py": "d4436a3c02e8ca24b9c29e8aaab9498df9b4588aa841027ae721804a27248530",
+    "experiments/semantic/cycle5_prototypes.py": "0f5b0bbb1857ae7bc53da226afbb61160bc59215308567111dcad72fdaf0b5ae",
+    "experiments/semantic/cycle5_extract.py": "5249f7a066670d129bd9d6092b45739e9f1eacb27f9fc468b0b549a9d67097b3",
+    "experiments/semantic/cycle5_fit.py": "ede1b7418b7b6740918dc571e81fd896b8e84a5d1d30d57e510e4841d8eedb17",
+    "experiments/semantic/cycle5_evaluate.py": "d748288c595302d6385971da0656b5b7dd92b6d72cc09502caf9711e9d5faf53",
+    "experiments/semantic/cycle5_corpus.py": "7a660d40a7f2e6a7f0d1a62e635c3c40b4d416a00d49b8c69b676fbc6f829bf1",
+    "experiments/semantic/cycle5_visibility.py": "1ae1d3d250b402eaa4333fbf5c53bbe821c22175f5a6a01d98ad35a609533497",
+    "experiments/semantic/cycle5_native_sweep.py": "dd99e0bdaabc6a9fbad746f2c9c929c7308d7c23b5d2604663413613a9b681c5"
+  },
+  "unchanged_lock_sha256": {
+    "docs/semantic-perception/cycle-5-selection-lock.json": "4e21e4a3c2eca27d1e2aa59bd0f2d2b2c59544e0690adec8bb14595cf534b5e7",
+    "docs/semantic-perception/cycle-5-calibration-lock.json": "a3eb8c79ca95895cf0ebc0abab34af9f9778352d1884cb7de9c487bd14642b6b"
+  },
+  "changed_files": [
+    "docs/semantic-perception/cycle-5-final-serialization-repair.json",
+    "docs/semantic-perception/cycle-5-fresh-tests.json",
+    "docs/semantic-perception/cycle-5-repair-census.json",
+    "docs/semantic-perception/cycle-5-reproduction.md",
+    "experiments/semantic/cycle5_controls.py",
+    "experiments/semantic/cycle5_metrics.py",
+    "experiments/semantic/cycle5_publish.py",
+    "tests/test_semantic_cycle5.py"
+  ],
+  "source_changes": {
+    "cycle5_metrics.py": "Python bool conversion of unchanged subgroup adequacy predicate; saved score/rank array hashes unchanged",
+    "cycle5_controls.py": "Load identical map arrays once and add matrix-only path timings on cached calibration inputs; no route or quality selection",
+    "cycle5_publish.py": "Reporting and publication fields only",
+    "test_semantic_cycle5.py": "Regression test for sparse subgroup JSON serialization"
+  },
+  "final_scores_used_to_change_selection_thresholds_training_samples_or_gates": false,
+  "serialization_repair_score_array_hashes_unchanged": true
+}
