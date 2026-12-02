@@ -1,0 +1,26 @@
+{
+  "stage": "before final scoring",
+  "attempts": [
+    {
+      "id": "auxiliary-corpus-build",
+      "status": "FAILED",
+      "cause": "SGD raw dialogue IDs collide across official source partitions",
+      "repair": "Prefix train/dev/test in immutable IDs; rebuilt with exact final label-key coverage",
+      "final_scores_invalidated": 0
+    },
+    {
+      "id": "wic-corpus-attempt-1",
+      "status": "SUPERSEDED",
+      "cause": "Context-only within-source deduplication dropped distinct definition alternatives",
+      "repair": "Keep distinct candidate inputs within shared context groups, retain cross-source exclusion; final count/hash unchanged, training/calibration pools repaired",
+      "final_scores_invalidated": 0
+    }
+  ],
+  "label_access": {
+    "fews": "chmod 000 before development template selection",
+    "wic": "chmod 000 immediately after packaging",
+    "sgd": "chmod 000 immediately after packaging",
+    "uid": 1000
+  },
+  "independent_review": false
+}

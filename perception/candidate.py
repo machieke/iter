@@ -100,6 +100,8 @@ class CandidateScore:
 
 
 class CandidateEvidenceScorer(Protocol):
+    @property
+    def scorer_id(self) -> str: ...
     def capabilities(self) -> dict: ...
     def score_batch(self, requests: list[CandidateRequest]) -> list[CandidateScore]: ...
 
@@ -148,9 +150,11 @@ class LocalCandidateScorer:
             offsets="half-open Unicode code points",
             context_access="bidirectional-pair",
             output="raw compatibility logits; not posterior, likelihood ratio or truth",
-            nli_labels=["contradiction", "entailment", "neutral"]
-            if self.kind == "nli"
-            else None,
+            nli_labels=(
+                ["contradiction", "entailment", "neutral"]
+                if self.kind == "nli"
+                else None
+            ),
             precision="float32",
             remote_code=False,
             downloads=False,
@@ -308,9 +312,11 @@ class LocalCandidateScorer:
                     r.candidate.concept_id,
                     self.scorer_id,
                     r.input_hash,
-                    float(value[1] - value[0])
-                    if self.kind == "nli"
-                    else float(value[0]),
+                    (
+                        float(value[1] - value[0])
+                        if self.kind == "nli"
+                        else float(value[0])
+                    ),
                     float(value[0]) if self.kind == "nli" else None,
                     float(value[2]) if self.kind == "nli" else None,
                     cost={

@@ -12,6 +12,7 @@ from .contracts import (
     PerceptionUpdate,
     SemanticSpace,
     SemanticSpan,
+    UNKNOWN,
     digest,
     record,
 )
@@ -37,6 +38,10 @@ class PerceptionPipeline:
         packet_mode=False,
         ledger_kind="reference",
         reasoner_snapshot_owner=None,
+        candidate_scorer=None,
+        candidate_calibration=None,
+        candidate_limit=10,
+        anytime_policy=None,
     ):
         self.extractor, self.concepts = extractor, concepts
         self.encoders, self.calibrator, self.reasoner = (
@@ -59,14 +64,38 @@ class PerceptionPipeline:
             raise ValueError("Unknown packet ledger implementation")
         self.ledger_kind = ledger_kind
         self.reasoner_snapshot_owner = reasoner_snapshot_owner
+        self.candidate_scorer, self.candidate_calibration = (
+            candidate_scorer,
+            candidate_calibration,
+        )
+        self.candidate_limit, self.anytime_policy = candidate_limit, anytime_policy
+        if (candidate_scorer is None) != (candidate_calibration is None):
+            raise ValueError(
+                "Candidate scoring requires an explicit fitted calibration"
+            )
+        if (
+            candidate_scorer
+            and candidate_scorer.scorer_id != candidate_calibration.scorer_id
+        ):
+            raise ValueError("Candidate scorer/calibration identity mismatch")
+        if isinstance(candidate_limit, bool) or candidate_limit not in {2, 5, 10, 20}:
+            raise ValueError("Candidate limit must be one of 2/5/10/20")
         if reasoner_snapshot_owner and reasoner is None:
             raise ValueError("An authoritative reasoner owner requires a reasoner")
-        if packet_mode and calibrator is None:
+        if packet_mode and calibrator is None and candidate_calibration is None:
             raise ValueError("Packet mode requires an explicit likelihood calibrator")
         self.runner = runner or ProcessRunner()
         self.memory, self.spans, self.embeddings, self.unknowns = (
             WorkingMemory(
-                unknown_prior=calibrator.unknown_prior if calibrator else 0.2
+                unknown_prior=(
+                    calibrator.unknown_prior
+                    if calibrator
+                    else (
+                        candidate_calibration.unknown_prior
+                        if candidate_calibration
+                        else 0.2
+                    )
+                )
             ),
             {},
             {},
@@ -75,11 +104,30 @@ class PerceptionPipeline:
 
     def restore(self, state):
         if state:
+            if state.get("candidate_calibration_id") != (
+                self.candidate_calibration.calibration_id
+                if self.candidate_calibration
+                else None
+            ):
+                raise ValueError(
+                    "Stored candidate calibration differs from configuration"
+                )
+            if state.get("anytime_policy_id") != (
+                self.anytime_policy.policy_id if self.anytime_policy else None
+            ):
+                raise ValueError("Stored anytime policy differs from configuration")
             if state.get("reasoner_snapshot_owner") != self.reasoner_snapshot_owner:
                 raise ValueError(
                     "Stored authoritative reasoner owner differs from configuration"
                 )
             self.memory = WorkingMemory.restore(state["memory"])
+            if (
+                self.candidate_calibration
+                and not self.calibrator
+                and self.memory.unknown_prior
+                != self.candidate_calibration.unknown_prior
+            ):
+                raise ValueError("Stored prior differs from candidate calibration")
             if (
                 self.calibrator
                 and self.memory.unknown_prior != self.calibrator.unknown_prior
@@ -106,9 +154,9 @@ class PerceptionPipeline:
             self.packet_ledger = (
                 ledger.restore(self.memory, state["packet_ledger"])
                 if state and state.get("packet_ledger")
-                else ledger(self.memory, [self.calibrator.calibration_id])
+                else ledger(self.memory, self._calibration_ids())
             )
-            if self.packet_ledger.calibration_ids != {self.calibrator.calibration_id}:
+            if self.packet_ledger.calibration_ids != self._calibration_ids():
                 raise ValueError(
                     "Stored packet calibration differs from worker configuration"
                 )
@@ -125,7 +173,20 @@ class PerceptionPipeline:
             state["packet_ledger"] = self.packet_ledger.snapshot()
         if self.reasoner_snapshot_owner:
             state["reasoner_snapshot_owner"] = self.reasoner_snapshot_owner
+        if self.candidate_calibration:
+            state["candidate_calibration_id"] = (
+                self.candidate_calibration.calibration_id
+            )
+        if self.anytime_policy:
+            state["anytime_policy_id"] = self.anytime_policy.policy_id
         return state
+
+    def _calibration_ids(self):
+        return {
+            c.calibration_id
+            for c in (self.calibrator, self.candidate_calibration)
+            if c is not None
+        }
 
     def _ledger_class(self):
         from .evidence import EvidenceLedger
@@ -156,7 +217,7 @@ class PerceptionPipeline:
             or self.packet_ledger.memory is not self.memory
         ):
             self.packet_ledger = self._ledger_class()(
-                self.memory, [self.calibrator.calibration_id]
+                self.memory, self._calibration_ids()
             )
         candidates = self.concepts.retrieve(
             target.surface_form,
@@ -234,6 +295,91 @@ class PerceptionPipeline:
                 self.memory.activate(target.span_id, candidates)
         return candidates
 
+    async def _score_candidates(self, eligible, context, embeddings, budget):
+        from .candidate import Candidate, CandidateRequest
+        from .evidence import EvidencePacket
+
+        requests, groups = [], []
+        for target in eligible:
+            candidates = self.concepts.retrieve(
+                target.surface_form,
+                embeddings[target.span_id],
+                limit=self.candidate_limit,
+                alias_gate=True,
+            )
+            # Missing definitions are an explicit unavailable candidate set.
+            known = sorted(set(candidates) - {UNKNOWN})
+            if any(not self.concepts.concepts[c].definitions for c in known):
+                continue
+            start, end = context.locate(
+                target.message_id, target.start_offset, target.end_offset
+            )
+            part = [
+                CandidateRequest(
+                    context.context_id + ":" + target.span_id,
+                    context.text,
+                    start,
+                    end,
+                    target.surface_form,
+                    Candidate(c, "\n".join(self.concepts.concepts[c].definitions)),
+                )
+                for c in known
+            ]
+            groups.append((target, candidates, len(requests), len(part)))
+            requests.extend(part)
+        results = (
+            await self.runner.call(
+                self.candidate_scorer, "score_batch", (requests,), budget
+            )
+            if requests
+            else []
+        )
+        if len(results) != len(requests) or any(
+            s.input_hash != r.input_hash or s.concept_id != r.candidate.concept_id
+            for s, r in zip(results, requests)
+        ):
+            raise ValueError("Candidate backend returned different inputs or order")
+        decisions = {}
+        for target, candidates, start, count in groups:
+            part = results[start : start + count]
+            if any(s.truncated or s.compatibility is None for s in part):
+                decisions[target.span_id] = dict(
+                    decision="abstain", reason="candidate input over budget"
+                )
+                continue
+            posterior, likelihoods, decision = self.candidate_calibration.convert(part)
+            decision["posterior"] = posterior
+            decisions[target.span_id] = decision
+            packet = EvidencePacket(
+                target.span_id,
+                context.provenance.get("observation_ids", context.message_ids),
+                target.provenance.get("source_id", "unspecified"),
+                target.provenance.get("timestamp", "unspecified"),
+                likelihoods,
+                self.candidate_calibration.calibration_id,
+                "perception:" + target.span_id,
+                likelihood_confidence=self.calibration_confidence,
+                kind="snapshot",
+                scope={
+                    "context_id": context.context_id,
+                    "scorer_id": self.candidate_scorer.scorer_id,
+                    "fitted_prior": decision.get("fitted_prior"),
+                    "candidate_input_hashes": [s.input_hash for s in part],
+                },
+            )
+            if self.packet_mode:
+                self.packet_ledger.apply(packet, candidates)
+            else:
+                evidence = packet.to_evidence()
+                # Replace the same contextual retrieval observation, not an independent vote.
+                evidence.kind = "retrieval"
+                self.memory.replace_evidence(evidence, candidates)
+            if decision["decision"] != "provisional":
+                for h in self.memory.hypotheses[target.span_id]:
+                    if h.status == "PROVISIONALLY_GROUNDED":
+                        h.status = "ACTIVE"
+        return decisions
+
     async def perceive(self, message, recent, budget):
         affected = []
         try:
@@ -283,11 +429,25 @@ class PerceptionPipeline:
                 calibration_configured=self.calibrator is not None,
                 context_id=context.context_id,
                 context_message_ids=context.message_ids,
-                extraction="heuristic"
-                if self.extractor.__class__.__name__ == "ConservativeExtractor"
-                else "parser",
+                extraction=(
+                    "heuristic"
+                    if self.extractor.__class__.__name__ == "ConservativeExtractor"
+                    else "parser"
+                ),
             )
             current_embeddings = {s.span_id: [] for s in eligible}
+            stages = [f"encoder:{i}" for i in range(len(self.encoders))]
+            if self.candidate_scorer:
+                stages.append("candidate")
+            if self.reasoner:
+                stages.append("reasoner")
+            selected = (
+                self.anytime_policy.select(
+                    stages, budget.remaining, budget.max_operations - budget.operations
+                )
+                if self.anytime_policy
+                else stages
+            )
             # A native-width map contains millions of scalar values. Hash its
             # immutable record once per perception call, not twice per span.
             # Recompute on the next call so an explicitly changed map cannot
@@ -296,7 +456,9 @@ class PerceptionPipeline:
                 (transform, transform.transformation_id)
                 for transform in self.transformations
             ]
-            for encoder in self.encoders:
+            for encoder_index, encoder in enumerate(self.encoders):
+                if f"encoder:{encoder_index}" not in selected:
+                    continue
                 budget.check()
                 try:
                     embeddings = await self.runner.call(
@@ -388,6 +550,8 @@ class PerceptionPipeline:
                 )
                 if (
                     affected
+                    and self.candidate_scorer is None
+                    and self.anytime_policy is None
                     and not self.reasoner_snapshot_owner
                     and all(
                         any(
@@ -404,7 +568,24 @@ class PerceptionPipeline:
                         stop_reason="calibrated confidence",
                     )
                     return
-            if self.reasoner:
+            if self.candidate_scorer and "candidate" in selected:
+                try:
+                    decisions = await self._score_candidates(
+                        eligible, context, current_embeddings, budget
+                    )
+                    yield self._update(
+                        message,
+                        "candidate_scored",
+                        affected,
+                        decisions=decisions,
+                        operations=budget.operations,
+                        remaining_seconds=budget.remaining,
+                    )
+                except RuntimeError as error:
+                    yield self._update(
+                        message, "candidate_error", affected, error=str(error)
+                    )
+            if self.reasoner and "reasoner" in selected:
                 budget.reserve()
                 evidence = await asyncio.wait_for(
                     self.reasoner.refine(
@@ -442,6 +623,10 @@ class PerceptionPipeline:
                 operations=budget.operations,
                 remaining_seconds=budget.remaining,
                 discovery_proposals=self.unknowns.propose(),
+                selected_stages=selected,
+                anytime_policy_id=(
+                    self.anytime_policy.policy_id if self.anytime_policy else None
+                ),
             )
         except (BudgetExhausted, asyncio.TimeoutError) as error:
             yield self._update(

@@ -75,17 +75,21 @@ class PairCache:
             raise FileNotFoundError(metadata)
         self.values = np.lib.format.open_memmap(
             self.path / "scores.npy",
-            mode=("r+" if (self.path / "scores.npy").exists() else "w+")
-            if writable
-            else "r",
+            mode=(
+                ("r+" if (self.path / "scores.npy").exists() else "w+")
+                if writable
+                else "r"
+            ),
             dtype="float64",
             shape=(len(data.pairs), 3),
         )
         self.valid = np.lib.format.open_memmap(
             self.path / "valid.npy",
-            mode=("r+" if (self.path / "valid.npy").exists() else "w+")
-            if writable
-            else "r",
+            mode=(
+                ("r+" if (self.path / "valid.npy").exists() else "w+")
+                if writable
+                else "r"
+            ),
             dtype="bool",
             shape=(len(data.pairs),),
         )

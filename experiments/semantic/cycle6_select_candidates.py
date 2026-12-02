@@ -29,24 +29,39 @@ def select(root):
                 if not cache.completed.issuperset(j for j, _ in pairs):
                     raise ValueError("Incomplete development candidate scores")
                 ranked = sorted(
-                    [(float(cache.values[j, 0]), data.inventory[p]["id"])
-                     for j, p in pairs if cache.valid[j]],
+                    [
+                        (float(cache.values[j, 0]), data.inventory[p]["id"])
+                        for j, p in pairs
+                        if cache.valid[j]
+                    ],
                     key=lambda x: (-x[0], x[1]),
                 )
                 correct.append(bool(ranked and ranked[0][1] in row["targets"]))
-            shards = [json.loads(p.read_text()) for p in cache.path.glob("shard-*.json")]
-            seconds = sum(s["seconds"] for s in shards
-                          if all(data.rows[data.pairs[j][0]]["split"] != "final"
-                                 for j in s["ids"]))
+            shards = [
+                json.loads(p.read_text()) for p in cache.path.glob("shard-*.json")
+            ]
+            seconds = sum(
+                s["seconds"]
+                for s in shards
+                if all(
+                    data.rows[data.pairs[j][0]]["split"] != "final" for j in s["ids"]
+                )
+            )
             attempts[template] = dict(
                 macro=float(np.asarray(correct) @ weights),
                 micro=float(np.asarray(correct)[known].mean()),
-                groups=groups, scorer_id=cache.identity["scorer_id"],
+                groups=groups,
+                scorer_id=cache.identity["scorer_id"],
                 measured_selection_seconds=seconds,
             )
-        chosen = min(attempts, key=lambda t: (
-            -attempts[t]["macro"], attempts[t]["measured_selection_seconds"],
-            ("json", "meaning").index(t)))
+        chosen = min(
+            attempts,
+            key=lambda t: (
+                -attempts[t]["macro"],
+                attempts[t]["measured_selection_seconds"],
+                ("json", "meaning").index(t),
+            ),
+        )
         report["models"][str(model)] = dict(template=chosen, attempts=attempts)
     path = root / "candidate-selection.json"
     if path.exists() and json.loads(path.read_text()) != report:

@@ -83,11 +83,11 @@ def run(root, model):
             ids = [i for i, r in enumerate(rows) if r["kind"] == kind]
             grouped[kind] = dict(
                 n=len(ids),
-                paired_accuracy=float(
-                    np.mean([values[i].argmax() == rows[i]["gold"] for i in ids])
-                )
-                if kind not in {"neutral", "irrelevant"}
-                else None,
+                paired_accuracy=(
+                    float(np.mean([values[i].argmax() == rows[i]["gold"] for i in ids]))
+                    if kind not in {"neutral", "irrelevant"}
+                    else None
+                ),
                 intended_margin=float(
                     np.mean(
                         [

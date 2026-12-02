@@ -27,11 +27,7 @@ def allocation(kind, value):
     return (
         "train"
         if b < 20
-        else "calibration"
-        if b < 35
-        else "development"
-        if b < 50
-        else "final"
+        else "calibration" if b < 35 else "development" if b < 50 else "final"
     )
 
 

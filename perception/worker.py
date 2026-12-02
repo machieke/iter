@@ -34,6 +34,10 @@ def build_pipeline(config):
         extractor = LazySpacyExtractor(extraction.get("model", "en_core_web_sm"))
     else:
         raise ValueError("Unknown extractor kind")
+    if extraction.get("observations", False):
+        from .observations import ObservationExtractor
+
+        extractor = ObservationExtractor(extractor)
     encoders = []
     for item in config.get("encoders", []):
         item = dict(item)
@@ -77,6 +81,23 @@ def build_pipeline(config):
         from .pln import CommandPLNReasoner
 
         reasoner = CommandPLNReasoner(**config["pln_bridge"])
+    candidate_scorer, candidate_calibration, anytime_policy = None, None, None
+    if config.get("candidate_scorer"):
+        from .candidate import LocalCandidateScorer
+        from .candidate_calibration import CandidateCalibration
+
+        item = dict(config["candidate_scorer"])
+        if item.pop("kind") != "local-sequence-classifier":
+            raise ValueError("Unsupported configured candidate backend")
+        candidate_scorer = LocalCandidateScorer(**item)
+        path = config_path(config, "candidate_calibration")
+        if path is None:
+            raise ValueError("Candidate scoring requires a fitted calibration file")
+        candidate_calibration = CandidateCalibration(**json.loads(path.read_text()))
+    if config.get("anytime_policy"):
+        from .anytime import AnytimePolicy
+
+        anytime_policy = AnytimePolicy(**config["anytime_policy"])
     return PerceptionPipeline(
         extractor,
         concepts,
@@ -91,6 +112,10 @@ def build_pipeline(config):
         packet_mode=config.get("packet_mode", False),
         ledger_kind=config.get("ledger_kind", "reference"),
         reasoner_snapshot_owner=config.get("reasoner_snapshot_owner"),
+        candidate_scorer=candidate_scorer,
+        candidate_calibration=candidate_calibration,
+        candidate_limit=config.get("candidate_limit", 10),
+        anytime_policy=anytime_policy,
         semantic_spaces=[
             SemanticSpace(**space) for space in config.get("semantic_spaces", [])
         ],
@@ -133,9 +158,9 @@ async def run_worker(config_file, once=False):
             message, token = claimed
             # Reset per-conversation state even when no snapshot exists.
             pipeline.memory = WorkingMemory(
-                unknown_prior=pipeline.calibrator.unknown_prior
-                if pipeline.calibrator
-                else 0.2
+                unknown_prior=(
+                    pipeline.calibrator.unknown_prior if pipeline.calibrator else 0.2
+                )
             )
             pipeline.spans, pipeline.embeddings = {}, {}
             pipeline.unknowns = UnknownBuffer()

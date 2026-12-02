@@ -123,12 +123,14 @@ def paired(a, b, rows, metric="mean", family=1, repetitions=2000):
         finite = sample[np.isfinite(sample)]
         report["groups"][grouping] = dict(
             groups=len(names),
-            nominal=np.quantile(finite, [0.025, 0.975]).tolist()
-            if len(finite)
-            else None,
-            adjusted=np.quantile(finite, [0.025 / family, 1 - 0.025 / family]).tolist()
-            if len(finite)
-            else None,
+            nominal=(
+                np.quantile(finite, [0.025, 0.975]).tolist() if len(finite) else None
+            ),
+            adjusted=(
+                np.quantile(finite, [0.025 / family, 1 - 0.025 / family]).tolist()
+                if len(finite)
+                else None
+            ),
             valid_replicates=len(finite),
             adequate=len(ids) >= 20 and len(names) >= 5 and point is not None,
         )
@@ -160,9 +162,9 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
         samples = a[b > 0] / b[b > 0]
         support = len({rows[i][grouping] for i in np.flatnonzero(denominator)})
         groups[grouping] = dict(
-            interval=np.quantile(samples, [0.025, 0.975]).tolist()
-            if len(samples)
-            else None,
+            interval=(
+                np.quantile(samples, [0.025, 0.975]).tolist() if len(samples) else None
+            ),
             denominator_groups=support,
             adequate=bool(denominator.sum() >= 20 and support >= 5),
         )
@@ -183,7 +185,7 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
         denominator=int(n),
         groups=groups,
         wilson_iid_reference=wilson,
-        conservative_envelope=[min(b[0] for b in bounds), max(b[1] for b in bounds)]
-        if bounds
-        else None,
+        conservative_envelope=(
+            [min(b[0] for b in bounds), max(b[1] for b in bounds)] if bounds else None
+        ),
     )
