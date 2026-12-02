@@ -320,3 +320,11 @@ costs. It does not claim learned per-context information gain or wall-clock
 guarantees. Actual worker probes at 1/2/4 operations and .05/.5/5 seconds separately
 exercise deadlines, cancellation, storage and provisional abstention. The
 production policy and all new backends remain opt-in.
+
+The simple relative-margin rejection control retains the ranking of the
+development-selected matched zero-shot baseline. Its unknown calibrator sees
+only the top-minus-runner-up score margin; its temperature and thresholds use
+the same calibration/development partitions. Qwen's frozen final-token view is
+the target-conditioned bi-encoder arm; BGE and Mixedbread use explicit native
+occurrence-token readouts. These are reused representation contracts with fresh
+FEWS encodings, not newly trained bi-encoders.

@@ -238,6 +238,12 @@ class Scores:
                 self.valid[name] &= self.valid["candidate-" + name.rsplit("-", 1)[1]]
         if lock and self.normalization != lock["normalization"]:
             raise ValueError("Training-only normalization differs from lock")
+        if lock:
+            self.add_margin_control(lock["zero_shot_baseline"])
+
+    def add_margin_control(self, source):
+        self.values["relative-margin"] = self.values[source]
+        self.valid["relative-margin"] = self.valid[source]
 
     def rank(self, name, ids):
         out = {
@@ -305,6 +311,10 @@ class Scores:
                         else 0
                     ),
                 ]
+            if name == "relative-margin":
+                # Same candidate ranking as the locked comparator; rejection
+                # calibration sees only its top-versus-runner-up score margin.
+                features = [features[1]] + [0.0] * 9
             out["features"].append(features)
         for key in (
             "correct",
@@ -407,12 +417,16 @@ def selection(root):
     baseline = max(
         names[:5], key=lambda name: (results[name]["macro"], -names.index(name))
     )
+    scores.add_margin_control(baseline)
+    names.append("relative-margin")
+    results["relative-margin"] = summary(scores.rank("relative-margin", ids), rows)
     selection_lock = dict(
         schema="cycle6-primary-selection-v1",
         input_hash=scores.data.input_hash,
         candidates=json.loads((scores.root / "candidate-selection.json").read_text()),
         development=results,
         zero_shot_baseline=baseline,
+        relative_margin_control="Same ranking as the development-selected matched zero-shot baseline; unknown calibration uses only top-minus-runner-up margin, temperature fit on calibration",
         supervised_baseline="linear-baseline",
         classifiers=scores.classifiers,
         normalization=scores.normalization,
