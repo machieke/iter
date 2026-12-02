@@ -168,6 +168,13 @@ OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
   -m experiments.semantic.cycle5_controls --phase evaluate
 ```
 
+The first final native report hit a JSON serialization error for a NumPy false
+in a sparse subgroup. The [preserved failure and repair](cycle-5-final-serialization-repair.json)
+changes only that flag's Python type; recomputed score/rank array hashes are
+unchanged. The [post-lock change audit](cycle-5-post-lock-change-audit.json)
+records unchanged locks and critical selection/data/fitting/evaluation files,
+and identifies the reporting and compute-only timing additions.
+
 `cycle5_latency` must run within the primary deadline; it records neutral document
 carriers for `cycle5_residual` as well as native/readout, cache and IPC timings.
 `cycle5_controls --phase performance` checks development precision and matrix
