@@ -737,6 +737,10 @@ def figures(out, native, transfers, ledger):
     fig.tight_layout()
     fig.savefig(out / "cycle-5-ledger.svg", metadata={"Date": None})
     plt.close(fig)
+    for path in out.glob("cycle-5-*.svg"):
+        path.write_text(
+            "\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n"
+        )
 
 
 if __name__ == "__main__":
