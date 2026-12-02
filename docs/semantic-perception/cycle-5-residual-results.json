@@ -1,0 +1,92 @@
+{
+  "scope": "Exploratory authored visibility-development reuse, not a fresh confirmatory holdout; representations were selected using these fixtures",
+  "rows": 200,
+  "neutral_scope": "Query neutral from matched-position intervention; document neutral retains exact head offsets and carrier but not token length",
+  "fresh_wsd_residual": "DEFERRED: no fresh matched-neutral corpus within prioritized full-width extraction budget",
+  "results": {
+    "primary-0-1-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.0,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.71,
+      "residual_accuracy": 0.68,
+      "hybrid_accuracy": 0.71,
+      "native_residual_accuracy": 0.68,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 2.398081733190338e-14,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "531992441fcdf057bffa82d11e6d8a2d66c3ca0b253eecab0a744490935074ee"
+    },
+    "primary-0-2-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.5,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.77,
+      "residual_accuracy": 0.69,
+      "hybrid_accuracy": 0.72,
+      "native_residual_accuracy": 0.74,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 2.3092638912203256e-14,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "c76a299a84c76cd2927a40a09869f315ecfb78d55b2daa2d5489b4309ce314f8"
+    },
+    "primary-1-0-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.75,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.56,
+      "residual_accuracy": 0.7,
+      "hybrid_accuracy": 0.67,
+      "native_residual_accuracy": 0.76,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 8.992806499463768e-15,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "2c44ad0ca4b4c76f676ab0c4ac352f7725e193c9d995cb8b4e3d314cd19c555d"
+    },
+    "primary-1-2-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.5,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.65,
+      "residual_accuracy": 0.7,
+      "hybrid_accuracy": 0.69,
+      "native_residual_accuracy": 0.74,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 1.021405182655144e-14,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "a79b348910327fbab973d9a9e2e2eb7ee98c4a771bf19d459dc1485e43f3f71d"
+    },
+    "primary-2-0-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.25,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.6,
+      "residual_accuracy": 0.71,
+      "hybrid_accuracy": 0.7,
+      "native_residual_accuracy": 0.76,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 3.552713678800501e-15,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "0c7dae1f69fe2046cfd61099307c10923411a112a61a22d7fb60118356440203"
+    },
+    "primary-2-1-5000-0": {
+      "status": "COMPLETED",
+      "selected_residual_weight": 0.25,
+      "selection_expressions": 10,
+      "diagnostic_expressions": 10,
+      "absolute_accuracy": 0.62,
+      "residual_accuracy": 0.74,
+      "hybrid_accuracy": 0.71,
+      "native_residual_accuracy": 0.68,
+      "delta_transport_uses_offset": false,
+      "affine_displacement_reconstruction_max_error": 3.552713678800501e-15,
+      "fitting_scope": "Reuse absolute 5k affine map. No residual-specific fit or final-data feature selection",
+      "fit_sha256": "5bfa3f9b142188ce539463c13dd53f00125cdd8ed6a06c444d339b8a9c95e196"
+    }
+  }
+}

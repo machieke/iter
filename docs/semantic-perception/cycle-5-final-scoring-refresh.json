@@ -1,0 +1,46 @@
+{
+  "revision": "e58478e44521deec65dc0baad5db448e645c71ea",
+  "started_utc": "2026-12-02T03:23:26.970676+00:00",
+  "reason": "Score all final exact fits after resource-bounded extraction and explicit final fitting; locks and scoring rules unchanged.",
+  "steps": [
+    {
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle5_evaluate",
+        "--phase",
+        "transfer"
+      ],
+      "exit_code": 0,
+      "seconds": 107.93247288092971,
+      "completed_utc": "2026-12-02T03:25:14.903169+00:00"
+    },
+    {
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle5_evaluate",
+        "--phase",
+        "experiential_transfer"
+      ],
+      "exit_code": 0,
+      "seconds": 85.76283281482756,
+      "completed_utc": "2026-12-02T03:26:40.666466+00:00"
+    },
+    {
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle5_controls",
+        "--phase",
+        "evaluate"
+      ],
+      "exit_code": 0,
+      "seconds": 68.41956304199994,
+      "completed_utc": "2026-12-02T03:27:49.086512+00:00"
+    }
+  ],
+  "status": "PASS",
+  "scored_full_width_maps": 134,
+  "completed_utc": "2026-12-02T03:27:49.218891+00:00"
+}

@@ -1,0 +1,388 @@
+{
+  "status": "PASS",
+  "recorded_utc": "2026-12-02T03:29:45.778701+00:00",
+  "source_revision": "a149f0ecf0319fb59ee124ad57bd0092b20bcf93",
+  "tested_revision": "c87183cf68281e907c2958098fd7af79aa9b94da",
+  "tests_passed": 173,
+  "test_seconds": 108.37,
+  "source_changes_since_tests": [
+    "experiments/semantic/cycle5_publish.py"
+  ],
+  "source_change_scope": "Publisher reporting only; production, scientific selection/scoring/fitting rules, and tests unchanged since the full-suite pass",
+  "fresh_reproduction_revision": "0b09761384d23f76ebac8edbcb0d0cae5441bce2",
+  "full_width_fit_audit": 134,
+  "primary_fits": 74,
+  "planned_primary_fits": 90,
+  "control_fits": 36,
+  "factorial_fits": 24,
+  "compression_fits": 8,
+  "compression_audit": {
+    "status": "PASS",
+    "maps": {
+      "pca-16": {
+        "sha256": "ed0b2a25f770edfb00614128fa03361f58fccfd8699e34d067278857e8c58e94",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            16
+          ],
+          "target_projection": [
+            1024,
+            16
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            16,
+            16
+          ],
+          "offset": [
+            16
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "pca-128": {
+        "sha256": "9b2dd330c539f16c56e8ecfe36348e7f7c942b3af0636b08c5a979d567882f2f",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            128
+          ],
+          "target_projection": [
+            1024,
+            128
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            128,
+            128
+          ],
+          "offset": [
+            128
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "pca-512": {
+        "sha256": "a498c08b3b7919147af2d0fb4b807b728710736f70d4ab28d451ca131a26a5be",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            512
+          ],
+          "target_projection": [
+            1024,
+            512
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            512,
+            512
+          ],
+          "offset": [
+            512
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "pca-768": {
+        "sha256": "4cf6513e5d20b7ace73b371e2afc509856ea121b00d7e5e28f740bb7be8c180e",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            768
+          ],
+          "target_projection": [
+            1024,
+            768
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            768,
+            768
+          ],
+          "offset": [
+            768
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "random-16": {
+        "sha256": "fc06d516382867f4f24e6bae95787a00744f41594cfe1a301e0020d5ba522d59",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            16
+          ],
+          "target_projection": [
+            1024,
+            16
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            16,
+            16
+          ],
+          "offset": [
+            16
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "random-128": {
+        "sha256": "861d6f8e134f6cb50694e4fdd7fea603ca1f6c9edf6bc5379c7671b9ec5da68d",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            128
+          ],
+          "target_projection": [
+            1024,
+            128
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            128,
+            128
+          ],
+          "offset": [
+            128
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "random-512": {
+        "sha256": "6a7bf890bc15cdeb482d99837cc4a99a39c1a063e5d225cea34d04ab87c8f692",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            512
+          ],
+          "target_projection": [
+            1024,
+            512
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            512,
+            512
+          ],
+          "offset": [
+            512
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      },
+      "random-768": {
+        "sha256": "a4b7a58472cfe84b93e66aedc1d06786004b5efc65c74aecf0da1a459ba863a5",
+        "finite": true,
+        "shapes": {
+          "source_projection": [
+            1024,
+            768
+          ],
+          "target_projection": [
+            1024,
+            768
+          ],
+          "source_mean": [
+            1024
+          ],
+          "target_mean": [
+            1024
+          ],
+          "linear": [
+            768,
+            768
+          ],
+          "offset": [
+            768
+          ]
+        },
+        "training_only_projection": true,
+        "zero_target_query_encoders": true
+      }
+    },
+    "independent_refit": false,
+    "scope": "Local checksum, finite-array, width and contract audit; cached compression fits were not independently refit"
+  },
+  "primary_50k_seed0_refits": 6,
+  "maximum_refit_error": 0,
+  "refit_tolerance": 1e-08,
+  "corpus_exact_files": [
+    "rows.jsonl",
+    "inventory.json",
+    "manifest.json.gz",
+    "sealed-final-labels.json",
+    "source-conflicts.json"
+  ],
+  "verified_cache_shards": 2375,
+  "final_scores_match_all_fit_hashes": true,
+  "experience_transfer_cells": 12,
+  "cell_count": 413,
+  "cell_status_counts": {
+    "COMPLETED": 351,
+    "BLOCKED_RESOURCE": 17,
+    "FAILED": 19,
+    "BLOCKED": 18,
+    "UNAUTHORIZED": 4,
+    "DEFERRED": 4
+  },
+  "strict_json_and_gzip_files": [
+    "cycle-5-baseline-reproduction.json",
+    "cycle-5-baseline-tests.json",
+    "cycle-5-calibration-audit.json",
+    "cycle-5-calibration-lock.json",
+    "cycle-5-cell-registry.json",
+    "cycle-5-compression-fits.json",
+    "cycle-5-compression-validation.json",
+    "cycle-5-context-visibility-audit.json",
+    "cycle-5-control-results.json",
+    "cycle-5-corpus.json",
+    "cycle-5-deadline-enforcement.json",
+    "cycle-5-development-scheduler.json",
+    "cycle-5-dialogue-manifest.json",
+    "cycle-5-dialogue-selection-lock.json",
+    "cycle-5-encoder-diagnostics-0.json",
+    "cycle-5-encoder-diagnostics-1.json",
+    "cycle-5-encoder-diagnostics-2.json",
+    "cycle-5-experiential-transfer-results.json",
+    "cycle-5-factorial-results.json",
+    "cycle-5-final-evaluation-run.json",
+    "cycle-5-final-evaluation-start.json",
+    "cycle-5-final-fit.json",
+    "cycle-5-final-score-hashes-before-serialization-repair.json",
+    "cycle-5-final-scoring-refresh.json",
+    "cycle-5-final-serialization-repair.json",
+    "cycle-5-fit-cells.json",
+    "cycle-5-fit-registry.json",
+    "cycle-5-fresh-pln-worker.json",
+    "cycle-5-fresh-pln.json",
+    "cycle-5-fresh-reproduction.json",
+    "cycle-5-fresh-tests.json",
+    "cycle-5-highwidth-4096-exit.json",
+    "cycle-5-highwidth-4096-schedule.json",
+    "cycle-5-highwidth-stop-forecast.json",
+    "cycle-5-highwidth-tier.json",
+    "cycle-5-journal-performance.json",
+    "cycle-5-latency-0.json",
+    "cycle-5-latency-1.json",
+    "cycle-5-latency-2.json",
+    "cycle-5-leakage-audit.json",
+    "cycle-5-ledger-performance.json",
+    "cycle-5-manifest.json.gz",
+    "cycle-5-model-inventory.json",
+    "cycle-5-multiwoz-source-manifest.json",
+    "cycle-5-native-results-0.json",
+    "cycle-5-native-results-1.json",
+    "cycle-5-native-results-2.json",
+    "cycle-5-natural-dialogue-results.json",
+    "cycle-5-numeric-results.json",
+    "cycle-5-numerical-performance.json",
+    "cycle-5-planned-cells.json",
+    "cycle-5-pln-worker-results.json",
+    "cycle-5-pln-worker.json",
+    "cycle-5-pln.json",
+    "cycle-5-post-lock-change-audit.json",
+    "cycle-5-primary-stop-forecast.json",
+    "cycle-5-primary-tier.json",
+    "cycle-5-prototype-audit.json",
+    "cycle-5-prototype-lock-0.json",
+    "cycle-5-prototype-lock-1.json",
+    "cycle-5-prototype-lock-2.json",
+    "cycle-5-prototype-provenance-0.json",
+    "cycle-5-prototype-provenance-1.json",
+    "cycle-5-prototype-provenance-2.json",
+    "cycle-5-prototype-results-0.json",
+    "cycle-5-prototype-results-1.json",
+    "cycle-5-prototype-results-2.json",
+    "cycle-5-publication-manifest.json",
+    "cycle-5-repair-census.json",
+    "cycle-5-residual-results.json",
+    "cycle-5-resource-monitor-repair.json",
+    "cycle-5-resources.json",
+    "cycle-5-selection-invalid-objective-1.json",
+    "cycle-5-selection-lock.json",
+    "cycle-5-selection-objective-repair.json",
+    "cycle-5-source-conflicts.json",
+    "cycle-5-source-lock.json",
+    "cycle-5-thread-throughput.json",
+    "cycle-5-transfer-results.json",
+    "cycle-5-validation.json",
+    "cycle-5-worker.json"
+  ],
+  "checked_relative_links": 62,
+  "svg_figures": {
+    "status": "PASS",
+    "reviewed_utc": "2026-12-02T03:28:38.418129+00:00",
+    "review": "Inspected native, transfer and ledger PNG renderings from the same Matplotlib figure objects as the SVGs. Titles, axes, ticks and legends legible; transfer legend moved outside axes to expose every measured point.",
+    "svg_sha256": {
+      "cycle-5-ledger.svg": "728cd071d5830ec08fa16e6f006442fda50e34c05555dbdac5c61c338fe0086f",
+      "cycle-5-native.svg": "0fd4f6f57601e8b13b50bf8fbe9c57efeeb2788ac8b8cea2fa96720eb63da239",
+      "cycle-5-transfer.svg": "22107d69905095c1f669f9c61ee25f4cf3f47bb61880c5fd99c65e78b27c1544"
+    },
+    "png_preview_directory": ".semantic/cycle-5/final-figure-preview",
+    "uncertainty_scope": "These plots summarize point estimates or completed-seed means; paired bootstrap intervals and individual seeds are in numeric reports."
+  },
+  "lint": "All checks passed!",
+  "whitespace_check": "PASS",
+  "prior_cycle_artifacts_unchanged": true,
+  "locks_and_audited_source_hashes_verified": true,
+  "api_spend_usd": 0,
+  "unmetered_costs": "Local CPU, electricity, disk and network bandwidth",
+  "reused_installed_environment": true,
+  "reused_verified_vector_caches": true,
+  "independent_reencoding": false,
+  "resource_sampling_gap_seconds": 2045.433136,
+  "scope": "Implementation, provenance and cached reproduction; failed or missing research gates remain unchanged",
+  "publication": "Final commit and remote SHA agreement are verified after this receipt is committed; see completion response"
+}

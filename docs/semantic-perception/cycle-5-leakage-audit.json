@@ -1,0 +1,80 @@
+{
+  "rows_sha256": "d24a172a4be21945ad0772020674bbddeadbae8d7a345880b4e0d899dc2451c3",
+  "manifest_hash": "a99e4689df7a3ccf89d9094f90d00f6fdb18c7a404d1210f1ebde94bfab5fa25",
+  "inventory_hash": "46a79cc0a549ccd4b15a6bf02cef0ae9761da250ccfc84e61efafc6298056c08",
+  "sealed_label_hash": "ff405c595c0dda41a32975423361f39475bcbad34c99da54cb0f3acf32a1b81b",
+  "exclusions": {
+    "unmapped_annotation:WordNetError": 215,
+    "row_with_unmapped_31_key": 678,
+    "sentence_missing_source_offsets_or_single_region": 52,
+    "over_100_words": 476,
+    "target_outside_sentence": 50,
+    "only_wrong_pos_collocation_or_other_special": 2408,
+    "target_surface_disagrees_with_annotated_lemma": 113,
+    "unmapped_annotation:ValueError": 465,
+    "duplicate_annotation_record": 1760,
+    "deduplicated_context_exact": 348,
+    "deduplicated_context_near": 29,
+    "development_eligible_before_cap": 6949,
+    "calibration_eligible_before_cap": 5701,
+    "evaluation_eligible_before_cap": 23317
+  },
+  "coverage": {
+    "development": {
+      "n": 2400,
+      "documents": 614,
+      "source_groups": 25,
+      "expressions": 52,
+      "ambiguous_expressions": 26,
+      "multiword_mentions": 0,
+      "strata": {
+        "aliased_unknown": 499,
+        "known": 1494,
+        "novel_expression": 89,
+        "empty_alias_unknown": 317,
+        "unresolved": 1
+      }
+    },
+    "calibration": {
+      "n": 2400,
+      "documents": 764,
+      "source_groups": 16,
+      "expressions": 52,
+      "ambiguous_expressions": 27,
+      "multiword_mentions": 0,
+      "strata": {
+        "known": 1493,
+        "empty_alias_unknown": 387,
+        "aliased_unknown": 458,
+        "novel_expression": 60,
+        "unresolved": 2
+      }
+    },
+    "evaluation": {
+      "n": 5000,
+      "documents": 2386,
+      "source_groups": 66,
+      "expressions": 52,
+      "ambiguous_expressions": 27,
+      "multiword_mentions": 0,
+      "strata": {
+        "known": 3381,
+        "aliased_unknown": 822,
+        "empty_alias_unknown": 537,
+        "novel_expression": 260
+      }
+    }
+  },
+  "source_conflicts": "cycle-5-source-conflicts.json",
+  "exact_label_coverage_asserted": true,
+  "deduplication": "Normalized exact context plus five-shingle Jaccard >=.8 against all prior C3/C4 contexts and within fresh contexts before capped splits",
+  "source_group_rule": "Normalized original source parent directory; not guaranteed independent author/domain",
+  "wordnet_mapping": "Exact 3.1 lemma key into frozen 3.0; rows with any unmapped key excluded",
+  "evaluation_used_for_selection": false,
+  "known_limitations": [
+    "Source parent-directory groups are not proven independent authors or domains",
+    "Public model pretraining overlap cannot be ruled out",
+    "Only 27 final ambiguous expressions and no multiword final mentions",
+    "No genuinely unresolved final contexts survived the fixed selection; subgroup inconclusive"
+  ]
+}

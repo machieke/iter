@@ -1,0 +1,2006 @@
+{
+  "0-1": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": -0.24523981120466506,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.25973060634810174,
+                -0.23111904131724353
+              ],
+              "adjusted": [
+                -0.25973060634810174,
+                -0.23111904131724353
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.3362629966889964,
+                -0.1758726004822419
+              ],
+              "adjusted": [
+                -0.3362629966889964,
+                -0.1758726004822419
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.045494417279668145,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.07166890937134512,
+                -0.017254887957387267
+              ],
+              "adjusted": [
+                -0.07166890937134512,
+                -0.017254887957387267
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.10776893394945089,
+                0.013495511712372238
+              ],
+              "adjusted": [
+                -0.10776893394945089,
+                0.013495511712372238
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": -0.22455836835884246,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.23928658311751982,
+                -0.21032173761408668
+              ],
+              "adjusted": [
+                -0.23928658311751982,
+                -0.21032173761408668
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.2944732911722887,
+                -0.150788736420646
+              ],
+              "adjusted": [
+                -0.2944732911722887,
+                -0.150788736420646
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.01643165332151174,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.004109442254481815,
+                0.046353982364261845
+              ],
+              "adjusted": [
+                -0.004109442254481815,
+                0.046353982364261845
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.027352948939732332,
+                0.0646753937030014
+              ],
+              "adjusted": [
+                -0.027352948939732332,
+                0.0646753937030014
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.002948609836559015,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.011592348587522037,
+                0.01748510127764412
+              ],
+              "adjusted": [
+                -0.011592348587522037,
+                0.01748510127764412
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.09084250672016689,
+                0.09197317593828963
+              ],
+              "adjusted": [
+                -0.09084250672016689,
+                0.09197317593828963
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.06959812997983578,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.10131651027653828,
+                -0.051896531046181096
+              ],
+              "adjusted": [
+                -0.10131651027653828,
+                -0.051896531046181096
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.13004525510887474,
+                -0.00953149398834097
+              ],
+              "adjusted": [
+                -0.13004525510887474,
+                -0.00953149398834097
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.02363005268238162,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.01368970138502371,
+                0.03290737543776306
+              ],
+              "adjusted": [
+                0.01368970138502371,
+                0.03290737543776306
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.002239556966011999,
+                0.052130616490855264
+              ],
+              "adjusted": [
+                -0.002239556966011999,
+                0.052130616490855264
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.0076720593786558915,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.033135992926993554,
+                0.013312224493544206
+              ],
+              "adjusted": [
+                -0.033135992926993554,
+                0.013312224493544206
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.046828147362213086,
+                0.033281714276507744
+              ],
+              "adjusted": [
+                -0.046828147362213086,
+                0.033281714276507744
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.020681442845822604,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.004643208369984289,
+            0.037219990041478704
+          ],
+          "adjusted": [
+            0.004643208369984289,
+            0.037219990041478704
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            -0.06699964417922614,
+            0.11201515650348545
+          ],
+          "adjusted": [
+            -0.06699964417922614,
+            0.11201515650348545
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  },
+  "0-2": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": -0.19717704827571902,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.21206818931594515,
+                -0.18181966500811952
+              ],
+              "adjusted": [
+                -0.21206818931594515,
+                -0.18181966500811952
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.2738110782102622,
+                -0.12465048095560828
+              ],
+              "adjusted": [
+                -0.2738110782102622,
+                -0.12465048095560828
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.023292419499842842,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.007194548878624498,
+                0.05205301308174183
+              ],
+              "adjusted": [
+                -0.007194548878624498,
+                0.05205301308174183
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.025826301308717787,
+                0.07181973800994196
+              ],
+              "adjusted": [
+                -0.025826301308717787,
+                0.07181973800994196
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": -0.19717704827571902,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.21206818931594515,
+                -0.18181966500811952
+              ],
+              "adjusted": [
+                -0.21206818931594515,
+                -0.18181966500811952
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.2738110782102622,
+                -0.12465048095560828
+              ],
+              "adjusted": [
+                -0.2738110782102622,
+                -0.12465048095560828
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.023292419499842842,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.007194548878624498,
+                0.05205301308174183
+              ],
+              "adjusted": [
+                -0.007194548878624498,
+                0.05205301308174183
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.025826301308717787,
+                0.07181973800994196
+              ],
+              "adjusted": [
+                -0.025826301308717787,
+                0.07181973800994196
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.0,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  },
+  "1-0": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": 0.0012812357628786833,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0010651181767306155,
+                0.0015195079959825987
+              ],
+              "adjusted": [
+                0.0010651181767306155,
+                0.0015195079959825987
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0003273787310190954,
+                0.0027853648181830693
+              ],
+              "adjusted": [
+                0.0003273787310190954,
+                0.0027853648181830693
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0099897795186882,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.004678741430950841,
+                0.021137144267858014
+              ],
+              "adjusted": [
+                0.004678741430950841,
+                0.021137144267858014
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.006243500034961015,
+                0.02776360531298615
+              ],
+              "adjusted": [
+                -0.006243500034961015,
+                0.02776360531298615
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": 0.03223769585808381,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.027477435644633234,
+                0.037004894685687635
+              ],
+              "adjusted": [
+                0.027477435644633234,
+                0.037004894685687635
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.009728827731229291,
+                0.06358090709472855
+              ],
+              "adjusted": [
+                0.009728827731229291,
+                0.06358090709472855
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.02104604008929047,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.0338621037523654,
+                -0.008314807658016203
+              ],
+              "adjusted": [
+                -0.0338621037523654,
+                -0.008314807658016203
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.041325491029178624,
+                -0.001455410163714534
+              ],
+              "adjusted": [
+                -0.041325491029178624,
+                -0.001455410163714534
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.02033207032572861,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.016808860449703616,
+                0.02399385015015911
+              ],
+              "adjusted": [
+                0.016808860449703616,
+                0.02399385015015911
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.003949997482817189,
+                0.046738978646283465
+              ],
+              "adjusted": [
+                0.003949997482817189,
+                0.046738978646283465
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.10829823695148505,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.08926165160577948,
+                0.13410143880386763
+              ],
+              "adjusted": [
+                0.08926165160577948,
+                0.13410143880386763
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.021851944650039118,
+                0.18448968950628802
+              ],
+              "adjusted": [
+                0.021851944650039118,
+                0.18448968950628802
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.05128853042093374,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.04458955279225878,
+                0.05776556975211556
+              ],
+              "adjusted": [
+                0.04458955279225878,
+                0.05776556975211556
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.013403245538356161,
+                0.10641017392691592
+              ],
+              "adjusted": [
+                0.013403245538356161,
+                0.10641017392691592
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.07726241734350638,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.061056927039176645,
+                0.09558588379134615
+              ],
+              "adjusted": [
+                0.061056927039176645,
+                0.09558588379134615
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.004704413415604242,
+                0.14940180794787733
+              ],
+              "adjusted": [
+                -0.004704413415604242,
+                0.14940180794787733
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.03095646009520513,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.026079593802909883,
+            0.03574238717469762
+          ],
+          "adjusted": [
+            0.026079593802909883,
+            0.03574238717469762
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            0.008459266662688479,
+            0.06229420384292021
+          ],
+          "adjusted": [
+            0.008459266662688479,
+            0.06229420384292021
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  },
+  "1-2": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": 0.09865209205125446,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.08434887818056808,
+                0.1118083787958991
+              ],
+              "adjusted": [
+                0.08434887818056808,
+                0.1118083787958991
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.04127186248185054,
+                0.16271737662794516
+              ],
+              "adjusted": [
+                0.04127186248185054,
+                0.16271737662794516
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.06364779831069674,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.08405339257987504,
+                -0.0391420651900598
+              ],
+              "adjusted": [
+                -0.08405339257987504,
+                -0.0391420651900598
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.09965943527430315,
+                -0.02954091938957806
+              ],
+              "adjusted": [
+                -0.09965943527430315,
+                -0.02954091938957806
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": 0.09865209205125446,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.08434887818056808,
+                0.1118083787958991
+              ],
+              "adjusted": [
+                0.08434887818056808,
+                0.1118083787958991
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.04127186248185054,
+                0.16271737662794516
+              ],
+              "adjusted": [
+                0.04127186248185054,
+                0.16271737662794516
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": -0.06364779831069674,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.08405339257987504,
+                -0.0391420651900598
+              ],
+              "adjusted": [
+                -0.08405339257987504,
+                -0.0391420651900598
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.09965943527430315,
+                -0.02954091938957806
+              ],
+              "adjusted": [
+                -0.09965943527430315,
+                -0.02954091938957806
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.0,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  },
+  "2-0": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.002859836541695994,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0023406415411434426,
+                0.0034237762715498225
+              ],
+              "adjusted": [
+                0.0023406415411434426,
+                0.0034237762715498225
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0007504666745789962,
+                0.0063781960079536985
+              ],
+              "adjusted": [
+                0.0007504666745789962,
+                0.0063781960079536985
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.09137584822613515,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.075571785008046,
+                0.11534299532702696
+              ],
+              "adjusted": [
+                0.075571785008046,
+                0.11534299532702696
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.012730356560617906,
+                0.15892835186510226
+              ],
+              "adjusted": [
+                0.012730356560617906,
+                0.15892835186510226
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.002859836541695994,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0023406415411434426,
+                0.0034237762715498225
+              ],
+              "adjusted": [
+                0.0023406415411434426,
+                0.0034237762715498225
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0007504666745789962,
+                0.0063781960079536985
+              ],
+              "adjusted": [
+                0.0007504666745789962,
+                0.0063781960079536985
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.09137584822613515,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.075571785008046,
+                0.11534299532702696
+              ],
+              "adjusted": [
+                0.075571785008046,
+                0.11534299532702696
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.012730356560617906,
+                0.15892835186510226
+              ],
+              "adjusted": [
+                0.012730356560617906,
+                0.15892835186510226
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.0,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  },
+  "2-1": {
+    "status": "COMPLETED",
+    "matched_training_pairs": 5000,
+    "comparisons": {
+      "source_at_old_inventory": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "source_at_new_inventory": {
+        "mrr": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.0,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                0.0,
+                0.0
+              ],
+              "adjusted": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_old_source": {
+        "mrr": {
+          "estimate": 0.0020272448295675875,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.01139324431346751,
+                0.015014248889899964
+              ],
+              "adjusted": [
+                -0.01139324431346751,
+                0.015014248889899964
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.08127848087690415,
+                0.0848324969450664
+              ],
+              "adjusted": [
+                -0.08127848087690415,
+                0.0848324969450664
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.005963401865684419,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.021595145172819314,
+                0.030282360964504068
+              ],
+              "adjusted": [
+                -0.021595145172819314,
+                0.030282360964504068
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.07074228210429408,
+                0.08533922592656214
+              ],
+              "adjusted": [
+                -0.07074228210429408,
+                0.08533922592656214
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      },
+      "inventory_at_new_source": {
+        "mrr": {
+          "estimate": 0.0020272448295675875,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.01139324431346751,
+                0.015014248889899964
+              ],
+              "adjusted": [
+                -0.01139324431346751,
+                0.015014248889899964
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.08127848087690415,
+                0.0848324969450664
+              ],
+              "adjusted": [
+                -0.08127848087690415,
+                0.0848324969450664
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "macro": {
+          "estimate": 0.005963401865684419,
+          "observations": 3381,
+          "repetitions": 2000,
+          "seed": 5,
+          "family": 1,
+          "groups": {
+            "document": {
+              "groups": 1778,
+              "nominal": [
+                -0.021595145172819314,
+                0.030282360964504068
+              ],
+              "adjusted": [
+                -0.021595145172819314,
+                0.030282360964504068
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 35,
+              "nominal": [
+                -0.07074228210429408,
+                0.08533922592656214
+              ],
+              "adjusted": [
+                -0.07074228210429408,
+                0.08533922592656214
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "exploratory": true
+      }
+    },
+    "scope": "Within-checkpoint source-view and target-definition-view effects with refitted maps; does not identify a unique cause of asymmetry",
+    "mrr_interaction": {
+      "estimate": 0.0,
+      "observations": 3381,
+      "repetitions": 2000,
+      "seed": 5,
+      "family": 1,
+      "groups": {
+        "document": {
+          "groups": 1778,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 35,
+          "nominal": [
+            0.0,
+            0.0
+          ],
+          "adjusted": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    }
+  }
+}

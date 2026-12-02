@@ -1,0 +1,3725 @@
+{
+  "models": {
+    "0": {
+      "model": 0,
+      "authored": true,
+      "development_only": true,
+      "fixture_hash": "1f2da16433be28f2c669e9c4070fa204d13f21f270615559987db21518d6949b",
+      "expressions": 20,
+      "views": {
+        "native": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": false,
+            "suffix_accuracy": false,
+            "neutral_accuracy_gain": false,
+            "useful_margin_exceeds_irrelevant": false,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.0,
+              "margin": 0.0
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.0,
+              "margin": 0.0
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.0,
+            "mean_cosine_distance": 8.940696716308593e-09,
+            "mean_useful_margin_gain": 0.0,
+            "mean_absolute_irrelevant_margin_change": 0.0,
+            "neutral_pair_accuracy": 0.0
+          },
+          "seconds": 119.957136310637,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "21",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:485af6bf17456b6022200d286c92200bd769f572ce36542d0ce1c1ec3ceecbd4"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 21,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:310f52ecec0e620c1964802296e1198df749db9910d57e5db9368f9204139091",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": false,
+            "late_chunking": false,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        },
+        "final-token": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.35,
+              "margin": -0.022060978412628173
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.037620043754577635
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.8,
+              "margin": 0.06358917504549026
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.044085195660591124
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.1959850534796715
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.1546509750187397
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": -0.0013184666633605957
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.6076936185359955,
+            "mean_cosine_distance": 0.18320035189390182,
+            "mean_useful_margin_gain": 0.1546509750187397,
+            "mean_absolute_irrelevant_margin_change": 0.031148526072502136,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 290.1061522234231,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "28",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:af46c6e271aa52f18c2c734c3e54bd5b352afb7f5ba3de638ea81376e7926710"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 28,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "final-token",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "final-token",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "eos": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.325,
+              "margin": -0.021873104572296142
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.03854281604290009
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.825,
+              "margin": 0.061476580798625946
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.04389820396900177
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.19391779080033303
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.15007602721452712
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.0011099845170974732
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.5772177509963512,
+            "mean_cosine_distance": 0.16323811411857606,
+            "mean_useful_margin_gain": 0.15007602721452712,
+            "mean_absolute_irrelevant_margin_change": 0.03127390742301941,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 192.23216781578958,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "28",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:5bfc1ca58d69bbbebb56d201a36bb20fe124adef7214c4317eb24f525c93febd"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 28,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "eos",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:266d207e9da7d0dcb7a5830c56e60dc1db0c78f78a3d0a09015de1ed9d33e28f",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "eos",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "repeat-target": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.55,
+              "margin": 0.01254379153251648
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.03950705826282501
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.7,
+              "margin": 0.0594756618142128
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.04175146520137787
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.1929491326212883
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.13392298966646193
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.002201254665851593
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.3606947433203459,
+            "mean_cosine_distance": 0.06834706515073777,
+            "mean_useful_margin_gain": 0.13392298966646193,
+            "mean_absolute_irrelevant_margin_change": 0.04231700897216797,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 149.55873991176486,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "28",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:edfdcf3e3e570c5f814cf08bd380287adeaf49748cf09385ece063604b8cd365"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 28,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "repeat-target",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:3761b2b306256c13642c2d68dac8255936a87c58f931887ce5d43bcf3933f12e",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "repeat-target",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "marked-context": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.4,
+              "margin": -0.031953480839729306
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.02967640459537506
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.675,
+              "margin": 0.02599368691444397
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.028772912919521332
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.16735823154449464
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.15808354020118714
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.55,
+              "margin": 0.008349709212779999
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.6887432426214218,
+            "mean_cosine_distance": 0.23208159059286118,
+            "mean_useful_margin_gain": 0.15808354020118714,
+            "mean_absolute_irrelevant_margin_change": 0.028656895458698272,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 106.31746069528162,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "28",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:f6486dcd0d177762567cb1e8a8733efad0511801ceb2fe43849244ecf635ce0e"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 28,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "marked-context",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:d8c6ec669ed8d9a066b9a3c09d5e2df57079d0db9d4d77c09696d658366a70ac",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "marked-context",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "whole-message": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.425,
+              "margin": -0.013880575448274613
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.030391380190849304
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.825,
+              "margin": 0.057830686867237094
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.038829459249973296
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.19783383384346961
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.14825404360890387
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.8635785058140755,
+            "mean_cosine_distance": 0.32473586201667787,
+            "mean_useful_margin_gain": 0.14825404360890387,
+            "mean_absolute_irrelevant_margin_change": 0.031878788769245145,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 54.26512345485389,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "layer_id": "28",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:2ff60195cc1262bff3ce85a8ba6fc7df90a8518d275b6c04fc430d4945bd123c"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-0.6B",
+            "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 28,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "whole-message",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:498f2ee24bfc80b5bab057588f34417b66d369fc3d4327c9ee9ed66b84ab8a92",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "whole-message",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        }
+      },
+      "completed_utc": "2026-12-01T21:51:54.688604+00:00"
+    },
+    "1": {
+      "model": 1,
+      "authored": true,
+      "development_only": true,
+      "fixture_hash": "1f2da16433be28f2c669e9c4070fa204d13f21f270615559987db21518d6949b",
+      "expressions": 20,
+      "views": {
+        "native": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.00393756777048111
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.010661855340003967
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.009343773126602173
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.01919688582420349
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07386961281299591
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07314058989286423
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": 0.0016685023903846741
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.4941924408078194,
+            "mean_cosine_distance": 0.1240458682179451,
+            "mean_useful_margin_gain": 0.07314058989286423,
+            "mean_absolute_irrelevant_margin_change": 0.023223182559013365,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 96.0453656129539,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:012766b4b086c2caf8de5557815c87cc2cd3c9b3bc7e7122e28b7e89076bee77"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:87b1840223adb930a0c035b3c7cdeeb9b78a987c0f6a6974f82aebcb2a7be2da",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        },
+        "final-token": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.00028584450483322145
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": -0.0009034544229507447
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.004946820437908173
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.0021699011325836183
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.9,
+              "margin": 0.032046344876289365
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.875,
+              "margin": 0.03200662136077881
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": 8.061379194259643e-05
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.3299806468188763,
+            "mean_cosine_distance": 0.05564327389001846,
+            "mean_useful_margin_gain": 0.03200662136077881,
+            "mean_absolute_irrelevant_margin_change": 0.008496901392936707,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 249.82904556579888,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:368a1503885abe785a24d0011e4aecdb62dbd5515148e0bcf289a5cb6ef8edd2"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "final-token",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:f1e62be8170bdcaf2db549846d60e6f1a63f55c5c3e8063bc3104b4a3d825176",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "final-token",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "eos": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.00026631057262420653
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.0004263043403625488
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.004094532132148743
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.003239157795906067
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.9,
+              "margin": 0.03168399333953857
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.875,
+              "margin": 0.03167005777359009
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -7.065385580062866e-05
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.32119989991188047,
+            "mean_cosine_distance": 0.052612964808940885,
+            "mean_useful_margin_gain": 0.03167005777359009,
+            "mean_absolute_irrelevant_margin_change": 0.00739947259426117,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 148.85746919736266,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:8465a11a7704a838e10b548fe1b65a06e5b0bcb977978dc1162d13ed7f2791a0"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "eos",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:26179420f75c5425fb6cb2f94723386409f37585fb4c95cda47b9a5346623db5",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "eos",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "repeat-target": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.0008775562047958374
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.010379180312156677
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.425,
+              "margin": -0.0020173311233520506
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.014678725600242614
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.0466140478849411
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.04841376543045044
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -6.548017263412476e-05
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.343428298458457,
+            "mean_cosine_distance": 0.06033020615577698,
+            "mean_useful_margin_gain": 0.04841376543045044,
+            "mean_absolute_irrelevant_margin_change": 0.011147516965866088,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 144.24576773308218,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:6ef080339c29233e64581681247f6e8e410b98874b803fdd590524efb24ed478"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "repeat-target",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:f5e03d7c818e05a3da42b221b2db629cfe112389801fbcd94a59ea78f29b066f",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "repeat-target",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "marked-context": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": -0.0012880727648735047
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.0012715369462966918
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.275,
+              "margin": -0.0211226150393486
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": 0.002033373713493347
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.09265806227922439
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.09113926142454147
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.001013469696044922
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.5420862294733524,
+            "mean_cosine_distance": 0.14950244575738908,
+            "mean_useful_margin_gain": 0.09113926142454147,
+            "mean_absolute_irrelevant_margin_change": 0.018654608726501466,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 110.04019598662853,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "cls",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:863d636d56f2469e96ba5e6db9af63e07f50518bc8f7af005a9c1285a7e38899"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "cls",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "marked-context",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:262d2d55db6732bdaba038387f077464a7de412d5f735652a41622223d152365",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "marked-context",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "whole-message": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0025033846497535704
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.0070486307144165036
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.022197613120079042
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.027010053396224976
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.14900078475475312
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.14558524191379546
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.766416597366333,
+            "mean_cosine_distance": 0.2918883442878723,
+            "mean_useful_margin_gain": 0.14558524191379546,
+            "mean_absolute_irrelevant_margin_change": 0.04847815036773682,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 32.32999449595809,
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "cls",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:b2f5fb916d3102b4acb2c9bc7fa95831f680122878068f5d9a0e99cace0cfc70"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "cls",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "whole-message",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:51c9690fc0d56b52d036bf58c4adad171e7fed5dd892f210e61793ec84b89a1b",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "whole-message",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        },
+        "native-layer6-mean": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.3,
+              "margin": -0.004724591970443726
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.007613909244537353
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.275,
+              "margin": -0.006236374378204346
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.75,
+              "margin": 0.009384739398956298
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.022181281447410585
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.021509110927581787
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.002489049732685089
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.18130274079740047,
+            "mean_cosine_distance": 0.01845039576292038,
+            "mean_useful_margin_gain": 0.021509110927581787,
+            "mean_absolute_irrelevant_margin_change": 0.012405043840408326,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "6",
+            "pooling_strategy": "mean",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:728e5d6e26187f1be1b074caf8b8728ff401cc983bff8c2db612a7a460252dd2"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 6,
+            "pooling": "mean",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:127b228ca8fedc117484baa364a021294b76a8113f77440bb076a6781e0ec5f8",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.37853106483817,
+          "adaptive_development_extension": true
+        },
+        "native-layer6-first": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.3,
+              "margin": -0.00491989403963089
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.007118061184883118
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.275,
+              "margin": -0.007214370369911194
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.009158313274383545
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.02302079051733017
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.02233207821846008
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.0024640947580337525
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.18544690255075694,
+            "mean_cosine_distance": 0.01899625062942505,
+            "mean_useful_margin_gain": 0.02233207821846008,
+            "mean_absolute_irrelevant_margin_change": 0.012773403525352478,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "6",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:547929e53bcfa30c6a0c9c9acce389d0dda49b98d639354e40cce2546bf46f5d"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 6,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:11b1aac447133a8bf0c675132d79207f8a506e49188d6489b79e752f8f2c5681",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.38919288851321,
+          "adaptive_development_extension": true
+        },
+        "native-layer6-last": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.3,
+              "margin": -0.0045953825116157535
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.008037275075912476
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.3,
+              "margin": -0.0057279646396636965
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.75,
+              "margin": 0.009518295526504517
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.021615089476108552
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.020971018075942992
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.002467800676822662
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.1800400698557496,
+            "mean_cosine_distance": 0.01830945760011673,
+            "mean_useful_margin_gain": 0.020971018075942992,
+            "mean_absolute_irrelevant_margin_change": 0.012174737453460694,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "6",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:3fdde06e7424312684d648047e11ca8d8c7020a361466a34a583676111f533a8"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 6,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:c01afe298f680bbe655e875c5fe741f37c54eb19e862b3642b55ae42083c353f",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.398512387648225,
+          "adaptive_development_extension": true
+        },
+        "native-layer12-mean": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.007539118826389313
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.008114174008369446
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.4,
+              "margin": -0.005692864954471588
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.8,
+              "margin": 0.01470479667186737
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.04024901390075684
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.03899045884609222
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.55,
+              "margin": 0.004614341259002686
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.2424459122121334,
+            "mean_cosine_distance": 0.03183293640613556,
+            "mean_useful_margin_gain": 0.03899045884609222,
+            "mean_absolute_irrelevant_margin_change": 0.02137141227722168,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "12",
+            "pooling_strategy": "mean",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:e52882209b6576d9391b74f8ffc0e45628dde0b9cc00d5b1f8b09b68f62d6cd2"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 12,
+            "pooling": "mean",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:fc259746fe35fff380cbd88bdc031b9b6b486a3d66f243ec8f1994ee2842abff",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.40828626602888,
+          "adaptive_development_extension": true
+        },
+        "native-layer12-first": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.007974937558174133
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.007102483510971069
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.425,
+              "margin": -0.007493588328361511
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.8,
+              "margin": 0.015311825275421142
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.04216732084751129
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.040773093700408936
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.004568286240100861
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.24458248987793924,
+            "mean_cosine_distance": 0.03243928551673889,
+            "mean_useful_margin_gain": 0.040773093700408936,
+            "mean_absolute_irrelevant_margin_change": 0.02257881164550781,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "12",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:5d55281ce03d73495a3a3272e98a5525fc9f566fda639eda709f85abba3d029f"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 12,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.41773409768939,
+          "adaptive_development_extension": true
+        },
+        "native-layer12-last": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.007182355225086212
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.009005290269851685
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.425,
+              "margin": -0.004503381252288818
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.8,
+              "margin": 0.01411462426185608
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.0387050673365593
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.03756302148103714
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.55,
+              "margin": 0.004662640392780304
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.24208115711808204,
+            "mean_cosine_distance": 0.031664811074733734,
+            "mean_useful_margin_gain": 0.03756302148103714,
+            "mean_absolute_irrelevant_margin_change": 0.020309895277023315,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "12",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:48133f2e0a1710a5a613a4beda89e6767a333c8f64e06fb0f95cfedde0b84f3b"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 12,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:d19d4e0baa9e4ac586571832d865898457ca786534c47e2d986b74217fca91cf",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.428042666986585,
+          "adaptive_development_extension": true
+        },
+        "native-layer18-mean": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.008649852871894837
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": -0.002620631456375122
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.003617642819881439
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.0055353641510009766
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.04386198073625565
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.875,
+              "margin": 0.04394796043634415
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.0034125551581382753
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.3513251967728138,
+            "mean_cosine_distance": 0.06492612212896347,
+            "mean_useful_margin_gain": 0.04394796043634415,
+            "mean_absolute_irrelevant_margin_change": 0.020921170711517334,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "18",
+            "pooling_strategy": "mean",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:3f13ac47a4bafd201eeb200763e8794c1eaa5f393c927ec5ea574cd5c42a978f"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 18,
+            "pooling": "mean",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:0957e16351cb86f914669a01613d9fc97e6a9d60da1454bd544f26c01f620d44",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.43764367699623,
+          "adaptive_development_extension": true
+        },
+        "native-layer18-first": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.425,
+              "margin": -0.009066854417324067
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": -0.002161446213722229
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.00458185076713562
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.006619563698768616
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.925,
+              "margin": 0.04531575292348862
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.9,
+              "margin": 0.04508359879255295
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.0033273935317993165
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.35018457621335985,
+            "mean_cosine_distance": 0.06454853266477585,
+            "mean_useful_margin_gain": 0.04508359879255295,
+            "mean_absolute_irrelevant_margin_change": 0.021561956405639647,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "18",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:cd70edae5db65c2e9b5cdb8a819941406d45c3697caa51e416e5acb79c63b99d"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 18,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:78c2f385a2dcf335ce10cc3e9dcc7934c30171ca748e77093f7772688a5190f8",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.44709687680006,
+          "adaptive_development_extension": true
+        },
+        "native-layer18-last": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.008195450901985169
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": -0.0031437575817108154
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": -0.0030504971742630004
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.004497140645980835
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.9,
+              "margin": 0.04260157346725464
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.875,
+              "margin": 0.04286849498748779
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.0035929769277572633
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.3527372606098652,
+            "mean_cosine_distance": 0.06538504809141159,
+            "mean_useful_margin_gain": 0.04286849498748779,
+            "mean_absolute_irrelevant_margin_change": 0.020362550020217897,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "18",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:81848972b7aceca6710d45a44b02635845e5420c5d494f1c30a8f25b28a66629"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 18,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:533a44dc6a225a279d612ac5368b3069e726638b1e39824fcaf6a4c89e341e13",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.45605155080557,
+          "adaptive_development_extension": true
+        },
+        "native-layer24-mean": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.0039937406778335575
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.010575845837593079
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.009380055963993073
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.01896977424621582
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.0749251201748848
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07417508363723754
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0016984298825263977
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.49679172560572626,
+            "mean_cosine_distance": 0.12550705224275588,
+            "mean_useful_margin_gain": 0.07417508363723754,
+            "mean_absolute_irrelevant_margin_change": 0.023298075795173644,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "mean",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:56a24ff10fb2476ab4c75e941d90d927aa630946836afcc6095e3a2a344b7344"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "mean",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:e6429146bbfa799934b1cd5f017655bb2bba24049ca77747e3cd7f21fc8f4f90",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.46571829542518,
+          "adaptive_development_extension": true
+        },
+        "native-layer24-first": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.00393756777048111
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.010661855340003967
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.009343773126602173
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.01919688582420349
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07386960834264755
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.0731405884027481
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": 0.0016685023903846741
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.49419244527816775,
+            "mean_cosine_distance": 0.12404587566852569,
+            "mean_useful_margin_gain": 0.0731405884027481,
+            "mean_absolute_irrelevant_margin_change": 0.023223182559013365,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "first",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:012766b4b086c2caf8de5557815c87cc2cd3c9b3bc7e7122e28b7e89076bee77"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "first",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:87b1840223adb930a0c035b3c7cdeeb9b78a987c0f6a6974f82aebcb2a7be2da",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.475291542708874,
+          "adaptive_development_extension": true
+        },
+        "native-layer24-last": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.004017432034015655
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.010150179266929626
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.009440785646438599
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.018309372663497924
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07501375377178192
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.07429609894752502
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0017378762364387511
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.49845041930675504,
+            "mean_cosine_distance": 0.12637533843517304,
+            "mean_useful_margin_gain": 0.07429609894752502,
+            "mean_absolute_irrelevant_margin_change": 0.023092684149742127,
+            "neutral_pair_accuracy": 0.5
+          },
+          "space": {
+            "model_id": "BAAI/bge-m3",
+            "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer_id": "24",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:b33913069781ad899bdf5d2394478cb8e8b761df0a27ee1f21a74aa7d5d4feb1"
+          },
+          "contract": {
+            "model_id": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:cbe67e0d64b847a695f953571a624b11dbce73ca9938e2e298b4a5a7a6972a5a",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          },
+          "shared_sweep_seconds": 37.48494144529104,
+          "adaptive_development_extension": true
+        }
+      },
+      "completed_utc": "2026-12-01T21:49:43.663210+00:00"
+    },
+    "2": {
+      "model": 2,
+      "authored": true,
+      "development_only": true,
+      "fixture_hash": "1f2da16433be28f2c669e9c4070fa204d13f21f270615559987db21518d6949b",
+      "expressions": 20,
+      "views": {
+        "native": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.4,
+              "margin": -0.018714967370033263
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.45,
+              "margin": -0.01428385078907013
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.85,
+              "margin": 0.05740146785974502
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.005719122290611267
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.17975741177797316
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.17351618856191636
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.575,
+              "margin": 0.006288179755210876
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.6481840714812279,
+            "mean_cosine_distance": 0.1980790078639984,
+            "mean_useful_margin_gain": 0.17351618856191636,
+            "mean_absolute_irrelevant_margin_change": 0.05074439644813537,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 65.35861829482019,
+          "space": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "layer_id": "24",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:d0b3ed2f0509c8b5435a7cb3895bfe28a18c922940285dffb2439876bacad178"
+          },
+          "contract": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "native",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "native",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": true,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        },
+        "final-token": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.0036702290177345275
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.5,
+              "margin": 0.004500392079353333
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.65,
+              "margin": 0.02184086889028549
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.015303179621696472
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.14271717816591262
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.13750851154327393
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.000731213390827179
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.5124485597014428,
+            "mean_cosine_distance": 0.1289624109864235,
+            "mean_useful_margin_gain": 0.13750851154327393,
+            "mean_absolute_irrelevant_margin_change": 0.03997064232826233,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 254.66574902646244,
+          "space": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "layer_id": "24",
+            "pooling_strategy": "last-token",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:da0109e19ee69fcdff6a00eb346920a1a87219fe8cece125178fb327d609d8b0"
+          },
+          "contract": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Represent this sentence for searching relevant passages: ",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "final-token",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:84d63d9187c5fcf77eb87c68fb6c03322db48811494c79fc228072f00725d768",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "final-token",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "eos": {
+          "status": "UNSUPPORTED",
+          "reason": "Checkpoint has no EOS readout capability"
+        },
+        "repeat-target": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.006235714256763458
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.008312571048736572
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.675,
+              "margin": 0.016799581050872803
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.75,
+              "margin": 0.020486599206924437
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.10266123116016387
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.0988417237997055
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0005958318710327148
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.41602583006024363,
+            "mean_cosine_distance": 0.08753608614206314,
+            "mean_useful_margin_gain": 0.0988417237997055,
+            "mean_absolute_irrelevant_margin_change": 0.027392685413360596,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 153.13576912507415,
+          "space": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "layer_id": "24",
+            "pooling_strategy": "last",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:114ab8486b0c2ebf7c04fd81b9aa5d3b45ac19116154706ec5d3fe9a2b36c86c"
+          },
+          "contract": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "last",
+            "representation": "native-span",
+            "instruction": "Represent this sentence for searching relevant passages: ",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "repeat-target",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:6d1ab64853facb34510f4c7187eb0c7521e57be458127a296e0f2bb8b21689b5",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "repeat-target",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "marked-context": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.375,
+              "margin": -0.008468917012214661
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.00768086314201355
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.675,
+              "margin": 0.01031905710697174
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.55,
+              "margin": 0.01280944049358368
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.1079708606004715
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.10597674399614335
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.45,
+              "margin": -0.002148832380771637
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.44103812947869303,
+            "mean_cosine_distance": 0.09693057388067246,
+            "mean_useful_margin_gain": 0.10597674399614335,
+            "mean_absolute_irrelevant_margin_change": 0.022137728333473206,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 145.41964269801974,
+          "space": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "layer_id": "24",
+            "pooling_strategy": "cls",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:9f988390da2fcf729b68848483bd96c18dfb2f57968be193997c807c6bf89ac9"
+          },
+          "contract": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "cls",
+            "representation": "native-span",
+            "instruction": "Represent this sentence for searching relevant passages: ",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "marked-context",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:76da44789a7f357586ae1ecf8e4b25752648bdaaaa018e6ebc9a8bf5a943adfb",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "marked-context",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "whole-message": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.525,
+              "margin": 0.008734504878520965
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.0074232548475265505
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.9,
+              "margin": 0.07638128623366355
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.65,
+              "margin": 0.03115897476673126
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.24365886971354483
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.23355674892663955
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.0
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.7648777410387992,
+            "mean_cosine_distance": 0.28334110230207443,
+            "mean_useful_margin_gain": 0.2335567481815815,
+            "mean_absolute_irrelevant_margin_change": 0.06668864488601685,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 55.94268666394055,
+          "space": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "layer_id": "24",
+            "pooling_strategy": "cls",
+            "dimension": 1024,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:30117ab896ce4ba8afe78bac900d409d584ffb2f4e64ce144d91b8052bfab190"
+          },
+          "contract": {
+            "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+            "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+            "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+            "hidden_width": 1024,
+            "output_width": 1024,
+            "layer": 24,
+            "pooling": "cls",
+            "representation": "native-span",
+            "instruction": "Represent this sentence for searching relevant passages: ",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": false,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "bidirectional",
+            "context_tokens": 512,
+            "mode": "whole-message",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:1aef0a658f9f84887e4411e291264315a0dd6f8e3418f9b1e69ce25124f1c979",
+            "representation": "native-span",
+            "causal": false,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "bidirectional",
+              "context_tokens": 512,
+              "mode": "whole-message",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": true,
+            "target_conditioned": false,
+            "per_occurrence_inference": false
+          }
+        }
+      },
+      "completed_utc": "2026-12-01T21:47:56.715912+00:00"
+    },
+    "3": {
+      "model": 3,
+      "authored": true,
+      "development_only": true,
+      "fixture_hash": "1f2da16433be28f2c669e9c4070fa204d13f21f270615559987db21518d6949b",
+      "expressions": 20,
+      "views": {
+        "final-token": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.65,
+              "margin": 0.02164371609687805
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.6,
+              "margin": 0.03301756978034973
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.975,
+              "margin": 0.1502897933125496
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.75,
+              "margin": 0.04271740913391113
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.17920662015676497
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.16101686358451844
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.5,
+              "margin": 0.003003939986228943
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.66240623742342,
+            "mean_cosine_distance": 0.21826547980308533,
+            "mean_useful_margin_gain": 0.16101686358451844,
+            "mean_absolute_irrelevant_margin_change": 0.03282614350318909,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 1033.868236053735,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-4B",
+            "model_revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+            "layer_id": "36",
+            "pooling_strategy": "last-token",
+            "dimension": 2560,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:b9cafb5be54ab655f04c1353e629c598dda7fe3ef1df84b0662418590506506d"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-4B",
+            "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+            "tokenizer_hash": "30adea8974e0a01599c13483071cad160dc2932e1175091a07123f27166aaa8f",
+            "hidden_width": 2560,
+            "output_width": 2560,
+            "layer": 36,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "final-token",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:127c015d01909165af88ee9019db7a0e389c68cfb6c7e7a0ae119066fd6e79b7",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "final-token",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        },
+        "marked-context": {
+          "status": "COMPLETED",
+          "eligible": false,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": false
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.575,
+              "margin": 0.02228257656097412
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.7,
+              "margin": 0.025563532114028932
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.775,
+              "margin": 0.07457029521465301
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.8,
+              "margin": 0.03219069540500641
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.17767046988010407
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.13080137968063354
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.475,
+              "margin": -0.01895127147436142
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.6857452496886254,
+            "mean_cosine_distance": 0.23270910382270812,
+            "mean_useful_margin_gain": 0.13080137968063354,
+            "mean_absolute_irrelevant_margin_change": 0.022148606181144715,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 1017.2753114067018,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-4B",
+            "model_revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+            "layer_id": "36",
+            "pooling_strategy": "last-token",
+            "dimension": 2560,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:16aa018cf11214216e3d75cbf84343421d3f77889c97b3e01e40ad620d37b50f"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-4B",
+            "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+            "tokenizer_hash": "30adea8974e0a01599c13483071cad160dc2932e1175091a07123f27166aaa8f",
+            "hidden_width": 2560,
+            "output_width": 2560,
+            "layer": 36,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "marked-context",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:00c080a258091ce0d093cb9c8eb2fa5c87cfe03ef81a773b923d17233fcd903b",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "marked-context",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        }
+      },
+      "completed_utc": "2026-12-01T22:47:40.038564+00:00"
+    },
+    "4": {
+      "model": 4,
+      "authored": true,
+      "development_only": true,
+      "fixture_hash": "1f2da16433be28f2c669e9c4070fa204d13f21f270615559987db21518d6949b",
+      "expressions": 20,
+      "views": {
+        "final-token": {
+          "status": "COMPLETED",
+          "eligible": true,
+          "checks": {
+            "structural_suffix_access": true,
+            "suffix_accuracy": true,
+            "neutral_accuracy_gain": true,
+            "useful_margin_exceeds_irrelevant": true,
+            "target_switching": true
+          },
+          "metrics": {
+            "competing": {
+              "n": 0,
+              "accuracy": null,
+              "margin": null
+            },
+            "correction": {
+              "n": 40,
+              "accuracy": 0.6,
+              "margin": 0.003960718214511871
+            },
+            "irrelevant": {
+              "n": 20,
+              "accuracy": 0.75,
+              "margin": 0.03272459208965302
+            },
+            "negated": {
+              "n": 40,
+              "accuracy": 0.95,
+              "margin": 0.10356914103031159
+            },
+            "neutral": {
+              "n": 20,
+              "accuracy": 0.8,
+              "margin": 0.04157769083976746
+            },
+            "prefix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.16039565503597258
+            },
+            "suffix": {
+              "n": 40,
+              "accuracy": 1.0,
+              "margin": 0.1400009036064148
+            },
+            "switch": {
+              "n": 40,
+              "accuracy": 0.575,
+              "margin": 0.005925519764423371
+            }
+          },
+          "changes": {
+            "mean_relative_l2": 0.7126797437667847,
+            "mean_cosine_distance": 0.25748694837093355,
+            "mean_useful_margin_gain": 0.1400009036064148,
+            "mean_absolute_irrelevant_margin_change": 0.037499621510505676,
+            "neutral_pair_accuracy": 0.5
+          },
+          "seconds": 2439.681859832257,
+          "space": {
+            "model_id": "Qwen/Qwen3-Embedding-8B",
+            "model_revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+            "layer_id": "36",
+            "pooling_strategy": "last-token",
+            "dimension": 4096,
+            "normalization": "none",
+            "preprocessing": "context-access-v1:a31eb0bb8a10781637d90bdeb2e208477cceeaa9b2ec3a5cf47194c97b46f7b0"
+          },
+          "contract": {
+            "model_id": "Qwen/Qwen3-Embedding-8B",
+            "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+            "tokenizer_hash": "30adea8974e0a01599c13483071cad160dc2932e1175091a07123f27166aaa8f",
+            "hidden_width": 4096,
+            "output_width": 4096,
+            "layer": 36,
+            "pooling": "last-token",
+            "representation": "native-span",
+            "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+            "precision": "float32",
+            "normalization": "none",
+            "projection": "identity",
+            "causal": true,
+            "reference_id": "none"
+          },
+          "access": {
+            "attention_direction": "causal",
+            "context_tokens": 512,
+            "mode": "final-token",
+            "offset_convention": "unicode-codepoints-half-open-v1",
+            "carrier_version": "json-occurrence-readout-v1"
+          },
+          "capabilities": {
+            "backend": "local-embedding",
+            "space_id": "space:a0a7a44d8302b7919443ea5fd8f5f9e45aefdc405eaefcaaff2044be24a6e2bf",
+            "representation": "native-span",
+            "causal": true,
+            "downloads": false,
+            "remote_code": false,
+            "precision": "float32",
+            "context_access": {
+              "attention_direction": "causal",
+              "context_tokens": 512,
+              "mode": "final-token",
+              "offset_convention": "unicode-codepoints-half-open-v1",
+              "carrier_version": "json-occurrence-readout-v1"
+            },
+            "structural_suffix_access": true,
+            "late_chunking": false,
+            "multiple_spans_per_pass": false,
+            "target_conditioned": true,
+            "per_occurrence_inference": true
+          }
+        }
+      }
+    }
+  },
+  "diagnostic_only": true,
+  "ineligible_views_retained": true,
+  "caveats": [
+    "Controlled authored development screening; selected views still require fresh sense and calibration gates",
+    "Competing-clue contexts have no forced gold label",
+    "BGE native extension was adaptive before natural development selection",
+    "Multiword/Unicode/padding checks are structural fixtures; fresh MASC final contains no multiword mentions"
+  ]
+}

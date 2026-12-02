@@ -1,0 +1,1485 @@
+{
+  "model": 1,
+  "mode": "native-layer12-first",
+  "observations": 5000,
+  "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+  "selected": {
+    "ungated": {
+      "known_count": 3381,
+      "known_accuracy": 0.266784974859509,
+      "known_mrr": 0.4451271416572332,
+      "sense_balanced_accuracy": 0.2817252521800688,
+      "balanced_groups": {
+        "expressions": 27,
+        "senses": 137,
+        "observations": 3232
+      },
+      "mean_gold_minus_best_alternative": -0.03907934508745665,
+      "margin_observations": 3381,
+      "recall_at_1": 0.266784974859509,
+      "recall_at_5": 0.6566104702750666,
+      "recall_at_10": 0.7598343685300207
+    },
+    "alias_gated": {
+      "known_count": 3381,
+      "known_accuracy": 0.2860100561963916,
+      "known_mrr": 0.4891645509868428,
+      "sense_balanced_accuracy": 0.2906549523418307,
+      "balanced_groups": {
+        "expressions": 27,
+        "senses": 137,
+        "observations": 3232
+      },
+      "mean_gold_minus_best_alternative": -0.038360800582797935,
+      "margin_observations": 3331,
+      "recall_at_1": 0.2860100561963916,
+      "recall_at_5": 0.696835255841467,
+      "recall_at_10": 0.9585921325051759
+    }
+  },
+  "old": {
+    "ungated": {
+      "known_count": 3381,
+      "known_accuracy": 0.20940550133096716,
+      "known_mrr": 0.37964072943802635,
+      "sense_balanced_accuracy": 0.22143323495933898,
+      "balanced_groups": {
+        "expressions": 27,
+        "senses": 137,
+        "observations": 3232
+      },
+      "mean_gold_minus_best_alternative": -0.030687575005198548,
+      "margin_observations": 3381,
+      "recall_at_1": 0.20940550133096716,
+      "recall_at_5": 0.6107660455486542,
+      "recall_at_10": 0.7148772552499261
+    },
+    "alias_gated": {
+      "known_count": 3381,
+      "known_accuracy": 0.25170068027210885,
+      "known_mrr": 0.46916430253830427,
+      "sense_balanced_accuracy": 0.2812957012096192,
+      "balanced_groups": {
+        "expressions": 27,
+        "senses": 137,
+        "observations": 3232
+      },
+      "mean_gold_minus_best_alternative": -0.02633773295417839,
+      "margin_observations": 3331,
+      "recall_at_1": 0.25170068027210885,
+      "recall_at_5": 0.7409050576752441,
+      "recall_at_10": 0.9594794439514936
+    }
+  },
+  "sense_comparison": {
+    "estimate": 0.009359251132211449,
+    "observations": 3381,
+    "repetitions": 2000,
+    "seed": 5,
+    "family": 3,
+    "groups": {
+      "document": {
+        "groups": 1778,
+        "nominal": [
+          -0.014018371560301853,
+          0.030636263683127173
+        ],
+        "adjusted": [
+          -0.0188094014116724,
+          0.03579637064224409
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      },
+      "expression": {
+        "groups": 35,
+        "nominal": [
+          -0.05436286975169002,
+          0.07741954192590678
+        ],
+        "adjusted": [
+          -0.06861441965169048,
+          0.10298975443804952
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      }
+    }
+  },
+  "sense_gate": "FAIL",
+  "prototype_audits": {
+    "selected": {
+      "prototypes": 6578,
+      "dimension": 1024,
+      "exact_duplicate_groups": 0,
+      "exact_duplicate_members": 0,
+      "same_head_groups": 891,
+      "same_head_pairs": 22263,
+      "near_identical_same_head_pairs": 0,
+      "same_head_mean_cosine": 0.9688324143216879,
+      "near_identical_threshold": 0.999999
+    },
+    "old": {
+      "prototypes": 6578,
+      "dimension": 1024,
+      "exact_duplicate_groups": 0,
+      "exact_duplicate_members": 0,
+      "same_head_groups": 891,
+      "same_head_pairs": 22263,
+      "near_identical_same_head_pairs": 0,
+      "same_head_mean_cosine": 0.901553508307009,
+      "near_identical_threshold": 0.999999
+    }
+  },
+  "selected_equals_old": false,
+  "calibration": {
+    "logistic": {
+      "aliased_recall": {
+        "value": 0.01824817518248175,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.009813861149672354,
+              0.027096861613777428
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0013905328281617188,
+              0.04209280149326401
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.011089325039476643,
+          0.02988882937410766
+        ],
+        "conservative_envelope": [
+          0.0013905328281617188,
+          0.04209280149326401
+        ]
+      },
+      "aliased_precision": {
+        "value": 0.75,
+        "denominator": 20,
+        "groups": {
+          "document": {
+            "interval": [
+              0.5555555555555556,
+              0.9285714285714286
+            ],
+            "denominator_groups": 19,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.18678977272727273,
+              1.0
+            ],
+            "denominator_groups": 6,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "conservative_envelope": [
+          0.18678977272727273,
+          1.0
+        ]
+      },
+      "unknown_precision": {
+        "value": 0.9938800489596084,
+        "denominator": 817,
+        "groups": {
+          "document": {
+            "interval": [
+              0.988015360887085,
+              0.9987608809672789
+            ],
+            "denominator_groups": 570,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.9791237462727026,
+              1.0
+            ],
+            "denominator_groups": 22,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.9857543026262067,
+          0.9973831733480453
+        ],
+        "conservative_envelope": [
+          0.9791237462727026,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.5015441630636195,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46940030901950686,
+              0.5348981700632998
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2687544007886213,
+              0.7242088533974388
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4772141000877911,
+          0.525866915604052
+        ],
+        "conservative_envelope": [
+          0.2687544007886213,
+          0.7242088533974388
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4183,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.01824817518248175,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0014788524105294291,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    },
+    "max_similarity": {
+      "aliased_recall": {
+        "value": 0.0,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.004651569353492798
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.004651569353492798
+        ]
+      },
+      "aliased_precision": {
+        "value": 0.0,
+        "denominator": 1,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1,
+            "adequate": false
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.7934506856227626
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "unknown_precision": {
+        "value": 0.9987468671679198,
+        "denominator": 798,
+        "groups": {
+          "document": {
+            "interval": [
+              0.9959568733153639,
+              1.0
+            ],
+            "denominator_groups": 554,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.9944428838951311,
+              1.0
+            ],
+            "denominator_groups": 17,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.9929361883599633,
+          0.9997787570242705
+        ],
+        "conservative_envelope": [
+          0.9929361883599633,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.4922791846819024,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46069086145691496,
+              0.5260081649030025
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2565178896300788,
+              0.7195256127377899
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4679738308394422,
+          0.5166210907013425
+        ],
+        "conservative_envelope": [
+          0.2565178896300788,
+          0.7195256127377899
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4202,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.0,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0002957704821058858,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    },
+    "margin": {
+      "aliased_recall": {
+        "value": 0.0,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.004651569353492798
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.004651569353492798
+        ]
+      },
+      "aliased_precision": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "unknown_precision": {
+        "value": 1.0,
+        "denominator": 797,
+        "groups": {
+          "document": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 553,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 16,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.995203221838251,
+          0.9999999999999999
+        ],
+        "conservative_envelope": [
+          0.995203221838251,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.4922791846819024,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46069086145691496,
+              0.5260081649030025
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2565178896300788,
+              0.7195256127377899
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4679738308394422,
+          0.5166210907013425
+        ],
+        "conservative_envelope": [
+          0.2565178896300788,
+          0.7195256127377899
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4203,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.0,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    },
+    "entropy": {
+      "aliased_recall": {
+        "value": 0.0,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.004651569353492798
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.004651569353492798
+        ]
+      },
+      "aliased_precision": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "unknown_precision": {
+        "value": 1.0,
+        "denominator": 797,
+        "groups": {
+          "document": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 553,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 16,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.995203221838251,
+          0.9999999999999999
+        ],
+        "conservative_envelope": [
+          0.995203221838251,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.4922791846819024,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46069086145691496,
+              0.5260081649030025
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2565178896300788,
+              0.7195256127377899
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4679738308394422,
+          0.5166210907013425
+        ],
+        "conservative_envelope": [
+          0.2565178896300788,
+          0.7195256127377899
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4203,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.0,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    },
+    "neighborhood": {
+      "aliased_recall": {
+        "value": 0.0,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.004651569353492798
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.004651569353492798
+        ]
+      },
+      "aliased_precision": {
+        "value": 0.0,
+        "denominator": 1,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1,
+            "adequate": false
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.7934506856227626
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "unknown_precision": {
+        "value": 0.9987468671679198,
+        "denominator": 798,
+        "groups": {
+          "document": {
+            "interval": [
+              0.9959568733153639,
+              1.0
+            ],
+            "denominator_groups": 554,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.9944428838951311,
+              1.0
+            ],
+            "denominator_groups": 17,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.9929361883599633,
+          0.9997787570242705
+        ],
+        "conservative_envelope": [
+          0.9929361883599633,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.4922791846819024,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46069086145691496,
+              0.5260081649030025
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2565178896300788,
+              0.7195256127377899
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4679738308394422,
+          0.5166210907013425
+        ],
+        "conservative_envelope": [
+          0.2565178896300788,
+          0.7195256127377899
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4202,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.0,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0002957704821058858,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    },
+    "lexical_availability": {
+      "aliased_recall": {
+        "value": 0.0,
+        "denominator": 822,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 613,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 20,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.004651569353492798
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.004651569353492798
+        ]
+      },
+      "aliased_precision": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "unknown_precision": {
+        "value": 1.0,
+        "denominator": 797,
+        "groups": {
+          "document": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 553,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "denominator_groups": 16,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.995203221838251,
+          0.9999999999999999
+        ],
+        "conservative_envelope": [
+          0.995203221838251,
+          1.0
+        ]
+      },
+      "unknown_recall": {
+        "value": 0.4922791846819024,
+        "denominator": 1619,
+        "groups": {
+          "document": {
+            "interval": [
+              0.46069086145691496,
+              0.5260081649030025
+            ],
+            "denominator_groups": 1070,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.2565178896300788,
+              0.7195256127377899
+            ],
+            "denominator_groups": 36,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4679738308394422,
+          0.5166210907013425
+        ],
+        "conservative_envelope": [
+          0.2565178896300788,
+          0.7195256127377899
+        ]
+      },
+      "known_coverage": {
+        "value": 0.0,
+        "denominator": 3381,
+        "groups": {
+          "document": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 1778,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "denominator_groups": 35,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.0,
+          0.0011349006644560896
+        ],
+        "conservative_envelope": [
+          0.0,
+          0.0011349006644560896
+        ]
+      },
+      "selective_error": {
+        "value": null,
+        "denominator": 0,
+        "groups": {
+          "document": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          },
+          "expression": {
+            "interval": null,
+            "denominator_groups": 0,
+            "adequate": false
+          }
+        },
+        "wilson_iid_reference": null,
+        "conservative_envelope": null
+      },
+      "accepted": 0,
+      "abstained": 4203,
+      "stratum_unknown_rates": {
+        "aliased_unknown": 0.0,
+        "empty_alias_unknown": 1.0,
+        "known": 0.0,
+        "novel_expression": 1.0
+      },
+      "aliased_unknown_gate": "FAIL",
+      "known_grounding_gate": "FAIL"
+    }
+  },
+  "selected_unknown_policy": "logistic",
+  "probability_quality": {
+    "set_valued_nll": 1.7013669463708152,
+    "brier_uniform_acceptable_labels": 0.6747142113981532,
+    "ece10": 0.030192213579581503,
+    "brier_convention": "Squared probability error against uniform mass over acceptable labels; NLL uses sum acceptable probability",
+    "prior_shift_correction": false
+  },
+  "fixed_point8": {
+    "aliased_recall": {
+      "value": 0.13017031630170317,
+      "denominator": 822,
+      "groups": {
+        "document": {
+          "interval": [
+            0.10700453569049526,
+            0.154762636012636
+          ],
+          "denominator_groups": 613,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.01614491241906555,
+            0.2882129377227929
+          ],
+          "denominator_groups": 20,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.10887673917790529,
+        0.15490447027090695
+      ],
+      "conservative_envelope": [
+        0.01614491241906555,
+        0.2882129377227929
+      ]
+    },
+    "aliased_precision": {
+      "value": 0.8106060606060606,
+      "denominator": 132,
+      "groups": {
+        "document": {
+          "interval": [
+            0.7394866642309098,
+            0.8780487804878049
+          ],
+          "denominator_groups": 127,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.5252584586466165,
+            0.9676014119229045
+          ],
+          "denominator_groups": 6,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.7353494963093856,
+        0.8682953755278424
+      ],
+      "conservative_envelope": [
+        0.5252584586466165,
+        0.9676014119229045
+      ]
+    },
+    "unknown_precision": {
+      "value": 0.9730893433799784,
+      "denominator": 929,
+      "groups": {
+        "document": {
+          "interval": [
+            0.9619442574821617,
+            0.9831766488529717
+          ],
+          "denominator_groups": 655,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.9192651181693565,
+            0.997314929693962
+          ],
+          "denominator_groups": 22,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.9605755554429587,
+        0.981706749538682
+      ],
+      "conservative_envelope": [
+        0.9192651181693565,
+        0.997314929693962
+      ]
+    },
+    "unknown_recall": {
+      "value": 0.5583693638048178,
+      "denominator": 1619,
+      "groups": {
+        "document": {
+          "interval": [
+            0.5265326147042565,
+            0.5898803956555202
+          ],
+          "denominator_groups": 1070,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.33478275537099067,
+            0.7683053779009031
+          ],
+          "denominator_groups": 36,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.5340706067188982,
+        0.5823917864327687
+      ],
+      "conservative_envelope": [
+        0.33478275537099067,
+        0.7683053779009031
+      ]
+    },
+    "known_coverage": {
+      "value": 0.0,
+      "denominator": 3381,
+      "groups": {
+        "document": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "denominator_groups": 1778,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "denominator_groups": 35,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.0,
+        0.0011349006644560896
+      ],
+      "conservative_envelope": [
+        0.0,
+        0.0011349006644560896
+      ]
+    },
+    "selective_error": {
+      "value": null,
+      "denominator": 0,
+      "groups": {
+        "document": {
+          "interval": null,
+          "denominator_groups": 0,
+          "adequate": false
+        },
+        "expression": {
+          "interval": null,
+          "denominator_groups": 0,
+          "adequate": false
+        }
+      },
+      "wilson_iid_reference": null,
+      "conservative_envelope": null
+    },
+    "accepted": 0,
+    "abstained": 4071,
+    "stratum_unknown_rates": {
+      "aliased_unknown": 0.13017031630170317,
+      "empty_alias_unknown": 1.0,
+      "known": 0.007394262052647146,
+      "novel_expression": 1.0
+    },
+    "aliased_unknown_gate": "FAIL",
+    "known_grounding_gate": "FAIL"
+  },
+  "risk_coverage": [
+    {
+      "threshold": 0.0,
+      "accepted": 4203,
+      "error": 0.7699262431596479
+    },
+    {
+      "threshold": 0.05,
+      "accepted": 4198,
+      "error": 0.7706050500238208
+    },
+    {
+      "threshold": 0.1,
+      "accepted": 4142,
+      "error": 0.7696764847899565
+    },
+    {
+      "threshold": 0.15000000000000002,
+      "accepted": 3791,
+      "error": 0.7581113162753891
+    },
+    {
+      "threshold": 0.2,
+      "accepted": 2747,
+      "error": 0.7327994175464143
+    },
+    {
+      "threshold": 0.25,
+      "accepted": 1877,
+      "error": 0.6893979754928077
+    },
+    {
+      "threshold": 0.30000000000000004,
+      "accepted": 1410,
+      "error": 0.6872340425531915
+    },
+    {
+      "threshold": 0.35000000000000003,
+      "accepted": 1071,
+      "error": 0.680672268907563
+    },
+    {
+      "threshold": 0.4,
+      "accepted": 708,
+      "error": 0.6426553672316384
+    },
+    {
+      "threshold": 0.45,
+      "accepted": 272,
+      "error": 0.44852941176470584
+    },
+    {
+      "threshold": 0.5,
+      "accepted": 55,
+      "error": 0.2545454545454545
+    },
+    {
+      "threshold": 0.55,
+      "accepted": 6,
+      "error": 0.0
+    },
+    {
+      "threshold": 0.6000000000000001,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.65,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.7000000000000001,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.75,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.8,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.8500000000000001,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.9,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 0.9500000000000001,
+      "accepted": 0,
+      "error": null
+    },
+    {
+      "threshold": 1.0,
+      "accepted": 0,
+      "error": null
+    }
+  ],
+  "equal_stratum_unknown_rate": 0.5049317568982528,
+  "selected_tie_sensitivity": {
+    "top_tie_rate": 0.0,
+    "fractional_top_tie_accuracy": 0.266784974859509
+  },
+  "old_tie_sensitivity": {
+    "top_tie_rate": 0.0,
+    "fractional_top_tie_accuracy": 0.20940550133096716
+  }
+}

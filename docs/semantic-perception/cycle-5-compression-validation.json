@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "maps": {
+    "pca-16": {
+      "sha256": "ed0b2a25f770edfb00614128fa03361f58fccfd8699e34d067278857e8c58e94",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          16
+        ],
+        "target_projection": [
+          1024,
+          16
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          16,
+          16
+        ],
+        "offset": [
+          16
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "pca-128": {
+      "sha256": "9b2dd330c539f16c56e8ecfe36348e7f7c942b3af0636b08c5a979d567882f2f",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          128
+        ],
+        "target_projection": [
+          1024,
+          128
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          128,
+          128
+        ],
+        "offset": [
+          128
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "pca-512": {
+      "sha256": "a498c08b3b7919147af2d0fb4b807b728710736f70d4ab28d451ca131a26a5be",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          512
+        ],
+        "target_projection": [
+          1024,
+          512
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          512,
+          512
+        ],
+        "offset": [
+          512
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "pca-768": {
+      "sha256": "4cf6513e5d20b7ace73b371e2afc509856ea121b00d7e5e28f740bb7be8c180e",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          768
+        ],
+        "target_projection": [
+          1024,
+          768
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          768,
+          768
+        ],
+        "offset": [
+          768
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "random-16": {
+      "sha256": "fc06d516382867f4f24e6bae95787a00744f41594cfe1a301e0020d5ba522d59",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          16
+        ],
+        "target_projection": [
+          1024,
+          16
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          16,
+          16
+        ],
+        "offset": [
+          16
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "random-128": {
+      "sha256": "861d6f8e134f6cb50694e4fdd7fea603ca1f6c9edf6bc5379c7671b9ec5da68d",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          128
+        ],
+        "target_projection": [
+          1024,
+          128
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          128,
+          128
+        ],
+        "offset": [
+          128
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "random-512": {
+      "sha256": "6a7bf890bc15cdeb482d99837cc4a99a39c1a063e5d225cea34d04ab87c8f692",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          512
+        ],
+        "target_projection": [
+          1024,
+          512
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          512,
+          512
+        ],
+        "offset": [
+          512
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    },
+    "random-768": {
+      "sha256": "a4b7a58472cfe84b93e66aedc1d06786004b5efc65c74aecf0da1a459ba863a5",
+      "finite": true,
+      "shapes": {
+        "source_projection": [
+          1024,
+          768
+        ],
+        "target_projection": [
+          1024,
+          768
+        ],
+        "source_mean": [
+          1024
+        ],
+        "target_mean": [
+          1024
+        ],
+        "linear": [
+          768,
+          768
+        ],
+        "offset": [
+          768
+        ]
+      },
+      "training_only_projection": true,
+      "zero_target_query_encoders": true
+    }
+  },
+  "independent_refit": false,
+  "scope": "Local checksum, finite-array, width and contract audit; cached compression fits were not independently refit"
+}

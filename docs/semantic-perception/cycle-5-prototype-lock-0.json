@@ -1,0 +1,288 @@
+{
+  "model": 0,
+  "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+  "selection_hash": "98cc47e207cd11bf08508f50e49845271adec96201ea1f61eeb0f6584932009a",
+  "development_hash": "9327176052b16af76360c20afd75b0f27af3a990ee027e139c118a2a2f8320ca",
+  "training_size": 5000,
+  "budgets": {
+    "1": {
+      "audit": {
+        "budget": 1,
+        "training_pool": 5000,
+        "actual_labels": 1110,
+        "supported_concepts": 1110,
+        "insufficient_support": 5468,
+        "inventory_concepts": 6578,
+        "mean_dispersion": -7.481502904681235e-17,
+        "mean_source_diversity": 1.0,
+        "training_hash": "6cdd88fabd9b37af9d2e19958fd34e3558bb42aa846babfce72e2d46b7660e5a",
+        "fallback": "Definition retained for unsupported concepts",
+        "score_rule": "Maximum cosine per concept; hybrid .5 definition + .5 centroid score",
+        "classifier": "Global unit-vector ridge, lambda=1, same capped labels and no final observations",
+        "supervision": "All controls receive identical selected observation labels; definitions alone use none"
+      },
+      "methods": {
+        "definition": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5356808342039585
+        },
+        "single": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.7170325051993132
+        },
+        "centroid": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.5416179485619068
+        },
+        "multiple": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.6558581404387951
+        },
+        "clustered": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.6476502697914839
+        },
+        "hybrid": {
+          "macro": 0.27258917583670716,
+          "scoring_seconds": 1.2538293823599815
+        },
+        "frequency": {
+          "macro": 0.19538250211327135,
+          "scoring_seconds": 0.16501953452825546
+        },
+        "definition-prior-0": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5488442406058311
+        },
+        "definition-prior-0.1": {
+          "macro": 0.33036820592736693,
+          "scoring_seconds": 0.5539545174688101
+        },
+        "definition-prior-0.3": {
+          "macro": 0.3108203205475417,
+          "scoring_seconds": 0.5641490276902914
+        },
+        "definition-prior-1": {
+          "macro": 0.3048679395951608,
+          "scoring_seconds": 0.7281428221613169
+        },
+        "ridge-classifier": {
+          "macro": 0.23865092585408232,
+          "scoring_seconds": 0.6224064342677593
+        }
+      },
+      "best_matched_control": "definition-prior-0.1"
+    },
+    "5": {
+      "audit": {
+        "budget": 5,
+        "training_pool": 5000,
+        "actual_labels": 2299,
+        "supported_concepts": 1110,
+        "insufficient_support": 6440,
+        "inventory_concepts": 6578,
+        "mean_dispersion": 0.07531325012656685,
+        "mean_source_diversity": 1.4891891891891893,
+        "training_hash": "ae7792d014c49901dae753228f1aaf932a29b98975a3eb34ece5ebe7fe8f6534",
+        "fallback": "Definition retained for unsupported concepts",
+        "score_rule": "Maximum cosine per concept; hybrid .5 definition + .5 centroid score",
+        "classifier": "Global unit-vector ridge, lambda=1, same capped labels and no final observations",
+        "supervision": "All controls receive identical selected observation labels; definitions alone use none"
+      },
+      "methods": {
+        "definition": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5221517458558083
+        },
+        "single": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.5439579430967569
+        },
+        "centroid": {
+          "macro": 0.2855768464364462,
+          "scoring_seconds": 0.685358140617609
+        },
+        "multiple": {
+          "macro": 0.2615873222245283,
+          "scoring_seconds": 0.7041323240846395
+        },
+        "clustered": {
+          "macro": 0.262416259225126,
+          "scoring_seconds": 0.6910373736172915
+        },
+        "hybrid": {
+          "macro": 0.28782387722205005,
+          "scoring_seconds": 0.9436052739620209
+        },
+        "frequency": {
+          "macro": 0.21306948467094355,
+          "scoring_seconds": 0.16115597635507584
+        },
+        "definition-prior-0": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5427411552518606
+        },
+        "definition-prior-0.1": {
+          "macro": 0.30391616986178865,
+          "scoring_seconds": 0.5575718879699707
+        },
+        "definition-prior-0.3": {
+          "macro": 0.25201840781150675,
+          "scoring_seconds": 0.5451597087085247
+        },
+        "definition-prior-1": {
+          "macro": 0.24101413430723323,
+          "scoring_seconds": 0.5419340021908283
+        },
+        "ridge-classifier": {
+          "macro": 0.2456862642878184,
+          "scoring_seconds": 0.6814962290227413
+        }
+      },
+      "best_matched_control": "definition-prior-0.1"
+    },
+    "10": {
+      "audit": {
+        "budget": 10,
+        "training_pool": 5000,
+        "actual_labels": 2604,
+        "supported_concepts": 1110,
+        "insufficient_support": 6538,
+        "inventory_concepts": 6578,
+        "mean_dispersion": 0.07695391362138375,
+        "mean_source_diversity": 1.536936936936937,
+        "training_hash": "b7f5030ec0c316992ef56b88bfb9373751624ebe9f529f83210e32ca4aff874c",
+        "fallback": "Definition retained for unsupported concepts",
+        "score_rule": "Maximum cosine per concept; hybrid .5 definition + .5 centroid score",
+        "classifier": "Global unit-vector ridge, lambda=1, same capped labels and no final observations",
+        "supervision": "All controls receive identical selected observation labels; definitions alone use none"
+      },
+      "methods": {
+        "definition": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5642965473234653
+        },
+        "single": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.5613823160529137
+        },
+        "centroid": {
+          "macro": 0.284677705326813,
+          "scoring_seconds": 0.5427011158317327
+        },
+        "multiple": {
+          "macro": 0.263318259006587,
+          "scoring_seconds": 0.7349279075860977
+        },
+        "clustered": {
+          "macro": 0.2742308314926764,
+          "scoring_seconds": 0.7553907912224531
+        },
+        "hybrid": {
+          "macro": 0.2858688905757679,
+          "scoring_seconds": 1.0104479845613241
+        },
+        "frequency": {
+          "macro": 0.22076179236325125,
+          "scoring_seconds": 0.16367435082793236
+        },
+        "definition-prior-0": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5548721179366112
+        },
+        "definition-prior-0.1": {
+          "macro": 0.30527317154473566,
+          "scoring_seconds": 0.5560271460562944
+        },
+        "definition-prior-0.3": {
+          "macro": 0.2634990944796119,
+          "scoring_seconds": 0.5453499332070351
+        },
+        "definition-prior-1": {
+          "macro": 0.2585085106754688,
+          "scoring_seconds": 0.6532128565013409
+        },
+        "ridge-classifier": {
+          "macro": 0.23646571321155044,
+          "scoring_seconds": 0.4841390121728182
+        }
+      },
+      "best_matched_control": "definition-prior-0.1"
+    },
+    "25": {
+      "audit": {
+        "budget": 25,
+        "training_pool": 5000,
+        "actual_labels": 2834,
+        "supported_concepts": 1110,
+        "insufficient_support": 6573,
+        "inventory_concepts": 6578,
+        "mean_dispersion": 0.07742756009089692,
+        "mean_source_diversity": 1.563963963963964,
+        "training_hash": "a69eb5701bbaefb24d94b8b851f5c9d0b7ba779d27d8223417ffb667af66fc32",
+        "fallback": "Definition retained for unsupported concepts",
+        "score_rule": "Maximum cosine per concept; hybrid .5 definition + .5 centroid score",
+        "classifier": "Global unit-vector ridge, lambda=1, same capped labels and no final observations",
+        "supervision": "All controls receive identical selected observation labels; definitions alone use none"
+      },
+      "methods": {
+        "definition": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5377031359821558
+        },
+        "single": {
+          "macro": 0.24789419725294112,
+          "scoring_seconds": 0.5406391229480505
+        },
+        "centroid": {
+          "macro": 0.2847701561637914,
+          "scoring_seconds": 0.5937239024788141
+        },
+        "multiple": {
+          "macro": 0.27304049627205496,
+          "scoring_seconds": 0.7412248216569424
+        },
+        "clustered": {
+          "macro": 0.27952077759954425,
+          "scoring_seconds": 0.8773487079888582
+        },
+        "hybrid": {
+          "macro": 0.2876746260409249,
+          "scoring_seconds": 0.9319960474967957
+        },
+        "frequency": {
+          "macro": 0.22076179236325125,
+          "scoring_seconds": 0.1683300230652094
+        },
+        "definition-prior-0": {
+          "macro": 0.2942689807690777,
+          "scoring_seconds": 0.5485505014657974
+        },
+        "definition-prior-0.1": {
+          "macro": 0.308057601912282,
+          "scoring_seconds": 0.5472023002803326
+        },
+        "definition-prior-0.3": {
+          "macro": 0.2627820149489731,
+          "scoring_seconds": 0.8595542348921299
+        },
+        "definition-prior-1": {
+          "macro": 0.2585085106754688,
+          "scoring_seconds": 0.648716127499938
+        },
+        "ridge-classifier": {
+          "macro": 0.2443575547399191,
+          "scoring_seconds": 0.4745601210743189
+        }
+      },
+      "best_matched_control": "definition-prior-0.1"
+    }
+  },
+  "final_labels_opened": false,
+  "selected": {
+    "budget": 5,
+    "method": "hybrid",
+    "matched_control": "definition-prior-0.1"
+  },
+  "selected_training_hash": "ae7792d014c49901dae753228f1aaf932a29b98975a3eb34ece5ebe7fe8f6534"
+}

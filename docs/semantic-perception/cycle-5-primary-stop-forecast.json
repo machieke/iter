@@ -1,0 +1,79 @@
+{
+  "recorded_utc": "2026-12-02T03:19:01.832284+00:00",
+  "deadline_utc": "2026-12-02T03:36:41.841190+00:00",
+  "remaining_seconds": 1060.0089058876038,
+  "remaining_current_stage_groups": 17196,
+  "fastest_observed_64_row_batch_seconds": 6.292887110263109,
+  "median_observed_64_row_batch_seconds": 11.368292964994907,
+  "observed_full_batches": 1011,
+  "batch_size": 32,
+  "rows_per_saved_chunk": 64,
+  "threads": 3,
+  "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+  "input_hash": "007572a7975b33a4876ee9172629c54ccf817e16fb2077b1538583abd5a344a6",
+  "current_stage_training_hash": "65c0535fb77d01673b706e5f6f6e29d9bbf5ef25275a714ccf75b71a4e936fd7",
+  "cells": [
+    {
+      "n": 25000,
+      "seed": 1,
+      "missing_observations": 9217,
+      "outside_current_stage": 0,
+      "earliest_batches_under_fixed_order": 269,
+      "optimistic_seconds": 1692.7866326607764,
+      "median_batch_seconds_forecast": 3058.07080758363,
+      "feasible_at_fastest_observed": false
+    },
+    {
+      "n": 25000,
+      "seed": 2,
+      "missing_observations": 7979,
+      "outside_current_stage": 0,
+      "earliest_batches_under_fixed_order": 269,
+      "optimistic_seconds": 1692.7866326607764,
+      "median_batch_seconds_forecast": 3058.07080758363,
+      "feasible_at_fastest_observed": false
+    },
+    {
+      "n": 50000,
+      "seed": 1,
+      "missing_observations": 25732,
+      "outside_current_stage": 15978,
+      "earliest_batches_under_fixed_order": 519,
+      "optimistic_seconds": 3266.0084102265537,
+      "median_batch_seconds_forecast": 5900.144048832357,
+      "feasible_at_fastest_observed": false
+    },
+    {
+      "n": 50000,
+      "seed": 2,
+      "missing_observations": 23842,
+      "outside_current_stage": 12624,
+      "earliest_batches_under_fixed_order": 467,
+      "optimistic_seconds": 2938.778280492872,
+      "median_batch_seconds_forecast": 5308.992814652622,
+      "feasible_at_fastest_observed": false
+    }
+  ],
+  "forecast_uses_final_labels_or_scores": false,
+  "comparison_configs_changed": false,
+  "scope": "Optimistic empirical forecast, not a mathematical speed lower bound; same fixed extraction order and no smaller-size substitution",
+  "decision": "STOP_REMAINING_EXTRACTION",
+  "decision_utc": "2026-12-02T03:22:46.547767+00:00",
+  "revision": "e58478e44521deec65dc0baad5db448e645c71ea",
+  "stopped": [
+    {
+      "pid": 2543982,
+      "module": "experiments.semantic.cycle5_extract",
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 2544027,
+      "module": "experiments.semantic.cycle5_finish_inputs",
+      "signal": "SIGTERM"
+    }
+  ],
+  "partial_shards_preserved": true,
+  "absolute_deadline_unchanged": true,
+  "reason": "No remaining exact primary sample can finish within the unchanged tier at the fastest observed saved-batch throughput under the fixed extraction order. Forecast uses input IDs/order and elapsed batches only; no final labels or scores.",
+  "remaining_primary_cells": 16
+}

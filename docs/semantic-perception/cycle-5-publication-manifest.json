@@ -1,0 +1,134 @@
+{
+  "generated_utc": "2026-12-02T03:28:53.015248+00:00",
+  "input_artifacts_root": ".semantic/cycle-5 (local ignored evidence directory)",
+  "final_gates": [
+    {
+      "gate": "context_visibility",
+      "model": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "sense_discrimination",
+      "model": 0,
+      "status": "PASS"
+    },
+    {
+      "gate": "matched_experience",
+      "model": 0,
+      "status": "FAIL"
+    },
+    {
+      "gate": "aliased_unknown",
+      "model": 0,
+      "status": "FAIL"
+    },
+    {
+      "gate": "known_grounding",
+      "model": 0,
+      "status": "FAIL"
+    },
+    {
+      "gate": "context_visibility",
+      "model": 1,
+      "status": "PASS"
+    },
+    {
+      "gate": "sense_discrimination",
+      "model": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "matched_experience",
+      "model": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "aliased_unknown",
+      "model": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "known_grounding",
+      "model": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "context_visibility",
+      "model": 2,
+      "status": "PASS"
+    },
+    {
+      "gate": "sense_discrimination",
+      "model": 2,
+      "status": "FAIL"
+    },
+    {
+      "gate": "matched_experience",
+      "model": 2,
+      "status": "FAIL"
+    },
+    {
+      "gate": "aliased_unknown",
+      "model": 2,
+      "status": "FAIL"
+    },
+    {
+      "gate": "known_grounding",
+      "model": 2,
+      "status": "FAIL"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 0,
+      "target": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 0,
+      "target": 2,
+      "status": "FAIL"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 1,
+      "target": 0,
+      "status": "FAIL"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 1,
+      "target": 2,
+      "status": "PASS"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 2,
+      "target": 0,
+      "status": "FAIL"
+    },
+    {
+      "gate": "transfer_50k",
+      "source": 2,
+      "target": 1,
+      "status": "FAIL"
+    },
+    {
+      "gate": "natural_correction",
+      "status": "FAIL"
+    },
+    {
+      "gate": "replay",
+      "status": "PASS"
+    },
+    {
+      "gate": "pln",
+      "status": "PASS"
+    },
+    {
+      "gate": "engineering",
+      "status": "PASS"
+    }
+  ],
+  "final_commit_sha": "See verified publication response; this artifact is committed before that SHA exists"
+}
