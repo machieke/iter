@@ -171,7 +171,12 @@ OPENBLAS_NUM_THREADS=1 .venv-semantic/bin/python \
 `cycle5_latency` must run within the primary deadline; it records neutral document
 carriers for `cycle5_residual` as well as native/readout, cache and IPC timings.
 `cycle5_controls --phase performance` checks development precision and matrix
-batch timings. The residual diagnostic is reused authored development evidence,
+batch timings. The final controls report also measures warm direct, precomposed
+and sequential two-hop application at batches 1/16/256 on cached calibration
+vectors, plus one-time affine composition. This post-lock timing extension does
+not select routes or change the semantic comparisons; encoding, map loading and
+retrieval are excluded, and concurrent local workload is disclosed.
+The residual diagnostic is reused authored development evidence,
 not fresh WSD confirmation. `cycle5_ledger` and `cycle5_journal` measure the five
 requested packet scales. Journal verification requires a fresh local database.
 

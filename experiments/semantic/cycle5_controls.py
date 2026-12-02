@@ -30,6 +30,47 @@ def caches(data, models=(0, 1, 2)):
     }
 
 
+def path_cost(query, first, second, direct, linear, offset):
+    """Compute-only reporting extension; inputs are cached calibration vectors."""
+    report = {}
+    for size in (1, 16, 256):
+        values = query[:size]
+        methods = {
+            "direct": lambda: values @ direct["linear"] + direct["offset"],
+            "precomposed": lambda: values @ linear + offset,
+            "two_hop": lambda: (
+                (values @ first["linear"] + first["offset"]) @ second["linear"]
+                + second["offset"]
+            ),
+        }
+        timings = {name: [] for name in methods}
+        for operation in methods.values():
+            operation()
+        names = list(methods)
+        for repetition in range(20):
+            # Rotate measurement order; no method or route selection follows.
+            shift = repetition % len(names)
+            for name in names[shift:] + names[:shift]:
+                started = time.perf_counter()
+                methods[name]()
+                timings[name].append(time.perf_counter() - started)
+        report[str(size)] = {
+            name: dict(
+                p50_seconds=float(np.quantile(times, 0.5)),
+                p95_seconds=float(np.quantile(times, 0.95)),
+                vectors_per_second=float(size / np.mean(times)),
+            )
+            for name, times in timings.items()
+        }
+    return dict(
+        batches=report,
+        repetitions=20,
+        warm=True,
+        scope="Post-lock timing report extension on cached calibration vectors; excludes encoding, retrieval and map loading; concurrent CPU workload",
+        routing_selected=False,
+    )
+
+
 def fit(root):
     data = Data(root)
     c = caches(data, (1, 2))
@@ -228,11 +269,14 @@ def evaluate(root):
     n = max(available) if available else None
     if n:
         for a, b, d in itertools.permutations(range(3), 3):
-            first = np.load(registry[f"primary-{a}-{b}-{n}-0"]["path"])
-            second = np.load(registry[f"primary-{b}-{d}-{n}-0"]["path"])
-            direct = np.load(registry[f"primary-{a}-{d}-{n}-0"]["path"])
+            first, second, direct = [
+                dict(np.load(registry[f"primary-{source}-{target}-{n}-0"]["path"]))
+                for source, target in ((a, b), (b, d), (a, d))
+            ]
+            compose_start = time.perf_counter()
             linear = first["linear"] @ second["linear"]
             offset = first["offset"] @ second["linear"] + second["offset"]
+            compose_seconds = time.perf_counter() - compose_start
             q = c[a].get(ids).astype(float)
             composed = q @ linear + offset
             sequential = (q @ first["linear"] + first["offset"]) @ second[
@@ -259,6 +303,15 @@ def evaluate(root):
                 ),
                 canonical_route=b == selection["canonical_anchor"],
                 offset_composed=True,
+                composition_once_seconds=compose_seconds,
+                transform_cost=path_cost(
+                    c[a].get(data.split("calibration")[:256]).astype(float),
+                    first,
+                    second,
+                    direct,
+                    linear,
+                    offset,
+                ),
             )
         for a, b in itertools.permutations(range(3), 2):
             map_data = np.load(registry[f"primary-{a}-{b}-{n}-0"]["path"])
