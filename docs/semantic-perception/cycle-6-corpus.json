@@ -1,0 +1,114 @@
+{
+  "coverage": {
+    "train": {
+      "observations": 2036,
+      "expressions": 1249,
+      "documents": 1611,
+      "ambiguous_expressions": 174,
+      "multiword_mentions": 212,
+      "strata": {
+        "known": 1556,
+        "aliased": 380,
+        "empty_alias": 100
+      },
+      "unresolved_contexts": 0
+    },
+    "calibration": {
+      "observations": 1105,
+      "expressions": 729,
+      "documents": 874,
+      "ambiguous_expressions": 87,
+      "multiword_mentions": 114,
+      "strata": {
+        "known": 823,
+        "empty_alias": 80,
+        "aliased": 202
+      },
+      "unresolved_contexts": 0
+    },
+    "development": {
+      "observations": 1200,
+      "expressions": 803,
+      "documents": 867,
+      "ambiguous_expressions": 103,
+      "multiword_mentions": 110,
+      "strata": {
+        "known": 903,
+        "aliased": 222,
+        "empty_alias": 75
+      },
+      "unresolved_contexts": 0
+    },
+    "final": {
+      "observations": 5000,
+      "expressions": 3096,
+      "documents": 4334,
+      "ambiguous_expressions": 462,
+      "multiword_mentions": 587,
+      "strata": {
+        "known": 3828,
+        "empty_alias": 304,
+        "aliased": 868
+      },
+      "unresolved_contexts": 0
+    }
+  },
+  "exclusions": {
+    "malformed_raw_metadata": 6,
+    "missing_or_conflicting_source_attribution": 60363,
+    "source_expression_partition_disagreement": 31545,
+    "inspected_context": 61,
+    "duplicate_near": 47,
+    "context_split_collision": 119,
+    "over_cap_train": 0,
+    "over_cap_calibration": 0,
+    "over_cap_development": 114,
+    "over_cap_final": 7227
+  },
+  "inventory": 27025,
+  "scoped_dictionary_before_withholding": 35273,
+  "withheld_senses": 8248,
+  "source_archive_sha256": "fed1f65f458cb58b9fae8107b50eee349146a911f1322b4cba74c47c52aebc08",
+  "rows_sha256": "28c0bfdd8cea9a82c488d5217d5ec4bc5774994a0bb9342427f451eb96ef8ae8",
+  "inventory_sha256": "a806e271d845bcf86226c02af4343dd472a222ddf2347def4dff762390dd39cc",
+  "sealed_labels_sha256": "8620b562d8edb54000f50c51efc17da89a23c1aec3517a00ffa72e4e2cc1a662",
+  "manifest_sha256": "87cfc9d440a8b4a1c77fe41abc008d6a526848e60826a7d8eaed13a5a7fbcb58",
+  "conflicting_ids": [],
+  "inspected_context_hashes": [
+    "03adce84f3ee97d8b3d020c288d9e2b8126960f1db1427444e7d94bbbd877d4e",
+    "09509f8e4d5595ea3d423a0471738607a1bb3ae56c1ae2c958c1755d905197f2",
+    "12211aa9d66a8096c54d22b2d7980aaa32df3ac44b9b6138b584c224bb653b0c",
+    "19fcf46009d18d3dd5b615a089768a8c7c7b3c849a053d5421fb0c7e3f8d01a9",
+    "1b7b694cca7faf74ac7b2607379f40f3381cc95551328e2c881e897e13001437",
+    "46071a70dd79972351529c1138385d5ae6a80cab0c31436cdc095d5470604a79",
+    "4a5d0d46d793f6cae7cf587e564bad263b7d4c5923bdde355b35db53abee3654",
+    "4ab520a1961ed8501d8ebe3e58e0d78cc813274b22f6dc009d54d452c15a720f",
+    "55002c76bf3f6c9b1945988c3cdb26902db4b2485604433b4e1a66c8ebca047b",
+    "5712f71f47ede11c8b66ed103b0b2f4af683975e17aae505a23863e68ca3cc53",
+    "5ba8f1eb834fe3f0c3178cf58357be4ff9ef394733dc2700157d363f233264b7",
+    "72c5649ae3171623e40afae9121f8893e8cf8ff8c1482f11b9299d4ee73aa2fa",
+    "8d8140cc96fe63dbb870a2acf7f23f0905d2925462ef82fc8de41d6e8c8d7110",
+    "98c04bac3aa724b4a852f804055108e30a222a8b6324579c2acbc027e7c0559b",
+    "a861a4d64183b92c8f5a61beaf961efe9bae40460eca75170ee9f17b09773a01",
+    "b4ddc29621f68debb6311c6ceea8354926268236775c730b05f04917be80da54",
+    "c49f58f9cb93809d3ca23ff3fa3c9d27f820a8fce05b04a13337ae1dab351187",
+    "cba46deba4d5a7cf5fa45ddece768ba3c53561e848eacec390286629d248c031",
+    "d3f2bf0a1b0adf6b281c036e571ea1dce6389ee38479bc7d5908918f196d7755",
+    "de58e37e94a59ba2d021b4d717d09f6265e9ffb948b580f2da48a172e47afced",
+    "e454e1e270f768be7af8e797c35139c1384486ef2f2df1ae206690b90a28e11e",
+    "ecebfbc820bae2fa41298298e6c5a89af46740e2ac1bb3f768f2054201fa1a07",
+    "ee13f1afa5f15313eea1dc53c49492ac33dba300c1db83da5a5d9f2e6a3bfbc7",
+    "f4154c005eca8108edd9c25d7438d8e71697d713a5a77ef610932f2c97a6257a",
+    "fe043059a9a770cac90fa03f7f740fe56e32ff681fb3eb88a93040b366aa6d01"
+  ],
+  "source": "FEWS source/expression repartition; not official leaderboard split",
+  "source_group": "Normalized structured author/title or RQ work proxy, page/chapter excluded",
+  "limitations": [
+    "Unstructured citations excluded",
+    "Title variants/editions may share a source despite differing normalized keys",
+    "No genuinely unresolved gold",
+    "No independent human review",
+    "Pretraining exposure unknown"
+  ],
+  "hash_withholding_not_natural_unknown_prevalence": true
+}
