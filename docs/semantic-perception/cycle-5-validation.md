@@ -12,10 +12,12 @@ The bounded cycle completed with **173 passing tests**, **74/90 primary fits**, 
 | Final scoring completeness | All 134 full-width maps scored with matching fit hashes; all 12 transferred-experience cells completed. |
 | Compression | Eight checksummed, finite, dimension-checked maps scored; no independent compression refit claimed. |
 | Actual PLN and persistent worker | Fresh retained-state and combined worker reruns passed: 32 inference cycles, 16 worker updates, four restarts, zero rebuild/restart drift. Authored calibration remains distinct from natural truth calibration. |
-| Static artifacts | 81 strict JSON/GZip files parsed; 62 relative links resolved; three SVGs parsed and visually reviewed. Ruff and whitespace checks passed. |
+| Static artifacts | 81 strict JSON/GZip files parsed; 63 relative links resolved; three SVGs parsed and visually reviewed. Ruff and whitespace checks passed. |
 | Preservation | Earlier cycle artifacts, invalid attempts and repair receipts retained; two WSD locks and eight critical scientific rule files unchanged from the committed final lock. |
 
 The checks reused installed dependencies, pinned local assets and verified vector caches. No clean dependency installation, independent machine or full independent re-encoding is claimed. The [fresh reproduction](cycle-5-fresh-reproduction.json), [test receipt](cycle-5-fresh-tests.json), [compression audit](cycle-5-compression-validation.json), and [machine-readable validation](cycle-5-validation.json) record the exact scope.
+
+The first staged publication check detected Matplotlib SVG trailing whitespace after an earlier unstaged-only check had passed. A formatting-only follow-up removed it, verified equivalent XML content, and repeated whitespace validation across the complete implementation, tests and research-artifact diff from baseline. The original user brief retains its three intentional Markdown hard-break lines. The local publication commit was retained; history was not rewritten. This export repair is included in the [repair census](cycle-5-repair-census.json).
 
 Sixteen primary repeats remain resource-blocked, alongside high-width paired maps and MRL. The final corpus has 27 ambiguous expressions and no multiword or genuinely unresolved final mentions. Natural scope annotation, new human double annotation, and a matched automatic/gold no-reasoning/relational/PLN quality comparison remain absent. The resource sampler has a disclosed 34.1-minute gap; its unobserved peak is unknown. The primary stop used measured throughput and fixed extraction order, with partial caches retained.
 

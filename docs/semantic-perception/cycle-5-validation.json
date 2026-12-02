@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "recorded_utc": "2026-12-02T03:29:45.778701+00:00",
-  "source_revision": "a149f0ecf0319fb59ee124ad57bd0092b20bcf93",
+  "recorded_utc": "2026-12-02T03:31:33.102502+00:00",
+  "source_revision": "cdc0e02e6c1a7ce8a2399356be96e5e081ec0512",
   "tested_revision": "c87183cf68281e907c2958098fd7af79aa9b94da",
   "tests_passed": 173,
   "test_seconds": 108.37,
@@ -360,21 +360,23 @@
     "cycle-5-validation.json",
     "cycle-5-worker.json"
   ],
-  "checked_relative_links": 62,
+  "checked_relative_links": 63,
   "svg_figures": {
     "status": "PASS",
     "reviewed_utc": "2026-12-02T03:28:38.418129+00:00",
     "review": "Inspected native, transfer and ledger PNG renderings from the same Matplotlib figure objects as the SVGs. Titles, axes, ticks and legends legible; transfer legend moved outside axes to expose every measured point.",
     "svg_sha256": {
-      "cycle-5-ledger.svg": "728cd071d5830ec08fa16e6f006442fda50e34c05555dbdac5c61c338fe0086f",
-      "cycle-5-native.svg": "0fd4f6f57601e8b13b50bf8fbe9c57efeeb2788ac8b8cea2fa96720eb63da239",
-      "cycle-5-transfer.svg": "22107d69905095c1f669f9c61ee25f4cf3f47bb61880c5fd99c65e78b27c1544"
+      "cycle-5-ledger.svg": "67a1e3f7b269dfbd40f89d026f95015bcaee0d709efcbb9d22f3b71efd79d98a",
+      "cycle-5-native.svg": "1cdd58f22cc6a6f4e1bb86ab474d14c3e819b1afabba89ed8e2b94f401668363",
+      "cycle-5-transfer.svg": "89555222fec33450f83c178efbb3e484cb2d86f45e858ec6c26f6f28e2aee390"
     },
     "png_preview_directory": ".semantic/cycle-5/final-figure-preview",
-    "uncertainty_scope": "These plots summarize point estimates or completed-seed means; paired bootstrap intervals and individual seeds are in numeric reports."
+    "uncertainty_scope": "These plots summarize point estimates or completed-seed means; paired bootstrap intervals and individual seeds are in numeric reports.",
+    "export_cleanup": "Trailing whitespace only; XML tree and attributes equal after whitespace normalization to the visually reviewed originals"
   },
   "lint": "All checks passed!",
   "whitespace_check": "PASS",
+  "whitespace_check_scope": "Complete implementation, tests and research-artifact diff from baseline, including committed generated artifacts; original user brief retains three intentional Markdown hard-break lines",
   "prior_cycle_artifacts_unchanged": true,
   "locks_and_audited_source_hashes_verified": true,
   "api_spend_usd": 0,
