@@ -54,6 +54,7 @@ def run(root, destination):
         "highwidth-4096-exit",
         "highwidth-stop-forecast",
         "deadline-enforcement",
+        "resource-monitor-repair",
         "fresh-tests",
         "fresh-reproduction",
         "fresh-pln-worker",
@@ -177,6 +178,10 @@ def run(root, destination):
         gpu_provisioning=False,
         unmetered_costs="Local CPU, disk, electricity and network bandwidth; no monetary total assigned",
         sampling_seconds=20,
+        sampling_gap=read("resource-monitor-repair"),
+        disk_measurement_retries=sum(
+            s.get("disk_measurement_attempts", 1) - 1 for s in samples
+        ),
         scope="Sampled Cycle 5 module process RSS; discovered descendants included from 22:25 UTC. RSS may double-count shared pages. Not a strict instantaneous peak or complete CPU-time meter.",
         inference_precision="FP32 CPU; FP64 fitting/scoring; no quantization",
         timing_contention="Concurrent local experiments; no isolated machine throughput claim",
@@ -538,6 +543,8 @@ FP32 application preserved development rankings and decisions but exceeded the l
 The 2560D final-token and marked-context views failed target-switch eligibility. The 4096D final-token view passed the controlled screen (23/40 target switches) in about 41 minutes. Its marked-context attempt was stopped when the measured completion forecast exceeded the remaining unchanged tier. The 5k paired pilot was projected far beyond that budget, so full-size high-width maps and trained-output MRL comparisons remain blocked. See the [visibility audit](cycle-5-context-visibility-audit.json) and [forecast/stop receipt](cycle-5-highwidth-stop-forecast.json). Frozen 768D models are retained prior regression evidence only. Additional E5/Jina/Voyage local candidates were deferred; commercial adapters remained unauthorized.
 
 Sampled peak aggregate RSS: **{resource["peak_sampled_rss_gib"]:.2f} GiB**; peak new artifacts **{resource["peak_artifact_physical_gib"]:.2f} GiB**; minimum free disk **{resource["minimum_free_disk_gib"]:.2f} GiB**. API spend **$0**. CPU, storage and bandwidth costs are unmetered. The [resource report](cycle-5-resources.json) records the unchanged deadlines, sampled scope and every enforced stop. [Fresh tests](cycle-5-fresh-tests.json) and [cached reproduction](cycle-5-fresh-reproduction.json) reuse installed dependencies and verified vectors, not independent full re-encoding.
+
+A temporary shard rename interrupted resource sampling for about {read("resource-monitor-repair", {}).get("sampling_gap_seconds", 0) / 60:.1f} minutes. The per-batch absolute inference deadline remained active, but peak resource use during that gap is unknown. The [preserved failure and recovery](cycle-5-resource-monitor-repair.json) records current measurements at restart and the bounded-retry, fail-closed repair. Sampled resource limits are not a claim of continuous measurement.
 
 The next decision must follow calibrated evidence quality and natural correction gains. No result here enables automatic ontology promotion, reliability routing or autonomous grounding. The [package matrix](cycle-5-package-matrix.md) lists incomplete work and the [reproduction guide](cycle-5-reproduction.md) records lawful inputs and commands.
 """

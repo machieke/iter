@@ -11,6 +11,51 @@ from pathlib import Path
 
 from .cycle4_corpus import save
 
+INFERENCE_MODULES = {
+    "cycle5_visibility",
+    "cycle5_native_sweep",
+    "cycle5_extract",
+    "cycle5_encoder_diagnostics",
+    "cycle5_highwidth",
+    "cycle5_runtime",
+    "cycle5_latency",
+    "cycle5_threads",
+}
+
+
+def artifact_bytes(root):
+    # Atomic shard renames can make du report a disappearing .tmp file.
+    # Three bounded attempts fit within the two-second deadline guard.
+    for attempt in range(3):
+        try:
+            output = subprocess.check_output(
+                ["du", "-s", "-B1", str(root)],
+                text=True,
+                stderr=subprocess.PIPE,
+                timeout=0.5,
+            )
+            return int(output.split()[0]), attempt + 1
+        except (subprocess.SubprocessError, OSError, ValueError, IndexError):
+            if attempt == 2:
+                raise
+
+
+def stop_unmeasured(entries, root, stops, error):
+    utc = datetime.now(timezone.utc).isoformat()
+    for item in entries:
+        if item["module"].rsplit(".", 1)[-1] in INFERENCE_MODULES:
+            try:
+                os.kill(item["pid"], signal.SIGTERM)
+            except ProcessLookupError:
+                continue
+            stops.append(
+                dict(**item, reason="resource measurement unavailable", utc=utc)
+            )
+    save(
+        Path(root) / "deadline-enforcement.json",
+        dict(stops=stops, measurement_error=str(error), failed_closed_utc=utc),
+    )
+
 
 def processes():
     result = []
@@ -82,17 +127,18 @@ def run(root):
     while not (root / "stop-resource-monitor").exists():
         entries = processes()
         rss = sum(x["rss_kib"] for x in entries)
-        disk = int(
-            subprocess.check_output(["du", "-s", "-B1", str(root)], text=True).split()[
-                0
-            ]
-        )
-        stat = os.statvfs(root)
+        try:
+            disk, attempts = artifact_bytes(root)
+            stat = os.statvfs(root)
+        except (subprocess.SubprocessError, OSError, ValueError, IndexError) as error:
+            stop_unmeasured(entries, root, stops, error)
+            raise
         free = stat.f_bavail * stat.f_frsize
         sample = dict(
             utc=datetime.now(timezone.utc).isoformat(),
             rss_kib=rss,
             artifact_physical_bytes=disk,
+            disk_measurement_attempts=attempts,
             free_bytes=free,
             processes=entries,
         )
@@ -100,15 +146,7 @@ def run(root):
             f.write(json.dumps(sample) + "\n")
         upcoming_deadlines = []
         for item in entries:
-            if item["module"].rsplit(".", 1)[-1] not in {
-                "cycle5_visibility",
-                "cycle5_native_sweep",
-                "cycle5_extract",
-                "cycle5_encoder_diagnostics",
-                "cycle5_highwidth",
-                "cycle5_runtime",
-                "cycle5_latency",
-            }:
+            if item["module"].rsplit(".", 1)[-1] not in INFERENCE_MODULES:
                 continue
             tier_path = root / (
                 "highwidth-tier.json"

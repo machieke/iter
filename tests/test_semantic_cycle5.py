@@ -348,3 +348,56 @@ def test_sparse_ratio_reports_remain_serializable_and_inadequate():
         restored = json.loads(json.dumps(report, allow_nan=False))
         assert restored == report
         assert all(g["adequate"] is False for g in restored["groups"].values())
+
+
+def test_resource_measurement_retries_are_bounded(monkeypatch, tmp_path):
+    import subprocess
+
+    from experiments.semantic import cycle5_resources as resources
+
+    attempts = []
+
+    def transient(*args, **kwargs):
+        attempts.append(kwargs["timeout"])
+        if len(attempts) == 1:
+            raise subprocess.CalledProcessError(1, args[0])
+        return "8192 cache\n"
+
+    monkeypatch.setattr(resources.subprocess, "check_output", transient)
+    assert resources.artifact_bytes(tmp_path) == (8192, 2)
+    assert attempts == [0.5, 0.5]
+    attempts.clear()
+
+    def unavailable(*args, **kwargs):
+        attempts.append(kwargs["timeout"])
+        raise subprocess.CalledProcessError(1, args[0])
+
+    monkeypatch.setattr(resources.subprocess, "check_output", unavailable)
+    with pytest.raises(subprocess.CalledProcessError):
+        resources.artifact_bytes(tmp_path)
+    assert attempts == [0.5, 0.5, 0.5]
+
+
+def test_resource_monitor_stops_inference_if_measurement_fails(monkeypatch, tmp_path):
+    import json
+    import signal
+
+    from experiments.semantic import cycle5_resources as resources
+
+    entries = [
+        dict(pid=101, module="experiments.semantic.cycle5_extract", model=0, rss_kib=1),
+        dict(pid=102, module="experiments.semantic.cycle5_fit", model=None, rss_kib=1),
+    ]
+    monkeypatch.setattr(resources, "processes", lambda: entries)
+    monkeypatch.setattr(
+        resources,
+        "artifact_bytes",
+        lambda _: (_ for _ in ()).throw(OSError("du failed")),
+    )
+    stopped = []
+    monkeypatch.setattr(resources.os, "kill", lambda *args: stopped.append(args))
+    with pytest.raises(OSError, match="du failed"):
+        resources.run(tmp_path)
+    assert stopped == [(101, signal.SIGTERM)]
+    receipt = json.loads((tmp_path / "deadline-enforcement.json").read_text())
+    assert receipt["stops"][0]["reason"] == "resource measurement unavailable"

@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-02T01:45:25.338588+00:00",
+  "cause": "du raced with an atomically renamed shard .json.tmp file and its nonzero exit terminated the original sampler",
+  "last_successful_sample": "2026-12-02T01:08:41.696778+00:00",
+  "first_resumed_sample": "2026-12-02T01:42:47.129914+00:00",
+  "sampling_gap_seconds": 2045.433136,
+  "crash_log_mtime_utc": "2026-12-02T01:09:01.748179+00:00",
+  "preserved_log_sha256": "085fe199d754cb54b27b92931091bd0b37b484112a0d89db04a31a7c2d1d4a2b",
+  "traceback": "du: cannot access '.semantic/cycle-5/vectors/0-final-token/shard-2f74dbe3d4453d085f0437560489f8891fdd347e06f3b5a1c80189e95206a8f7.json.tmp': No such file or directory\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle5_resources.py\", line 168, in <module>\n    run(a.root)\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle5_resources.py\", line 86, in run\n    subprocess.check_output([\"du\", \"-s\", \"-B1\", str(root)], text=True).split()[\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['du', '-s', '-B1', '.semantic/cycle-5']' returned non-zero exit status 1.\n",
+  "per_batch_absolute_deadline_guard_remained_active": true,
+  "deadlines_reset": false,
+  "unknown_peak_during_gap": true,
+  "resumed_rss_gib": 4.433490753173828,
+  "resumed_artifact_gib": 19.225666046142578,
+  "resumed_free_disk_gib": 102.82622528076172,
+  "repair": "Retry measurement at most three times with 0.5-second subprocess timeouts; stop identified inference and preserve an enforcement receipt if measurement remains unavailable",
+  "new_resource_limits": false
+}
