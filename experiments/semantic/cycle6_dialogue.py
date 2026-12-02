@@ -539,6 +539,8 @@ def evaluate(root):
             )
             tp, predicted, actual, packets, max_drift = 0, 0, 0, 0, 0.0
             latency, censored = [], 0
+            disjoint_replacements, overlap_changes = [], []
+            deletion_events = deletion_resolved = 0
             trajectories = []
             started = time.perf_counter()
             for di, dialogue in enumerate(corpus["final"]):
@@ -558,6 +560,10 @@ def evaluate(root):
                 for pos, tid in enumerate(tids):
                     gold = dialogue["labels"][tid]
                     state = history[tid]
+                    deletion_events += len(gold["deleted"])
+                    deletion_resolved += sum(
+                        slot not in state for slot in gold["deleted"]
+                    )
                     correct = {
                         k: state.get(k) in [v.casefold() for v in values]
                         for k, values in gold["state"].items()
@@ -581,6 +587,12 @@ def evaluate(root):
                     for slot, correction in gold["corrections"].items():
                         acceptable = {v.casefold() for v in correction["after"]}
                         outcomes.append(state.get(slot) in acceptable)
+                        before = {v.casefold() for v in correction["before"]}
+                        (
+                            overlap_changes
+                            if before & acceptable
+                            else disjoint_replacements
+                        ).append(state.get(slot) in acceptable)
                         identifiers.append(dialogue["id"])
                         stop = next(
                             (
@@ -626,6 +638,22 @@ def evaluate(root):
                 correction_events=len(outcomes),
                 corrected=int(sum(outcomes)),
                 correction_accuracy=float(np.mean(outcomes)),
+                correction_subgroups=dict(
+                    disjoint_replacement_events=len(disjoint_replacements),
+                    disjoint_replacement_accuracy=(
+                        float(np.mean(disjoint_replacements))
+                        if disjoint_replacements
+                        else None
+                    ),
+                    overlapping_acceptable_set_changes=len(overlap_changes),
+                    overlapping_set_change_accuracy=(
+                        float(np.mean(overlap_changes)) if overlap_changes else None
+                    ),
+                    primary_population="All preregistered nonempty state changes, unchanged; subgroups are descriptive",
+                ),
+                deletion_events=deletion_events,
+                resolved_deletions=deletion_resolved,
+                deletion_scope="Descriptive same-turn removal; not included in the nonempty-change primary gate",
                 user_turns=len(turns_correct),
                 joint_state_accuracy=float(np.mean(turns_correct)),
                 gold_slot_accuracy=slot_correct / max(1, total_slots),

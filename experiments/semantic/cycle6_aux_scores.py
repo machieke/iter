@@ -91,6 +91,11 @@ def diagnostics(root):
             "suffix",
             "prefix",
             "negation",
+            "modality",
+            "quotation",
+            "attribution",
+            "conflicting-clues",
+            "correction",
             "distractor",
             "shuffled-context",
             "swapped-definition",
@@ -110,6 +115,28 @@ def diagnostics(root):
                     )
                     if condition == "negation":
                         text = word + ": It is not true that " + cue
+                    if condition == "modality":
+                        text = word + ": It is possible that " + cue
+                    if condition == "quotation":
+                        text = word + ': A speaker said, "' + cue + '"'
+                    if condition == "attribution":
+                        text = word + ": According to a witness, " + cue
+                    if condition == "conflicting-clues":
+                        text = (
+                            word
+                            + ": "
+                            + cue
+                            + " Another source said: "
+                            + (second_cue, first_cue)[sense]
+                        )
+                    if condition == "correction":
+                        text = (
+                            word
+                            + ": "
+                            + (second_cue, first_cue)[sense]
+                            + " Correction: "
+                            + cue
+                        )
                     if condition == "distractor":
                         text += " The weather report was unrelated to this discussion."
                     start = text.index(word)
@@ -146,10 +173,18 @@ def diagnostics(root):
         for condition, (start, end) in groups.items():
             score = base[start:end].reshape(len(PAIRS), 2, 2)
             predicted = score.argmax(2)
+            reference = np.array(
+                [1, 0] if condition == "swapped-definition" else [0, 1]
+            )
+            reference_valid = condition not in {"shuffled-context", "conflicting-clues"}
             outcomes[condition] = dict(
-                compatibility_accuracy=float((predicted == np.array([0, 1])).mean()),
+                authored_reference_agreement=(
+                    float((predicted == reference).mean()) if reference_valid else None
+                ),
+                reference_scope="Unreviewed authored sense reference; swapped definitions reverse candidate IDs. Shuffled/conflicting clues have no asserted unique correct sense.",
+                candidate_predictions=predicted.tolist(),
                 context_switch_rate=float((predicted[:, 0] != predicted[:, 1]).mean()),
-                mean_correct_minus_alternative=float(
+                mean_original_reference_minus_alternative=float(
                     (
                         score[:, 0, 0]
                         - score[:, 0, 1]
