@@ -1,5 +1,5 @@
 {
-  "revision": "a97095cfde46abbfd43002f77676d1cdc3f1ca47",
+  "revision": "ddf0c70f3a6d68588429d95d9817ef860fe0b5b4",
   "checkout": "/tmp/iter-cycle5-final-ahdy_wav",
   "command": [
     "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
@@ -7,11 +7,11 @@
     "pytest",
     "-q"
   ],
-  "output": "........................................................................ [ 42%]\n........................................................................ [ 84%]\n..........................                                               [100%]\n170 passed in 115.96s (0:01:55)\n",
+  "output": "........................................................................ [ 42%]\n........................................................................ [ 84%]\n..........................                                               [100%]\n170 passed in 109.64s (0:01:49)\n",
   "exit_code": 0,
-  "wall_seconds": 117.73908115178347,
+  "wall_seconds": 111.47419275343418,
   "reused_installed_environment": true,
   "reused_local_assets": true,
   "clean_checkout": true,
-  "repeat_reason": "New per-batch deadline enforcement and three focused deadline tests after prior 167-test clean pass"
+  "repeat_reason": "Final implementation including exact seed-zero prerequisites, bounded thread probe and publication completeness guards"
 }
