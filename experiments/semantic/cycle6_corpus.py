@@ -405,6 +405,9 @@ def load(root, final=False):
     inventory = json.loads((root / "inventory.json").read_text())
     validate(rows)
     if final:
+        from .cycle6_lock import verify_final_locks
+
+        verify_final_locks(root)
         for name in ("selection-lock", "calibration-lock"):
             relative = "docs/semantic-perception/cycle-6-" + name + ".json"
             if (

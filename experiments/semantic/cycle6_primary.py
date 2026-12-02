@@ -22,6 +22,7 @@ from .cycle5_calibrate import predict, sigmoid, thresholds
 from .cycle5_extract import Cache
 from .cycle5_metrics import labeled
 from .cycle6_extract import Data, MODES, PairCache
+from .cycle6_corpus import sha
 from .cycle6_metrics import gate, paired, ratio_interval
 
 
@@ -146,6 +147,7 @@ def build_features(root):
             input_hash=data.input_hash,
             identities=identities,
             schema="cycle6-shared-candidate-v1",
+            feature_archive_sha256=sha(data.root / "features.npz"),
             values_hash=digest({k: digest(v.tolist()) for k, v in values.items()}),
         ),
     )
@@ -162,6 +164,8 @@ class Scores:
         meta = json.loads((self.root / "features.json").read_text())
         if meta["input_hash"] != self.data.input_hash:
             raise ValueError("Feature input identity mismatch")
+        if sha(self.root / "features.npz") != meta["feature_archive_sha256"]:
+            raise ValueError("Candidate feature archive changed")
         archive = np.load(self.root / "features.npz")
         self.values = {
             k: archive[k] for k in archive.files if not k.startswith("valid-")
@@ -533,6 +537,54 @@ def final(root):
             report["comparisons"][name] = dict(
                 baseline=baseline, paired_macro=comparison, gate=result
             )
+    report["precision"] = {}
+    pair_rows = np.array([r for r, _ in scores.data.pairs])
+    pair_prototypes = np.array([p for _, p in scores.data.pairs]) + len(scores.rows)
+    for model in range(3):
+        name = f"native-{model}"
+        cache = Cache(scores.data, model, MODES[model])
+        vector = unit(np.asarray(cache.array, np.float32))
+        fp32 = np.einsum("ij,ij->i", vector[pair_rows], vector[pair_prototypes])
+        original = scores.values[name]
+        scores.values[name] = fp32
+        rank32 = scores.rank(name, ids)
+        scores.values[name] = original
+        rank64 = ranks[name]
+        cal = calibration["models"][name]
+        p64 = posterior(rank64, rows, cal["fit"], cal["temperature"])
+        p32 = posterior(rank32, rows, cal["fit"], cal["temperature"])
+        maximum = 0.0
+        for i in range(len(rows)):
+            a = dict(zip(rank64["candidates"][i] + [UNKNOWN], p64["probabilities"][i]))
+            b = dict(zip(rank32["candidates"][i] + [UNKNOWN], p32["probabilities"][i]))
+            maximum = max(maximum, max(abs(a[c] - b[c]) for c in a))
+        policy = cal["development_policy"]
+        decisions = lambda p, r: [
+            (
+                "unknown"
+                if u >= policy["unknown_threshold"] or not avail
+                else best if confidence >= policy["known_threshold"] else "abstain"
+            )
+            for u, confidence, avail, best in zip(
+                p["unknown"], p["confidence"], available, r["best"]
+            )
+        ]
+        agreement = float(np.mean(np.array(rank64["best"]) == np.array(rank32["best"])))
+        decision_agreement = decisions(p64, rank64) == decisions(p32, rank32)
+        report["precision"][name] = dict(
+            max_posterior_error=maximum,
+            best_candidate_agreement=agreement,
+            calibrated_decision_parity=decision_agreement,
+            near_ties_1e_6=int(
+                sum(len(r) > 1 and r[0] - r[1] <= 1e-6 for r in rank64["raw"])
+            ),
+            eligibility=(
+                "PASS"
+                if maximum <= 1e-6 and agreement == 1.0 and decision_agreement
+                else "FAIL"
+            ),
+            scope="FP32 cosine dot products versus FP64; stored encoder outputs are FP32 in both arms",
+        )
     # Text-free row predictions allow exact paired reanalysis without raw quotations.
     output = dict(
         ids=[r["id"] for r in rows],

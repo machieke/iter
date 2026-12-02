@@ -1,0 +1,341 @@
+{
+  "cells": {
+    "64/1": {
+      "history_packets": 64,
+      "active_dependency_fanout": 1,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.000790424644947052,
+          "replay_seconds": 8.784234523773193e-05,
+          "restore_seconds": 0.018606271594762802,
+          "serialization_seconds": 0.015395652502775192,
+          "sqlite_commit_seconds": 0.010655166581273079,
+          "persisted_restart_seconds": 0.011271044611930847,
+          "payload_bytes": 277692,
+          "retired": 2,
+          "work": {
+            "affected_spans": 2,
+            "inspected_span_history": 2,
+            "copied_evidence": 2,
+            "reachable_relations": 0,
+            "total_history": 164,
+            "total_packets": 66,
+            "packet_edges_visited": 1
+          }
+        },
+        "reference": {
+          "update_seconds": 0.016736838966608047,
+          "replay_seconds": 0.0001098737120628357,
+          "restore_seconds": 0.015335509553551674,
+          "serialization_seconds": 0.01735965721309185,
+          "sqlite_commit_seconds": 0.011395055800676346,
+          "persisted_restart_seconds": 0.01646539755165577,
+          "payload_bytes": 277692,
+          "retired": 2,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "64/8": {
+      "history_packets": 64,
+      "active_dependency_fanout": 8,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.003711571916937828,
+          "replay_seconds": 9.543076157569885e-05,
+          "restore_seconds": 0.01825801655650139,
+          "serialization_seconds": 0.020824363455176353,
+          "sqlite_commit_seconds": 0.007038971409201622,
+          "persisted_restart_seconds": 0.013787312433123589,
+          "payload_bytes": 325383,
+          "retired": 9,
+          "work": {
+            "affected_spans": 9,
+            "inspected_span_history": 9,
+            "copied_evidence": 9,
+            "reachable_relations": 0,
+            "total_history": 178,
+            "total_packets": 73,
+            "packet_edges_visited": 8
+          }
+        },
+        "reference": {
+          "update_seconds": 0.016871310770511627,
+          "replay_seconds": 0.00010667555034160614,
+          "restore_seconds": 0.017226137220859528,
+          "serialization_seconds": 0.015285098925232887,
+          "sqlite_commit_seconds": 0.011432243511080742,
+          "persisted_restart_seconds": 0.01443348079919815,
+          "payload_bytes": 325383,
+          "retired": 9,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "64/64": {
+      "history_packets": 64,
+      "active_dependency_fanout": 64,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.02105863392353058,
+          "replay_seconds": 0.00013079866766929626,
+          "restore_seconds": 0.017044339329004288,
+          "serialization_seconds": 0.04243938811123371,
+          "sqlite_commit_seconds": 0.012487724423408508,
+          "persisted_restart_seconds": 0.026065854355692863,
+          "payload_bytes": 708464,
+          "retired": 65,
+          "work": {
+            "affected_spans": 65,
+            "inspected_span_history": 65,
+            "copied_evidence": 65,
+            "reachable_relations": 0,
+            "total_history": 290,
+            "total_packets": 129,
+            "packet_edges_visited": 64
+          }
+        },
+        "reference": {
+          "update_seconds": 0.061835067346692085,
+          "replay_seconds": 7.024221122264862e-05,
+          "restore_seconds": 0.019475141540169716,
+          "serialization_seconds": 0.03453497588634491,
+          "sqlite_commit_seconds": 0.009601069614291191,
+          "persisted_restart_seconds": 0.02237226627767086,
+          "payload_bytes": 708464,
+          "retired": 65,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "1024/1": {
+      "history_packets": 1024,
+      "active_dependency_fanout": 1,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.0006099026650190353,
+          "replay_seconds": 7.151812314987183e-05,
+          "restore_seconds": 0.34054458141326904,
+          "serialization_seconds": 0.1920459344983101,
+          "sqlite_commit_seconds": 0.02549363300204277,
+          "persisted_restart_seconds": 0.2671919111162424,
+          "payload_bytes": 4356580,
+          "retired": 2,
+          "work": {
+            "affected_spans": 2,
+            "inspected_span_history": 2,
+            "copied_evidence": 2,
+            "reachable_relations": 0,
+            "total_history": 3044,
+            "total_packets": 1026,
+            "packet_edges_visited": 1
+          }
+        },
+        "reference": {
+          "update_seconds": 0.37932785600423813,
+          "replay_seconds": 0.0001362394541501999,
+          "restore_seconds": 0.2935397382825613,
+          "serialization_seconds": 0.25213905796408653,
+          "sqlite_commit_seconds": 0.03429679945111275,
+          "persisted_restart_seconds": 0.2503559049218893,
+          "payload_bytes": 4356580,
+          "retired": 2,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "1024/8": {
+      "history_packets": 1024,
+      "active_dependency_fanout": 8,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.00269160233438015,
+          "replay_seconds": 7.994845509529114e-05,
+          "restore_seconds": 0.4569140635430813,
+          "serialization_seconds": 0.1958389114588499,
+          "sqlite_commit_seconds": 0.02347259223461151,
+          "persisted_restart_seconds": 0.36091107688844204,
+          "payload_bytes": 4404369,
+          "retired": 9,
+          "work": {
+            "affected_spans": 9,
+            "inspected_span_history": 9,
+            "copied_evidence": 9,
+            "reachable_relations": 0,
+            "total_history": 3058,
+            "total_packets": 1033,
+            "packet_edges_visited": 8
+          }
+        },
+        "reference": {
+          "update_seconds": 0.2792895119637251,
+          "replay_seconds": 0.00012282468378543854,
+          "restore_seconds": 0.20571188814938068,
+          "serialization_seconds": 0.31951024383306503,
+          "sqlite_commit_seconds": 0.04483717307448387,
+          "persisted_restart_seconds": 0.2078286912292242,
+          "payload_bytes": 4404369,
+          "retired": 9,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "1024/64": {
+      "history_packets": 1024,
+      "active_dependency_fanout": 64,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.0177882332354784,
+          "replay_seconds": 0.00010178051888942719,
+          "restore_seconds": 0.4647523444145918,
+          "serialization_seconds": 0.14574595727026463,
+          "sqlite_commit_seconds": 0.025877665728330612,
+          "persisted_restart_seconds": 0.2764244060963392,
+          "payload_bytes": 4788139,
+          "retired": 65,
+          "work": {
+            "affected_spans": 65,
+            "inspected_span_history": 65,
+            "copied_evidence": 65,
+            "reachable_relations": 0,
+            "total_history": 3170,
+            "total_packets": 1089,
+            "packet_edges_visited": 64
+          }
+        },
+        "reference": {
+          "update_seconds": 0.19839315302670002,
+          "replay_seconds": 0.00012878142297267914,
+          "restore_seconds": 0.1852704267948866,
+          "serialization_seconds": 0.2340493816882372,
+          "sqlite_commit_seconds": 0.030999233946204185,
+          "persisted_restart_seconds": 0.20815048925578594,
+          "payload_bytes": 4788139,
+          "retired": 65,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "16384/1": {
+      "history_packets": 16384,
+      "active_dependency_fanout": 1,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.0005416590720415115,
+          "replay_seconds": 0.00013355910778045654,
+          "restore_seconds": 5.83342775143683,
+          "serialization_seconds": 3.3562839720398188,
+          "sqlite_commit_seconds": 0.2588953264057636,
+          "persisted_restart_seconds": 4.620346279814839,
+          "payload_bytes": 69749784,
+          "retired": 2,
+          "work": {
+            "affected_spans": 2,
+            "inspected_span_history": 2,
+            "copied_evidence": 2,
+            "reachable_relations": 0,
+            "total_history": 49124,
+            "total_packets": 16386,
+            "packet_edges_visited": 1
+          }
+        },
+        "reference": {
+          "update_seconds": 32.26895277015865,
+          "replay_seconds": 9.42423939704895e-05,
+          "restore_seconds": 5.7444170620292425,
+          "serialization_seconds": 2.9567203670740128,
+          "sqlite_commit_seconds": 0.25264605320990086,
+          "persisted_restart_seconds": 3.985394576564431,
+          "payload_bytes": 69749784,
+          "retired": 2,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "16384/8": {
+      "history_packets": 16384,
+      "active_dependency_fanout": 8,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.0025372840464115143,
+          "replay_seconds": 5.0825998187065125e-05,
+          "restore_seconds": 5.54999553412199,
+          "serialization_seconds": 2.878603795543313,
+          "sqlite_commit_seconds": 0.22909745015203953,
+          "persisted_restart_seconds": 4.24095569178462,
+          "payload_bytes": 69797622,
+          "retired": 9,
+          "work": {
+            "affected_spans": 9,
+            "inspected_span_history": 9,
+            "copied_evidence": 9,
+            "reachable_relations": 0,
+            "total_history": 49138,
+            "total_packets": 16393,
+            "packet_edges_visited": 8
+          }
+        },
+        "reference": {
+          "update_seconds": 24.531209386885166,
+          "replay_seconds": 0.00011555291712284088,
+          "restore_seconds": 5.559145109727979,
+          "serialization_seconds": 3.5016090162098408,
+          "sqlite_commit_seconds": 0.2312717493623495,
+          "persisted_restart_seconds": 3.3301802575588226,
+          "payload_bytes": 69797622,
+          "retired": 9,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    },
+    "16384/64": {
+      "history_packets": 16384,
+      "active_dependency_fanout": 64,
+      "methods": {
+        "indexed": {
+          "update_seconds": 0.027528727427124977,
+          "replay_seconds": 0.00013816915452480316,
+          "restore_seconds": 4.686748545616865,
+          "serialization_seconds": 2.958824025467038,
+          "sqlite_commit_seconds": 0.20702694356441498,
+          "persisted_restart_seconds": 5.0907105933874846,
+          "payload_bytes": 70181784,
+          "retired": 65,
+          "work": {
+            "affected_spans": 65,
+            "inspected_span_history": 65,
+            "copied_evidence": 65,
+            "reachable_relations": 0,
+            "total_history": 49250,
+            "total_packets": 16449,
+            "packet_edges_visited": 64
+          }
+        },
+        "reference": {
+          "update_seconds": 34.02174905873835,
+          "replay_seconds": 8.688867092132568e-05,
+          "restore_seconds": 4.326818322762847,
+          "serialization_seconds": 2.8923637252300978,
+          "sqlite_commit_seconds": 0.23514563404023647,
+          "persisted_restart_seconds": 4.11165508441627,
+          "payload_bytes": 70181784,
+          "retired": 65,
+          "work": {}
+        }
+      },
+      "posterior_drift": 0.0
+    }
+  },
+  "scope": "Structural performance; synthetic packets, not semantic quality",
+  "complexity": "Snapshot/restore/SQLite payload scales with history; dependency invalidation scales with reachable fanout",
+  "maximum_posterior_drift": 0.0,
+  "maximum_replay_drift": 0.0
+}

@@ -1,4 +1,5 @@
 import asyncio
+import json
 import math
 
 import numpy as np
@@ -217,3 +218,33 @@ def test_multigold_calibration_counts_mass_and_missing_encodings():
         np.ones(2, bool),
     )
     assert scored["mrr"].tolist() == [1.0, 0.0]
+
+
+def test_persistent_worker_uses_candidate_fitted_prior(tmp_path, monkeypatch):
+    from perception.storage import SQLiteStore
+    from perception import worker
+
+    p = pipeline()
+    p.candidate_calibration = CandidateCalibration(
+        "fixture", "dev", calibration().fit, 1.0, 0.35
+    )
+    p.memory.unknown_prior = 0.35
+    monkeypatch.setattr(worker, "build_pipeline", lambda config: p)
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(dict(schema_version=1, database="state.sqlite3", max_operations=4))
+    )
+    store = SQLiteStore(tmp_path / "state.sqlite3")
+    message = Message("worker", "channel", "s", "t", "bank", "conversation")
+    store.enqueue(message)
+    asyncio.run(worker.run_worker(config, once=True))
+    state = store.load_state("conversation")
+    assert state["memory"]["unknown_prior"] == 0.35
+    probability = next(
+        h["probability"]
+        for hs in state["memory"]["hypotheses"].values()
+        for h in hs
+        if h["candidate_concept_id"] == UNKNOWN
+    )
+    assert probability == pytest.approx(0.1)
+    store.close()

@@ -20,7 +20,7 @@ from .cycle6_extract import Data, MODES
 from .cycle6_metrics import gate, paired
 
 
-def fit(root, n_values=(5000, 10000)):
+def fit(root, n_values=(5000, 10000), directions=None):
     root = Path(root)
     old = OldData(".semantic/cycle-5")
     old_registry = json.loads((old.root / "fit-registry.json").read_text())
@@ -34,6 +34,8 @@ def fit(root, n_values=(5000, 10000)):
         if len(ids) != n:
             raise ValueError("Exact training population unavailable")
         for source, target in itertools.permutations(range(3), 2):
+            if directions is not None and (source, target) not in directions:
+                continue
             x, y = cache[source].get(ids), cache[target].get(ids)
             for kind in ("orthogonal", "ridge", "shuffled", "random"):
                 name = f"{source}-{target}-{n}-{kind}"
@@ -186,6 +188,8 @@ def evaluate(root, stage):
             vectors[m][ids], vectors[m][n:], sub, data.inventory, valid[ids], valid[n:]
         )
     report, chosen = {}, {}
+    cache_path = root / "alignment-development-cache.json"
+    development_cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     lock = (
         json.loads((root / "alignment-selection.json").read_text()) if final else None
     )
@@ -196,6 +200,12 @@ def evaluate(root, stage):
     )
     for name in keys:
         record = registry[name]
+        cache_key = digest([data.input_hash, record["sha256"], [r["id"] for r in sub]])
+        if not final and name in development_cache:
+            if development_cache[name]["key"] != cache_key:
+                raise ValueError("Development alignment cache identity mismatch")
+            report[name] = development_cache[name]["result"]
+            continue
         source, target = record["identity"]["source"], record["identity"]["target"]
         for m, field in [(source, "source_space"), (target, "target_space")]:
             if caches[m].identity["space_id"] != record["identity"][field]:
@@ -256,6 +266,9 @@ def evaluate(root, stage):
                 scope="Uncalibrated retrieval decisions; posterior precision tested separately",
             )
         report[name] = value
+        if not final:
+            development_cache[name] = dict(key=cache_key, result=value)
+            save(cache_path, development_cache)
         print(json.dumps(dict(cell=name, stage=stage, **value)), flush=True)
     if not final:
         for source, target in itertools.permutations(range(3), 2):

@@ -14,6 +14,13 @@
       "cause": "Context-only within-source deduplication dropped distinct definition alternatives",
       "repair": "Keep distinct candidate inputs within shared context groups, retain cross-source exclusion; final count/hash unchanged, training/calibration pools repaired",
       "final_scores_invalidated": 0
+    },
+    {
+      "id": "natural-pln-calibration",
+      "status": "BLOCKED_PREFLIGHT",
+      "cause": "Main PeTTa working copy contained untracked files; revision itself matched",
+      "repair": "Reused the clean Cycle 5 detached checkout at the exact pinned revision; new natural calibration queries completed",
+      "query_calls_before_repair": 0
     }
   ],
   "label_access": {

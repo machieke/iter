@@ -159,7 +159,13 @@ async def run_worker(config_file, once=False):
             # Reset per-conversation state even when no snapshot exists.
             pipeline.memory = WorkingMemory(
                 unknown_prior=(
-                    pipeline.calibrator.unknown_prior if pipeline.calibrator else 0.2
+                    pipeline.calibrator.unknown_prior
+                    if pipeline.calibrator
+                    else (
+                        pipeline.candidate_calibration.unknown_prior
+                        if pipeline.candidate_calibration
+                        else 0.2
+                    )
                 )
             )
             pipeline.spans, pipeline.embeddings = {}, {}
