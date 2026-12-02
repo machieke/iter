@@ -24,6 +24,7 @@ def reconcile(root):
         "fresh-corpus",
         "runtime",
         "pln-worker-regression",
+        "pln-cycle-regression",
         "validation-receipt",
     ):
         if not (public / ("cycle-6-" + name + ".json")).exists():
@@ -107,6 +108,11 @@ def reconcile(root):
             )
         cell.update(status=status, reason=reason)
     additions = [
+        dict(
+            id="validation/pln-cyclic-independent-supports",
+            status="COMPLETED",
+            reason="Actual PeTTa, nine stages and 18 candidate comparisons; zero retained/rebuild truth drift",
+        ),
         dict(
             id="primary/target-conditioned-bi-encoder",
             status="COMPLETED",
@@ -212,6 +218,21 @@ def reconcile(root):
             },
             correction=results["dialogue"]["comparisons"],
             pln=results["pln-quality"]["comparisons"],
+            native_precision={
+                k: v["eligibility"] for k, v in results["primary"]["precision"].items()
+            },
+            transfer_precision={
+                k: v["precision"]["ranking_eligibility"]
+                for k, v in results["alignment"]["directions"].items()
+            },
+            lexical_shortlist={
+                k: v["selected_recall_gate"]
+                for k, v in results["shortlist"]["lexical"].items()
+            },
+            global_shortlist={
+                k: v["selected_recall_gate"]
+                for k, v in results["shortlist"]["global_retrieval"].items()
+            },
         ),
         semantics="Execution failure, unavailable evidence and unsuccessful research gates are distinct; all original populations retained",
     )

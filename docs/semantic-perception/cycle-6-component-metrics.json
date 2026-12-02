@@ -1,0 +1,29 @@
+{
+  "dialogues": 64,
+  "user_turns": 592,
+  "subset_hash": "2d48f3976134ffe1825490a81e507241737006affb5b40c72ba662c44d794d3d",
+  "vocabulary_aliases": 1715,
+  "methods": {
+    "conservative": {
+      "found": 201,
+      "proposed": 5899,
+      "gold": 242,
+      "seconds": 70.02002656459808,
+      "exact_gold_slot_span_coverage": 0.8305785123966942
+    },
+    "parser": {
+      "found": 188,
+      "proposed": 6565,
+      "gold": 242,
+      "exact_gold_slot_span_coverage": 0.7768595041322314
+    }
+  },
+  "scope": "Coverage of annotated noncategorical slot bounds by actual production extractors",
+  "precision_f1": "Not identifiable for unrestricted semantic spans: SGD labels slot mentions, not every semantic span; linked-slot F1 is reported in the full dialogue experiment",
+  "parser_relations": 3646,
+  "unresolved_reference_spans": 1058,
+  "possible_corrections": 2,
+  "coreference_scope_validation": "INCONCLUSIVE: no independent referent/scope gold",
+  "automatic_inputs": "Message text and published-schema/training vocabulary only; no target bounds or gold service IDs",
+  "parser_cost": "Measured in the full cached parser inference; this audit reuses its production-adapter outputs"
+}

@@ -1,0 +1,473 @@
+{
+  "directions": {
+    "0-1-50000-orthogonal": {
+      "mrr": 0.2241774373642196,
+      "accuracy": 0.12513061650992685,
+      "recall": {
+        "2": 0.2110762800417973,
+        "5": 0.322884012539185,
+        "10": 0.41849529780564265,
+        "20": 0.514367816091954
+      },
+      "seconds": 19.811811104416847,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 3221,
+        "largest_top1_share": 0.0028,
+        "top10_concepts_share": 0.0202,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.3583108238739915,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.37313986812271294,
+              -0.3438215691978615
+            ],
+            "adjusted": [
+              -0.3789260089713746,
+              -0.33946037553967107
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.374199925581907,
+              -0.34143628070403187
+            ],
+            "adjusted": [
+              -0.38013310856236276,
+              -0.3363079914787987
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 1.2891706672846226e-05,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 1.0,
+        "rank_agreement": 0.9996,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    },
+    "0-2-50000-orthogonal": {
+      "mrr": 0.3292899971910162,
+      "accuracy": 0.2223092998955068,
+      "recall": {
+        "2": 0.3270637408568443,
+        "5": 0.4498432601880878,
+        "10": 0.530564263322884,
+        "20": 0.6094566353187043
+      },
+      "seconds": 20.207240384072065,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 3566,
+        "largest_top1_share": 0.0024,
+        "top10_concepts_share": 0.0152,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.23630137276670138,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.25081971314055324,
+              -0.22220453642526247
+            ],
+            "adjusted": [
+              -0.25444344732522145,
+              -0.21729909652119353
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.25188934542138824,
+              -0.222072860169868
+            ],
+            "adjusted": [
+              -0.257754102144012,
+              -0.2172769298709205
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 1.0871638016496377e-05,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 1.0,
+        "rank_agreement": 0.9998,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    },
+    "1-0-50000-ridge": {
+      "mrr": 0.14367001514317082,
+      "accuracy": 0.08359456635318704,
+      "recall": {
+        "2": 0.13061650992685475,
+        "5": 0.1980146290491118,
+        "10": 0.26384535005224663,
+        "20": 0.3299373040752351
+      },
+      "seconds": 18.650897588580847,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 2107,
+        "largest_top1_share": 0.0214,
+        "top10_concepts_share": 0.0888,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.3905763549328474,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.4080116718148731,
+              -0.37207418213283444
+            ],
+            "adjusted": [
+              -0.41353956811835757,
+              -0.36495552775990975
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.40881724673708,
+              -0.37374009468221336
+            ],
+            "adjusted": [
+              -0.41343086765131226,
+              -0.3682238269593638
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 1.0461125790950376e-05,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 1.0,
+        "rank_agreement": 0.9998,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    },
+    "1-2-50000-orthogonal": {
+      "mrr": 0.1917294892272007,
+      "accuracy": 0.09796238244514106,
+      "recall": {
+        "2": 0.1703239289446186,
+        "5": 0.2878787878787879,
+        "10": 0.38113897596656215,
+        "20": 0.4754440961337513
+      },
+      "seconds": 19.54493733122945,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 2918,
+        "largest_top1_share": 0.0054,
+        "top10_concepts_share": 0.034,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.3738618807305169,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.3946528497534109,
+              -0.3527013299716231
+            ],
+            "adjusted": [
+              -0.3999911824002819,
+              -0.3451287796701873
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.39292685467944494,
+              -0.3542175004302261
+            ],
+            "adjusted": [
+              -0.3988916684735923,
+              -0.3473174449706082
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 2.600869252855631e-06,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 1.0,
+        "rank_agreement": 0.9998,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    },
+    "2-0-50000-ridge": {
+      "mrr": 0.12243824370254976,
+      "accuracy": 0.07053291536050156,
+      "recall": {
+        "2": 0.10867293625914315,
+        "5": 0.16248693834900732,
+        "10": 0.2223092998955068,
+        "20": 0.2852664576802508
+      },
+      "seconds": 18.229387244209647,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 2686,
+        "largest_top1_share": 0.0078,
+        "top10_concepts_share": 0.0404,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.4118081263734685,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.4261762004323997,
+              -0.3953007958240833
+            ],
+            "adjusted": [
+              -0.4312883139882289,
+              -0.39140574438286424
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.4276944853323216,
+              -0.3968971747653616
+            ],
+            "adjusted": [
+              -0.43270745979116676,
+              -0.3929590691135008
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 1.6372970497613437e-05,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 0.9998,
+        "rank_agreement": 1.0,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    },
+    "2-1-5000-ridge": {
+      "mrr": 0.037745995070063244,
+      "accuracy": 0.017763845350052248,
+      "recall": {
+        "2": 0.029780564263322883,
+        "5": 0.056687565308254965,
+        "10": 0.08072100313479624,
+        "20": 0.1044932079414838
+      },
+      "seconds": 16.43897946551442,
+      "target_query_encodings": 0,
+      "inventory": "Global scoped FEWS dictionary; no lexical alias gate",
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 1617,
+        "largest_top1_share": 0.0316,
+        "top10_concepts_share": 0.1322,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      },
+      "comparison": {
+        "estimate": -0.5447422661681478,
+        "observations": 3828,
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 3356,
+            "nominal": [
+              -0.5581911456498464,
+              -0.5319254730929799
+            ],
+            "adjusted": [
+              -0.5619037165441157,
+              -0.52760810702318
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 2487,
+            "nominal": [
+              -0.5598108191186625,
+              -0.530142494211276
+            ],
+            "adjusted": [
+              -0.5646927110986888,
+              -0.5257786355788755
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gate": "FAIL",
+      "precision": {
+        "max_vector_error": 6.625725032183283e-06,
+        "best_agreement": 1.0,
+        "top20_order_agreement": 0.9996,
+        "rank_agreement": 0.9986,
+        "scope": "Uncalibrated retrieval decisions; posterior precision tested separately",
+        "ranking_eligibility": "FAIL"
+      }
+    }
+  },
+  "native": {
+    "0": {
+      "mrr": 0.5342463700760183,
+      "accuracy": 0.40882967607105536,
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 3799,
+        "largest_top1_share": 0.0018,
+        "top10_concepts_share": 0.013,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      }
+    },
+    "1": {
+      "mrr": 0.582488261238211,
+      "accuracy": 0.3892371995820272,
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 3557,
+        "largest_top1_share": 0.0074,
+        "top10_concepts_share": 0.0208,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      }
+    },
+    "2": {
+      "mrr": 0.5655913699577175,
+      "accuracy": 0.44670846394984326,
+      "hubness": {
+        "successful_queries": 5000,
+        "distinct_top1_concepts": 3758,
+        "largest_top1_share": 0.0016,
+        "top10_concepts_share": 0.0122,
+        "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+      }
+    }
+  },
+  "identity_controls": {
+    "0": {
+      "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+      "maximum_vector_error": 0.0,
+      "retrieval": {
+        "mrr": 0.5342463700760183,
+        "accuracy": 0.40882967607105536,
+        "hubness": {
+          "successful_queries": 5000,
+          "distinct_top1_concepts": 3799,
+          "largest_top1_share": 0.0018,
+          "top10_concepts_share": 0.013,
+          "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+        }
+      },
+      "scope": "Compatible same-space identity only; exact vectors imply identical deterministic retrieval, no cross-model identity claim"
+    },
+    "1": {
+      "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+      "maximum_vector_error": 0.0,
+      "retrieval": {
+        "mrr": 0.582488261238211,
+        "accuracy": 0.3892371995820272,
+        "hubness": {
+          "successful_queries": 5000,
+          "distinct_top1_concepts": 3557,
+          "largest_top1_share": 0.0074,
+          "top10_concepts_share": 0.0208,
+          "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+        }
+      },
+      "scope": "Compatible same-space identity only; exact vectors imply identical deterministic retrieval, no cross-model identity claim"
+    },
+    "2": {
+      "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+      "maximum_vector_error": 0.0,
+      "retrieval": {
+        "mrr": 0.5655913699577175,
+        "accuracy": 0.44670846394984326,
+        "hubness": {
+          "successful_queries": 5000,
+          "distinct_top1_concepts": 3758,
+          "largest_top1_share": 0.0016,
+          "top10_concepts_share": 0.0122,
+          "scope": "Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth"
+        }
+      },
+      "scope": "Compatible same-space identity only; exact vectors imply identical deterministic retrieval, no cross-model identity claim"
+    }
+  }
+}

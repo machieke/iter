@@ -1,0 +1,93 @@
+{
+  "population": 38,
+  "source": "WiC-TSV official development, after cross-source overlap exclusion",
+  "positive": 13,
+  "expression_groups": 38,
+  "official_test": "BLOCKED: unpublished labels",
+  "methods": {
+    "0": {
+      "auroc": 0.4123076923076923,
+      "average_precision": 0.44309274244536123,
+      "accuracy": 0.39473684210526316,
+      "nll": 0.7112790517321619,
+      "brier": 0.2592688663502923,
+      "ranking_complete_inputs": 38,
+      "accuracy_interval": {
+        "value": 0.39473684210526316,
+        "denominator": 38,
+        "groups": {
+          "document": {
+            "interval": [
+              0.23684210526315788,
+              0.5526315789473685
+            ],
+            "denominator_groups": 38,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.23684210526315788,
+              0.5526315789473685
+            ],
+            "denominator_groups": 38,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.25598075748160104,
+          0.5528213200395746
+        ],
+        "conservative_envelope": [
+          0.23684210526315788,
+          0.5528213200395746
+        ]
+      },
+      "inference_seconds": 8.262098187580705,
+      "failed_over_budget": 0
+    },
+    "1": {
+      "auroc": 0.6738461538461539,
+      "average_precision": 0.5673784117243561,
+      "accuracy": 0.6578947368421053,
+      "nll": 0.6325636880560509,
+      "brier": 0.221000481782517,
+      "ranking_complete_inputs": 38,
+      "accuracy_interval": {
+        "value": 0.6578947368421053,
+        "denominator": 38,
+        "groups": {
+          "document": {
+            "interval": [
+              0.5,
+              0.7894736842105263
+            ],
+            "denominator_groups": 38,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.5,
+              0.7894736842105263
+            ],
+            "denominator_groups": 38,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.4989210355178308,
+          0.7878758482004058
+        ],
+        "conservative_envelope": [
+          0.4989210355178308,
+          0.7894736842105263
+        ]
+      },
+      "inference_seconds": 24.53919794037938,
+      "failed_over_budget": 0
+    }
+  },
+  "lexical_overlap_ranking": {
+    "auroc": 0.3784615384615385,
+    "average_precision": 0.36340260448484973
+  }
+}

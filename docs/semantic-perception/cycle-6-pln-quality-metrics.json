@@ -1,0 +1,205 @@
+{
+  "arms": {
+    "automatic": {
+      "cases": 363,
+      "dialogues": 62,
+      "unsupported_binding_cases_with_candidates": 293,
+      "known_cases": 70,
+      "known_retrieval_misses": 13,
+      "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+      "missing_candidate_cases": 0,
+      "methods": {
+        "none": {
+          "accuracy": 0.790633608815427,
+          "known_accuracy": 0.0,
+          "set_valued_nll": 1.659303554577878,
+          "correction_cases": 5,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.8130311614730878,
+          "unsupported_binding_recall": 0.9795221843003413,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "relational": {
+          "accuracy": 0.7961432506887053,
+          "known_accuracy": 0.014285714285714285,
+          "set_valued_nll": 1.6598471439649862,
+          "correction_cases": 5,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.8181818181818182,
+          "unsupported_binding_recall": 0.9829351535836177,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "pln": {
+          "accuracy": 0.7961432506887053,
+          "known_accuracy": 0.014285714285714285,
+          "set_valued_nll": 1.6599447626462187,
+          "correction_cases": 5,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.8181818181818182,
+          "unsupported_binding_recall": 0.9829351535836177,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        }
+      },
+      "actual_pln_seconds": 6.260465495288372,
+      "queries": 774,
+      "maximum_retained_rebuild_truth_drift": 0.0,
+      "withdrawals": 773
+    },
+    "gold": {
+      "cases": 246,
+      "dialogues": 64,
+      "unsupported_binding_cases_with_candidates": 0,
+      "known_cases": 31,
+      "known_retrieval_misses": 0,
+      "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+      "missing_candidate_cases": 215,
+      "methods": {
+        "none": {
+          "accuracy": 1.0,
+          "known_accuracy": 1.0,
+          "set_valued_nll": 0.0015300420449392623,
+          "correction_cases": 23,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 31,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "relational": {
+          "accuracy": 1.0,
+          "known_accuracy": 1.0,
+          "set_valued_nll": 0.0015300420449392623,
+          "correction_cases": 23,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 31,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "pln": {
+          "accuracy": 1.0,
+          "known_accuracy": 1.0,
+          "set_valued_nll": 0.0015300420449392623,
+          "correction_cases": 23,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 31,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        }
+      },
+      "actual_pln_seconds": 0.5746080167591572,
+      "queries": 31,
+      "maximum_retained_rebuild_truth_drift": 0.0,
+      "withdrawals": 30
+    }
+  },
+  "comparisons": {
+    "automatic/none": {
+      "estimate": 0.005509641873278237,
+      "nominal": [
+        0.0,
+        0.01515382483370287
+      ],
+      "adjusted": [
+        0.0,
+        0.017702459273183
+      ],
+      "repetitions": 2000,
+      "seed": 6,
+      "family": 4,
+      "dialogues": 62,
+      "events": 363,
+      "adequate": true,
+      "gate": "FAIL"
+    },
+    "automatic/relational": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 6,
+      "family": 4,
+      "dialogues": 62,
+      "events": 363,
+      "adequate": true,
+      "gate": "FAIL"
+    },
+    "gold/none": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 6,
+      "family": 4,
+      "dialogues": 64,
+      "events": 246,
+      "adequate": true,
+      "gate": "FAIL"
+    },
+    "gold/relational": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 6,
+      "family": 4,
+      "dialogues": 64,
+      "events": 246,
+      "adequate": true,
+      "gate": "FAIL"
+    }
+  },
+  "scope": "Slot-value binding compatibility with current annotated dialogue state, not lexical WSD"
+}

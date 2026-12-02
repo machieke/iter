@@ -7,12 +7,12 @@ import asyncio
 from .calibration import relative_features
 from .context import assemble_context
 from .contracts import (
+    UNKNOWN,
     ContextualEmbedding,
     Evidence,
     PerceptionUpdate,
     SemanticSpace,
     SemanticSpan,
-    UNKNOWN,
     digest,
     record,
 )

@@ -1,0 +1,169 @@
+{
+  "scope": "Cached predictions with modeled stage costs; not measured end-to-end wall-clock guarantees",
+  "timing": "Development-attributed query/pair costs from nonfinal batches only, allocating mixed-batch seconds equally per input; dictionary construction and final-input timings excluded. Shared-machine, not isolated single-request latency.",
+  "observations": 5000,
+  "policies": {
+    "fixed/1-operations": {
+      "selected_stages": [],
+      "modeled_seconds": 0,
+      "used_operations": 1,
+      "accuracy_including_abstentions": 0.0,
+      "known_coverage": 0.0,
+      "accepted": 0,
+      "selective_error": null,
+      "accepted_unknowns": 0,
+      "abstentions": 5000
+    },
+    "fixed/2-operations": {
+      "selected_stages": [
+        "native-0"
+      ],
+      "modeled_seconds": 0.24001873021737008,
+      "used_operations": 2,
+      "accuracy_including_abstentions": 0.0686,
+      "known_coverage": 0.01018808777429467,
+      "accepted": 50,
+      "selective_error": 0.22,
+      "accepted_unknowns": 11,
+      "abstentions": 4646
+    },
+    "fixed/4-operations": {
+      "selected_stages": [
+        "native-0",
+        "native-1",
+        "native-2"
+      ],
+      "modeled_seconds": 0.3516053204317283,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0706,
+      "known_coverage": 0.012800417972831766,
+      "accepted": 58,
+      "selective_error": 0.15517241379310345,
+      "accepted_unknowns": 9,
+      "abstentions": 4638
+    },
+    "fixed/0.05-seconds": {
+      "selected_stages": [
+        "native-1"
+      ],
+      "modeled_seconds": 0.038349922855162984,
+      "used_operations": 2,
+      "accuracy_including_abstentions": 0.0608,
+      "known_coverage": 0.0,
+      "accepted": 0,
+      "selective_error": null,
+      "accepted_unknowns": 0,
+      "abstentions": 4696
+    },
+    "fixed/0.5-seconds": {
+      "selected_stages": [
+        "native-0",
+        "native-1",
+        "native-2"
+      ],
+      "modeled_seconds": 0.3516053204317283,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0706,
+      "known_coverage": 0.012800417972831766,
+      "accepted": 58,
+      "selective_error": 0.15517241379310345,
+      "accepted_unknowns": 9,
+      "abstentions": 4638
+    },
+    "fixed/5.0-seconds": {
+      "selected_stages": [
+        "native-0",
+        "native-1",
+        "native-2"
+      ],
+      "modeled_seconds": 0.3516053204317283,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0706,
+      "known_coverage": 0.012800417972831766,
+      "accepted": 58,
+      "selective_error": 0.15517241379310345,
+      "accepted_unknowns": 9,
+      "abstentions": 4638
+    },
+    "adaptive/1-operations": {
+      "selected_stages": [],
+      "modeled_seconds": 0,
+      "used_operations": 1,
+      "accuracy_including_abstentions": 0.0,
+      "known_coverage": 0.0,
+      "accepted": 0,
+      "selective_error": null,
+      "accepted_unknowns": 0,
+      "abstentions": 5000
+    },
+    "adaptive/2-operations": {
+      "selected_stages": [
+        "native-2"
+      ],
+      "modeled_seconds": 0.07323666735919528,
+      "used_operations": 2,
+      "accuracy_including_abstentions": 0.0706,
+      "known_coverage": 0.012800417972831766,
+      "accepted": 58,
+      "selective_error": 0.15517241379310345,
+      "accepted_unknowns": 9,
+      "abstentions": 4638
+    },
+    "adaptive/4-operations": {
+      "selected_stages": [
+        "native-0",
+        "native-2",
+        "candidate-0"
+      ],
+      "modeled_seconds": 0.36500348032867147,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0688,
+      "known_coverage": 0.01044932079414838,
+      "accepted": 40,
+      "selective_error": 0.0,
+      "accepted_unknowns": 0,
+      "abstentions": 4656
+    },
+    "adaptive/0.05-seconds": {
+      "selected_stages": [],
+      "modeled_seconds": 0,
+      "used_operations": 1,
+      "accuracy_including_abstentions": 0.0,
+      "known_coverage": 0.0,
+      "accepted": 0,
+      "selective_error": null,
+      "accepted_unknowns": 0,
+      "abstentions": 5000
+    },
+    "adaptive/0.5-seconds": {
+      "selected_stages": [
+        "native-0",
+        "native-2",
+        "candidate-0"
+      ],
+      "modeled_seconds": 0.36500348032867147,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0688,
+      "known_coverage": 0.01044932079414838,
+      "accepted": 40,
+      "selective_error": 0.0,
+      "accepted_unknowns": 0,
+      "abstentions": 4656
+    },
+    "adaptive/5.0-seconds": {
+      "selected_stages": [
+        "native-0",
+        "native-2",
+        "candidate-0"
+      ],
+      "modeled_seconds": 0.36500348032867147,
+      "used_operations": 4,
+      "accuracy_including_abstentions": 0.0688,
+      "known_coverage": 0.01044932079414838,
+      "accepted": 40,
+      "selective_error": 0.0,
+      "accepted_unknowns": 0,
+      "abstentions": 4656
+    }
+  }
+}
