@@ -1,0 +1,158 @@
+{
+  "0": {
+    "contract": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "tokenizer_hash": "00d58d137c8fe2fd6136a83057f5b8e9b33e65b4cb2e7e42a316c4afced2132e",
+      "hidden_width": 1024,
+      "output_width": 1024,
+      "layer": 28,
+      "pooling": "last-token",
+      "representation": "native-span",
+      "instruction": "Instruct: Given a sentence, retrieve relevant definitions.\nQuery:",
+      "precision": "float32",
+      "normalization": "none",
+      "projection": "identity",
+      "causal": true,
+      "reference_id": "none"
+    },
+    "space": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "layer_id": "28",
+      "pooling_strategy": "last-token",
+      "dimension": 1024,
+      "normalization": "none",
+      "preprocessing": "context-access-v1:af46c6e271aa52f18c2c734c3e54bd5b352afb7f5ba3de638ea81376e7926710"
+    },
+    "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+    "capabilities": {
+      "backend": "local-embedding",
+      "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+      "representation": "native-span",
+      "causal": true,
+      "downloads": false,
+      "remote_code": false,
+      "precision": "float32",
+      "context_access": {
+        "attention_direction": "causal",
+        "context_tokens": 512,
+        "mode": "final-token",
+        "offset_convention": "unicode-codepoints-half-open-v1",
+        "carrier_version": "json-occurrence-readout-v1"
+      },
+      "structural_suffix_access": true,
+      "late_chunking": false,
+      "multiple_spans_per_pass": false,
+      "target_conditioned": true,
+      "per_occurrence_inference": true
+    },
+    "weights_reused": true,
+    "fresh_cycle6_inputs": true,
+    "weights_manifest": "cycle-5-model-inventory.json"
+  },
+  "1": {
+    "contract": {
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "tokenizer_hash": "c3542c7fedd8c6f4d5c820e0a8a82519da98934fdac6d35e1c2264453008a784",
+      "hidden_width": 1024,
+      "output_width": 1024,
+      "layer": 12,
+      "pooling": "first",
+      "representation": "native-span",
+      "instruction": "",
+      "precision": "float32",
+      "normalization": "none",
+      "projection": "identity",
+      "causal": false,
+      "reference_id": "none"
+    },
+    "space": {
+      "model_id": "BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "layer_id": "12",
+      "pooling_strategy": "first",
+      "dimension": 1024,
+      "normalization": "none",
+      "preprocessing": "context-access-v1:5d55281ce03d73495a3a3272e98a5525fc9f566fda639eda709f85abba3d029f"
+    },
+    "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+    "capabilities": {
+      "backend": "local-embedding",
+      "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+      "representation": "native-span",
+      "causal": false,
+      "downloads": false,
+      "remote_code": false,
+      "precision": "float32",
+      "context_access": {
+        "attention_direction": "bidirectional",
+        "context_tokens": 512,
+        "mode": "native",
+        "offset_convention": "unicode-codepoints-half-open-v1",
+        "carrier_version": "json-occurrence-readout-v1"
+      },
+      "structural_suffix_access": true,
+      "late_chunking": true,
+      "multiple_spans_per_pass": true,
+      "target_conditioned": false,
+      "per_occurrence_inference": false
+    },
+    "weights_reused": true,
+    "fresh_cycle6_inputs": true,
+    "weights_manifest": "cycle-5-model-inventory.json"
+  },
+  "2": {
+    "contract": {
+      "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+      "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+      "tokenizer_hash": "64bfc01d18061425522d48329517b4ab5ee018351d3880f53edd074153468201",
+      "hidden_width": 1024,
+      "output_width": 1024,
+      "layer": 24,
+      "pooling": "last",
+      "representation": "native-span",
+      "instruction": "",
+      "precision": "float32",
+      "normalization": "none",
+      "projection": "identity",
+      "causal": false,
+      "reference_id": "none"
+    },
+    "space": {
+      "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+      "model_revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+      "layer_id": "24",
+      "pooling_strategy": "last",
+      "dimension": 1024,
+      "normalization": "none",
+      "preprocessing": "context-access-v1:d0b3ed2f0509c8b5435a7cb3895bfe28a18c922940285dffb2439876bacad178"
+    },
+    "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+    "capabilities": {
+      "backend": "local-embedding",
+      "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+      "representation": "native-span",
+      "causal": false,
+      "downloads": false,
+      "remote_code": false,
+      "precision": "float32",
+      "context_access": {
+        "attention_direction": "bidirectional",
+        "context_tokens": 512,
+        "mode": "native",
+        "offset_convention": "unicode-codepoints-half-open-v1",
+        "carrier_version": "json-occurrence-readout-v1"
+      },
+      "structural_suffix_access": true,
+      "late_chunking": true,
+      "multiple_spans_per_pass": true,
+      "target_conditioned": false,
+      "per_occurrence_inference": false
+    },
+    "weights_reused": true,
+    "fresh_cycle6_inputs": true,
+    "weights_manifest": "cycle-5-model-inventory.json"
+  }
+}
