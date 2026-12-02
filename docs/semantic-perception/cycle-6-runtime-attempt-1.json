@@ -1,0 +1,62 @@
+{
+  "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+  "candidate_calibration_id": "candidate-calibration:b77bfca1b3603632ed0fc6ffa052f1711ca9e59ee3b6178f7b69ec2f4fe9faeb",
+  "calibration_projection": "Eight candidate-0 features; omitted NLI-only fields have verified zero means and weights",
+  "target_expression": "least willow",
+  "source_observation_ids": [
+    "fews-observation:2abe632be603d6839a4ea4d571bb46febe91911bb7a2e777284968c3e863bc7f",
+    "fews-observation:613421f96af264954d9adefaf1307af35f23581d2286a355b9c423ecb205789f"
+  ],
+  "inventory_concepts": 3,
+  "packet_kind": "prior-relative replacing context snapshot",
+  "known_threshold": 0.88,
+  "unknown_threshold": 1.01,
+  "interpretation": "Development examples assembled into a synthetic lifecycle fixture; not held-out natural correction quality",
+  "actual_candidate_model": true,
+  "query_embedding_encoders": 0,
+  "hosted_llm_invoked": false,
+  "pln_in_this_worker": false,
+  "pln_scope": "Actual natural PLN quality and actual persistent-worker command bridge separately measured",
+  "processed": {
+    "done": 4
+  },
+  "cold_message_seconds": 3.1674819476902485,
+  "warm_message_seconds": [
+    0.4151945859193802,
+    0.42955680564045906
+  ],
+  "restart_message_seconds": 3.4123595654964447,
+  "replay_drift": 0.0,
+  "replay_compared_hypotheses": 4,
+  "packets_before_restart": 96,
+  "packets_after_restart": 160,
+  "worker_cancelled_cleanly": true,
+  "output_probability_fields_separate_from_evidence_confidence": true,
+  "memory_bytes": 752788,
+  "raw_messages_published": false,
+  "scope_of_attempt": "Worker lifecycle passed; subsequent channel subprocess failed due to interpreter mismatch. Budget probes did not run.",
+  "job": {
+    "name": "fresh-checkout-runtime-1",
+    "command": [
+      "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+      "-m",
+      "experiments.semantic.cycle6_runtime",
+      "--output",
+      "/home/purplezky/work/takopi/iter/.semantic/cycle-6/verification-runtime-attempt-1"
+    ],
+    "inference": true,
+    "started_utc": "2026-12-02T13:42:25.511414+00:00",
+    "deadline_epoch": 1796220145.5111792,
+    "revision": "8354b6ddbd3e4903f262b74dfcc3152daf1cf4b6",
+    "status": "FAILED",
+    "pid": 3016692,
+    "start_stamp": "883041394",
+    "exit_code": 1,
+    "failure": null,
+    "completed_utc": "2026-12-02T13:42:34.063482+00:00",
+    "seconds": 8.549064544960856,
+    "peak_sampled_rss_bytes": 583557120,
+    "samples": 8,
+    "max_sample_gap_seconds": 1.075500249862671
+  }
+}

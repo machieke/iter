@@ -4,8 +4,8 @@ import argparse
 import asyncio
 import json
 import os
+import shutil
 import subprocess
-import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -175,7 +175,7 @@ async def execute(root, output):
     )
     completed = subprocess.run(
         [
-            sys.executable,
+            shutil.which("python3"),
             str(Path("utils.py").resolve()),
             "--invoke",
             str(fixture.resolve()),
@@ -188,6 +188,10 @@ async def execute(root, output):
         text=True,
         timeout=15,
     )
+    (local / "channel.stdout.log").write_text(completed.stdout)
+    (local / "channel.stderr.log").write_text(completed.stderr)
+    if completed.returncode or not (local / "channel-result.json").exists():
+        raise RuntimeError("Actual channel subprocess failed; stdout/stderr preserved")
     result = json.loads((local / "channel-result.json").read_text())
     assert completed.returncode == 0 and result == dict(ok=True, result=text)
     store = SQLiteStore(local / "channel.sqlite3")
@@ -264,6 +268,8 @@ async def execute(root, output):
     report["actual_anytime_budget_probes"] = probe_results
     report.update(
         real_channel_subprocess=True,
+        channel_interpreter=shutil.which("python3"),
+        channel_interpreter_scope="Existing Iter system interpreter with its installed openai import; research worker uses the separate Python 3.11 semantic environment. No hosted API call.",
         channel_return_unchanged=True,
         semantic_context_published_as_untrusted_data=True,
         reused_environment=True,

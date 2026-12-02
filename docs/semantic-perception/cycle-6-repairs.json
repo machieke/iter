@@ -28,6 +28,14 @@
       "cause": "Knownness was incorrectly determined from retrieved candidates, rewarding missed inventory bindings as unknown",
       "repair": "Determine supported bindings against full frozen inventory; missed retrieved gold remains known error. Refit same calibration split using unchanged cached actual PLN truths. Attempt 1 preserved.",
       "final_scores_invalidated": 0
+    },
+    {
+      "id": "fresh-checkout-runtime-1",
+      "status": "FAILED_HARNESS",
+      "cause": "Channel subprocess invoked with research venv lacking the existing Iter openai import",
+      "repair": "Use existing system python3 for actual Iter channel, as baseline integration test does; retain Python3.11 venv for semantic worker. Preserve first worker/restart report and raw failure.",
+      "worker_replay_drift": 0.0,
+      "final_scores_invalidated": 0
     }
   ],
   "label_access": {
