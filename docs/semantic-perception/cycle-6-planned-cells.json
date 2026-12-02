@@ -1,905 +1,1109 @@
 {
   "schema_version": 1,
-  "stage": "before-final-evaluation",
+  "stage": "After locked final evaluation",
   "cells": [
     {
       "id": "candidate/0/json/development",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": false
     },
     {
       "id": "candidate/0/json/final",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "NOT_SELECTED",
+      "reason": "Development-selected template only enters final scoring",
       "final_selection_only": true
     },
     {
       "id": "candidate/0/meaning/development",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": false
     },
     {
       "id": "candidate/0/meaning/final",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": true
     },
     {
       "id": "candidate/1/json/development",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": false
     },
     {
       "id": "candidate/1/json/final",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": true
     },
     {
       "id": "candidate/1/meaning/development",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
       "final_selection_only": false
     },
     {
       "id": "candidate/1/meaning/final",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "NOT_SELECTED",
+      "reason": "Development-selected template only enters final scoring",
       "final_selection_only": true
     },
     {
       "id": "native/0/fresh-1024",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "native/1/fresh-1024",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "native/2/fresh-1024",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/lexical-overlap",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/frequency-prior",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/relative-margin",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/native-score-fusion",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/matched-label-linear",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/candidate-feature-linear",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/temperature",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/log-linear",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/aliased-unknown",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "primary/known-grounding",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "transfer/0-1/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "531992441fcdf057bffa82d11e6d8a2d66c3ca0b253eecab0a744490935074ee",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "f08c1bbc0b5b17d2131fcfc34d508cedd915157bbaba284b9be7584623301b12",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "329a467da3f7911308a4fd9b103e1528d0ef15ac1ee7cf2638154cadf17e1d2a",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "6c85b35eb01a0a11f5ca89a8c2320682dbffb2652089e2849bd6e6df34a0df04",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "5dd8db9655614ba323b2cbd08baa6716ffe9b6f82cc45bd559e9d4eac76374ef",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "725cc4194c27f7b5d933c348dd7feee05b1abe513988ce8d184de9c4af3712b5",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "8d473395ac393eee0042002c45460ad3d2ab962be8b85b6520359eae7d240401",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "a6f36618a906b09f70d8547d295bafeebd5b7d4f94fca289f157aeadd4ca42db",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/50000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "3fb2896fd82a160997665897a600ca2e16c42b7565e53144fb5aa865678f8548",
+      "map_reused": true,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/0-1/50000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "4a30768859b8eecb5cb26302d2d1828d36b43fea68fdff0853a73885d4d0c360",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/50000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "374a0e557eed7351c454ae0322deb654bce4821773f2ab09e203b23e3e49a48b",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-1/50000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "cf4b5fcbe623c3521085b88eb6f097007afdd9493409a10ad1d1f6bf2b6431e2",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "c76a299a84c76cd2927a40a09869f315ecfb78d55b2daa2d5489b4309ce314f8",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "9ae61fc3392b9f28052ce7ca608cf6da3cb624b0f90feef390ae405e43cc1173",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "ecafc8bf97a61bb095b6ae92c5e2e2d58e0d87f7c25787d076c605218acd94b4",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "10890cccb10af7ab26d1bd97dbe6eabf27babc37c0b4c4fc38d1a48cb2684be3",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "25d97248a5f086e4660cefc86e117410b3240f28187e0f5a8f6a4c58fdac9696",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "26928eb5e24fe8a0197c11dddfa036cdc24c669b763934df8a5ab3b4fda19d78",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "f5bf26e103e51ceda5cf88458b68bc06f61259cf0ea13d02c43fa380bddd6a0e",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "49aa96922ff10bac9cb6c20066f67300d24f1820e0f16db58bae867c95ae022f",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/50000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "4b75e9f003a0cf8eb92bd1864757cf7e1f8ee3b9cfa85e5d9c9694be9ce8b4c5",
+      "map_reused": true,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/0-2/50000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "dfb36ae344df79e6e075c9f286e5a38d52b700cf11663cdee211a0db7f6ceefc",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/50000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "9a034952872af888f116a059e303c0ee38143fc700d626a7a4eaa0bd6228fbbf",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/0-2/50000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "0d5c792afcb354316279dce652c6f8f4bc5e79e1949799a4c4e59deea49a3e76",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "2c44ad0ca4b4c76f676ab0c4ac352f7725e193c9d995cb8b4e3d314cd19c555d",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "0e3d28f20f42adc779508763277ac367b0346aa44d6dfdd30f842ab01090661c",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "be6d2d7cccfb660bfed713a263fbdc4428f5ae33dd088480082d3013ccc00437",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "b13dd2e1e3e858cd64dd91189f217c8e4260e543132fa322661f7fd2688464c6",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "c01fd9b6fc52ce62e8c6154665fd8ea7eab57bf2a083f4d3bbac3e05ac9745bc",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "38374570502c38cc1b24768ff2b8065e82626b161cba2ba84ee476821d466280",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "5646a00e93c2bb665313dbbd57dd4553762e789e270ee9c21fad6d6539aeb33b",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "cee41c71057e16649550ee3df1b2206e55f78f3328072d4bb6899256a366a834",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/50000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "2f57e02f8b44d0946caf0194037ba8cba192ffd01c6a4d0c4eff6ac904d2b8b0",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/50000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "5b756a9f1419c2450a97b0bb839b888727409dc4fabd5b0ee6be606b493a37c1",
+      "map_reused": true,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/1-0/50000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "2a49ad247e506e6b046d4059788d0a2cc4214e65a77d2abfdce10e9fde628bee",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-0/50000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "f1d99101f1c382fa1a5faec28f5593b6a645cd7277df1585a7b1edc05cbe55f6",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "a79b348910327fbab973d9a9e2e2eb7ee98c4a771bf19d459dc1485e43f3f71d",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "d639a13f81f3c4cf0ecb164b67871504e83be872b5569e7e7f7f4b8ca569b86e",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "8e3d8e1a9ed28725aba2544e5129461348a6481370f1462519817dec5ffd4084",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "06d71cf9e36d013199e899bd050238f7ee9288e2404f6c5188db100d41603791",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "4da44a167c93b812ce3de269f79f41180e7911cf241b2269d228edda42ec536f",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "027ca8c9d4080f17311181b85f1b54a5f12350ecffdd9bb5eaac8f09d8f60163",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "251403f72b734804854834aa222e04d6b60873b165a610aeee2f70e7fba2964d",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "204885954137da3d1af4ce1cfec4d2027c33e01b702fa87b63263632794f796e",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/50000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "338c4437d0e2015063f9b41cc453c3fd5a6c1c221dcbf428892d350188a927bb",
+      "map_reused": true,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/1-2/50000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "ce295565b42a0cd8b1c708e768655f3fb6de2d2d53311333eab1e5957ac2e994",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/50000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "b81f604a527cb3e879be128a06b5052bf1e953966dba3ff451293b6681bdde74",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/1-2/50000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "20ba866ec5e9fcbaff9076f7a51aca0abd6b838e6d6720c3248bc6c39372ef9f",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "0c7dae1f69fe2046cfd61099307c10923411a112a61a22d7fb60118356440203",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "da92f4c3985d184e40a5a4d27485f24217e6c70562c93f1cf0a891ef0ba3192f",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "65b8a7ab26a11f5d60bc30cbd800d0f4c4543f9dbec89b6b75eeea597b5fa4ec",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "46eb7982c367513e7e9f61502a29efad03f34b71a1d5d52e9297cf25460e394c",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "f0d8f52505dda36c481a4f6bddac9406d16e2906b4d197e4717714cd1ec049b6",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "ce9165ad57cd26dc1c3032d0151936e4bef9d456ec2f3d6f1807b447b72e7309",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "9ef2ac09c489896c94f5d377dc6abe43e296c2c05c63b7fc0521f9692b8c7e92",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "1a385610545a20ce33aa2482cab234e05cf283ce3afecfe4b40445f6cfec93c1",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/50000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "4ad30626c60a99eefca3aff143a75923a693614a8f1e5e76a6f9a9baa66cc94b",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/50000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "a474b1b8f8799edf52c1d0c05eb1a7e0159d55b00c7f45b96e25a0697588cd8f",
+      "map_reused": true,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/2-0/50000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "54b02d9e1c00e5b595fb7cc4f1d8f23d5c5b9709195debb74c6c6b4dbe302127",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-0/50000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast",
+      "map_sha256": "1373aef78167a823c9e5721ab8d4b6d7fb7d9eda15dae5457d6171f77b691010",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/5000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "5bfa3f9b142188ce539463c13dd53f00125cdd8ed6a06c444d339b8a9c95e196",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/5000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "f8aeddf3d349ad5c2d49887308ecdaf592f6e80b56927bac45a45317afbc0473",
+      "map_reused": false,
+      "evaluation_role": "Selected final map"
     },
     {
       "id": "transfer/2-1/5000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "3b3a1cd53fe7863014a031d806bc9ff335ec85b00e5adc6e82c4f2fb7969cda7",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/5000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "6eecc55f19cf436cf378e84ee59028bb0d60f8fac503a2c45bf857f87b9c8971",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/10000/orthogonal",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "fa056a14bd1a63cb04362e32e05450ab3d16b1dbb7804cc38ba99c0f8433c5ce",
+      "map_reused": true,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/10000/ridge",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "760c093d178b2007f21a0ff2c929f862592ab69f86202dbad70af2cd1e025edf",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/10000/shuffled",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "8199b1c2235783294ebaa83fbd9ba55097983f3925c94d32fa003b2396a394cd",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/10000/random",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null,
-      "condition": null
+      "condition": null,
+      "map_sha256": "8517dcf36e3b4ff8f3b6edc5977ab9cdc301e89ca9495938423959ad1df95555",
+      "map_reused": false,
+      "evaluation_role": "Development control or unselected map"
     },
     {
       "id": "transfer/2-1/50000/orthogonal",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
       "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
     },
     {
       "id": "transfer/2-1/50000/ridge",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
       "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
     },
     {
       "id": "transfer/2-1/50000/shuffled",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
       "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
     },
     {
       "id": "transfer/2-1/50000/random",
-      "status": "PLANNED",
-      "reason": null,
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
       "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
     },
     {
       "id": "retrieval-rerank/0/2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/5",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/10",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/20",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/oracle",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/lexical-exhaustive",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/0/global-exhaustive",
-      "status": "PLANNED",
-      "reason": null
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
     },
     {
       "id": "retrieval-rerank/1/2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/5",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/10",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/20",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/oracle",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/lexical-exhaustive",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/1/global-exhaustive",
-      "status": "PLANNED",
-      "reason": null
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
     },
     {
       "id": "retrieval-rerank/2/2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/5",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/10",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/20",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/oracle",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/lexical-exhaustive",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "retrieval-rerank/2/global-exhaustive",
-      "status": "PLANNED",
-      "reason": null
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
     },
     {
       "id": "dialogue/conservative/snapshot",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/conservative/incremental",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/conservative/hybrid",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/local-parser/snapshot",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/local-parser/incremental",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/local-parser/hybrid",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/gold/snapshot",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/gold/incremental",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "dialogue/gold/hybrid",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/automatic/none",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/automatic/relational",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/automatic/actual-pln",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/gold/none",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/gold/relational",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "natural-quality/gold/actual-pln",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/64/1",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/64/8",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/64/64",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/1024/1",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/1024/8",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/1024/64",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/16384/1",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/16384/8",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "ledger/16384/64",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/1",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/4",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/0.05s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/0.5s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/fixed/5s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/1",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/4",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/0.05s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/0.5s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "anytime/adaptive/5s",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/baseline-tests",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/baseline-cached-fit",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/new-tests",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/fresh-checkout-inference",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/fresh-checkout-fit",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/channel-worker-storage",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/pln-retained-rebuild",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/fp32-fp64",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/candidate-order",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/shuffled-context",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/swapped-definition",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/definition-length",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
       "id": "validation/paraphrase",
-      "status": "PLANNED",
-      "reason": null
+      "status": "PARTIAL",
+      "reason": "Carrier paraphrase diagnostic ran; genuine semantic paraphrase equivalence lacks independent annotation"
     },
     {
       "id": "validation/wic-tsv-aux-holdout",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "reason": null
     },
     {
@@ -936,6 +1140,94 @@
       "id": "fresh-768",
       "status": "DEFERRED",
       "reason": "Frozen regression controls retained; fresh encoding is separate resource-dependent tier"
+    },
+    {
+      "id": "validation/pln-cyclic-independent-supports",
+      "status": "COMPLETED",
+      "reason": "Actual PeTTa, nine stages and 18 candidate comparisons; zero retained/rebuild truth drift"
+    },
+    {
+      "id": "primary/target-conditioned-bi-encoder",
+      "status": "COMPLETED",
+      "reason": "Qwen frozen final-token exact-occurrence carrier; fresh FEWS forwards"
+    },
+    {
+      "id": "natural-quality/lexical-WSD-PLN",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Available natural PLN target is dialogue binding compatibility; lexical relation/scope gold unavailable"
+    },
+    {
+      "id": "natural-quality/semantic-unknown-PLN",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Unsupported-binding rejection is measured separately and cannot establish FEWS missing-sense detection"
+    },
+    {
+      "id": "observations/learned-coreference",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Local parser and unresolved alternatives ran; no independently validated coreference resolver/gold"
+    },
+    {
+      "id": "observations/production-extractor-coverage",
+      "status": "COMPLETED",
+      "reason": "Fixed 64-dialogue subset; slot-span coverage, not unrestricted span precision"
+    },
+    {
+      "id": "anytime/additional-evidence-acquisition",
+      "status": "DEFERRED",
+      "reason": "No acquisition service; risk-per-cost scheduling covers existing retrieval/scoring stages"
+    },
+    {
+      "id": "calibration/prototype-dispersion",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Candidate-score dispersion is included; independent prototype-geometric dispersion calibration is not evaluated"
+    },
+    {
+      "id": "dialogue/calibrated-ledger-posterior-quality",
+      "status": "NOT_ESTABLISHED",
+      "reason": "Natural state decisions use calibrated observation weights; structural 4:1 ledger fixtures do not establish posterior calibration"
+    },
+    {
+      "id": "transfer/identity/0",
+      "status": "COMPLETED",
+      "reason": "Compatible-space affine identity exactness; native retrieval positive control"
+    },
+    {
+      "id": "transfer/identity/1",
+      "status": "COMPLETED",
+      "reason": "Compatible-space affine identity exactness; native retrieval positive control"
+    },
+    {
+      "id": "transfer/identity/2",
+      "status": "COMPLETED",
+      "reason": "Compatible-space affine identity exactness; native retrieval positive control"
+    },
+    {
+      "id": "global-shortlist-rerank/0",
+      "status": "COMPLETED",
+      "reason": null,
+      "retrieval_model": 1,
+      "k": 20
+    },
+    {
+      "id": "global-shortlist-rerank/1",
+      "status": "BLOCKED_RESOURCE_FORECAST",
+      "reason": "Complete cell forecast exceeds remaining primary tier after verification reserve",
+      "retrieval_model": 1,
+      "k": 20
     }
-  ]
+  ],
+  "status_counts": {
+    "COMPLETED": 161,
+    "NOT_SELECTED": 2,
+    "DEFERRED_DEVELOPMENT_CRITERION": 4,
+    "DEFERRED_RESOURCE": 3,
+    "PARTIAL": 1,
+    "BLOCKED": 3,
+    "DEFERRED": 5,
+    "BLOCKED_ANNOTATIONS": 3,
+    "NOT_IMPLEMENTED": 1,
+    "NOT_ESTABLISHED": 1,
+    "BLOCKED_RESOURCE_FORECAST": 1
+  },
+  "status_semantics": "COMPLETED means measured, never that a research gate passed"
 }

@@ -1,0 +1,591 @@
+{
+  "execution_attempts": [
+    {
+      "name": "auxiliary-corpus-build",
+      "status": "FAILED",
+      "exit_code": 1,
+      "failure": null,
+      "revision": "94168c2d37135235ebf2daf1f2824c058ebb47e4",
+      "log_sha256": "717fcbba1c8328f546e4a507b0d543e729b377682ad7136a7fa344c0c3e348f3"
+    },
+    {
+      "name": "fresh-checkout-runtime-1",
+      "status": "FAILED",
+      "exit_code": 1,
+      "failure": null,
+      "revision": "8354b6ddbd3e4903f262b74dfcc3152daf1cf4b6",
+      "log_sha256": "82bd8d0e0bb8b7e7142fee21051fd684a5bc98e472b449cda4cf5584a282d413"
+    },
+    {
+      "name": "natural-pln-calibration",
+      "status": "FAILED",
+      "exit_code": 1,
+      "failure": null,
+      "revision": "3bf4d09c4db474f74ee417dadcb701e32e481712",
+      "log_sha256": "5f1eb4113d0c62074dbb841b90212281d93c72ca047141cab23a94de67365117"
+    }
+  ],
+  "preserved_repairs": [
+    {
+      "id": "auxiliary-corpus-build",
+      "status": "FAILED",
+      "cause": "SGD raw dialogue IDs collide across official source partitions",
+      "repair": "Prefix train/dev/test in immutable IDs; rebuilt with exact final label-key coverage",
+      "final_scores_invalidated": 0
+    },
+    {
+      "id": "wic-corpus-attempt-1",
+      "status": "SUPERSEDED",
+      "cause": "Context-only within-source deduplication dropped distinct definition alternatives",
+      "repair": "Keep distinct candidate inputs within shared context groups, retain cross-source exclusion; final count/hash unchanged, training/calibration pools repaired",
+      "final_scores_invalidated": 0
+    },
+    {
+      "id": "natural-pln-calibration",
+      "status": "BLOCKED_PREFLIGHT",
+      "cause": "Main PeTTa working copy contained untracked files; revision itself matched",
+      "repair": "Reused the clean Cycle 5 detached checkout at the exact pinned revision; new natural calibration queries completed",
+      "query_calls_before_repair": 0
+    },
+    {
+      "id": "natural-pln-calibration-label-contract",
+      "status": "SUPERSEDED",
+      "cause": "Knownness was incorrectly determined from retrieved candidates, rewarding missed inventory bindings as unknown",
+      "repair": "Determine supported bindings against full frozen inventory; missed retrieved gold remains known error. Refit same calibration split using unchanged cached actual PLN truths. Attempt 1 preserved.",
+      "final_scores_invalidated": 0
+    },
+    {
+      "id": "fresh-checkout-runtime-1",
+      "status": "FAILED_HARNESS",
+      "cause": "Channel subprocess invoked with research venv lacking the existing Iter openai import",
+      "repair": "Use existing system python3 for actual Iter channel, as baseline integration test does; retain Python3.11 venv for semantic worker. Preserve first worker/restart report and raw failure.",
+      "worker_replay_drift": 0.0,
+      "final_scores_invalidated": 0
+    }
+  ],
+  "missing_or_partial_cells": [
+    {
+      "id": "transfer/2-1/50000/orthogonal",
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/ridge",
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/shuffled",
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/random",
+      "status": "DEFERRED_DEVELOPMENT_CRITERION",
+      "reason": "10k-minus-5k development MRR=-0.00280605501; 50k admission requires >=.01",
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "retrieval-rerank/0/global-exhaustive",
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
+    },
+    {
+      "id": "retrieval-rerank/1/global-exhaustive",
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
+    },
+    {
+      "id": "retrieval-rerank/2/global-exhaustive",
+      "status": "DEFERRED_RESOURCE",
+      "reason": "Global exhaustive scoring over 27,025 definitions requires a separate tier; global top-K is reported separately"
+    },
+    {
+      "id": "validation/paraphrase",
+      "status": "PARTIAL",
+      "reason": "Carrier paraphrase diagnostic ran; genuine semantic paraphrase equivalence lacks independent annotation"
+    },
+    {
+      "id": "wic-tsv-official-test",
+      "status": "BLOCKED",
+      "reason": "No released labels in pinned tree"
+    },
+    {
+      "id": "human-independent-review",
+      "status": "BLOCKED",
+      "reason": "No independent reviewers available in this local execution"
+    },
+    {
+      "id": "unresolved-context-gold",
+      "status": "BLOCKED",
+      "reason": "FEWS does not provide genuinely unresolved-context annotations"
+    },
+    {
+      "id": "provider-generative",
+      "status": "DEFERRED",
+      "reason": "No paid/API authorization; API budget zero"
+    },
+    {
+      "id": "hosted-agent-loop",
+      "status": "DEFERRED",
+      "reason": "No hosted agent/service is provisioned or authorized"
+    },
+    {
+      "id": "native-2560-4096-mrl",
+      "status": "DEFERRED",
+      "reason": "Separate optional resource tier not opened"
+    },
+    {
+      "id": "fresh-768",
+      "status": "DEFERRED",
+      "reason": "Frozen regression controls retained; fresh encoding is separate resource-dependent tier"
+    },
+    {
+      "id": "natural-quality/lexical-WSD-PLN",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Available natural PLN target is dialogue binding compatibility; lexical relation/scope gold unavailable"
+    },
+    {
+      "id": "natural-quality/semantic-unknown-PLN",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Unsupported-binding rejection is measured separately and cannot establish FEWS missing-sense detection"
+    },
+    {
+      "id": "observations/learned-coreference",
+      "status": "BLOCKED_ANNOTATIONS",
+      "reason": "Local parser and unresolved alternatives ran; no independently validated coreference resolver/gold"
+    },
+    {
+      "id": "anytime/additional-evidence-acquisition",
+      "status": "DEFERRED",
+      "reason": "No acquisition service; risk-per-cost scheduling covers existing retrieval/scoring stages"
+    },
+    {
+      "id": "calibration/prototype-dispersion",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Candidate-score dispersion is included; independent prototype-geometric dispersion calibration is not evaluated"
+    },
+    {
+      "id": "dialogue/calibrated-ledger-posterior-quality",
+      "status": "NOT_ESTABLISHED",
+      "reason": "Natural state decisions use calibrated observation weights; structural 4:1 ledger fixtures do not establish posterior calibration"
+    },
+    {
+      "id": "global-shortlist-rerank/1",
+      "status": "BLOCKED_RESOURCE_FORECAST",
+      "reason": "Complete cell forecast exceeds remaining primary tier after verification reserve",
+      "retrieval_model": 1,
+      "k": 20
+    }
+  ],
+  "input_completion": {
+    "native": {
+      "0": {
+        "expected": 36366,
+        "completed": 36366,
+        "missing": 0,
+        "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff"
+      },
+      "1": {
+        "expected": 36366,
+        "completed": 36366,
+        "missing": 0,
+        "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792"
+      },
+      "2": {
+        "expected": 36366,
+        "completed": 36366,
+        "missing": 0,
+        "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c"
+      }
+    },
+    "candidates": {
+      "0/json": {
+        "expected_full": 45738,
+        "completed": 21386,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:d28a7bc4c38908e5b968cf6d05aae3a471209be87238bcb62fae8c2863060b30"
+      },
+      "0/meaning": {
+        "expected_full": 45738,
+        "completed": 45738,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b"
+      },
+      "1/json": {
+        "expected_full": 45738,
+        "completed": 45738,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807"
+      },
+      "1/meaning": {
+        "expected_full": 45738,
+        "completed": 21386,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:5ec2e11e2b6fbf2918fdf8e400689d40727e27ba6cd2a01bafd32f4297451dae"
+      }
+    }
+  },
+  "research_gates": {
+    "candidate": {
+      "candidate-0": {
+        "baseline": "native-2",
+        "paired_macro": {
+          "estimate": -0.17119623101765957,
+          "observations": 3828,
+          "repetitions": 2000,
+          "seed": 6,
+          "family": 2,
+          "groups": {
+            "document": {
+              "groups": 3356,
+              "nominal": [
+                -0.20788478816616532,
+                -0.14001401979366818
+              ],
+              "adjusted": [
+                -0.21103075482892208,
+                -0.1358433236581998
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 2487,
+              "nominal": [
+                -0.20535198724026354,
+                -0.13793786867814467
+              ],
+              "adjusted": [
+                -0.20978746108046908,
+                -0.13264688895868823
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "gate": "FAIL"
+      },
+      "candidate-1": {
+        "baseline": "native-2",
+        "paired_macro": {
+          "estimate": -0.24407166907166908,
+          "observations": 3828,
+          "repetitions": 2000,
+          "seed": 6,
+          "family": 2,
+          "groups": {
+            "document": {
+              "groups": 3356,
+              "nominal": [
+                -0.2839948317928995,
+                -0.21535128193960515
+              ],
+              "adjusted": [
+                -0.2875600009118832,
+                -0.2118607458614969
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 2487,
+              "nominal": [
+                -0.2772492995843884,
+                -0.21102376848086254
+              ],
+              "adjusted": [
+                -0.2837721160576172,
+                -0.20663950919316268
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "gate": "FAIL"
+      },
+      "linear-candidate-0": {
+        "baseline": "linear-baseline",
+        "paired_macro": {
+          "estimate": -0.010281385281385284,
+          "observations": 3828,
+          "repetitions": 2000,
+          "seed": 6,
+          "family": 2,
+          "groups": {
+            "document": {
+              "groups": 3356,
+              "nominal": [
+                -0.026268510374746628,
+                0.005597376856624751
+              ],
+              "adjusted": [
+                -0.02954386985825459,
+                0.0074012381475250365
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 2487,
+              "nominal": [
+                -0.02540949328449328,
+                0.004906513659086926
+              ],
+              "adjusted": [
+                -0.02778553970649141,
+                0.007427537378339872
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "gate": "FAIL"
+      },
+      "linear-candidate-1": {
+        "baseline": "linear-baseline",
+        "paired_macro": {
+          "estimate": -0.04655741084312512,
+          "observations": 3828,
+          "repetitions": 2000,
+          "seed": 6,
+          "family": 2,
+          "groups": {
+            "document": {
+              "groups": 3356,
+              "nominal": [
+                -0.07428986010746715,
+                -0.0250304346187243
+              ],
+              "adjusted": [
+                -0.07746099883534727,
+                -0.021690234002161912
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            },
+            "expression": {
+              "groups": 2487,
+              "nominal": [
+                -0.07044993160554011,
+                -0.02310097368191199
+              ],
+              "adjusted": [
+                -0.07399601436432832,
+                -0.018211119046294577
+              ],
+              "valid_replicates": 2000,
+              "adequate": true
+            }
+          }
+        },
+        "gate": "FAIL"
+      }
+    },
+    "transfer": {
+      "0-1-50000-orthogonal": "FAIL",
+      "0-2-50000-orthogonal": "FAIL",
+      "1-0-50000-ridge": "FAIL",
+      "1-2-50000-orthogonal": "FAIL",
+      "2-0-50000-ridge": "FAIL",
+      "2-1-5000-ridge": "FAIL"
+    },
+    "unknown": {
+      "lexical": "FAIL",
+      "frequency": "FAIL",
+      "native-0": "FAIL",
+      "native-1": "FAIL",
+      "native-2": "FAIL",
+      "native-fusion": "FAIL",
+      "linear-baseline": "FAIL",
+      "candidate-0": "FAIL",
+      "candidate-1": "FAIL",
+      "linear-candidate-0": "FAIL",
+      "linear-candidate-1": "FAIL",
+      "relative-margin": "FAIL"
+    },
+    "grounding": {
+      "lexical": "FAIL",
+      "frequency": "FAIL",
+      "native-0": "FAIL",
+      "native-1": "FAIL",
+      "native-2": "FAIL",
+      "native-fusion": "FAIL",
+      "linear-baseline": "FAIL",
+      "candidate-0": "FAIL",
+      "candidate-1": "FAIL",
+      "linear-candidate-0": "FAIL",
+      "linear-candidate-1": "FAIL",
+      "relative-margin": "FAIL"
+    },
+    "correction": {
+      "conservative/incremental": {
+        "baseline": "conservative/snapshot",
+        "estimate": -0.00684931506849315,
+        "nominal": [
+          -0.009678375609061655,
+          -0.00436646900724986
+        ],
+        "adjusted": [
+          -0.010417594203111278,
+          -0.0038998868679726113
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 3,
+        "dialogues": 1443,
+        "events": 4088,
+        "adequate": true,
+        "gate": "FAIL"
+      },
+      "parser/incremental": {
+        "baseline": "parser/snapshot",
+        "estimate": -0.00611545988258317,
+        "nominal": [
+          -0.009253230243407035,
+          -0.0031699006161669315
+        ],
+        "adjusted": [
+          -0.01005007517631635,
+          -0.0025934190631732917
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 3,
+        "dialogues": 1443,
+        "events": 4088,
+        "adequate": true,
+        "gate": "FAIL"
+      },
+      "parser/hybrid": {
+        "baseline": "parser/snapshot",
+        "estimate": -0.0041585127201565555,
+        "nominal": [
+          -0.006720157714628651,
+          -0.0016727710558633248
+        ],
+        "adjusted": [
+          -0.007247534830963066,
+          -0.0009797421276101352
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 3,
+        "dialogues": 1443,
+        "events": 4088,
+        "adequate": true,
+        "gate": "FAIL"
+      }
+    },
+    "pln": {
+      "automatic/none": {
+        "estimate": 0.005509641873278237,
+        "nominal": [
+          0.0,
+          0.01515382483370287
+        ],
+        "adjusted": [
+          0.0,
+          0.017702459273183
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 4,
+        "dialogues": 62,
+        "events": 363,
+        "adequate": true,
+        "gate": "FAIL"
+      },
+      "automatic/relational": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 4,
+        "dialogues": 62,
+        "events": 363,
+        "adequate": true,
+        "gate": "FAIL"
+      },
+      "gold/none": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 4,
+        "dialogues": 64,
+        "events": 246,
+        "adequate": true,
+        "gate": "FAIL"
+      },
+      "gold/relational": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 6,
+        "family": 4,
+        "dialogues": 64,
+        "events": 246,
+        "adequate": true,
+        "gate": "FAIL"
+      }
+    },
+    "native_precision": {
+      "native-0": "FAIL",
+      "native-1": "FAIL",
+      "native-2": "FAIL"
+    },
+    "transfer_precision": {
+      "0-1-50000-orthogonal": "FAIL",
+      "0-2-50000-orthogonal": "FAIL",
+      "1-0-50000-ridge": "FAIL",
+      "1-2-50000-orthogonal": "FAIL",
+      "2-0-50000-ridge": "FAIL",
+      "2-1-5000-ridge": "FAIL"
+    },
+    "lexical_shortlist": {
+      "native-0": "PASS",
+      "native-1": "PASS",
+      "native-2": "PASS",
+      "transfer-0-1": "PASS",
+      "transfer-0-2": "PASS",
+      "transfer-1-0": "PASS",
+      "transfer-1-2": "PASS",
+      "transfer-2-0": "PASS",
+      "transfer-2-1": "PASS"
+    },
+    "global_shortlist": {
+      "0": "FAIL",
+      "1": "FAIL",
+      "2": "FAIL"
+    }
+  },
+  "semantics": "Execution failure, unavailable evidence and unsuccessful research gates are distinct; all original populations retained"
+}

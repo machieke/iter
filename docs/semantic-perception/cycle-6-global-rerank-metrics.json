@@ -1,0 +1,39 @@
+{
+  "retrieval_model": 1,
+  "k": 20,
+  "population": 5000,
+  "known": 3828,
+  "macro_groups": {
+    "expressions": 462,
+    "senses": 1107,
+    "observations": 1435
+  },
+  "aliases_used": false,
+  "target_query_encoders": 1,
+  "methods": {
+    "0": {
+      "status": "COMPLETED",
+      "known_micro": 0.25313479623824453,
+      "known_macro": 0.2565184154469869,
+      "known_mrr": 0.3975792662109531,
+      "known_retrieval_recall": 0.9336468129571578,
+      "failed_observations": 0,
+      "inference": {
+        "status": "COMPLETED",
+        "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+        "completed_pairs": 146100,
+        "failed_over_budget": 0,
+        "reused_pairs": 30391,
+        "new_pairs": 115709,
+        "forward_calls": 3616,
+        "target_query_encoders": 1,
+        "candidate_model_calls": "Additional cross-encoder, independent of dictionary retrieval encoder"
+      }
+    },
+    "1": {
+      "status": "BLOCKED_RESOURCE_FORECAST",
+      "reason": "Complete cell forecast exceeds remaining primary tier after verification reserve"
+    }
+  },
+  "scope": "Global shortlist reranking, not global exhaustive candidate scoring; no open-set calibration claim in this exploratory arm"
+}

@@ -1,0 +1,168 @@
+{
+  "recorded_utc": "2026-12-02T14:14:18.997066+00:00",
+  "source_revision": "04ed87328254d0f064a025d412cf4ed5988f41f6",
+  "branch": "research/semantic-perception",
+  "publication_remote": "fork",
+  "publication_repository": "machieke/iter",
+  "baseline_revision": "28fe0ddfb2cce6b263ccdfc20a3811ecd14719dd",
+  "full_suite": {
+    "status": "PASS",
+    "tests": 188,
+    "pytest_seconds": 155.13,
+    "supervised_seconds": 158.44959013164043,
+    "revision": "119acb08b3f4e3aef9d238ef593fc1669d8bcea8",
+    "checkout": "/tmp/iter-cycle6-verify-j66_b0pc",
+    "clean_checkout": true,
+    "log_sha256": "96346a5331ac4780d3cc3cce5dc5c502fd4bd6db2fa86d7419cdc5d7e0a41009",
+    "job_receipt_sha256": "dc2db511d00de7590f9be2fcd8beb6d3fdbbd388be8893b42da87882f4ecdb72"
+  },
+  "changes_after_full_suite": {
+    "production_files": [
+      "perception/pipeline.py"
+    ],
+    "import_order_only": true,
+    "normalized_import_ast_equal": true,
+    "research_files": [
+      "experiments/semantic/cycle6_publish.py",
+      "experiments/semantic/cycle6_figures.py"
+    ],
+    "scope": "Publication accounting and aggregate plotting only; no selection/calibration/evaluation or runtime behavior changed",
+    "fresh_checkout_compile": "PASS at 04ed87328254d0f064a025d412cf4ed5988f41f6"
+  },
+  "checks": {
+    "ruff": "PASS: ruff 0.8.4, E9/F/I, perception, tests and all Cycle 6 experiment modules",
+    "black": "PASS: black 24.10.0, changed production modules and all Cycle 6 experiment modules",
+    "git_diff_check": "PASS: current diff and frozen-baseline comparison",
+    "earlier_reports_unchanged": true,
+    "experimental_defaults": "Remain disabled",
+    "model_data_weights_not_published": true,
+    "staged_svg_whitespace": "Initial staged diff check found Matplotlib SVG trailing spaces; normalized SVG export and artifact, then staged check passed. No metrics changed."
+  },
+  "receipts": {
+    "fresh-inference": {
+      "path": "cycle-6-fresh-inference.json",
+      "sha256": "a76ffcf058856196b68df351ad84c2c0a11755d136ebbb05689084a3fedab323"
+    },
+    "fresh-refits": {
+      "path": "cycle-6-fresh-refits.json",
+      "sha256": "3ee62ef8a0b50a4b14b7b3af632fde7499f8638217d4ab4b8264824c416464c1"
+    },
+    "fresh-corpus": {
+      "path": "cycle-6-fresh-corpus.json",
+      "sha256": "1b7b6315a1eecc8c28fd8fc17df333fcd574b04e3ba158a4528c34f3015306bf"
+    },
+    "runtime": {
+      "path": "cycle-6-runtime.json",
+      "sha256": "2456b052eadc8993a713c7e5c295e1d82eea75d03c09a87831f4e17374b8fd0b"
+    },
+    "pln-worker-regression": {
+      "path": "cycle-6-pln-worker-regression.json",
+      "sha256": "bf268940c6ad5111dd49e0acfb85d1be1e98d95816fb19bc3f8708e99c5e447e"
+    },
+    "pln-cycle-regression": {
+      "path": "cycle-6-pln-cycle-regression.json",
+      "sha256": "b0e76bc708763167817a548be18a4f02b3207f13b3d52b32bb7a3672b1bd6ec5"
+    },
+    "leakage-audit": {
+      "path": "cycle-6-leakage-audit.json",
+      "sha256": "849cd67c9e83fe0a9e0d4d5de936a01fc1e04b433115eacdd5eb752af78fc386"
+    }
+  },
+  "environment": {
+    "python": "3.11.14",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "installed": [
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.3",
+      "PyYAML==6.0.4",
+      "Pygments==2.21.0",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "blis==1.3.4",
+      "catalogue==2.0.10",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "cloudpathlib==0.26.0",
+      "cloudpickle==3.1.3",
+      "confection==0.1.5",
+      "contourpy==1.3.3",
+      "cycler==0.12.1",
+      "cymem==2.0.16",
+      "en_core_web_sm==3.8.0",
+      "filelock==4.3.2",
+      "fonttools==4.69.1",
+      "fsspec==2026.9.0",
+      "hf-xet==1.8.0",
+      "huggingface_hub==0.36.2",
+      "idna==3.20",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "langcodes==3.5.1",
+      "markdown-it-py==4.3.0",
+      "matplotlib==3.11.2",
+      "mdurl==0.1.2",
+      "mpmath==1.3.0",
+      "murmurhash==1.0.16",
+      "networkx==3.6.1",
+      "nltk==3.9.2",
+      "numpy==2.4.6",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "preshed==3.0.15",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "pyparsing==3.3.3",
+      "pytest==8.4.2",
+      "python-dateutil==4.0.0",
+      "regex==2026.11.30",
+      "requests==2.34.2",
+      "rich==15.0.0",
+      "safetensors==0.8.0",
+      "sentencepiece==0.2.3",
+      "setuptools==78.1.0",
+      "shellingham==1.5.4",
+      "smart_open==7.7.1",
+      "spacy-legacy==3.0.12",
+      "spacy-loggers==1.0.5",
+      "spacy==3.8.7",
+      "srsly==2.5.6",
+      "sympy==1.14.0",
+      "thinc==8.3.11",
+      "tokenizers==0.22.2",
+      "torch==2.15.0+cpu",
+      "tqdm==4.70.1",
+      "transformers==4.57.3",
+      "typer-slim==0.24.0",
+      "typer==0.29.3",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.0",
+      "wasabi==1.1.3",
+      "weasel==0.4.3",
+      "wrapt==2.5.2"
+    ],
+    "actual_channel_python": "3.8.10",
+    "actual_channel_openai": "2.2.0",
+    "actual_channel_hosted_calls": 0
+  },
+  "reproduction_scope": {
+    "reused_dependencies": true,
+    "reused_pinned_weights": true,
+    "reused_source_archives": true,
+    "reused_training_vectors": true,
+    "fresh_candidate_pairs_per_model": 16,
+    "fresh_query_vectors_per_model": 4,
+    "fresh_definition_vectors_per_model": 4,
+    "fresh_native_models": 3,
+    "candidate_models": 2,
+    "refit_maps": 6,
+    "verified_map_hashes": 68,
+    "independent_download": false,
+    "independent_reviewer": false
+  },
+  "publication_verification": "Final local HEAD, fork Git ref and GitHub API SHA checked after commit/push; recorded outside this artifact to avoid self-reference"
+}
