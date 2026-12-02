@@ -274,3 +274,16 @@ tests, selected fit reproduction and a small actual inference repeat from a clea
 checkout with declared dependency/cache reuse. Keep raw text, weights and large
 caches ignored. Commit coherent packages, push without force to the fork, and
 verify clean tree plus local/Git-remote/GitHub-API SHA agreement.
+
+## Source-format clarification before packaging
+
+The FEWS source-format inspection displayed the first 16 raw quotation lines and
+the first nine official training lines. Those exact contexts are excluded from
+every new final population and listed by hash in the inspection receipt; they
+are not fresh evidence. No prepared Cycle 6 final set or final scores existed.
+For source grouping, remove page/chapter/line/volume/issue details and use
+normalized author plus title (or journal title when no article title is given).
+Recognized `RQ:` work references form their own stable groups. Unstructured or
+unrecoverable citation strings are excluded from the primary source-group claim.
+This conservative normalization avoids treating different pages as independent
+documents; variant titles/editions remain a disclosed limitation.
