@@ -1,7 +1,7 @@
 {
-  "recorded_utc": "2026-12-02T00:49:00.175621+00:00",
+  "recorded_utc": "2026-12-02T01:46:56.065847+00:00",
   "lock_commit": "0b565099acf73cfcebdb8a3ee8d83880f840c5fb",
-  "audited_through_commit": "7060a04426908321fdaf297b012c45ed037c232a",
+  "audited_through_commit": "c87183cf68281e907c2958098fd7af79aa9b94da",
   "scope": "WSD final lock chronology; natural dialogue has a separate earlier lock",
   "unchanged_rule_file_sha256": {
     "experiments/semantic/cycle5_calibrate.py": "d4436a3c02e8ca24b9c29e8aaab9498df9b4588aa841027ae721804a27248530",
@@ -20,19 +20,30 @@
   "changed_files": [
     "docs/semantic-perception/cycle-5-final-serialization-repair.json",
     "docs/semantic-perception/cycle-5-fresh-tests.json",
+    "docs/semantic-perception/cycle-5-post-lock-change-audit.json",
     "docs/semantic-perception/cycle-5-repair-census.json",
     "docs/semantic-perception/cycle-5-reproduction.md",
+    "docs/semantic-perception/cycle-5-resource-monitor-repair.json",
     "experiments/semantic/cycle5_controls.py",
     "experiments/semantic/cycle5_metrics.py",
     "experiments/semantic/cycle5_publish.py",
+    "experiments/semantic/cycle5_resources.py",
     "tests/test_semantic_cycle5.py"
   ],
   "source_changes": {
     "cycle5_metrics.py": "Python bool conversion of unchanged subgroup adequacy predicate; saved score/rank array hashes unchanged",
     "cycle5_controls.py": "Load identical map arrays once and add matrix-only path timings on cached calibration inputs; no route or quality selection",
     "cycle5_publish.py": "Reporting and publication fields only",
-    "test_semantic_cycle5.py": "Regression test for sparse subgroup JSON serialization"
+    "test_semantic_cycle5.py": "Sparse report serialization and resource-monitor retry/fail-closed regression tests",
+    "cycle5_resources.py": "Bounded measurement retries and fail-closed inference termination after sampler crash; resource limits and both absolute deadlines unchanged; sampling gap separately preserved"
   },
   "final_scores_used_to_change_selection_thresholds_training_samples_or_gates": false,
-  "serialization_repair_score_array_hashes_unchanged": true
+  "serialization_repair_score_array_hashes_unchanged": true,
+  "changed_source_sha256": {
+    "experiments/semantic/cycle5_controls.py": "0992fc328243b29192a31c58038b3992e0411eede0acd2c631ec9b8a68af63ed",
+    "experiments/semantic/cycle5_metrics.py": "9f41d4a1ceceec57bbdd8757a8cffaf2dd60353025291d896db2c3c574315183",
+    "experiments/semantic/cycle5_publish.py": "b8cadd57d404eb2e2cdcd84e61968ed1274d4ee1c8416e4f25b4f4a802040adf",
+    "experiments/semantic/cycle5_resources.py": "b77087e58d22663cc3bf2f314a043a2ab2fa076957d49d108a3833a8d84b14f0",
+    "tests/test_semantic_cycle5.py": "278bdd9b0a63edc154b37c58fbad94bce81711e5d07a3487dcd9e6b08a57dc53"
+  }
 }
