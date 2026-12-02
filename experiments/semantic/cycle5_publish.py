@@ -420,6 +420,7 @@ def fmt(value):
 def make_documents(out, numeric, selection, transfers, natural, corpus, resource, read):
     ledger = read("ledger-performance")["sizes"]["16384"]
     journal = read("journal-performance")["sizes"]["16384"]
+    qwen_audit = numeric["native"][0]["prototype_audits"]
     rows = [
         "| Model | Selected view | Old macro | Selected macro | Sense gate | Experience gate |",
         "|---|---|---:|---:|---|---|",
@@ -460,6 +461,8 @@ Models: **0** Qwen3-Embedding-0.6B, **1** BGE-M3, **2** mxbai-embed-large-v1. Th
 {chr(10).join(rows)}
 
 Macro accuracy averages observations within known senses, senses within ambiguous expressions, then expressions. Any acceptable gold sense counts as correct. Gates use 2,000 paired document and expression bootstrap replicates and the preregistered Bonferroni families. Both adjusted lower bounds must pass. Mixedbread selected its unchanged native view, so its new-versus-old comparison is an exact zero control, not an improvement. BGE's native layer search was an adaptive development extension after all initial views failed the controlled target-switch test.
+
+For Qwen, the old inventory had {qwen_audit["old"]["near_identical_same_head_pairs"]:,} near-identical same-head pairs among {qwen_audit["old"]["same_head_pairs"]:,} audited pairs; the selected readout has {qwen_audit["selected"]["near_identical_same_head_pairs"]:,} at the fixed cosine threshold of 0.999999. This supports the context-visibility diagnosis, while the separate calibration gates determine whether the resulting evidence supports commitments.
 
 The holdout contains **5,000 MASC mentions**, including **3,381 known** and **822 aliased unknown** observations. It has only **27 ambiguous expressions**, **0 multiword mentions**, and **0 genuinely unresolved contexts**: the corresponding coverage targets or subgroup claims remain unmet. Source grouping uses original document parent directories, not proven independent authors or domains. WordNet 3.1 annotations are mapped by exact lemma key to the frozen 3.0 inventory; unresolvable mappings and conflicting source identities were excluded before selection. [Coverage and exclusions](cycle-5-corpus.json), [leakage audit](cycle-5-leakage-audit.json).
 
