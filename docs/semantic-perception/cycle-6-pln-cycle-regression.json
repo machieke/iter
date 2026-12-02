@@ -1,0 +1,309 @@
+{
+  "status": "PASS",
+  "revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+  "program_hash": "1400262d58b33faac385cd67975d2f175a1d8254d0dd40a030128701d382007c",
+  "seconds": 0.26980249024927616,
+  "stage_count": 9,
+  "candidate_comparisons": 18,
+  "rule_cycles": 2,
+  "tolerance": 1e-10,
+  "comparisons": [
+    {
+      "stage": "initial",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "initial",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "duplicate-same-stamp",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "duplicate-same-stamp",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "conflicting-candidate-source",
+      "active_source_stamps": [
+        100,
+        200
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "conflicting-candidate-source",
+      "active_source_stamps": [
+        100,
+        200
+      ],
+      "candidate": "finance",
+      "retained": [
+        [
+          0.77328,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.77328,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "withdraw-river-source",
+      "active_source_stamps": [
+        200
+      ],
+      "candidate": "riverbank",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "withdraw-river-source",
+      "active_source_stamps": [
+        200
+      ],
+      "candidate": "finance",
+      "retained": [
+        [
+          0.77328,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.77328,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "withdraw-all",
+      "active_source_stamps": [],
+      "candidate": "riverbank",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "withdraw-all",
+      "active_source_stamps": [],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "independent-river-source",
+      "active_source_stamps": [
+        300
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.50224,
+          0.5670000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.50224,
+          0.5670000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "independent-river-source",
+      "active_source_stamps": [
+        300
+      ],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "independent-same-candidate-sources",
+      "active_source_stamps": [
+        100,
+        300
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.6489684210526316,
+          0.6995454545454546
+        ]
+      ],
+      "rebuild": [
+        [
+          0.6489684210526316,
+          0.6995454545454546
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "independent-same-candidate-sources",
+      "active_source_stamps": [
+        100,
+        300
+      ],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "withdraw-one-same-candidate-source",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "riverbank",
+      "retained": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "rebuild": [
+        [
+          0.7345600000000001,
+          0.6480000000000001
+        ]
+      ],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": true
+    },
+    {
+      "stage": "withdraw-one-same-candidate-source",
+      "active_source_stamps": [
+        100
+      ],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "final-withdrawal",
+      "active_source_stamps": [],
+      "candidate": "riverbank",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    },
+    {
+      "stage": "final-withdrawal",
+      "active_source_stamps": [],
+      "candidate": "finance",
+      "retained": [],
+      "rebuild": [],
+      "maximum_truth_difference": 0.0,
+      "agrees": true,
+      "expected_support": false
+    }
+  ],
+  "withdrawal_owner": "Application prunes every belief carrying any withdrawn source stamp; PLN does not automatically retract sources",
+  "source_conflict": "Simultaneous supports for incompatible candidate interpretations; no independently annotated logical contradiction gold",
+  "repeated_evidence": "Same source stamp repeated; independent sources use distinct stamps",
+  "scope": "Authored engine mechanics; no natural semantic utility or probability calibration claim",
+  "support_presence_postcheck": "Observed retained/rebuild outputs also checked against the authored active-source support set; no new inference needed"
+}

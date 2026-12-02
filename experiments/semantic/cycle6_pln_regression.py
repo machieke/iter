@@ -127,6 +127,9 @@ def run(root, petta):
     for i, (name, active, _) in enumerate(stages):
         for candidate in ("riverbank", "finance"):
             a, b = parsed["retained", i, candidate], parsed["rebuild", i, candidate]
+            expected_support = bool(
+                set(active) & ({100, 300} if candidate == "riverbank" else {200})
+            )
             difference = (
                 max(
                     (abs(x - y) for aa, bb in zip(a, b) for x, y in zip(aa, bb)),
@@ -143,7 +146,11 @@ def run(root, petta):
                     retained=a,
                     rebuild=b,
                     maximum_truth_difference=difference,
-                    agrees=difference is not None and difference <= 1e-10,
+                    expected_support=expected_support,
+                    agrees=difference is not None
+                    and difference <= 1e-10
+                    and bool(a) == expected_support
+                    and bool(b) == expected_support,
                 )
             )
     report = dict(
