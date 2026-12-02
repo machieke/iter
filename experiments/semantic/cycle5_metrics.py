@@ -164,7 +164,7 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
             if len(samples)
             else None,
             denominator_groups=support,
-            adequate=denominator.sum() >= 20 and support >= 5,
+            adequate=bool(denominator.sum() >= 20 and support >= 5),
         )
     n = float(denominator.sum())
     wilson = None

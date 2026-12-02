@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-02T00:16:44.058608+00:00",
+  "lock_commit": "0b565099acf73cfcebdb8a3ee8d83880f840c5fb",
+  "failure": "NumPy false from sparse ratio denominator was not JSON serializable",
+  "location": "cycle5_metrics.ratio_interval.groups.adequate",
+  "repair": "Convert the unchanged support predicate to a Python bool",
+  "changes_to_scores_thresholds_selection_or_gates": false,
+  "final_labels_were_opened": true,
+  "failed_report_published": false,
+  "traceback": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle5_evaluate.py\", line 555, in <module>\n    globals()[a.phase](a.root, a.model)\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle5_evaluate.py\", line 257, in native\n    save(data.root / f\"native-results-{model}.json\", report)\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle4_corpus.py\", line 25, in save\n    temporary.write_text(json.dumps(value, indent=2, allow_nan=False) + \"\\n\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 202, in encode\n    chunks = list(chunks)\n             ^^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 432, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  [Previous line repeated 3 more times]\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 439, in _iterencode\n    o = _default(o)\n        ^^^^^^^^^^^\n  File \"/home/purplezky/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type bool is not JSON serializable\n",
+  "attempt": {
+    "started_utc": "2026-12-02T00:15:05.357085+00:00",
+    "lock_commit": "0b565099acf73cfcebdb8a3ee8d83880f840c5fb",
+    "selection_unchanged_after_final_open": true,
+    "steps": [
+      {
+        "name": "native-0",
+        "exit_code": 1,
+        "seconds": 21.3756684102118,
+        "finished_utc": "2026-12-02T00:15:26.735097+00:00"
+      }
+    ]
+  },
+  "preserved_final_score_arrays": true,
+  "regression": "Sparse 0/1/10-observation denominator reports serialize and remain inadequate"
+}

@@ -332,3 +332,19 @@ def test_paired_macro_zero_difference_has_degenerate_interval():
     result = paired(value, value, rows, metric="macro", family=3, repetitions=100)
     assert result["estimate"] == 0
     assert all(v["adjusted"] == [0.0, 0.0] for v in result["groups"].values())
+
+
+def test_sparse_ratio_reports_remain_serializable_and_inadequate():
+    import json
+
+    import numpy as np
+
+    from experiments.semantic.cycle5_metrics import ratio_interval
+
+    rows = [dict(document=str(i), expression=str(i)) for i in range(10)]
+    for accepted in (0, 1, 10):
+        denominator = np.arange(10) < accepted
+        report = ratio_interval(np.zeros(10), denominator, rows, repetitions=100)
+        restored = json.loads(json.dumps(report, allow_nan=False))
+        assert restored == report
+        assert all(g["adequate"] is False for g in restored["groups"].values())
