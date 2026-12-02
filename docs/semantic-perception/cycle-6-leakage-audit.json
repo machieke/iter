@@ -1,0 +1,65 @@
+{
+  "stage": "Before final label release",
+  "uid": 1000,
+  "revision": "fd8a78b0867793c3f08df5fd2546bf344765d9ae",
+  "final_label_modes": {
+    "sealed-final-labels.json": "0o0",
+    "sgd-sealed-labels.json": "0o0",
+    "wic-sealed-labels.json": "0o0"
+  },
+  "fews": {
+    "observations": 9341,
+    "inventory": 27025,
+    "splits": {
+      "document": {
+        "groups": 7686,
+        "cross_split_collisions": []
+      },
+      "expression": {
+        "groups": 5877,
+        "cross_split_collisions": []
+      },
+      "context_hash": {
+        "groups": 8461,
+        "cross_split_collisions": []
+      }
+    },
+    "previous_and_inventory_context_matches": []
+  },
+  "corpus_checksums": {
+    "corpus-summary.json": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+    "sgd-summary.json": "3eebdb1674177538e7b2db80c60f05b62193b8896b87a72e85205473417ff372",
+    "wic-summary.json": "ac5700b43f049c0ba6faea3c5963165bb300ee4374f4dd3ae8c4ab4db4db40fe"
+  },
+  "previous_input_records": 345388,
+  "wic": {
+    "observations": 460,
+    "splits": {
+      "expression": {
+        "groups": 272,
+        "cross_split_collisions": []
+      },
+      "document": {
+        "groups": 366,
+        "cross_split_collisions": []
+      }
+    },
+    "previous_context_matches": [],
+    "cross_split_near_context_matches": []
+  },
+  "sgd": {
+    "dialogues": 5482,
+    "all_speaker_turns": 109604,
+    "whole_dialogue_matches": [],
+    "duplicate_unit": "Whole dialogue, not shared short greetings"
+  },
+  "status": "PASS",
+  "label_coverage": "Exact final key coverage asserted at packaging and rechecked by each final loader after committed locks",
+  "near_duplicate_rule": "Normalized exact or five-token-shingle Jaccard >= .8",
+  "inventory_exposure": "Public definitions/aliases exposed before inference; final examples and annotations excluded from fitting",
+  "prior_evaluations": "Cycles 1-5 remain development/regression only",
+  "pretraining_overlap": "UNKNOWN",
+  "independent_human_review": false,
+  "unresolved_context_gold": "UNAVAILABLE",
+  "source_group_limitation": "Normalized FEWS author/title proxies cannot prove variant-title or edition independence"
+}

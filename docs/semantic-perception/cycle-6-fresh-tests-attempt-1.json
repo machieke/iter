@@ -1,0 +1,31 @@
+{
+  "job": {
+    "name": "fresh-checkout-tests-1",
+    "command": [
+      "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "inference": false,
+    "started_utc": "2026-12-02T11:57:51.949631+00:00",
+    "deadline_epoch": 1796213871.9491935,
+    "revision": "98bc386f86bde34af94dc9a97d5633051541a4a3",
+    "status": "COMPLETED",
+    "pid": 2950647,
+    "start_stamp": "882414038",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-02T11:59:58.062163+00:00",
+    "seconds": 126.11005598306656,
+    "peak_sampled_rss_bytes": 4854001664,
+    "samples": 119,
+    "max_sample_gap_seconds": 1.1557750701904297
+  },
+  "output": "........................................................................ [ 38%]\n........................................................................ [ 76%]\n............................................                             [100%]\n188 passed in 123.55s (0:02:03)\n",
+  "checkout": "/tmp/iter-cycle6-verify-j66_b0pc",
+  "clean_after": true,
+  "reused_environment": true,
+  "reused_prior_caches": true,
+  "fresh_model_inference_in_this_suite": false
+}

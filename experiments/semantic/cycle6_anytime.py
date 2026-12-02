@@ -17,29 +17,56 @@ from .cycle6_primary import Scores, posterior
 
 def costs(scores):
     result = {}
+    development_count = len(scores.ids["development"])
+    nonfinal = sorted(
+        (i for i, r in enumerate(scores.rows) if r["split"] != "final"),
+        key=lambda i: (len(scores.rows[i]["text"]), i),
+    )
+    chunks = [nonfinal[i : i + 64] for i in range(0, len(nonfinal), 64)]
     for model in range(3):
         path = scores.root / "jobs" / f"native-{model}-full.log"
         seconds = 0.0
+        query_records = []
         for line in path.read_text().splitlines():
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
             if row.get("role") == "query":
-                seconds += row["seconds"]
+                query_records.append(row)
+        if len(query_records) < len(chunks):
+            raise ValueError("Incomplete nonfinal query timing")
+        for record, chunk in zip(query_records, chunks):
+            if record["failed"] or record["remaining"] != len(nonfinal) - (
+                nonfinal.index(chunk[0]) + len(chunk)
+            ):
+                raise ValueError(
+                    "Query timing does not match frozen nonfinal input order"
+                )
+            development = sum(scores.rows[i]["split"] == "development" for i in chunk)
+            seconds += record["seconds"] * development / len(chunk)
         if seconds <= 0:
             raise ValueError("Missing native query timing")
-        result[f"native-{model}"] = seconds / len(scores.rows)
+        result[f"native-{model}"] = seconds / development_count
     templates = json.loads((scores.root / "candidate-selection.json").read_text())
     for model in range(2):
         cache = PairCache(
             scores.data, model, templates["models"][str(model)]["template"]
         )
-        seconds = sum(
-            json.loads(p.read_text())["seconds"]
-            for p in cache.path.glob("shard-*.json")
-        )
-        result[f"candidate-{model}"] = seconds / len(scores.rows)
+        seconds = 0.0
+        for path in cache.path.glob("shard-*.json"):
+            shard = json.loads(path.read_text())
+            splits = [
+                scores.rows[scores.data.pairs[i][0]]["split"] for i in shard["ids"]
+            ]
+            development = splits.count("development")
+            if development and "final" in splits:
+                raise ValueError(
+                    "Development cost estimate cannot use a final-input batch"
+                )
+            if development:
+                seconds += shard["seconds"] * development / len(splits)
+        result[f"candidate-{model}"] = seconds / development_count
     return result
 
 
@@ -85,7 +112,7 @@ def select(root):
         development_accuracy=float(baseline.mean()),
         urgency=1.0,
         consequence=1.0,
-        timing_scope="Measured shared-machine amortized query/pair inference, including model load in first batch; dictionary construction excluded",
+        timing_scope="Development-attributed query/pair costs from nonfinal batches only, allocating mixed-batch seconds equally per input; dictionary construction and final-input timings excluded. Shared-machine, not isolated single-request latency.",
         replay_scope="Cached predictions with modeled stage costs; not measured end-to-end wall-clock guarantees",
         limitations="Global development gains; no learned per-context gain model or additional-evidence acquisition service",
     )
