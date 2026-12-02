@@ -8,7 +8,6 @@ import argparse
 import json
 import re
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 
@@ -21,8 +20,8 @@ from .cycle4_metrics import balanced_weights
 from .cycle5_calibrate import predict, sigmoid, thresholds
 from .cycle5_extract import Cache
 from .cycle5_metrics import labeled
-from .cycle6_extract import Data, MODES, PairCache
 from .cycle6_corpus import sha
+from .cycle6_extract import MODES, Data, PairCache
 from .cycle6_metrics import gate, paired, ratio_interval
 
 
@@ -67,7 +66,6 @@ def build_features(root):
     data = Data(root)
     n = len(data.rows)
     template_lock = json.loads((data.root / "candidate-selection.json").read_text())
-    vectors = []
     values, valid, identities = {}, {}, {}
     rids = np.array([r for r, p in data.pairs], int)
     pids = np.array([p for r, p in data.pairs], int)

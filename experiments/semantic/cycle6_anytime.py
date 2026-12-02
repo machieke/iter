@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from perception.anytime import AnytimePolicy, StageEstimate
+from perception.anytime import AnytimePolicy
 from perception.contracts import UNKNOWN
 
 from .cycle4_corpus import save
@@ -46,7 +46,6 @@ def costs(scores):
 def select(root):
     root = Path(root)
     scores = Scores(root)
-    primary = json.loads((root / "primary-selection.json").read_text())
     calibration = json.loads((root / "primary-calibration.json").read_text())
     names = [f"native-{m}" for m in range(3)] + [f"candidate-{m}" for m in range(2)]
     measured = costs(scores)

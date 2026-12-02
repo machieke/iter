@@ -13,10 +13,11 @@ from perception.contracts import digest
 from perception.transfer import PairedMoments, fit_moments
 
 from .cycle4_corpus import save
-from .cycle5_extract import Cache, Data as OldData
+from .cycle5_extract import Cache
+from .cycle5_extract import Data as OldData
 from .cycle5_visibility import make_encoder
 from .cycle6_corpus import build, sha
-from .cycle6_extract import Data, MODES, PairCache
+from .cycle6_extract import MODES, Data, PairCache
 from .cycle6_resources import check_lease
 
 

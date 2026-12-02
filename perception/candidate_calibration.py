@@ -1,7 +1,7 @@
 """Explicit posterior calibration and prior-relative candidate evidence."""
 
-from dataclasses import asdict, dataclass
 import math
+from dataclasses import asdict, dataclass
 
 import numpy as np
 

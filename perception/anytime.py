@@ -1,7 +1,7 @@
 """Opt-in stage selection using development risk reduction and measured costs."""
 
-from dataclasses import asdict, dataclass
 import math
+from dataclasses import asdict, dataclass
 
 from .contracts import digest
 

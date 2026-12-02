@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import math
 import time
 from pathlib import Path
 
@@ -190,6 +189,8 @@ def selection(root):
     rows = corpus["calibration"]
     for model in (0, 1):
         scores = json.loads((root / f"wic-scores-{model}.json").read_text())
+        if any(scores["rows"][r["id"]]["compatibility"] is None for r in rows):
+            raise ValueError("WiC calibration blocked by incomplete inference")
         x = [[scores["rows"][r["id"]]["compatibility"] or 0.0] for r in rows]
         y = np.array([r["label"] for r in rows], float)
         fits = []
@@ -240,18 +241,23 @@ def final(root):
     for model in (0, 1):
         scores = json.loads((root / f"wic-scores-{model}.json").read_text())
         raw = np.array([scores["rows"][r["id"]]["compatibility"] or 0.0 for r in rows])
+        complete = np.array(
+            [scores["rows"][r["id"]]["compatibility"] is not None for r in rows]
+        )
         p = predict(lock["models"][str(model)]["fit"], raw[:, None])
-        correct = (p >= 0.5) == y
+        correct = ((p >= 0.5) == y) & complete
+        nll = -(
+            y * np.log(np.maximum(p, 1e-12)) + ~y * np.log(np.maximum(1 - p, 1e-12))
+        )
+        nll[~complete] = -np.log(1e-12)
+        brier = (p - y) ** 2
+        brier[~complete] = 1.0
         report["methods"][str(model)] = dict(
-            **binary_metrics(raw, y),
+            **binary_metrics(raw[complete], y[complete]),
             accuracy=float(correct.mean()),
-            nll=float(
-                -(
-                    y * np.log(np.maximum(p, 1e-12))
-                    + ~y * np.log(np.maximum(1 - p, 1e-12))
-                ).mean()
-            ),
-            brier=float(((p - y) ** 2).mean()),
+            nll=float(nll.mean()),
+            brier=float(brier.mean()),
+            ranking_complete_inputs=int(complete.sum()),
             accuracy_interval=ratio_interval(correct, np.ones(len(rows)), rows),
             inference_seconds=scores["seconds"],
             failed_over_budget=sum(scores["rows"][r["id"]]["truncated"] for r in rows),

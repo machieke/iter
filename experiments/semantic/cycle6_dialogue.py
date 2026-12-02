@@ -17,9 +17,9 @@ from perception.indexed_ledger import IndexedEvidenceLedger
 from perception.memory import WorkingMemory
 
 from .cycle4_corpus import save
+from .cycle5_calibrate import predict
 from .cycle6_corpus import sha
 from .cycle6_primary import fit_logistic
-from .cycle5_calibrate import predict
 from .cycle6_resources import check_lease
 
 STOP = set(

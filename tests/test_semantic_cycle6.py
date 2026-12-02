@@ -9,7 +9,7 @@ from perception.anytime import AnytimePolicy, StageEstimate
 from perception.candidate import CandidateScore
 from perception.candidate_calibration import CandidateCalibration
 from perception.context import ConservativeExtractor
-from perception.contracts import Concept, Message, UNKNOWN
+from perception.contracts import UNKNOWN, Concept, Message
 from perception.memory import ConceptMemory
 from perception.observations import ObservationExtractor
 from perception.pipeline import PerceptionPipeline
@@ -179,8 +179,8 @@ def test_observation_alternatives_remain_attributed_and_unresolved():
 
 
 def test_corpus_offsets_and_partition_prefixed_dialogue_identity():
-    from experiments.semantic.cycle6_corpus import marked_text, attribution
     from experiments.semantic.cycle6_aux_corpus import pack_dialogue
+    from experiments.semantic.cycle6_corpus import attribution, marked_text
 
     text, spans = marked_text("🌿 <WSD>bank</WSD> and <WSD>bank</WSD>")
     assert [text[a:b] for a, b in spans] == ["bank", "bank"]
@@ -194,8 +194,8 @@ def test_corpus_offsets_and_partition_prefixed_dialogue_identity():
 
 
 def test_multigold_calibration_counts_mass_and_missing_encodings():
-    from experiments.semantic.cycle6_primary import posterior
     from experiments.semantic.cycle6_alignment import ranks_global
+    from experiments.semantic.cycle6_primary import posterior
 
     rank = dict(
         features=np.zeros((1, 10)),
@@ -221,8 +221,8 @@ def test_multigold_calibration_counts_mass_and_missing_encodings():
 
 
 def test_persistent_worker_uses_candidate_fitted_prior(tmp_path, monkeypatch):
-    from perception.storage import SQLiteStore
     from perception import worker
+    from perception.storage import SQLiteStore
 
     p = pipeline()
     p.candidate_calibration = CandidateCalibration(
@@ -307,6 +307,7 @@ def test_candidate_and_retrieval_share_one_replacing_snapshot():
 
 def test_natural_pln_retrieval_miss_is_not_correct_unknown():
     import numpy as np
+
     from experiments.semantic.cycle6_pln_quality import (
         binding_targets,
         correct_binding,

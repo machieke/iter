@@ -13,11 +13,12 @@ from perception.representations import unit
 from perception.transfer import PairedMoments, fit_moments
 
 from .cycle4_corpus import save
-from .cycle5_extract import Cache, Data as OldData
+from .cycle5_extract import Cache
+from .cycle5_extract import Data as OldData
 from .cycle5_metrics import labeled
 from .cycle6_corpus import sha
-from .cycle6_extract import Data, MODES
-from .cycle6_metrics import gate, paired
+from .cycle6_extract import MODES, Data
+from .cycle6_metrics import paired
 
 
 def fit(root, n_values=(5000, 10000), directions=None):
@@ -172,6 +173,21 @@ def ranks_global(
     )
 
 
+def hubness(best):
+    values, counts = np.unique(
+        np.asarray(best)[np.asarray(best) >= 0], return_counts=True
+    )
+    return dict(
+        successful_queries=int(counts.sum()),
+        distinct_top1_concepts=len(values),
+        largest_top1_share=float(counts.max() / counts.sum()) if len(counts) else None,
+        top10_concepts_share=(
+            float(np.sort(counts)[-10:].sum() / counts.sum()) if len(counts) else None
+        ),
+        scope="Top-1 occupancy, including unknown contexts; diagnostic, not intrinsic dimension or ground truth",
+    )
+
+
 def evaluate(root, stage):
     root = Path(root)
     final = stage == "final"
@@ -247,6 +263,7 @@ def evaluate(root, stage):
             seconds=time.perf_counter() - started,
             target_query_encodings=0,
             inventory="Global scoped FEWS dictionary; no lexical alias gate",
+            hubness=hubness(rank["best"]),
         )
         if final:
             comparison = paired(rank["mrr"], natives[target]["mrr"], sub, family=6)
@@ -287,6 +304,18 @@ def evaluate(root, stage):
                     )
                 ),
                 scope="Uncalibrated retrieval decisions; posterior precision tested separately",
+            )
+            value["precision"]["ranking_eligibility"] = (
+                "PASS"
+                if all(
+                    value["precision"][k] == 1.0
+                    for k in (
+                        "best_agreement",
+                        "top20_order_agreement",
+                        "rank_agreement",
+                    )
+                )
+                else "FAIL"
             )
         report[name] = value
         if not final:
@@ -342,10 +371,24 @@ def evaluate(root, stage):
                 str(m): dict(
                     mrr=float(np.nanmean(r["mrr"])),
                     accuracy=float(np.nanmean(r["correct"])),
+                    hubness=hubness(r["best"]),
                 )
                 for m, r in natives.items()
             },
+            identity_controls={},
         )
+        for m in range(3):
+            source = vectors[m][ids]
+            mapped = source @ np.eye(source.shape[1]) + np.zeros(source.shape[1])
+            error = float(np.max(abs(mapped - source)))
+            if error != 0:
+                raise ValueError("Same-space identity affine control changed vectors")
+            result["identity_controls"][str(m)] = dict(
+                space_id=caches[m].identity["space_id"],
+                maximum_vector_error=error,
+                retrieval=result["native"][str(m)],
+                scope="Compatible same-space identity only; exact vectors imply identical deterministic retrieval, no cross-model identity claim",
+            )
         save(root / "alignment-results.json", result)
         save("docs/semantic-perception/cycle-6-alignment-metrics.json", result)
 
