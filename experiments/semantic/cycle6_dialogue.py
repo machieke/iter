@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from perception.contracts import UNKNOWN, digest
+from perception.contracts import UNKNOWN, Message, digest, record
 from perception.evidence import EvidencePacket
 from perception.indexed_ledger import IndexedEvidenceLedger
 from perception.memory import WorkingMemory
@@ -213,7 +213,9 @@ def extract(root, parser=False):
         vocabulary_hash=linker.identity,
         corpus_hash=sha(root / "sgd-corpus.json"),
         parser_assets_hash=sha(root / "parser-lock.json") if parser else None,
-        schema="sgd-text-only-v1",
+        schema=(
+            "sgd-text-only-production-structure-v2" if parser else "sgd-text-only-v1"
+        ),
         no_gold_service_input=True,
     )
     if (output / "identity.json").exists() and json.loads(
@@ -230,7 +232,7 @@ def extract(root, parser=False):
                 continue
             start = time.perf_counter()
             users = [t for t in dialogue["turns"] if t["speaker"] == "USER"]
-            parsed = {}
+            parsed, structured = {}, {}
             if parser:
                 check_lease(root)
                 for turn, doc in zip(
@@ -244,6 +246,24 @@ def extract(root, parser=False):
                         if c.root.pos_ in {"PROPN", "NOUN", "NUM"}
                     }
                     parsed[turn["id"]] = sorted(proposed)
+                    from perception.context import SpacyExtractor
+                    from perception.observations import ObservationExtractor
+
+                    # Reuse the actual parsed Doc, so the production adapter adds no second neural forward.
+                    adapter = ObservationExtractor(SpacyExtractor(nlp=lambda text: doc))
+                    message = Message(
+                        turn["id"],
+                        "sgd",
+                        dialogue["id"],
+                        str(turn["turn"]),
+                        turn["text"],
+                        dialogue["id"],
+                    )
+                    spans, relations = adapter.extract(message)
+                    structured[turn["id"]] = dict(
+                        spans=[record(s) for s in spans],
+                        relations=[record(r) for r in relations],
+                    )
             context, records = "", {}
             for turn in dialogue["turns"]:
                 if turn["speaker"] == "USER":
@@ -266,6 +286,7 @@ def extract(root, parser=False):
                 dialogue_id=dialogue["id"],
                 split=split,
                 observations=records,
+                structured=structured,
                 seconds=elapsed,
                 user_turns=len(users),
                 identity_hash=digest(identity),
@@ -518,6 +539,7 @@ def evaluate(root):
             )
             tp, predicted, actual, packets, max_drift = 0, 0, 0, 0, 0.0
             latency, censored = [], 0
+            trajectories = []
             started = time.perf_counter()
             for di, dialogue in enumerate(corpus["final"]):
                 observed = observations(root, dialogue, arm)
@@ -560,18 +582,42 @@ def evaluate(root):
                         acceptable = {v.casefold() for v in correction["after"]}
                         outcomes.append(state.get(slot) in acceptable)
                         identifiers.append(dialogue["id"])
-                        recovered = next(
+                        stop = next(
                             (
-                                j - pos
-                                for j in range(pos, len(tids))
-                                if history[tids[j]].get(slot) in acceptable
+                                j
+                                for j in range(pos + 1, len(tids))
+                                if not acceptable.intersection(
+                                    v.casefold()
+                                    for v in dialogue["labels"][tids[j]]["state"].get(
+                                        slot, []
+                                    )
+                                )
                             ),
+                            len(tids),
+                        )
+                        trajectory = [
+                            history[tids[j]].get(slot) in acceptable
+                            for j in range(pos, stop)
+                        ]
+                        recovered = next(
+                            (j for j, correct in enumerate(trajectory) if correct),
                             None,
                         )
                         if recovered is None:
                             censored += 1
                         else:
                             latency.append(recovered)
+                        trajectories.append(
+                            dict(
+                                dialogue=dialogue["id"],
+                                observation=tid,
+                                slot_hash=digest(slot),
+                                correct_by_user_turn=trajectory,
+                                recovered_user_turns=recovered,
+                                right_censored=recovered is None,
+                                horizon_user_turns=stop - pos,
+                            )
+                        )
             event_scores[name] = np.array(outcomes, float)
             if groups is None:
                 groups = identifiers
@@ -596,12 +642,19 @@ def evaluate(root):
                     observed=len(latency),
                     right_censored=censored,
                     median_user_turns=float(np.median(latency)) if latency else None,
-                    scope="Recovery after a later contradictory correction is not causal attribution; trajectories remain a proxy",
+                    scope="Right-censor at the next incompatible gold slot change/deletion or dialogue end",
                 ),
                 ledger_packets_on_fixed64=packets,
                 maximum_replay_drift=max_drift,
                 seconds=time.perf_counter() - started,
             )
+            trajectory_path = root / (
+                "correction-trajectories-" + name.replace("/", "-") + ".json.gz"
+            )
+            trajectory_path.write_bytes(
+                gzip.compress(json.dumps(trajectories).encode(), mtime=0)
+            )
+            result["methods"][name]["trajectory_sha256"] = sha(trajectory_path)
             save(root / "dialogue-results.json", result)
             print(json.dumps(dict(method=name, **result["methods"][name])), flush=True)
     for name in ("conservative/incremental", "parser/incremental", "parser/hybrid"):

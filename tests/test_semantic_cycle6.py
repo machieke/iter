@@ -248,3 +248,93 @@ def test_persistent_worker_uses_candidate_fitted_prior(tmp_path, monkeypatch):
     )
     assert probability == pytest.approx(0.1)
     store.close()
+
+
+def test_inference_reserves_final_ten_minutes_without_reset(tmp_path, monkeypatch):
+    from experiments.semantic import cycle6_resources
+
+    (tmp_path / "primary-tier.json").write_text(json.dumps(dict(deadline_epoch=1000)))
+    lease = tmp_path / "lease.json"
+    lease.write_text(json.dumps(dict(epoch=700, healthy=True)))
+    monkeypatch.setenv("CYCLE6_RESOURCE_LEASE", str(lease))
+    monkeypatch.setattr(cycle6_resources.time, "time", lambda: 700)
+    with pytest.raises(TimeoutError):
+        cycle6_resources.check_lease(tmp_path)
+    assert cycle6_resources.check_lease(tmp_path, verification=True)[0] == 1000
+    monkeypatch.setattr(cycle6_resources.time, "time", lambda: 1001)
+    with pytest.raises(TimeoutError):
+        cycle6_resources.check_lease(tmp_path, verification=True)
+
+
+def test_candidate_and_retrieval_share_one_replacing_snapshot():
+    class RetrievalCalibration:
+        calibration_id = "retrieval-fixture"
+        candidate_policy = "alias-gated-v1"
+        feature_schema = "legacy-v1"
+        domain = "fixture"
+        unknown_prior = 0.2
+
+        def supports(self, *args):
+            return True
+
+        def likelihoods(self, candidates):
+            return {c: 20.0 if c == "finance" else 1.0 for c in candidates}
+
+    async def run():
+        p = pipeline(calibrator=RetrievalCalibration())
+        updates = [
+            u
+            async for u in p.perceive(
+                Message("mix", "ch", "s", "t", "bank", "c"), [], Budget(5, 4)
+            )
+        ]
+        scored = next(u for u in updates if u.stage == "candidate_scored")
+        span_id = scored.spans[0]["span_id"]
+        expected = scored.diagnostics["decisions"][span_id]["posterior"]
+        actual = {
+            h.candidate_concept_id: h.probability for h in p.memory.hypotheses[span_id]
+        }
+        assert actual == pytest.approx(expected)
+        assert len(p.packet_ledger.retired) == 1
+        active = [e for e in p.memory.evidence.values() if e.active]
+        assert (
+            len(active) == 1
+            and active[0].calibration_id == p.candidate_calibration.calibration_id
+        )
+
+    asyncio.run(run())
+
+
+def test_natural_pln_retrieval_miss_is_not_correct_unknown():
+    import numpy as np
+    from experiments.semantic.cycle6_pln_quality import (
+        binding_targets,
+        correct_binding,
+        predictions,
+    )
+
+    known, targets = binding_targets(
+        {"value": "Paris"},
+        [{"slot": "hotel.city", "value": "paris"}],
+        {"flight.destination": ["Paris"]},
+        {"hotel.city": {"paris"}, "flight.destination": {"paris"}},
+    )
+    case = dict(known=known, targets=targets)
+    assert known and targets == []
+    assert not correct_binding(-1, case)
+    assert not correct_binding(0, case)
+    fit = dict(
+        candidate_fit=dict(mean=[0.0], scale=[1.0], weights=[0.0, 0.0]),
+        unknown_fit=dict(
+            mean=[0.0] * 3, scale=[1.0] * 3, weights=[20.0, 0.0, 0.0, 0.0]
+        ),
+    )
+    for matrix in (np.empty((0, 1)), np.array([[0.5]])):
+        predicted, _, _, nll = predictions([case], [matrix], fit)
+        assert predicted.tolist() == [-1]
+        assert nll[0] == pytest.approx(-np.log(1e-12))
+    absent, absent_targets = binding_targets(
+        {"value": "Paris"}, [], {"flight.destination": ["Paris"]}, {}
+    )
+    assert not absent and absent_targets == []
+    assert correct_binding(-1, dict(known=absent, targets=absent_targets))

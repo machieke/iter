@@ -19,6 +19,7 @@ SELECTIONS = [
     "pln-quality-selection.json",
     "shortlist-selection.json",
     "anytime-selection.json",
+    "global-rerank-selection.json",
 ]
 CALIBRATIONS = [
     "primary-calibration.json",
@@ -32,6 +33,9 @@ DATA = [
     "wic-summary.json",
     "features.json",
     "parser-lock.json",
+    "global-top20-0.npz",
+    "global-top20-1.npz",
+    "global-top20-2.npz",
 ]
 SEALED = [
     "sealed-final-labels.json",

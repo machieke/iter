@@ -45,9 +45,13 @@ class Data:
 
 
 class PairCache:
-    def __init__(self, data, model, template, writable=False):
+    def __init__(
+        self, data, model, template, writable=False, namespace="candidate-scores"
+    ):
         self.data = data
-        self.path = data.root / "candidate-scores" / f"{model}-{template}"
+        if namespace not in {"candidate-scores", "global-candidate-scores"}:
+            raise ValueError("Unknown candidate cache namespace")
+        self.path = data.root / namespace / f"{model}-{template}"
         scorer = LocalCandidateScorer(
             data.root / "models" / str(model),
             template=template,

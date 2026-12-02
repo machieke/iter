@@ -19,6 +19,28 @@ from .cycle6_dialogue import Linker, grouped_interval, load, observations
 from .cycle6_primary import fit_logistic, logits
 
 
+def binding_targets(observation, candidates, state, vocabulary):
+    """Knownness uses the full inventory, including bindings retrieval missed."""
+    values = {observation["value"].casefold()}
+    values.update(c["value"].casefold() for c in candidates)
+    gold = {
+        (slot, value.casefold())
+        for slot, supported in state.items()
+        for value in supported
+        if value.casefold() in values and value.casefold() in vocabulary.get(slot, ())
+    }
+    targets = [
+        j
+        for j, c in enumerate(candidates)
+        if (c["slot"], c["value"].casefold()) in gold
+    ]
+    return bool(gold), targets
+
+
+def correct_binding(prediction, case):
+    return prediction in case["targets"] if case["known"] else prediction == -1
+
+
 def cases(root, dialogues, linker, arm):
     result = []
     for dialogue in sorted(dialogues, key=lambda d: digest(d["id"]))[:64]:
@@ -47,7 +69,9 @@ def cases(root, dialogues, linker, arm):
                     if c["value"] in linker.vocabulary.get(c["slot"], ())
                 ]
                 support = []
-                targets = []
+                known, targets = binding_targets(
+                    observation, candidates, label["state"], linker.vocabulary
+                )
                 for j, candidate in enumerate(candidates):
                     base = float(1 - np.exp(-max(candidate["score"], 0)))
                     if observation["negated"]:
@@ -55,10 +79,6 @@ def cases(root, dialogues, linker, arm):
                     coherent = previous.get(candidate["slot"]) == candidate["value"]
                     relation = 0.95 if coherent else 0.55
                     support.append([max(0.001, base), relation])
-                    if candidate["value"] in [
-                        v.casefold() for v in label["state"].get(candidate["slot"], [])
-                    ]:
-                        targets.append(j)
                 identifier = f"{arm}:{turn['id']}:{number}"
                 result.append(
                     dict(
@@ -67,6 +87,8 @@ def cases(root, dialogues, linker, arm):
                         candidates=candidates,
                         support=support,
                         targets=targets,
+                        known=known,
+                        retrieval_miss=known and not targets,
                         correction=observation["slot"] in label["corrections"],
                         explicit_negation=observation["negated"],
                         input_hash=digest([observation, support, candidates]),
@@ -235,14 +257,15 @@ def fit_method(cases, matrices):
                 np.log1p(len(values)),
             ]
         )
-    unknown_fit = fit_logistic(row_features, [not c["targets"] for c in cases], 1.0)
+    unknown_fit = fit_logistic(row_features, [not c["known"] for c in cases], 1.0)
     return dict(
         candidate_fit=fit,
         unknown_fit=unknown_fit,
         calibration_nll=loss,
         calibration_candidates=len(y),
         calibration_cases=len(cases),
-        fitted_unknown_prior=float(np.mean([not c["targets"] for c in cases])),
+        fitted_unknown_prior=float(np.mean([not c["known"] for c in cases])),
+        known_retrieval_misses=sum(c["retrieval_miss"] for c in cases),
     )
 
 
@@ -253,7 +276,7 @@ def predictions(cases, matrices, fit):
             predictions.append(-1)
             unknown.append(1.0)
             confidence.append(1.0)
-            nll.append(0.0 if not case["targets"] else -np.log(1e-12))
+            nll.append(0.0 if not case["known"] else -np.log(1e-12))
             continue
         values = logits(fit["candidate_fit"], matrix)
         ordered = np.sort(values)[::-1]
@@ -272,7 +295,7 @@ def predictions(cases, matrices, fit):
         predictions.append(-1 if winner == len(matrix) else winner)
         unknown.append(u)
         confidence.append(float(p.max()))
-        targets = case["targets"] or [len(matrix)]
+        targets = case["targets"] if case["known"] else [len(matrix)]
         nll.append(-np.log(max(p[targets].sum(), 1e-12)))
     return np.array(predictions), np.array(unknown), np.array(confidence), np.array(nll)
 
@@ -290,6 +313,8 @@ def run(root, petta, stage):
             vocabulary_hash=linker.identity,
             arms={},
             natural_endpoint="Slot-value binding compatibility with current annotated dialogue state, not lexical WSD",
+            unknown_definition="No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+            label_contract="full-inventory-knownness-v2",
             automatic_inputs="Conservative text/public-schema/training-vocabulary observations; no gold service or relations",
             subset="First 64 dialogues per split sorted by SHA256 of source-prefixed ID",
             runtime_revision=REVISION,
@@ -307,9 +332,12 @@ def run(root, petta, stage):
         result["arms"][arm] = dict(
             cases=len(population),
             dialogues=len({c["dialogue"] for c in population}),
-            aliased_unknown_cases=sum(
-                not c["targets"] and bool(c["candidates"]) for c in population
+            unsupported_binding_cases_with_candidates=sum(
+                not c["known"] and bool(c["candidates"]) for c in population
             ),
+            known_cases=sum(c["known"] for c in population),
+            known_retrieval_misses=sum(c["retrieval_miss"] for c in population),
+            unknown_definition=lock["unknown_definition"],
             missing_candidate_cases=sum(not c["candidates"] for c in population),
             methods={},
             actual_pln_seconds=raw["seconds"],
@@ -329,11 +357,11 @@ def run(root, petta, stage):
                 continue
             predicted, unknown, confidence, nll = predictions(population, matrix, fit)
             correct = np.array(
-                [p in (c["targets"] or [-1]) for p, c in zip(predicted, population)]
+                [correct_binding(p, c) for p, c in zip(predicted, population)]
             )
             outcomes[method] = correct
             accepted = (predicted != -1) & (confidence >= 0.95)
-            known = np.array([bool(c["targets"]) for c in population])
+            known = np.array([c["known"] for c in population])
             aliased = np.array([bool(c["candidates"]) for c in population])
             rejected = (predicted == -1) & aliased
             correction = np.array([c["correction"] for c in population])
@@ -352,10 +380,10 @@ def run(root, petta, stage):
                     if contradiction.any()
                     else None
                 ),
-                aliased_unknown_precision=(
+                unsupported_binding_precision=(
                     float((~known)[rejected].mean()) if rejected.any() else None
                 ),
-                aliased_unknown_recall=(
+                unsupported_binding_recall=(
                     float(rejected[~known & aliased].mean())
                     if (~known & aliased).any()
                     else None

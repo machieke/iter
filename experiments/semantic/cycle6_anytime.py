@@ -118,6 +118,10 @@ def evaluate(root):
                 p["unknown"], p["confidence"], rank["available"], rank["best"]
             )
         ]
+        prediction = [
+            p if complete else None
+            for p, complete in zip(prediction, rank["execution_complete"])
+        ]
         outcomes[name] = prediction
     result = dict(
         scope=lock["replay_scope"],

@@ -250,6 +250,7 @@ class Scores:
                 "rank",
                 "best",
                 "available",
+                "execution_complete",
                 "features",
                 "raw",
                 "candidates",
@@ -259,6 +260,10 @@ class Scores:
             row = self.rows[i]
             allpairs = self.data.pair_rows[i]
             pairs = [(j, p) for j, p in allpairs if self.valid[name][j]]
+            complete = len(pairs) == len(allpairs)
+            out["execution_complete"].append(complete)
+            if not complete:
+                pairs = []
             pairs.sort(
                 key=lambda jp: (
                     -self.values[name][jp[0]],
@@ -303,7 +308,14 @@ class Scores:
                     ),
                 ]
             out["features"].append(features)
-        for key in ("correct", "mrr", "rank", "available", "features"):
+        for key in (
+            "correct",
+            "mrr",
+            "rank",
+            "available",
+            "execution_complete",
+            "features",
+        ):
             out[key] = np.asarray(out[key])
         return out
 
@@ -319,6 +331,7 @@ def summary(rank, rows):
         mrr=float(np.nanmean(rank["mrr"])),
         groups=groups,
         source_groups=len({r["document"] for r in rows}),
+        execution_failures=int((~rank["execution_complete"]).sum()),
         **{
             f"recall_at_{k}": float(np.mean(rank["rank"][known] <= k))
             for k in (2, 5, 10, 20)
@@ -344,15 +357,16 @@ def posterior(rank, rows, fit, temperature):
             if row["targets"]
             else [len(candidates)]
         )
-        mass = p[acceptable].sum()
+        complete = rank.get("execution_complete", np.ones(len(rows), bool))[i]
+        mass = p[acceptable].sum() if complete else 0.0
         target = np.zeros(len(p))
         if acceptable:
             target[acceptable] = 1 / len(acceptable)
         nll.append(-np.log(max(mass, 1e-12)))
-        brier.append(float(((p - target) ** 2).sum()))
+        brier.append(float(((p - target) ** 2).sum()) if complete else 2.0)
         confidence.append(float(p[:-1].max()) if len(raw) else 0.0)
         winning.append(float(p.max()))
-        correctness.append(int(np.argmax(p)) in acceptable)
+        correctness.append(complete and int(np.argmax(p)) in acceptable)
         probabilities.append(p.tolist())
     winning = np.array(winning)
     correctness = np.array(correctness)
@@ -417,6 +431,13 @@ def selection(root):
     for name in names:
         rank = scores.rank(name, cal_ids)
         dev_rank = scores.rank(name, ids)
+        if (
+            not rank["execution_complete"].all()
+            or not dev_rank["execution_complete"].all()
+        ):
+            raise ValueError(
+                "Calibration/selection cell blocked by incomplete inference; preserve failure census"
+            )
         labels = np.array([not r["targets"] for r in cal_rows], float)
         fitted = []
         for l2 in (0.01, 0.1, 1.0):
@@ -463,8 +484,14 @@ def final(root):
         ranks[name] = rank
         p = posterior(rank, rows, cal["fit"], cal["temperature"])
         policy = cal["development_policy"]
-        reject = (p["unknown"] >= policy["unknown_threshold"]) & available
-        accept = (p["confidence"] >= policy["known_threshold"]) & available & ~reject
+        complete = rank["execution_complete"]
+        reject = (p["unknown"] >= policy["unknown_threshold"]) & available & complete
+        accept = (
+            (p["confidence"] >= policy["known_threshold"])
+            & available
+            & ~reject
+            & complete
+        )
         correct = np.array([c in r["targets"] for c, r in zip(rank["best"], rows)])
         unknown_precision = ratio_interval(reject & ~known, reject, rows)
         unknown_recall = ratio_interval(reject & ~known, ~known & available, rows)
@@ -476,7 +503,7 @@ def final(root):
         known_gate = ratio_gate(coverage, 0.2, True) and ratio_gate(risk, 0.05, False)
         risk_curve = []
         for threshold in np.linspace(0, 1, 101):
-            take = (p["confidence"] >= threshold) & available & ~reject
+            take = (p["confidence"] >= threshold) & available & ~reject & complete
             risk_curve.append(
                 dict(
                     threshold=float(threshold),
@@ -510,8 +537,10 @@ def final(root):
             unknown_gate="PASS" if unknown_gate else "FAIL",
             grounding_gate="PASS" if known_gate else "FAIL",
             unknown_ranking=binary_metrics(
-                p["unknown"][available], (~known)[available]
+                p["unknown"][available & complete], (~known)[available & complete]
             ),
+            unknown_ranking_complete_inputs=int((available & complete).sum()),
+            failure_policy="Incomplete inputs abstain, receive zero discrimination/rejection credit and clipped NLL/maximal Brier penalties; ranking summaries use complete inputs only",
             risk_coverage=risk_curve,
             subgroups=groups,
             calibration_unknown_prevalence=cal["calibration_prior_unknown"],
@@ -570,17 +599,26 @@ def final(root):
             )
         ]
         agreement = float(np.mean(np.array(rank64["best"]) == np.array(rank32["best"])))
+        ranking_agreement = float(
+            np.mean(
+                [a == b for a, b in zip(rank64["candidates"], rank32["candidates"])]
+            )
+        )
         decision_agreement = decisions(p64, rank64) == decisions(p32, rank32)
         report["precision"][name] = dict(
             max_posterior_error=maximum,
             best_candidate_agreement=agreement,
+            full_lexical_candidate_order_agreement=ranking_agreement,
             calibrated_decision_parity=decision_agreement,
             near_ties_1e_6=int(
                 sum(len(r) > 1 and r[0] - r[1] <= 1e-6 for r in rank64["raw"])
             ),
             eligibility=(
                 "PASS"
-                if maximum <= 1e-6 and agreement == 1.0 and decision_agreement
+                if maximum <= 1e-6
+                and agreement == 1.0
+                and ranking_agreement == 1.0
+                and decision_agreement
                 else "FAIL"
             ),
             scope="FP32 cosine dot products versus FP64; stored encoder outputs are FP32 in both arms",

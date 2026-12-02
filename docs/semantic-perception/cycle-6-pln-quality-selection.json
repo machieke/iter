@@ -29,17 +29,18 @@
             0.32561680236861335
           ],
           "weights": [
-            1.0560741367328357,
-            -0.6760936509011143,
-            0.10318845826390252,
-            -0.45710707997777733
+            0.6666432115029488,
+            -0.6875351810344013,
+            0.19994469937952636,
+            -0.8131100194729278
           ],
           "l2": 1.0
         },
         "calibration_nll": 0.3749558890469642,
         "calibration_candidates": 974,
         "calibration_cases": 437,
-        "fitted_unknown_prior": 0.7025171624713958
+        "fitted_unknown_prior": 0.6109839816933639,
+        "known_retrieval_misses": 40
       },
       "relational": {
         "candidate_fit": {
@@ -67,17 +68,18 @@
             0.32561680236861335
           ],
           "weights": [
-            1.0532728288778617,
-            -0.6723245746940466,
-            0.10790396556480535,
-            -0.47629753635899336
+            0.6656635018741309,
+            -0.6926679938942536,
+            0.21390818617623772,
+            -0.832657948018855
           ],
           "l2": 1.0
         },
         "calibration_nll": 0.37688535226534225,
         "calibration_candidates": 974,
         "calibration_cases": 437,
-        "fitted_unknown_prior": 0.7025171624713958
+        "fitted_unknown_prior": 0.6109839816933639,
+        "known_retrieval_misses": 40
       },
       "pln": {
         "candidate_fit": {
@@ -108,17 +110,18 @@
             0.32561680236861335
           ],
           "weights": [
-            1.0530113834858361,
-            -0.6717954653345072,
-            0.1097109967257285,
-            -0.47796099419702154
+            0.6656313779260424,
+            -0.6929907913958254,
+            0.2152621837724801,
+            -0.8336907371838775
           ],
           "l2": 1.0
         },
         "calibration_nll": 0.3769831924396832,
         "calibration_candidates": 974,
         "calibration_cases": 437,
-        "fitted_unknown_prior": 0.7025171624713958
+        "fitted_unknown_prior": 0.6109839816933639,
+        "known_retrieval_misses": 40
       }
     },
     "gold": {
@@ -158,7 +161,8 @@
         "calibration_nll": 1.7669160574685124e-07,
         "calibration_candidates": 88,
         "calibration_cases": 260,
-        "fitted_unknown_prior": 0.6615384615384615
+        "fitted_unknown_prior": 0.6615384615384615,
+        "known_retrieval_misses": 0
       },
       "relational": {
         "candidate_fit": {
@@ -196,7 +200,8 @@
         "calibration_nll": 1.7669160574685124e-07,
         "calibration_candidates": 88,
         "calibration_cases": 260,
-        "fitted_unknown_prior": 0.6615384615384615
+        "fitted_unknown_prior": 0.6615384615384615,
+        "known_retrieval_misses": 0
       },
       "pln": {
         "candidate_fit": {
@@ -237,11 +242,14 @@
         "calibration_nll": 1.7669160574685124e-07,
         "calibration_candidates": 88,
         "calibration_cases": 260,
-        "fitted_unknown_prior": 0.6615384615384615
+        "fitted_unknown_prior": 0.6615384615384615,
+        "known_retrieval_misses": 0
       }
     }
   },
   "natural_endpoint": "Slot-value binding compatibility with current annotated dialogue state, not lexical WSD",
+  "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+  "label_contract": "full-inventory-knownness-v2",
   "automatic_inputs": "Conservative text/public-schema/training-vocabulary observations; no gold service or relations",
   "subset": "First 64 dialogues per split sorted by SHA256 of source-prefixed ID",
   "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8"

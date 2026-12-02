@@ -287,3 +287,36 @@ Recognized `RQ:` work references form their own stable groups. Unstructured or
 unrecoverable citation strings are excluded from the primary source-group claim.
 This conservative normalization avoids treating different pages as independent
 documents; variant titles/editions remain a disclosed limitation.
+
+## Measurement clarifications before final evaluation
+
+The natural PLN population is the first 64 source-prefixed dialogue IDs by stable
+hash in each relevant SGD partition. Its available quality target is candidate
+slot-value compatibility with the current annotated state. This is a natural
+dialogue binding task, not lexical WSD. Report its automatic/gold ×
+none/relational/actual-PLN comparisons separately; lexical WSD utility with gold
+relations remains unavailable. Negated-utterance subsets do not supply independent
+contradiction or scope gold. Gold observation arms use annotated noncategorical
+spans and links, not complete gold-state delivery.
+
+Audit actual production extractor span coverage on the first 64 final dialogues
+by source-prefixed ID hash. SGD does not label every semantic span, so unrestricted
+span precision/F1 is not identifiable; linked-slot F1 is measured separately.
+Correction latency is right-censored at the next incompatible annotated slot
+change/deletion or dialogue end. The ledger performance and natural replay
+fixtures remain separate from empirical probability calibration.
+
+An exploratory global reranking cell may use the native view with greatest
+development global Recall@20 (model-index tie break) and its selected K. It scores
+calibration/development/final inputs with the already selected templates; it does
+not retrain on final data or replace the primary lexical-candidate endpoint.
+Admit complete cells in relevance-then-NLI order only when 1.25 times the observed
+75th-percentile seconds per pair, plus 30 seconds, fits the remaining primary tier
+after the ten-minute verification reserve. Reuse only byte-identical input scores.
+Report blocked/incomplete cells and global-exhaustive omissions explicitly.
+
+The anytime replay uses global development risk reductions and measured amortized
+costs. It does not claim learned per-context information gain or wall-clock
+guarantees. Actual worker probes at 1/2/4 operations and .05/.5/5 seconds separately
+exercise deadlines, cancellation, storage and provisional abstention. The
+production policy and all new backends remain opt-in.

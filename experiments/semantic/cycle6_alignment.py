@@ -121,13 +121,16 @@ def fit(root, n_values=(5000, 10000), directions=None):
                 )
 
 
-def ranks_global(query, prototypes, rows, inventory, query_valid, prototype_valid):
+def ranks_global(
+    query, prototypes, rows, inventory, query_valid, prototype_valid, top_k=0
+):
     order = np.argsort([p["id"] for p in inventory])
     inverse = {inventory[p]["id"]: k for k, p in enumerate(order)}
     prototype = unit(prototypes[order])
     rank = np.full(len(rows), np.nan)
     best = np.full(len(rows), -1)
     recall = np.zeros((len(rows), 4), bool)
+    top = np.full((len(rows), top_k), -1, dtype=int)
     for start in range(0, len(rows), 64):
         score = unit(query[start : start + 64]) @ prototype.T
         score[:, ~prototype_valid[order]] = -np.inf
@@ -138,6 +141,8 @@ def ranks_global(query, prototypes, rows, inventory, query_valid, prototype_vali
                     rank[i] = np.inf
                 continue
             best[i] = int(order[np.argmax(score[j])])
+            if top_k:
+                top[i] = order[np.argsort(-score[j], kind="stable")[:top_k]]
             if not row["targets"]:
                 continue
             gold = [
@@ -163,6 +168,7 @@ def ranks_global(query, prototypes, rows, inventory, query_valid, prototype_vali
         correct=np.where(np.isnan(rank), np.nan, rank == 1),
         best=best,
         recall=recall,
+        top=top,
     )
 
 
@@ -189,7 +195,9 @@ def evaluate(root, stage):
         )
     report, chosen = {}, {}
     cache_path = root / "alignment-development-cache.json"
-    development_cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    development_cache = (
+        json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    )
     lock = (
         json.loads((root / "alignment-selection.json").read_text()) if final else None
     )
@@ -227,6 +235,7 @@ def evaluate(root, stage):
             data.inventory,
             query_valid,
             prototype_valid,
+            top_k=20 if final else 0,
         )
         value = dict(
             mrr=float(np.nanmean(rank["mrr"])),
@@ -241,7 +250,17 @@ def evaluate(root, stage):
         )
         if final:
             comparison = paired(rank["mrr"], natives[target]["mrr"], sub, family=6)
-            value.update(comparison=comparison, gate=gate(comparison, -0.05))
+            adequate = bool(comparison.get("groups")) and all(
+                g["adequate"] and g["adjusted"]
+                for g in comparison.get("groups", {}).values()
+            )
+            passed = adequate and all(
+                g["adjusted"][0] >= -0.05 for g in comparison["groups"].values()
+            )
+            value.update(
+                comparison=comparison,
+                gate="PASS" if passed else "FAIL" if adequate else "INCONCLUSIVE",
+            )
             # Full affine FP32 path versus FP64; rank/decision parity is measured.
             q32 = vectors[source][ids].astype(np.float32) @ a.astype(
                 np.float32
@@ -253,10 +272,14 @@ def evaluate(root, stage):
                 data.inventory,
                 query_valid,
                 prototype_valid,
+                top_k=20,
             )
             value["precision"] = dict(
                 max_vector_error=float(np.max(abs(query - q32))),
                 best_agreement=float(np.mean(rank32["best"] == rank["best"])),
+                top20_order_agreement=float(
+                    np.mean(np.all(rank32["top"] == rank["top"], axis=1))
+                ),
                 rank_agreement=float(
                     np.mean(
                         (rank32["rank"] == rank["rank"])

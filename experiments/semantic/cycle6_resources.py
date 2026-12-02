@@ -62,16 +62,19 @@ def start_stamp(pid):
         return None
 
 
-def check_lease(root):
+def check_lease(root, verification=False):
     root = Path(root)
     tier = json.loads((root / "primary-tier.json").read_text())
-    if time.time() >= tier["deadline_epoch"]:
-        raise TimeoutError("Cycle 6 absolute inference deadline")
+    deadline = tier["deadline_epoch"] - (0 if verification else 600)
+    if time.time() >= deadline:
+        raise TimeoutError(
+            "Cycle 6 absolute inference deadline or ten-minute verification reserve"
+        )
     lease = Path(os.environ["CYCLE6_RESOURCE_LEASE"])
     state = json.loads(lease.read_text())
     if not state["healthy"] or time.time() - state["epoch"] > 5:
         raise TimeoutError("Cycle 6 supervisor lease stale or unhealthy")
-    return tier["deadline_epoch"], str(lease)
+    return deadline, str(lease)
 
 
 def run(root, name, command, inference=False, timeout=3600):
