@@ -132,7 +132,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-semantic/bin/python \
 ## Fits, locks and final scoring
 
 Each model's calibration requires completed definition and calibration/development
-vectors. Experience locks require the exact 5k training pool. The scheduler
+vectors. Experience locks require the exact 5k seed-0 training pool; completion
+of other seeds is not a prerequisite. The final compute order prioritizes seed 0
+at 1k/5k/10k/25k/50k, followed by the remaining three-seed unions at those sizes.
+The protocol records this compute-order amendment before final WSD scoring.
+The scheduler
 `cycle5_finish_inputs` waits for these prerequisites and fits completed sizes;
 it never opens final labels or reduces the requested sample size.
 

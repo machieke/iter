@@ -231,7 +231,9 @@ def run(root, destination):
             gate="engineering",
             status="PASS"
             if read("fresh-tests", {}).get("exit_code") == 0
+            and read("fresh-tests", {}).get("clean_checkout") is True
             and read("fresh-reproduction", {}).get("status") == "PASS"
+            and read("fresh-reproduction", {}).get("source_tree_clean") is True
             else "BLOCKED",
         ),
     ]
@@ -264,7 +266,7 @@ def run(root, destination):
             fit_name = f"control-{a}-{b}-{method}"
         if fit_name in registry:
             status, reason = (
-                "COMPLETED",
+                "COMPLETED" if fit_name in transfers else "BLOCKED",
                 "Exact fit and scored holdout"
                 if fit_name in transfers
                 else "Exact fit; evaluation missing",
@@ -326,9 +328,14 @@ def run(root, destination):
                 "No eligible completed high-width paired corpus; exact requested size not substituted",
             )
         elif identifier.startswith("compression-"):
+            completed = identifier.removeprefix("compression-") in controls.get(
+                "compression", {}
+            )
             status, reason = (
-                "COMPLETED",
-                "Training-only representative projection and final scoring",
+                "COMPLETED" if completed else "BLOCKED",
+                "Training-only representative projection and final scoring"
+                if completed
+                else "Final projection scoring absent",
             )
         elif identifier.startswith(("ledger-", "journal-")):
             status, reason = (
@@ -361,9 +368,15 @@ def run(root, destination):
                 else ("BLOCKED_RESOURCE", "Exact path/factorial maps incomplete")
             )
         elif identifier == "residual-displacement":
+            residual = read("residual-results", {}).get("results", {})
+            completed = len(residual) == 6 and all(
+                r.get("status") == "COMPLETED" for r in residual.values()
+            )
             status, reason = (
-                "COMPLETED",
-                "Authored development reuse only; fresh WSD residual test DEFERRED",
+                "COMPLETED" if completed else "BLOCKED_RESOURCE",
+                "Authored development reuse only; fresh WSD residual test DEFERRED"
+                if completed
+                else "One or more exact paired residual maps unavailable",
             )
         elif identifier == "highwidth-mrl":
             status, reason = (
@@ -470,7 +483,7 @@ On **{natural["dialogues"]} natural MultiWOZ dialogues** with **112 correction e
 
 Replay and **424 mid-dialogue restarts** produced zero posterior drift. Of 112 changes, 58 were corrected immediately, one a user turn later, and 53 remained censored. Exact automatic span precision against available source annotations was 0.1044 and recall 0.5818; categorical mentions are incompletely covered by those gold spans, so this is not exhaustive extraction precision. Coreference recovered 0/44 gold links (7 predictions); correction links recovered 37/112. Natural negation/modality/scope and second-human agreement were unavailable. Timing and link analyses added after the initial natural run are marked reporting extensions; the locked parser and primary result were unchanged. [Natural report](cycle-5-natural-dialogue-results.json).
 
-Actual PeTTa/PLN retained-state inference passed 32 withdrawal/re-inference cycles against fresh truth-value rebuilds. The real persistent worker plus command bridge passed 16 authored updates and four restarts with zero posterior drift. Authoritative snapshots retire absent owned support and invalidate dependent conclusions. Strength/confidence remain separate from normalized candidate posteriors. Conversion calibration is an authored Bernoulli diagnostic, **not natural-language truth calibration**. The source-only neural worker and actual channel subprocess also ran; published hypotheses remain untrusted data and original message delivery is preserved. No hosted LLM loop ran. [PLN](cycle-5-pln.json), [PLN worker](cycle-5-pln-worker-results.json), [channel/encoder worker](cycle-5-worker.json).
+Actual PeTTa/PLN retained-state inference passed 32 withdrawal/re-inference cycles against fresh truth-value rebuilds. The real persistent worker plus command bridge passed 16 authored updates and four restarts with zero posterior drift. Authoritative snapshots retire absent owned support and invalidate dependent conclusions. Strength/confidence remain separate from normalized candidate posteriors. Conversion calibration is an authored Bernoulli diagnostic, **not natural-language truth calibration**. The source-only neural worker and actual channel subprocess also ran; published hypotheses remain untrusted data and original message delivery is preserved. A matched natural-data quality comparison of no reasoning, relational compatibility and PLN with automatic versus gold annotations remains unexecuted. No hosted LLM loop ran. [PLN](cycle-5-pln.json), [PLN worker](cycle-5-pln-worker-results.json), [channel/encoder worker](cycle-5-worker.json).
 
 ## Engineering and limits
 
@@ -550,7 +563,7 @@ The next decision must follow calibrated evidence quality and natural correction
             "11",
             "Mechanics verified",
             "Real channel, neural worker, actual PLN retained state and combined persistent-worker snapshot bridge",
-            "Authored truth conversion; no automatic natural truth calibration or hosted LLM loop",
+            "Authored truth conversion; matched automatic/gold no-reasoning/relational/PLN natural quality comparison and hosted LLM loop absent",
         ),
         (
             "12",
