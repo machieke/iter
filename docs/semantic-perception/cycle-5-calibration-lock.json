@@ -1,0 +1,443 @@
+{
+  "models": {
+    "0": {
+      "model": 0,
+      "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+      "selection_hash": "98cc47e207cd11bf08508f50e49845271adec96201ea1f61eeb0f6584932009a",
+      "calibration_hash": "992ee20c277372f71172fafce8fd8a32ed2d259b8d93a49a374c9711941c2bbd",
+      "development_hash": "9327176052b16af76360c20afd75b0f27af3a990ee027e139c118a2a2f8320ca",
+      "unknown_fit": {
+        "mean": [
+          0.5869264707820673,
+          0.12400414856864078,
+          0.8474992546759588,
+          1.9979482460718214,
+          0.5549730299589082,
+          0.04191047901064636
+        ],
+        "scale": [
+          0.09155188005960131,
+          0.2992684926176538,
+          0.29269740699171204,
+          0.661078299211946,
+          0.08415387221291984,
+          0.026262713709870517
+        ],
+        "weights": [
+          -1.4035875993496754,
+          0.7062047895981604,
+          0.5598451467336585,
+          -0.0728175403048924,
+          -0.7839582610023609,
+          -1.0778308797118084,
+          0.31435014159502345
+        ],
+        "l2": 1.0
+      },
+      "correctness_fit": {
+        "mean": [
+          0.47761141559890724,
+          0.10090837589773144,
+          0.8759025184925622,
+          1.6258303852409448,
+          0.45160930312906156,
+          0.034104652294913475
+        ],
+        "scale": [
+          0.24296247583519628,
+          0.2742468484249214,
+          0.27062922610056467,
+          0.9801169452157689,
+          0.2290041392192695,
+          0.028766002510716593
+        ],
+        "weights": [
+          -1.5116260961537744,
+          1.4248760712284847,
+          -0.48000904610699563,
+          -0.3276939548002357,
+          -0.29178513719116483,
+          0.027916007644458556,
+          -0.04881462997196383
+        ],
+        "l2": 1.0
+      },
+      "policies": {
+        "logistic": {
+          "unknown_threshold": 0.87,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.04,
+          "development_aliased_precision": 0.8,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "max_similarity": {
+          "unknown_threshold": 0.32,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.01,
+          "development_aliased_precision": 0.8333333333333334,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "margin": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        },
+        "entropy": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        },
+        "neighborhood": {
+          "unknown_threshold": 0.33,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.008,
+          "development_aliased_precision": 1.0,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "lexical_availability": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.71,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        }
+      },
+      "selected_policy": "logistic",
+      "temperatures": {
+        "0.01": 2.1697399880597383,
+        "0.03": 1.404405841841724,
+        "0.1": 1.40408654514635,
+        "0.3": 1.4889549207415969,
+        "1.0": 1.5328366721197593
+      },
+      "temperature": 0.1,
+      "final_labels_opened": false,
+      "features": [
+        "maximum_similarity",
+        "margin",
+        "normalized_entropy",
+        "log_candidate_count",
+        "top5_neighborhood_mean",
+        "candidate_similarity_dispersion"
+      ],
+      "prototype_dispersion": "Unavailable for definition-only primary calibration; no fabricated training dispersion",
+      "fixed_unknown_threshold_control": 0.8
+    },
+    "1": {
+      "model": 1,
+      "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+      "selection_hash": "8d812f49046f4413984e1d59fb66d52fddaf37d3982c08ad5b76e634ca17d1ee",
+      "calibration_hash": "992ee20c277372f71172fafce8fd8a32ed2d259b8d93a49a374c9711941c2bbd",
+      "development_hash": "9327176052b16af76360c20afd75b0f27af3a990ee027e139c118a2a2f8320ca",
+      "unknown_fit": {
+        "mean": [
+          0.8154670161793567,
+          0.11343140315582707,
+          0.8279121912594667,
+          1.9979482460718214,
+          0.7952520943375301,
+          0.056353542907359326
+        ],
+        "scale": [
+          0.0775812633361168,
+          0.30248653878661036,
+          0.2887844332527254,
+          0.661078299211946,
+          0.07582524283937138,
+          0.03905837956713283
+        ],
+        "weights": [
+          -1.4073901361958283,
+          -0.5923184036807162,
+          -0.4303691230760323,
+          -0.459328593024739,
+          -1.0186026661519192,
+          -0.09373100625110459,
+          0.42667834098064206
+        ],
+        "l2": 1.0
+      },
+      "correctness_fit": {
+        "mean": [
+          0.6635862844159515,
+          0.09230480431805428,
+          0.8599635456373909,
+          1.6258303852409448,
+          0.6471363917671651,
+          0.04585769554086365
+        ],
+        "scale": [
+          0.32509046682839093,
+          0.2764175653767895,
+          0.2689836766573524,
+          0.9801169452157689,
+          0.3170641740471863,
+          0.04150587179487328
+        ],
+        "weights": [
+          -1.7125381253898384,
+          0.7987082751178352,
+          0.896886779524831,
+          0.8152538525637248,
+          -0.9302661494231331,
+          0.7509768113368638,
+          0.7979773202227985
+        ],
+        "l2": 1.0
+      },
+      "policies": {
+        "logistic": {
+          "unknown_threshold": 0.86,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.028,
+          "development_aliased_precision": 0.8235294117647058,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "max_similarity": {
+          "unknown_threshold": 0.27,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.002,
+          "development_aliased_precision": 1.0,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "margin": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        },
+        "entropy": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        },
+        "neighborhood": {
+          "unknown_threshold": 0.27,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.002,
+          "development_aliased_precision": 1.0,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": true,
+          "known_feasible": true
+        },
+        "lexical_availability": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 0.58,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0006693440428380187,
+          "development_selective_error": 0.0,
+          "unknown_feasible": false,
+          "known_feasible": true
+        }
+      },
+      "selected_policy": "logistic",
+      "temperatures": {
+        "0.01": 2.4461915767501106,
+        "0.03": 1.6384140999938923,
+        "0.1": 1.465943240220972,
+        "0.3": 1.499347825657344,
+        "1.0": 1.5344625562076968
+      },
+      "temperature": 0.1,
+      "final_labels_opened": false,
+      "features": [
+        "maximum_similarity",
+        "margin",
+        "normalized_entropy",
+        "log_candidate_count",
+        "top5_neighborhood_mean",
+        "candidate_similarity_dispersion"
+      ],
+      "prototype_dispersion": "Unavailable for definition-only primary calibration; no fabricated training dispersion",
+      "fixed_unknown_threshold_control": 0.8
+    },
+    "2": {
+      "model": 2,
+      "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+      "selection_hash": "e7ec5e518d038d3d9f6de524fb9c62f68770321607c60678710e8931562f04a7",
+      "calibration_hash": "992ee20c277372f71172fafce8fd8a32ed2d259b8d93a49a374c9711941c2bbd",
+      "development_hash": "9327176052b16af76360c20afd75b0f27af3a990ee027e139c118a2a2f8320ca",
+      "unknown_fit": {
+        "mean": [
+          0.6319096649084552,
+          0.12412952851766386,
+          0.8453769040884982,
+          1.9979482460718214,
+          0.5999782942050708,
+          0.04318981734442205
+        ],
+        "scale": [
+          0.08458527933354579,
+          0.2990829650390033,
+          0.2924968929904987,
+          0.661078299211946,
+          0.07786778764232939,
+          0.02932020546502192
+        ],
+        "weights": [
+          -1.425511690194837,
+          -0.1791542814239713,
+          -0.8441069516207916,
+          -1.2885216450400598,
+          -0.7351730765639152,
+          -0.5179110433873619,
+          0.25755331738187437
+        ],
+        "l2": 1.0
+      },
+      "correctness_fit": {
+        "mean": [
+          0.5142164898192555,
+          0.10101040383124897,
+          0.8741754557020156,
+          1.6258303852409448,
+          0.48823233690937634,
+          0.035145713864023445
+        ],
+        "scale": [
+          0.25756918227798065,
+          0.27409070419606396,
+          0.27063533399412926,
+          0.9801169452157689,
+          0.24390997396036312,
+          0.03134128015398527
+        ],
+        "weights": [
+          -1.3831613734190848,
+          3.046356146141652,
+          1.3107868831504028,
+          1.397236539461916,
+          -0.44293212073051974,
+          -1.4290174457888023,
+          0.2022458940486629
+        ],
+        "l2": 1.0
+      },
+      "policies": {
+        "logistic": {
+          "unknown_threshold": 0.9400000000000001,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.002,
+          "development_aliased_precision": 1.0,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": true,
+          "known_feasible": false
+        },
+        "max_similarity": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": false,
+          "known_feasible": false
+        },
+        "margin": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": false,
+          "known_feasible": false
+        },
+        "entropy": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": false,
+          "known_feasible": false
+        },
+        "neighborhood": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": false,
+          "known_feasible": false
+        },
+        "lexical_availability": {
+          "unknown_threshold": 1.01,
+          "known_threshold": 1.01,
+          "development_aliased_recall": 0.0,
+          "development_aliased_precision": null,
+          "development_known_coverage": 0.0,
+          "development_selective_error": null,
+          "unknown_feasible": false,
+          "known_feasible": false
+        }
+      },
+      "selected_policy": "logistic",
+      "temperatures": {
+        "0.01": 1.9632599150463965,
+        "0.03": 1.3272165611322937,
+        "0.1": 1.3713671394273683,
+        "0.3": 1.4727664431019853,
+        "1.0": 1.5238430072786666
+      },
+      "temperature": 0.03,
+      "final_labels_opened": false,
+      "features": [
+        "maximum_similarity",
+        "margin",
+        "normalized_entropy",
+        "log_candidate_count",
+        "top5_neighborhood_mean",
+        "candidate_similarity_dispersion"
+      ],
+      "prototype_dispersion": "Unavailable for definition-only primary calibration; no fabricated training dispersion",
+      "fixed_unknown_threshold_control": 0.8
+    }
+  },
+  "selection_lock_hash": "5ca8d603f061fc44f9303406fbf587320739554336bd23a5cb63461792302dae",
+  "final_labels_opened": false,
+  "threshold_source": "Development only",
+  "fit_source": "Calibration only"
+}
