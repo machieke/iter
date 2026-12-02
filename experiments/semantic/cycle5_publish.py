@@ -58,6 +58,9 @@ def run(root, destination):
         "fresh-reproduction",
         "fresh-pln-worker",
         "fresh-pln",
+        "final-evaluation-start",
+        "final-evaluation-run",
+        "final-score-hashes-before-serialization-repair",
     ]
     for model in range(3):
         copied += [
