@@ -1,5 +1,5 @@
 {
-  "revision": "a889c42c3401310df48914ba11eee4c43128e320",
+  "revision": "c87183cf68281e907c2958098fd7af79aa9b94da",
   "checkout": "/tmp/iter-cycle5-final-ahdy_wav",
   "command": [
     "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
@@ -7,11 +7,11 @@
     "pytest",
     "-q"
   ],
-  "output": "........................................................................ [ 42%]\n........................................................................ [ 84%]\n...........................                                              [100%]\n171 passed in 132.56s (0:02:12)\n",
+  "output": "........................................................................ [ 41%]\n........................................................................ [ 83%]\n.............................                                            [100%]\n173 passed in 108.37s (0:01:48)\n",
   "exit_code": 0,
-  "wall_seconds": 135.21652045845985,
+  "wall_seconds": 110.28421779349446,
   "reused_installed_environment": true,
   "reused_local_assets": true,
   "clean_checkout": true,
-  "repeat_reason": "Sparse subgroup serialization repair and its regression test after the 170-test clean pass"
+  "repeat_reason": "Resource sampler retry/fail-closed repair, two new regression tests, and compute-only path timing extension after the 171-test pass"
 }
