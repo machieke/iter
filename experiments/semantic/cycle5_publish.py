@@ -424,6 +424,32 @@ def make_documents(out, numeric, selection, transfers, natural, corpus, resource
     ledger = read("ledger-performance")["sizes"]["16384"]
     journal = read("journal-performance")["sizes"]["16384"]
     qwen_audit = numeric["native"][0]["prototype_audits"]
+    factorial = read("factorial-results", {})
+    factorial_summary = ""
+    effects = [
+        ("0-1", "source_at_new_inventory"),
+        ("0-2", "source_at_new_inventory"),
+        ("1-0", "inventory_at_new_source"),
+        ("2-0", "inventory_at_new_source"),
+    ]
+    if all(
+        effect in factorial.get(direction, {}).get("comparisons", {})
+        for direction, effect in effects
+    ):
+        changes = [
+            factorial[d]["comparisons"][e]["mrr"]["estimate"] for d, e in effects
+        ]
+        factorial_summary = (
+            "At the fixed 5k diagnostic size, changing Qwen's source to its readout "
+            f"changed MRR by {changes[0]:+.4f} toward BGE and {changes[1]:+.4f} "
+            "toward Mixedbread with each selected target inventory held fixed. "
+            "Changing Qwen's target inventory with the selected source held fixed "
+            f"changed incoming MRR by {changes[2]:+.4f} from BGE and "
+            f"{changes[3]:+.4f} from Mixedbread. The nominal document and expression "
+            "intervals are recorded for every effect. This exploratory factorial "
+            "separates source and inventory interventions; native sense improvement "
+            "does not establish transferable geometry.\n"
+        )
     rows = [
         "| Model | Selected view | Old macro | Selected macro | Sense gate | Experience gate |",
         "|---|---|---:|---:|---|---|",
@@ -476,6 +502,8 @@ Completed **{numeric["completed_primary_fits"]}/90 primary 1024D maps**, **{nume
 {chr(10).join(transfer_rows)}
 
 Full metrics, geometry, rank/conditioning, uncertainty and exact fit checksums are in the [fit registry](cycle-5-fit-registry.json) and [transfer results](cycle-5-transfer-results.json). [Paired factorial effects](cycle-5-factorial-results.json) hold inputs and 5k training pairs fixed while changing source or target-definition view. They do not isolate all contributions of normalization, map conditioning or retrieval scoring. No causal width attribution is made across checkpoints.
+
+{factorial_summary}
 
 Experiential inventories use fixed concepts and the first 5k training observations with 1/5/10/25 labels per supported sense. Unsupported concepts retain their definitions. The primary comparison is against the best development-selected control with the **same label budget**, including frequency/prior and ridge classifier controls. Definition-only comparisons have less supervision and are explicitly secondary. [Prototype audit](cycle-5-prototype-audit.json), [transferred experience](cycle-5-experiential-transfer-results.json).
 
