@@ -76,7 +76,13 @@ def draw(directory="docs/semantic-perception"):
         fontsize=11,
     )
     for suffix in ("png", "svg", "pdf"):
-        fig.savefig(directory / ("cycle-6-comparisons." + suffix), dpi=180)
+        path = directory / ("cycle-6-comparisons." + suffix)
+        fig.savefig(path, dpi=180)
+        if suffix == "svg":
+            path.write_text(
+                "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                + "\n"
+            )
     plt.close(fig)
 
 
