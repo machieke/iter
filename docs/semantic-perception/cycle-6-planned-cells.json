@@ -1,0 +1,941 @@
+{
+  "schema_version": 1,
+  "stage": "before-final-evaluation",
+  "cells": [
+    {
+      "id": "candidate/0/json/development",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": false
+    },
+    {
+      "id": "candidate/0/json/final",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": true
+    },
+    {
+      "id": "candidate/0/meaning/development",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": false
+    },
+    {
+      "id": "candidate/0/meaning/final",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": true
+    },
+    {
+      "id": "candidate/1/json/development",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": false
+    },
+    {
+      "id": "candidate/1/json/final",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": true
+    },
+    {
+      "id": "candidate/1/meaning/development",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": false
+    },
+    {
+      "id": "candidate/1/meaning/final",
+      "status": "PLANNED",
+      "reason": null,
+      "final_selection_only": true
+    },
+    {
+      "id": "native/0/fresh-1024",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "native/1/fresh-1024",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "native/2/fresh-1024",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/lexical-overlap",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/frequency-prior",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/relative-margin",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/native-score-fusion",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/matched-label-linear",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/candidate-feature-linear",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/temperature",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/log-linear",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/aliased-unknown",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "primary/known-grounding",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "transfer/0-1/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-1/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-1/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-1/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-1/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-2/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/0-2/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-2/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-2/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/0-2/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-0/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-0/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-0/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-0/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-0/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-2/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/1-2/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-2/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-2/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/1-2/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-0/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-0/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-0/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-0/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-0/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/5000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/5000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/5000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/5000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/10000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/10000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/10000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/10000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": null
+    },
+    {
+      "id": "transfer/2-1/50000/orthogonal",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/ridge",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/shuffled",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "transfer/2-1/50000/random",
+      "status": "PLANNED",
+      "reason": null,
+      "condition": "10k development MRR gain >=.01 over 5k and resource forecast"
+    },
+    {
+      "id": "retrieval-rerank/0/2",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/5",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/10",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/20",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/oracle",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/lexical-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/0/global-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/2",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/5",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/10",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/20",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/oracle",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/lexical-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/1/global-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/2",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/5",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/10",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/20",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/oracle",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/lexical-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "retrieval-rerank/2/global-exhaustive",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/conservative/snapshot",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/conservative/incremental",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/conservative/hybrid",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/local-parser/snapshot",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/local-parser/incremental",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/local-parser/hybrid",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/gold/snapshot",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/gold/incremental",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "dialogue/gold/hybrid",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/automatic/none",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/automatic/relational",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/automatic/actual-pln",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/gold/none",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/gold/relational",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "natural-quality/gold/actual-pln",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/64/1",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/64/8",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/64/64",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/1024/1",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/1024/8",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/1024/64",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/16384/1",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/16384/8",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "ledger/16384/64",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/1",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/2",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/4",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/0.05s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/0.5s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/fixed/5s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/1",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/2",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/4",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/0.05s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/0.5s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "anytime/adaptive/5s",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/baseline-tests",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/baseline-cached-fit",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/new-tests",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/fresh-checkout-inference",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/fresh-checkout-fit",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/channel-worker-storage",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/pln-retained-rebuild",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/fp32-fp64",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/candidate-order",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/shuffled-context",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/swapped-definition",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/definition-length",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/paraphrase",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "validation/wic-tsv-aux-holdout",
+      "status": "PLANNED",
+      "reason": null
+    },
+    {
+      "id": "wic-tsv-official-test",
+      "status": "BLOCKED",
+      "reason": "No released labels in pinned tree"
+    },
+    {
+      "id": "human-independent-review",
+      "status": "BLOCKED",
+      "reason": "No independent reviewers available in this local execution"
+    },
+    {
+      "id": "unresolved-context-gold",
+      "status": "BLOCKED",
+      "reason": "FEWS does not provide genuinely unresolved-context annotations"
+    },
+    {
+      "id": "provider-generative",
+      "status": "DEFERRED",
+      "reason": "No paid/API authorization; API budget zero"
+    },
+    {
+      "id": "hosted-agent-loop",
+      "status": "DEFERRED",
+      "reason": "No hosted agent/service is provisioned or authorized"
+    },
+    {
+      "id": "native-2560-4096-mrl",
+      "status": "DEFERRED",
+      "reason": "Separate optional resource tier not opened"
+    },
+    {
+      "id": "fresh-768",
+      "status": "DEFERRED",
+      "reason": "Frozen regression controls retained; fresh encoding is separate resource-dependent tier"
+    }
+  ]
+}
