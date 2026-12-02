@@ -358,13 +358,17 @@ def run(root, destination):
                 "Scope and limitations in corresponding report",
             )
         elif identifier in {"factorial-asymmetry", "affine-paths"}:
+            evidence = (
+                read("factorial-results", {})
+                if identifier == "factorial-asymmetry"
+                else controls.get("paths", {})
+            )
+            completed = len(evidence) == 6 and all(
+                r.get("status", "COMPLETED") == "COMPLETED" for r in evidence.values()
+            )
             status, reason = (
                 ("COMPLETED", "Full paired diagnostic recorded")
-                if (
-                    read("factorial-results")
-                    if identifier == "factorial-asymmetry"
-                    else controls.get("paths")
-                )
+                if completed
                 else ("BLOCKED_RESOURCE", "Exact path/factorial maps incomplete")
             )
         elif identifier == "residual-displacement":
