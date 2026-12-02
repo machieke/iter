@@ -111,6 +111,16 @@ contract and input hashes bind each cache. Completed shard checksums are verifie
 on load. Partial exact sizes remain incomplete; no truncated replacement is
 silently treated as the requested experiment.
 
+The final primary extraction stopped at 03:22:46 UTC, before the unchanged
+03:36:41 deadline. At the 03:19 forecast, the earliest remaining exact sample
+needed 269 saved chunks: about 1,693 seconds even using the fastest observed
+chunk, against 1,060 seconds left. The fixed extraction order and partial caches
+were preserved. This was an empirical resource forecast, not a mathematical
+speed bound or a decision based on final scores. The
+[stop receipt](cycle-5-primary-stop-forecast.json) records the inputs and stopped
+processes. An explicit [final fit pass](cycle-5-final-fit.json) then checked every
+available exact sample, including those without a completed-union marker.
+
 The initial BGE development selection used an incorrect global sense average.
 Its artifact is retained in
 [the invalid-attempt record](cycle-5-selection-invalid-objective-1.json).

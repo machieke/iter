@@ -53,6 +53,9 @@ def run(root, destination):
         "highwidth-4096-schedule",
         "highwidth-4096-exit",
         "highwidth-stop-forecast",
+        "primary-stop-forecast",
+        "final-fit",
+        "final-scoring-refresh",
         "deadline-enforcement",
         "resource-monitor-repair",
         "fresh-tests",
@@ -174,6 +177,8 @@ def run(root, destination):
         / 1024**3,
         minimum_free_disk_gib=min(s["free_bytes"] for s in samples) / 1024**3,
         stops=read("deadline-enforcement", {}).get("stops", []),
+        primary_forecast_stop=read("primary-stop-forecast"),
+        highwidth_forecast_stop=read("highwidth-stop-forecast"),
         api_spend_usd=0,
         gpu_provisioning=False,
         unmetered_costs="Local CPU, disk, electricity and network bandwidth; no monetary total assigned",
@@ -505,6 +510,8 @@ The holdout contains **5,000 MASC mentions**, including **3,381 known** and **82
 ## Cross-model transfer and experience
 
 Completed **{numeric["completed_primary_fits"]}/90 primary 1024D maps**, **{numeric["total_full_width_maps"]} total full-width fits** including controls/factorials, and **{numeric["compression_maps"]} compression fits**. Training sizes and seeds are reported separately; missing 50k cells never inherit a smaller cell's result. Source-only transfer encodes zero target queries; the target-native oracle is a separate arm.
+
+All six 50k seed-0 primary comparisons and their 36 map controls completed. Three seeds completed through 10k for all directions; BGE–Mixedbread also completed all three seeds at 25k and 50k. The 16 missing primary cells are Qwen-related directions at 25k/50k for seeds 1/2. Remaining Qwen extraction stopped before the unchanged deadline because the fixed-order completion forecast exceeded the remaining budget even at the fastest observed saved-batch speed. This resource decision used input order and timings only; partial caches were retained. [Forecast and stop receipt](cycle-5-primary-stop-forecast.json), [final fit pass](cycle-5-final-fit.json), [scoring refresh](cycle-5-final-scoring-refresh.json).
 
 {chr(10).join(transfer_rows)}
 
