@@ -713,7 +713,7 @@ def figures(out, native, transfers, ledger):
         ylabel="Known MRR",
         title="Transfer learning curves (mean completed seeds)",
     )
-    ax.legend(ncol=3)
+    ax.legend(ncol=6, loc="upper center", bbox_to_anchor=(0.5, -0.25), fontsize=8)
     fig.tight_layout()
     fig.savefig(out / "cycle-5-transfer.svg", metadata={"Date": None})
     plt.close(fig)
