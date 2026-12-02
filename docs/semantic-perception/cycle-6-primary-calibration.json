@@ -1,0 +1,702 @@
+{
+  "schema": "cycle6-calibration-v1",
+  "input_hash": "834571997364c5e9152ead36176204e74f818d3c567c8919d8c05d3bc06b8120",
+  "models": {
+    "lexical": {
+      "fit": {
+        "mean": [
+          0.2575423462020942,
+          0.08084375732809579,
+          0.06708760363443246,
+          1.4262891760274201,
+          0.18183907867215565,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.1787160994618528,
+          0.10573088128057674,
+          0.062144625846993554,
+          0.7561954459815752,
+          0.13199703888710831,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.7258070092671911,
+          -0.09278624014033289,
+          -0.3525921667858252,
+          -0.2752036391438508,
+          -0.1686664099347767,
+          0.48143131287199065,
+          -2.712710725252924,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.5,
+      "calibration_nll": 1.368382305614623,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 0.64,
+        "known_threshold": 0.79,
+        "development_aliased_recall": 0.0045045045045045045,
+        "development_aliased_precision": 1.0,
+        "development_known_coverage": 0.0011074197120708748,
+        "development_selective_error": 0.0,
+        "unknown_feasible": true,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:a47ebd604fc3bbb133237a69a03cc429ae925492c574359a8a3653cf25a0fee5"
+    },
+    "frequency": {
+      "fit": {
+        "mean": [
+          0.0,
+          0.0,
+          0.0,
+          1.4262891760274201,
+          0.0,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1e-08,
+          1e-08,
+          1e-08,
+          0.7561954459815752,
+          1e-08,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.6372917191256072,
+          0.0,
+          0.0,
+          0.0,
+          -0.23285398682113911,
+          0.0,
+          -2.6690777176681824,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.402647274596812,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 1.01,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.0,
+        "development_selective_error": null,
+        "unknown_feasible": false,
+        "known_feasible": false
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:5d472078f7a7036714486de65c7ba863f957d545fd46bb3c5be48f64d4094b0e"
+    },
+    "native-0": {
+      "fit": {
+        "mean": [
+          0.618103117093937,
+          0.034704802232394805,
+          0.033706474978021615,
+          1.4262891760274201,
+          0.5851509704808524,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.19207469354098056,
+          0.043556264471126656,
+          0.031164294440398643,
+          0.7561954459815752,
+          0.18296315669720442,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.7872573140627256,
+          -4.945380184492785,
+          0.01990868421693139,
+          0.0017956866009987834,
+          -0.06371373750824744,
+          4.204238086902821,
+          -2.172918302851786,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.2904805432684858,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.74,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.01107419712070875,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:e6c0208fd5b8e412b0d7142b9f4ed047cb856dd6cf2e32d782dc088ad2483e15"
+    },
+    "native-1": {
+      "fit": {
+        "mean": [
+          0.801424339137229,
+          0.006564403249197092,
+          0.007306592556088101,
+          1.4262891760274201,
+          0.7947086109137363,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.23730104936495344,
+          0.008695955129569406,
+          0.007083969819570887,
+          0.7561954459815752,
+          0.23536296644266563,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.7397694198390836,
+          -9.72770543074856,
+          -0.6176208274721545,
+          0.28572404095652343,
+          -0.36183747152977536,
+          9.396649377474521,
+          -2.3081592027215643,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.3739087821611702,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 1.01,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.0,
+        "development_selective_error": null,
+        "unknown_feasible": false,
+        "known_feasible": false
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:af2a080a7f53f6d9e60f65d0506899b2fca98164f53227a3596562e914bfda08"
+    },
+    "native-2": {
+      "fit": {
+        "mean": [
+          0.6617508072508694,
+          0.024851933669175368,
+          0.020687693793196255,
+          1.4262891760274201,
+          0.638945344482006,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.20855071019463503,
+          0.03075283024714421,
+          0.017847908755829298,
+          0.7561954459815752,
+          0.2017485622354488,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.7606773102374307,
+          0.28357609119437716,
+          -0.33039195371829394,
+          -0.5222647800883857,
+          0.04237916249046193,
+          -0.3521926102801422,
+          -2.5566579235248037,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.3134443615255011,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.68,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.0033222591362126247,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:00905d7197430caf1dd94d1ca721bf4b75ca01657e18236fdd1233931dfe8320"
+    },
+    "native-fusion": {
+      "fit": {
+        "mean": [
+          0.4422072937167394,
+          0.18258159849051162,
+          0.16298929157391678,
+          1.4262891760274201,
+          0.2717424075887648,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.6599761814804835,
+          0.22580777842108232,
+          0.14639657729473016,
+          0.7561954459815752,
+          0.6428589616099861,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.7770041781784699,
+          -1.9211189459357823,
+          -0.052829919538440885,
+          -0.27441218443168125,
+          0.025906625539747864,
+          1.7029128218723928,
+          -2.596379087375206,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.095231130860714,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 0.45,
+        "known_threshold": 0.85,
+        "development_aliased_recall": 0.0045045045045045045,
+        "development_aliased_precision": 1.0,
+        "development_known_coverage": 0.06423034330011074,
+        "development_selective_error": 0.049180327868852514,
+        "unknown_feasible": true,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:bd5c825ed5d639667ef5dfb357c9d0944ce88d25f5295b4366e489252cd4a4f3"
+    },
+    "linear-baseline": {
+      "fit": {
+        "mean": [
+          -2.924551560802825,
+          0.18619466411593463,
+          0.18406858263817877,
+          1.4262891760274201,
+          -3.103083918371654,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0935638015898166,
+          0.23246564613131118,
+          0.17020287256055072,
+          0.7561954459815752,
+          1.1460800836238216,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.8001804557159957,
+          -4.841537463501574,
+          -0.044077112812140926,
+          0.006750393907888114,
+          -0.41236712196927394,
+          4.451872611573626,
+          -2.8442130949590343,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.196379331707946,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.9500000000000001,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.017718715393133997,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:83097e3d1553caa90073c6aa71a70419636f4a926f30434beb48a8da6cbeb8ca"
+    },
+    "candidate-0": {
+      "fit": {
+        "mean": [
+          -7.214289305645686,
+          0.6074504712116124,
+          0.4086231091856376,
+          1.4262891760274201,
+          -7.733340600372309,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.9758972873089156,
+          1.0730351363855124,
+          0.5710550591472494,
+          0.7561954459815752,
+          2.8183645051880544,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.6949100027670723,
+          2.4724090870689954,
+          -0.018600501508758617,
+          -1.1284209171417552,
+          -0.15850947182346362,
+          -2.0904510963816847,
+          -2.4479918907304827,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 2.0,
+      "calibration_nll": 1.3432317801628604,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.88,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.013289036544850499,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:b7e6209b5062118d21efd33c4f481378ebeea1c34a219e34f0450efcdb032ab2"
+    },
+    "candidate-1": {
+      "fit": {
+        "mean": [
+          2.489374774199704,
+          1.8082462307992835,
+          1.742335820836995,
+          1.4262891760274201,
+          0.7865456388532399,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          -1.5015907134607906,
+          0.6790195344951493
+        ],
+        "scale": [
+          3.19711664773145,
+          2.3980492063185697,
+          1.6087411114492196,
+          0.7561954459815752,
+          2.98583930263438,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1.5748789582332752,
+          1.6821177796540052
+        ],
+        "weights": [
+          -0.7633537429638108,
+          0.6774820752153687,
+          -0.10738993132389987,
+          0.24275215057837438,
+          -0.1119067650194727,
+          1.218707330139602,
+          -2.6126725820586585,
+          0.0,
+          0.0,
+          2.1320052846376436,
+          1.0525008379484584
+        ],
+        "l2": 0.01
+      },
+      "temperature": 4.0,
+      "calibration_nll": 1.365045958803921,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 0.41000000000000003,
+        "known_threshold": 0.93,
+        "development_aliased_recall": 0.02702702702702703,
+        "development_aliased_precision": 0.8571428571428571,
+        "development_known_coverage": 0.0022148394241417496,
+        "development_selective_error": 0.0,
+        "unknown_feasible": true,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:be712c575e7b81b5f6ff85f7833d9034af944c7dd5d8f40ba12532437ec1f9df"
+    },
+    "linear-candidate-0": {
+      "fit": {
+        "mean": [
+          -2.9388053977821373,
+          0.18830669083671653,
+          0.19063269457376758,
+          1.4262891760274201,
+          -3.1215121939491484,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.10644870419224,
+          0.22929378535126962,
+          0.17686330263760028,
+          0.7561954459815752,
+          1.1627751666653907,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -0.8183576809881232,
+          -6.231793017052074,
+          -0.035572049142661,
+          0.20084218449855476,
+          -0.4529372265965892,
+          5.905990085292601,
+          -2.834042217722791,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.1924990939346851,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 0.48,
+        "known_threshold": 0.9500000000000001,
+        "development_aliased_recall": 0.036036036036036036,
+        "development_aliased_precision": 0.8,
+        "development_known_coverage": 0.013289036544850499,
+        "development_selective_error": 0.0,
+        "unknown_feasible": true,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:e02dbb4def887017c936f3518eabaacacef4a19977ac58084d93f31e764b0b10"
+    },
+    "linear-candidate-1": {
+      "fit": {
+        "mean": [
+          -2.906201241661497,
+          0.2539069665744778,
+          0.2325300433148518,
+          1.4262891760274201,
+          -3.144041959371256,
+          0.9276018099547512,
+          0.0,
+          0.0,
+          -1.2412291736776069,
+          0.5858719782743653
+        ],
+        "scale": [
+          1.1068045359461074,
+          0.3067143339449017,
+          0.1980729269591974,
+          0.7561954459815752,
+          1.1703507296949738,
+          0.2591460825932383,
+          1e-08,
+          1e-08,
+          1.7313422723083256,
+          1.6888512899361263
+        ],
+        "weights": [
+          -0.8159938464618279,
+          -1.5710892254641275,
+          -0.11916783432545279,
+          -0.46210395272628096,
+          -0.17146968994030243,
+          1.1721900251206323,
+          -2.82879298787758,
+          0.0,
+          0.0,
+          0.04801461765207181,
+          0.0996843228893091
+        ],
+        "l2": 0.01
+      },
+      "temperature": 0.5,
+      "calibration_nll": 1.220564294154181,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.92,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.006644518272425249,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:2dc2ab91a04b538767ad597275f441fc6044e7842c338a90adb0360f7d4646ac"
+    },
+    "relative-margin": {
+      "fit": {
+        "mean": [
+          0.024851933669175368,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.03075283024714421,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          -1.3199049390673274,
+          -1.1071372253299807,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 1.0
+      },
+      "temperature": 0.25,
+      "calibration_nll": 1.330599582312595,
+      "calibration_observations": 1105,
+      "development_policy": {
+        "unknown_threshold": 1.01,
+        "known_threshold": 0.61,
+        "development_aliased_recall": 0.0,
+        "development_aliased_precision": null,
+        "development_known_coverage": 0.007751937984496124,
+        "development_selective_error": 0.0,
+        "unknown_feasible": false,
+        "known_feasible": true
+      },
+      "calibration_prior_unknown": 0.25520361990950224,
+      "prior_semantics": "Fitted empirical unknown prevalence; conditional known candidates uniform before score likelihoods",
+      "calibration_id": "cycle6-calibration:5ed7df6862f2a1d7976fcc20a62025dd58e4b3f6b4fe7ebb0cf5cb1d33c40ad0"
+    }
+  }
+}

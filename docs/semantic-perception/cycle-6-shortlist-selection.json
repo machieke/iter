@@ -1,0 +1,894 @@
+{
+  "split": "development",
+  "known": 903,
+  "macro_groups": {
+    "expressions": 103,
+    "senses": 240,
+    "observations": 304
+  },
+  "lexical": {
+    "native-0": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.7906976744186046,
+          "native_micro": 0.5548172757475083,
+          "native_macro": 0.49668284789644007,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.5027685492801772,
+              "macro": 0.46448220064724915,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.46179401993355484,
+              "macro": 0.41666666666666663,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.9435215946843853,
+          "native_micro": 0.5548172757475083,
+          "native_macro": 0.49668284789644007,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.47840531561461797,
+              "macro": 0.4229773462783171,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4274640088593577,
+              "macro": 0.34142394822006467,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9844961240310077,
+          "native_micro": 0.5548172757475083,
+          "native_macro": 0.49668284789644007,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4750830564784053,
+              "macro": 0.4262135922330097,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.42081949058693247,
+              "macro": 0.3163430420711974,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9977851605758582,
+          "native_micro": 0.5548172757475083,
+          "native_macro": 0.49668284789644007,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.3050161812297735,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4750830564784053,
+          "macro": 0.4262135922330097,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.42081949058693247,
+          "macro": 0.3163430420711974,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "native-1": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.6744186046511628,
+          "native_micro": 0.39424141749723146,
+          "native_macro": 0.29692556634304207,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.45625692137320045,
+              "macro": 0.3682038834951456,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.42081949058693247,
+              "macro": 0.2981391585760518,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.8870431893687708,
+          "native_micro": 0.39424141749723146,
+          "native_macro": 0.29692556634304207,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.4012675296655879,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4152823920265781,
+              "macro": 0.3128371089536138,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9700996677740864,
+          "native_micro": 0.39424141749723146,
+          "native_macro": 0.29692556634304207,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4728682170542636,
+              "macro": 0.42162891046386186,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.3125674217907227,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9933554817275747,
+          "native_micro": 0.39424141749723146,
+          "native_macro": 0.29692556634304207,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.4181229773462783,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4152823920265781,
+              "macro": 0.308252427184466,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4850498338870432,
+          "macro": 0.4383495145631068,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.42414174972314506,
+          "macro": 0.31796116504854366,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "native-2": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.8017718715393134,
+          "native_micro": 0.6035437430786268,
+          "native_macro": 0.5286407766990291,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.5171650055370985,
+              "macro": 0.4865695792880259,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.46511627906976744,
+              "macro": 0.40655339805825236,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.9435215946843853,
+          "native_micro": 0.6035437430786268,
+          "native_macro": 0.5286407766990291,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.47840531561461797,
+              "macro": 0.428101402373247,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4274640088593577,
+              "macro": 0.3567961165048543,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9811738648947951,
+          "native_micro": 0.6035437430786268,
+          "native_macro": 0.5286407766990291,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.42081949058693247,
+              "macro": 0.32605177993527507,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.6035437430786268,
+          "native_macro": 0.5286407766990291,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.3050161812297735,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4739756367663344,
+          "macro": 0.4229773462783171,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.42414174972314506,
+          "macro": 0.3309061488673139,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-0-1": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.698781838316722,
+          "native_micro": 0.43410852713178294,
+          "native_macro": 0.33705501618122974,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.4728682170542636,
+              "macro": 0.38001618122977343,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.44518272425249167,
+              "macro": 0.3511326860841424,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.8826135105204873,
+          "native_micro": 0.43410852713178294,
+          "native_macro": 0.33705501618122974,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.4706533776301218,
+              "macro": 0.42189859762675297,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4108527131782946,
+              "macro": 0.3132416396979503,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9723145071982281,
+          "native_micro": 0.43410852713178294,
+          "native_macro": 0.33705501618122974,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4750830564784053,
+              "macro": 0.4225728155339806,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.3151294498381877,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.43410852713178294,
+          "native_macro": 0.33705501618122974,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4728682170542636,
+              "macro": 0.4229773462783171,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.308252427184466,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.48172757475083056,
+          "macro": 0.4367313915857605,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.4230343300110742,
+          "macro": 0.32443365695792875,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-0-2": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.7940199335548173,
+          "native_micro": 0.5758582502768549,
+          "native_macro": 0.5098705501618123,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.512735326688815,
+              "macro": 0.4934466019417475,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4695459579180509,
+              "macro": 0.37807443365695786,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.9390919158361019,
+          "native_micro": 0.5758582502768549,
+          "native_macro": 0.5098705501618123,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.48172757475083056,
+              "macro": 0.4140776699029126,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.42414174972314506,
+              "macro": 0.32605177993527507,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9844961240310077,
+          "native_micro": 0.5758582502768549,
+          "native_macro": 0.5098705501618123,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.31796116504854366,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.5758582502768549,
+          "native_macro": 0.5098705501618123,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.3098705501618123,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4750830564784053,
+          "macro": 0.4262135922330097,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.4219269102990033,
+          "macro": 0.32605177993527507,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-1-0": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.646733111849391,
+          "native_micro": 0.3698781838316722,
+          "native_macro": 0.28478964401294493,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.4186046511627907,
+              "macro": 0.34892125134843577,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.39424141749723146,
+              "macro": 0.3158036677454153,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.902547065337763,
+          "native_micro": 0.3698781838316722,
+          "native_macro": 0.28478964401294493,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.4629014396456257,
+              "macro": 0.3991100323624595,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4152823920265781,
+              "macro": 0.3191747572815534,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.982281284606866,
+          "native_micro": 0.3698781838316722,
+          "native_macro": 0.28478964401294493,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4739756367663344,
+              "macro": 0.4245954692556634,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.3131067961165048,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.3698781838316722,
+          "native_macro": 0.28478964401294493,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.308252427184466,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4750830564784053,
+          "macro": 0.42783171521035596,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.4186046511627907,
+          "macro": 0.3131067961165048,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-1-2": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.6489479512735327,
+          "native_micro": 0.3709856035437431,
+          "native_macro": 0.2524271844660194,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.4318936877076412,
+              "macro": 0.35533980582524266,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.3964562569213732,
+              "macro": 0.29892125134843583,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.9047619047619048,
+          "native_micro": 0.3709856035437431,
+          "native_macro": 0.2524271844660194,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.46622369878183834,
+              "macro": 0.4124595469255663,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4119601328903654,
+              "macro": 0.3178263214670981,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9700996677740864,
+          "native_micro": 0.3709856035437431,
+          "native_macro": 0.2524271844660194,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4695459579180509,
+              "macro": 0.41731391585760513,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.3131067961165048,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.3709856035437431,
+          "native_macro": 0.2524271844660194,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4728682170542636,
+              "macro": 0.4229773462783171,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.416389811738649,
+              "macro": 0.3050161812297735,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4795127353266888,
+          "macro": 0.42944983818770227,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.42081949058693247,
+          "macro": 0.31634304207119734,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-2-0": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.7497231450719822,
+          "native_micro": 0.530454042081949,
+          "native_macro": 0.4305825242718446,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.5027685492801772,
+              "macro": 0.45331715210355983,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.45071982281284606,
+              "macro": 0.39077669902912615,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.9390919158361019,
+          "native_micro": 0.530454042081949,
+          "native_macro": 0.4305825242718446,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.4795127353266888,
+              "macro": 0.43592233009708736,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4219269102990033,
+              "macro": 0.33576051779935273,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9833887043189369,
+          "native_micro": 0.530454042081949,
+          "native_macro": 0.4305825242718446,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4739756367663344,
+              "macro": 0.4245954692556634,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.3163430420711974,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9966777408637874,
+          "native_micro": 0.530454042081949,
+          "native_macro": 0.4305825242718446,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.41974110032362455,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.308252427184466,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4750830564784053,
+          "macro": 0.42783171521035596,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.41971207087486156,
+          "macro": 0.3163430420711974,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    },
+    "transfer-2-1": {
+      "selected_k": 10,
+      "budgets": {
+        "2": {
+          "recall": 0.646733111849391,
+          "native_micro": 0.36323366555924697,
+          "native_macro": 0.27233009708737865,
+          "candidates": 2130,
+          "rerank": {
+            "0": {
+              "micro": 0.42524916943521596,
+              "macro": 0.327831715210356,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.40753045404208194,
+              "macro": 0.3001618122977346,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "5": {
+          "recall": 0.8914728682170543,
+          "native_micro": 0.36323366555924697,
+          "native_macro": 0.27233009708737865,
+          "candidates": 3855,
+          "rerank": {
+            "0": {
+              "micro": 0.4706533776301218,
+              "macro": 0.3943905070118662,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4263565891472868,
+              "macro": 0.32065803667745413,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "10": {
+          "recall": 0.9745293466223699,
+          "native_micro": 0.36323366555924697,
+          "native_macro": 0.27233009708737865,
+          "candidates": 5096,
+          "rerank": {
+            "0": {
+              "micro": 0.4706533776301218,
+              "macro": 0.41084142394822004,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.3066343042071197,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        },
+        "20": {
+          "recall": 0.9955703211517165,
+          "native_micro": 0.36323366555924697,
+          "native_macro": 0.27233009708737865,
+          "candidates": 5934,
+          "rerank": {
+            "0": {
+              "micro": 0.4717607973421927,
+              "macro": 0.4181229773462783,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            },
+            "1": {
+              "micro": 0.4174972314507198,
+              "macro": 0.308252427184466,
+              "model_calls": "One additional candidate-scoring backend; costs from measured cached inference"
+            }
+          }
+        }
+      },
+      "oracle": {
+        "0": {
+          "micro": 0.4806201550387597,
+          "macro": 0.43187702265372163,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        },
+        "1": {
+          "micro": 0.42081949058693247,
+          "macro": 0.3114886731391585,
+          "gold_access": "Acceptable known gold concepts prioritized into the K shortlist"
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null
+    }
+  },
+  "global_retrieval": {
+    "0": {
+      "selected_k": 20,
+      "budgets": {
+        "2": {
+          "recall": 0.5382059800664452
+        },
+        "5": {
+          "recall": 0.6710963455149501
+        },
+        "10": {
+          "recall": 0.7209302325581395
+        },
+        "20": {
+          "recall": 0.7729789590254706
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null,
+      "inventory": "All 27,025 scoped FEWS dictionary concepts; no alias gate"
+    },
+    "1": {
+      "selected_k": 20,
+      "budgets": {
+        "2": {
+          "recall": 0.5791805094130675
+        },
+        "5": {
+          "recall": 0.770764119601329
+        },
+        "10": {
+          "recall": 0.8693244739756367
+        },
+        "20": {
+          "recall": 0.9102990033222591
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null,
+      "inventory": "All 27,025 scoped FEWS dictionary concepts; no alias gate"
+    },
+    "2": {
+      "selected_k": 20,
+      "budgets": {
+        "2": {
+          "recall": 0.5537098560354374
+        },
+        "5": {
+          "recall": 0.6655592469545958
+        },
+        "10": {
+          "recall": 0.7342192691029901
+        },
+        "20": {
+          "recall": 0.7818383167220376
+        }
+      },
+      "selected_recall_interval": null,
+      "selected_recall_gate": null,
+      "inventory": "All 27,025 scoped FEWS dictionary concepts; no alias gate"
+    }
+  },
+  "lexical_scope": "Dataset target occurrence/expression assists candidate alias inventory; not automatic extraction",
+  "source_only_scope": "Transferred retrieval uses only source query vectors; target dictionaries reused; rerankers are explicit additional model calls"
+}

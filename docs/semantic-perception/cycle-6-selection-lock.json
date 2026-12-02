@@ -1,0 +1,27 @@
+{
+  "schema": "cycle6-exact-artifact-lock-v1",
+  "seed": 6,
+  "sources": {
+    "candidate-selection.json": "0262eba43dfc572c9d882e2fa7c7c3cbf28fa1835f3706205fa23a54e4e6f7ab",
+    "primary-selection.json": "5a4b5952dbca788b0555f8fffb6c8d0065f59b1c146acc74d0c8e6abd9f66cc4",
+    "alignment-selection.json": "475de9740b17c3a5fe123800f67eb971c421576d452eb858560632c1c3f92c11",
+    "dialogue-selection.json": "95f22f4f367a375c57a74a09d454cf79183ab003ae14154f485054e8780ed43b",
+    "wic-selection.json": "632a8e9be0bf7fd9d8030f0652d36ddfe6106a53a6bd394d65a0c94bd5e63cfa",
+    "pln-quality-selection.json": "83ecb6d674f40232f96543e50bba4311c7d7423a26c7fb1f7327e917fa65026b",
+    "shortlist-selection.json": "cbdbba3fcb51e4e41fb7cf1b17ce66eae90c53baf5c4bc830a5036e185db550c",
+    "anytime-selection.json": "8a37943126b6c6d7f3ffc8b8d3f785f31e4d4edb3a6b71ed226f13a5a5c1895b",
+    "global-rerank-selection.json": "96fd4b8061d0218a03e8c8061f7525217c628aa3f6283b7d3c385620c872e0f2",
+    "corpus-summary.json": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+    "sgd-summary.json": "3eebdb1674177538e7b2db80c60f05b62193b8896b87a72e85205473417ff372",
+    "wic-summary.json": "ac5700b43f049c0ba6faea3c5963165bb300ee4374f4dd3ae8c4ab4db4db40fe",
+    "features.json": "3a1a137935a109a02e19c050f8eb33e5d5bd94b1ada7fbc5f3ecd89db520024f",
+    "parser-lock.json": "7749ffc6ec177a1e70c799288f2d691779937c5c6c335cede23ea9259bf33e5d",
+    "global-top20-0.npz": "59374ce479bd67bced60d4bf6be01749f6e039c9f9daed536baa4b244bdb6596",
+    "global-top20-1.npz": "d584126d005e6726195f1dae37b53c84873a3b2933d1faa3e80f241480a18cf1",
+    "global-top20-2.npz": "e565b9b2242b7939b359450c32fbe88c891b5e8fef43819c6f39bf09fac8d244"
+  },
+  "prerequisite_revision": "89750c1a5a9f38b47e8af8146a43c2fc08f463f0",
+  "final_labels_access": "Filesystem mode 000, unprivileged research UID, until committed locks verify",
+  "fit_scope": "Training labels for shared candidate classifiers; calibration-only probability and truth conversion; development-only choices",
+  "lock_id": "cycle6:ee4e57531ff70b82f5d2f328680bdfa99da7a970a30f7c4a5a3cf2fd865d3749"
+}

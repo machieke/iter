@@ -1,0 +1,87 @@
+{
+  "revision": "89750c1a5a9f38b47e8af8146a43c2fc08f463f0",
+  "checkout": "/tmp/iter-cycle6-verify-j66_b0pc",
+  "source_tree_clean": true,
+  "reused_environment": true,
+  "reused_pinned_weights": true,
+  "independent_download": false,
+  "cache_audit": {
+    "0": {
+      "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+      "verified_rows": 36366,
+      "expected_rows": 36366,
+      "shard_count": 570
+    },
+    "1": {
+      "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+      "verified_rows": 36366,
+      "expected_rows": 36366,
+      "shard_count": 570
+    },
+    "2": {
+      "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+      "verified_rows": 36366,
+      "expected_rows": 36366,
+      "shard_count": 570
+    },
+    "candidate-0": {
+      "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+      "verified_pairs": 45738,
+      "expected_pairs": 45738,
+      "failed_over_budget": 0
+    },
+    "candidate-1": {
+      "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807",
+      "verified_pairs": 45738,
+      "expected_pairs": 45738,
+      "failed_over_budget": 0
+    }
+  },
+  "selected_refits": {
+    "0-1": {
+      "selected": "0-1-50000-orthogonal",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    },
+    "0-2": {
+      "selected": "0-2-50000-orthogonal",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    },
+    "1-0": {
+      "selected": "1-0-50000-ridge",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    },
+    "1-2": {
+      "selected": "1-2-50000-orthogonal",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    },
+    "2-0": {
+      "selected": "2-0-50000-ridge",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    },
+    "2-1": {
+      "selected": "2-1-5000-ridge",
+      "error": 0.0,
+      "tolerance": 1e-08,
+      "reused_training_vectors": true,
+      "fresh_neural_encoding": false
+    }
+  },
+  "status": "PASS",
+  "all_map_hashes_verified": 68,
+  "scope": "Fresh numerical refits using verified cached training representations"
+}

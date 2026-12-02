@@ -1,0 +1,43 @@
+{
+  "corpus_hash": "3143b5b9017979047571a093d3b6f91addd4a72929343f4523830535695ff630",
+  "models": {
+    "0": {
+      "fit": {
+        "mean": [
+          -7.093085349822531
+        ],
+        "scale": [
+          2.199566218992872
+        ],
+        "weights": [
+          -0.07393464264789984,
+          0.4511512517049348
+        ],
+        "l2": 0.01
+      },
+      "calibration_nll": 0.6703126257094102,
+      "calibration_observations": 98,
+      "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b"
+    },
+    "1": {
+      "fit": {
+        "mean": [
+          2.323016557158256
+        ],
+        "scale": [
+          4.149405195592392
+        ],
+        "weights": [
+          -0.09205042117868857,
+          0.45750121774499575
+        ],
+        "l2": 0.01
+      },
+      "calibration_nll": 0.6682726798667319,
+      "calibration_observations": 98,
+      "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807"
+    }
+  },
+  "threshold": 0.5,
+  "threshold_selection": "Fixed .5; no independent development pool after publisher development is held out"
+}

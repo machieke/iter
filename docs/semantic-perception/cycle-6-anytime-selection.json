@@ -1,0 +1,61 @@
+{
+  "estimates": {
+    "native-0": {
+      "risk_reduction": 0.11583333333333334,
+      "seconds": 0.24001873021737008,
+      "observations": 1200,
+      "dataset_hash": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+      "split": "development"
+    },
+    "native-1": {
+      "risk_reduction": -0.005833333333333357,
+      "seconds": 0.038349922855162984,
+      "observations": 1200,
+      "dataset_hash": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+      "split": "development"
+    },
+    "native-2": {
+      "risk_reduction": 0.14499999999999996,
+      "seconds": 0.07323666735919528,
+      "observations": 1200,
+      "dataset_hash": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+      "split": "development"
+    },
+    "candidate-0": {
+      "risk_reduction": 0.05249999999999999,
+      "seconds": 0.051748082752106135,
+      "observations": 1200,
+      "dataset_hash": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+      "split": "development"
+    },
+    "candidate-1": {
+      "risk_reduction": 0.01583333333333331,
+      "seconds": 0.29964063643801137,
+      "observations": 1200,
+      "dataset_hash": "a89dc1942158e33709b8f822b894f844e6585e2bca114ce4282d635d6bf67bcb",
+      "split": "development"
+    }
+  },
+  "stages": [
+    "native-0",
+    "native-1",
+    "native-2",
+    "candidate-0",
+    "candidate-1"
+  ],
+  "baseline": "lexical",
+  "extraction_operation_cost": 1,
+  "fixed_order": [
+    "native-0",
+    "native-1",
+    "native-2",
+    "candidate-0",
+    "candidate-1"
+  ],
+  "development_accuracy": 0.3516666666666667,
+  "urgency": 1.0,
+  "consequence": 1.0,
+  "timing_scope": "Development-attributed query/pair costs from nonfinal batches only, allocating mixed-batch seconds equally per input; dictionary construction and final-input timings excluded. Shared-machine, not isolated single-request latency.",
+  "replay_scope": "Cached predictions with modeled stage costs; not measured end-to-end wall-clock guarantees",
+  "limitations": "Global development gains; no learned per-context gain model or additional-evidence acquisition service"
+}

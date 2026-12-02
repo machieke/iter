@@ -1,0 +1,92 @@
+{
+  "revision": "8354b6ddbd3e4903f262b74dfcc3152daf1cf4b6",
+  "checkout": "/tmp/iter-cycle6-verify-j66_b0pc",
+  "source_tree_clean": true,
+  "reused_environment": true,
+  "reused_pinned_weights": true,
+  "independent_download": false,
+  "candidate_inference": {
+    "0": {
+      "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+      "inputs": 16,
+      "max_score_error": 1.9073486328125e-06,
+      "tolerance": 0.0001,
+      "forward_calls": 4,
+      "input_hash": "7c6dcfd9bcc49c2d73b0eaf39235729e0cd690a84cd045eb8689ace2f0736776",
+      "cache_results_reused": false
+    },
+    "1": {
+      "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807",
+      "inputs": 16,
+      "max_score_error": 9.5367431640625e-07,
+      "tolerance": 0.0001,
+      "forward_calls": 4,
+      "input_hash": "7c6dcfd9bcc49c2d73b0eaf39235729e0cd690a84cd045eb8689ace2f0736776",
+      "cache_results_reused": false
+    }
+  },
+  "native_inference": {
+    "0": {
+      "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+      "roles": {
+        "query": {
+          "inputs": 4,
+          "maximum_absolute_error": 1.7344951629638672e-05,
+          "tolerance": 0.0001,
+          "input_hash": "e3bf214528ae1d4e76e10c53db7f7ba4fbe0883c0054aafcca9f6691f0910aac"
+        },
+        "document": {
+          "inputs": 4,
+          "maximum_absolute_error": 1.919269561767578e-05,
+          "tolerance": 0.0001,
+          "input_hash": "efe0ccc9b2d6c930ed5fd480ae976992f646f73d03a36873ade0f1a7beb8f4c6"
+        }
+      },
+      "forward_calls": 2,
+      "token_count": 485,
+      "vector_results_reused": false
+    },
+    "1": {
+      "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+      "roles": {
+        "query": {
+          "inputs": 4,
+          "maximum_absolute_error": 7.748603820800781e-06,
+          "tolerance": 0.0001,
+          "input_hash": "e3bf214528ae1d4e76e10c53db7f7ba4fbe0883c0054aafcca9f6691f0910aac"
+        },
+        "document": {
+          "inputs": 4,
+          "maximum_absolute_error": 5.494803190231323e-06,
+          "tolerance": 0.0001,
+          "input_hash": "efe0ccc9b2d6c930ed5fd480ae976992f646f73d03a36873ade0f1a7beb8f4c6"
+        }
+      },
+      "forward_calls": 2,
+      "token_count": 262,
+      "vector_results_reused": false
+    },
+    "2": {
+      "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+      "roles": {
+        "query": {
+          "inputs": 4,
+          "maximum_absolute_error": 2.086162567138672e-06,
+          "tolerance": 0.0001,
+          "input_hash": "e3bf214528ae1d4e76e10c53db7f7ba4fbe0883c0054aafcca9f6691f0910aac"
+        },
+        "document": {
+          "inputs": 4,
+          "maximum_absolute_error": 2.7120113372802734e-06,
+          "tolerance": 0.0001,
+          "input_hash": "efe0ccc9b2d6c930ed5fd480ae976992f646f73d03a36873ade0f1a7beb8f4c6"
+        }
+      },
+      "forward_calls": 2,
+      "token_count": 232,
+      "vector_results_reused": false
+    }
+  },
+  "status": "PASS",
+  "source_tree_clean_after": true
+}

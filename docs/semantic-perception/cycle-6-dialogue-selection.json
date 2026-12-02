@@ -1,0 +1,99 @@
+{
+  "corpus_hash": "d257ccf73bdd0121369d09e24a92fc0df3e98b15b82c87bb1c8705d01d9aee1c",
+  "vocabulary_hash": "ac5196a47c74561d86f1379b34704fb79dae33962587a598214accbf3ef01800",
+  "methods": {
+    "conservative": {
+      "calibration_fit": {
+        "mean": [
+          0.9220876237653346,
+          0.35666199858204767,
+          1.0,
+          0.000675310642895732,
+          0.009589411129119395
+        ],
+        "scale": [
+          0.8174300368241945,
+          0.4943589179492406,
+          1e-08,
+          0.025977963708330363,
+          0.0974548835272843
+        ],
+        "weights": [
+          -1.987294138285611,
+          0.4738542592156368,
+          0.3305692545952976,
+          0.0,
+          -0.13157728695878104,
+          0.037977963867443953
+        ],
+        "l2": 1.0
+      },
+      "calibration_observations": 7404,
+      "calibration_correct_prevalence": 0.14141004862236628,
+      "truth_conversion": "Calibrate observed support against current slot state; PLN strength conversion separately fit in natural quality experiment"
+    },
+    "parser": {
+      "calibration_fit": {
+        "mean": [
+          1.437489768978776,
+          0.26122654302180304,
+          0.45314890752188014,
+          0.0009792520962115185,
+          0.013831935858987699
+        ],
+        "scale": [
+          0.9375603020169043,
+          0.40986763333376036,
+          0.49780013573075377,
+          0.031277678327265794,
+          0.1167930366476632
+        ],
+        "weights": [
+          -4.230271819309077,
+          0.5244968356640487,
+          0.2742157547333871,
+          2.251657344380121,
+          -0.14977065474039622,
+          0.03780780372240185
+        ],
+        "l2": 1.0
+      },
+      "calibration_observations": 16339,
+      "calibration_correct_prevalence": 0.0654874839341453,
+      "truth_conversion": "Calibrate observed support against current slot state; PLN strength conversion separately fit in natural quality experiment"
+    },
+    "gold": {
+      "calibration_fit": {
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08,
+          1e-08
+        ],
+        "weights": [
+          19.306952998002433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "l2": 1.0
+      },
+      "calibration_observations": 4684,
+      "calibration_correct_prevalence": 1.0,
+      "truth_conversion": "Calibrate observed support against current slot state; PLN strength conversion separately fit in natural quality experiment"
+    }
+  },
+  "pln_subset_dialogues": 64,
+  "pln_subset_order": "sha256 source-prefixed dialogue ID",
+  "independent_annotation_validation": false
+}

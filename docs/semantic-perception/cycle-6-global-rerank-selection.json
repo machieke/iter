@@ -1,0 +1,33 @@
+{
+  "retrieval_model": 1,
+  "k": 20,
+  "selection_rule": "Maximum development global Recall@20, model-index tie break; smallest preregistered K meeting development .95 or K=20",
+  "scope": "Exploratory zero-shot global reranking; same selected templates, no new task-label fitting",
+  "global_dictionary_exhaustive": "DEFERRED: 27,025 candidates per observation requires a separate resource tier",
+  "models": {
+    "0": {
+      "template": "meaning",
+      "pairs": 146100,
+      "reused_pairs": 30391,
+      "new_pairs": 115709,
+      "observed_p75_seconds_per_pair": 0.010970208009894122,
+      "safety_factor": 1.25,
+      "forecast_seconds": 1616.6897482710488,
+      "status": "PLANNED",
+      "reason": null
+    },
+    "1": {
+      "template": "json",
+      "pairs": 146100,
+      "reused_pairs": 30391,
+      "new_pairs": 115709,
+      "observed_p75_seconds_per_pair": 0.0559180913187447,
+      "safety_factor": 1.25,
+      "forecast_seconds": 8117.783035500788,
+      "status": "BLOCKED_RESOURCE_FORECAST",
+      "reason": "Complete cell forecast exceeds remaining primary tier after verification reserve"
+    }
+  },
+  "deadline_epoch": 1796227243.658755,
+  "remaining_seconds_at_forecast": 7794.755936861038
+}
