@@ -481,13 +481,15 @@ def make_documents(out, numeric, selection, transfers, natural, corpus, resource
             )
     body = f"""# Cycle 5 results
 
-Cycle 5 tests context-complete evidence before any expansion of ontology discovery. All experimental defaults remain off. Controlled visibility, semantic discrimination, calibrated commitments and engineering correctness are separate gates; a positive result in one does not authorize autonomous grounding.
+Qwen's context-complete readout improves fresh sense discrimination, but none of the three selected policies meets the calibrated-grounding targets. Automatic natural-dialogue corrections match the snapshot baseline, and transfer remains directional. All experimental defaults remain off. Controlled visibility, semantic discrimination, calibrated commitments and engineering correctness are separate gates; a positive result in one does not authorize autonomous grounding.
 
 Models: **0** Qwen3-Embedding-0.6B, **1** BGE-M3, **2** mxbai-embed-large-v1. The frozen baseline is `84d73bacec7b3dff5584234b49eefdfb165ae321`. The [protocol](cycle-5-protocol.md), [selection lock](cycle-5-selection-lock.json), [calibration lock](cycle-5-calibration-lock.json), [numeric results](cycle-5-numeric-results.json), and [cell census](cycle-5-cell-registry.json) are the authoritative records.
 
 ## Fresh semantic results
 
 {chr(10).join(rows)}
+
+![Fresh native sense discrimination](cycle-5-native.svg)
 
 Macro accuracy averages observations within known senses, senses within ambiguous expressions, then expressions. Any acceptable gold sense counts as correct. Gates use 2,000 paired document and expression bootstrap replicates and the preregistered Bonferroni families. Both adjusted lower bounds must pass. Mixedbread selected its unchanged native view, so its new-versus-old comparison is an exact zero control, not an improvement. BGE's native layer search was an adaptive development extension after all initial views failed the controlled target-switch test.
 
@@ -500,6 +502,8 @@ The holdout contains **5,000 MASC mentions**, including **3,381 known** and **82
 Completed **{numeric["completed_primary_fits"]}/90 primary 1024D maps**, **{numeric["total_full_width_maps"]} total full-width fits** including controls/factorials, and **{numeric["compression_maps"]} compression fits**. Training sizes and seeds are reported separately; missing 50k cells never inherit a smaller cell's result. Source-only transfer encodes zero target queries; the target-native oracle is a separate arm.
 
 {chr(10).join(transfer_rows)}
+
+![Transfer learning curves across completed exact sizes and seeds](cycle-5-transfer.svg)
 
 Full metrics, geometry, rank/conditioning, uncertainty and exact fit checksums are in the [fit registry](cycle-5-fit-registry.json) and [transfer results](cycle-5-transfer-results.json). [Paired factorial effects](cycle-5-factorial-results.json) hold inputs and 5k training pairs fixed while changing source or target-definition view. They do not isolate all contributions of normalization, map conditioning or retrieval scoring. No causal width attribution is made across checkpoints.
 
@@ -526,6 +530,8 @@ Actual PeTTa/PLN retained-state inference passed 32 withdrawal/re-inference cycl
 ## Engineering and limits
 
 At 16,384 packets, indexed in-memory updates had p50 **{ledger["methods"]["indexed"]["p50_seconds"]:.6f} s**, versus **{ledger["methods"]["reference"]["p50_seconds"]:.3f} s** for the full-copy reference in the matched 16-update benchmark, with zero drift. Full-history persistence remains linear. A packet-only SQLite journal bounds replay to 255 events after a successful checkpoint, but its largest measured update including checkpoint took **{journal["max_update_seconds"]:.3f} s** and restart **{journal["restart_seconds"]:.3f} s**. It is an opt-in adapter; the worker's existing full-snapshot persistence remains unchanged. Dependency fanout and retained history prevent an O(1) claim. [Ledger](cycle-5-ledger-performance.json), [journal](cycle-5-journal-performance.json).
+
+![Matched in-memory ledger update timings](cycle-5-ledger.svg)
 
 FP32 application preserved development rankings and decisions but exceeded the locked posterior-error tolerance (maximum correctness-probability error 1.357e-6 versus 1e-6). FP64 remains the reference. Inference, exact occurrence caching, IPC, matrix batches and retrieval have separate measurements; cold-object timings do not clear the OS file cache. [Numerical performance](cycle-5-numerical-performance.json), [latency model 0](cycle-5-latency-0.json), [model 1](cycle-5-latency-1.json), [model 2](cycle-5-latency-2.json).
 
