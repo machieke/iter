@@ -53,8 +53,9 @@ a 32 GiB RSS ceiling, new Cycle 8 artifacts a 30 GiB ceiling, and the filesystem
 must retain 30 GiB free. A sampling gap over five seconds or stale lease stops
 work. The [failure census](cycle-8-failure-census.json) preserves the observed
 supervisor loss and explicit retries; an unobserved monitoring gap is not claimed
-as verified compliance. One BLAS thread is used for numerical work, two for the
-new neural extraction and direct latency experiment. Timings include shared-host
+as verified compliance. Numerical work uses one BLAS thread. Native extraction
+uses three threads for Qwen and four for BGE/Mixedbread; relation extraction and
+direct latency use two, and the lifecycle worker uses four. Timings include shared-host
 contention and do not measure physical DRAM traffic or isolated hardware capacity.
 
 The committed deadlines describe this completed run. They are not reusable

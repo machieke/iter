@@ -227,6 +227,15 @@ def evaluate(e, case, split):
             )
         value["top20"] = top
     value["summary"].update(
+        query_encoder_views_used=(
+            case["identity"]["models"]
+            if case["category"] == "fusion"
+            else [case["identity"].get("model", case["identity"].get("source"))]
+        ),
+        required_query_encoder_passes=(
+            len(case["identity"]["models"]) if case["category"] == "fusion" else 1
+        ),
+        scoring_scope="This scoring pass uses cached vectors; required query encoder counts are charged separately in direct latency, never inferred as free from cached scoring time",
         total_scoring_transform_seconds=time.perf_counter() - started,
         query_norm_quantiles=np.quantile(
             np.linalg.norm(q, axis=1), [0, 0.01, 0.5, 0.99, 1]
