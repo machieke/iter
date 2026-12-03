@@ -88,3 +88,12 @@ caller-owned identity data, checks the persisted deadline arithmetic and rejects
 orphaned shards when the original identity is absent. Identity creation fsyncs
 the parent directory. Corruption/resume tests cover these cases. No high-width
 forward or fitted stage was added by this repair.
+
+For relation-classification scoring, NONE means no registered predicate for the
+capped pair. The frozen NLI scorer uses a broader no-supported-relation hypothesis;
+unregistered relations can therefore create a modeling mismatch. This is a
+declared limitation of the fixed scorer, not evidence that an unannotated relation
+is false. The final report separates rejected reference/predicate/scope packets,
+over-budget inputs and malformed JSON, and reports learned coreference link
+precision separately from typed-relation F1. No scorer input or parameter is
+changed by this reporting clarification.

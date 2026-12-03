@@ -521,6 +521,21 @@ def extraction(root, final=False):
                     counts["valid"] += record["status"] == "VALID"
                     counts["invalid_abstain"] += record["status"] != "VALID"
                     counts["decoded_references"] += len(record["relations"]) * 2
+                    counts["unindexed_coreference_spans"] += record.get(
+                        "unindexed_coreference_spans", 0
+                    )
+                    error = record.get("error", "")
+                    for category, needle in (
+                        (
+                            "unsupported_reference_packets",
+                            "Unsupported occurrence reference",
+                        ),
+                        ("unsupported_predicate_packets", "Unsupported predicate"),
+                        ("unverified_scope_packets", "Unverified scope"),
+                        ("over_budget_packets", "exceeds registered"),
+                        ("malformed_json_packets", "JSONDecodeError"),
+                    ):
+                        counts[category] += needle in error
                     seconds.append(record["seconds"])
                     predicted = set()
                     for r in record["relations"]:
@@ -602,6 +617,12 @@ def extraction(root, final=False):
                     1
                     - counts["true_positive_relations"] / counts["predicted_relations"]
                     if counts["predicted_relations"]
+                    else None
+                ),
+                reference_hallucination_scope="Unsupported occurrence/predicate packets are rejected whole, with no silent repair; accepted invalid-reference count is zero by validation. Semantic false positives use annotated relation matches and are not a world-truth hallucination oracle.",
+                coreference_link_precision=(
+                    counts["correct_coreference_links"] / counts["coreference_links"]
+                    if counts["coreference_links"]
                     else None
                 ),
                 seconds=sum(seconds),
