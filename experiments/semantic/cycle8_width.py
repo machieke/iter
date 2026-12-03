@@ -142,7 +142,7 @@ def selection(root):
 
     evaluation = Evaluation(root)
     root = evaluation.root
-    registry = read("readout-registry", ".semantic/cycle-8")
+    registry = read("readout-registry", ".semantic/cycle-7")
     lock = dict(
         models={},
         input_hash=evaluation.data.input_hash,
@@ -464,6 +464,9 @@ def benchmark(root, model, basis, evaluation, ids, rows, choices, policy, config
 
 
 def final(root):
+    from .cycle8_data import read
+    from .cycle8_evaluate import load_result
+
     evaluation = Evaluation(root, True)
     root = evaluation.root
     lock = json.loads((root / "width-selection.json").read_text())
@@ -472,6 +475,7 @@ def final(root):
     ]
     report = dict(
         models={},
+        secondary_prefixes={},
         scope="Fresh quality on all observations; measured retrieval/transform cost on 128 hash-selected queries per model/policy; full encoder cost separate",
         physical_memory_traffic_measured=False,
     )
@@ -630,6 +634,31 @@ def final(root):
             },
         )
         save(root / "width-results.json", report)
+    # All other frozen bases remain a declared secondary 65-comparison family.
+    # Three seed outcomes are averaged without selecting a final best seed.
+    metrics = read("final-metrics", root)
+    all_rows = [r for r in evaluation.rows if r["split"] == "final"]
+    for model in range(3):
+        native = load_result(root, "final", f"native-{model}")
+        for kind in ("psd-adaptation", "orthogonal", "pca", "random", "mrl"):
+            if kind == "mrl" and model in (1, 2):
+                continue
+            for width in WIDTHS:
+                names = [f"width-{model}-{seed}-{kind}-{width}" for seed in range(3)]
+                values = [load_result(root, "final", name) for name in names]
+                rr = np.nanmean([v["rr"] for v in values], axis=0)
+                correct = np.nanmean([v["correct"] for v in values], axis=0)
+                report["secondary_prefixes"][f"{model}/{kind}/{width}"] = dict(
+                    seeds=[0, 1, 2],
+                    metrics=[metrics[name] for name in names],
+                    mrr=paired(rr, native["rr"], all_rows, family=65),
+                    macro=paired(
+                        correct, native["correct"], all_rows, metric="macro", family=65
+                    ),
+                    status="SECONDARY",
+                    no_cost_gate_claimed=True,
+                )
+    save(root / "width-results.json", report)
     save("docs/semantic-perception/cycle-8-width-results.json", report)
 
 

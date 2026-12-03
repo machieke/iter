@@ -11,8 +11,10 @@ import numpy as np
 from perception.contracts import digest
 from perception.metric_learning import canonical_metric_factor, psd_factor
 from perception.spectral import householder
+
 from .cycle4_corpus import save
-from .cycle5_extract import Cache, Data as PairedData
+from .cycle5_extract import Cache
+from .cycle5_extract import Data as PairedData
 from .cycle6_corpus import sha
 from .cycle7_alignment import matrices
 from .cycle7_extract import MODES

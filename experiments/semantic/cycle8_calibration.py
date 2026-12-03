@@ -214,9 +214,14 @@ def final(root):
         for kind, fit in methods.items():
             x = features(result, rows, natives, kind)
             pk, cp, confidence = probabilities(fit, result, x, kind)
-            predicted_unknown = (1 - pk >= fit["unknown_threshold"]) & alias
+            predicted_unknown = (
+                (1 - pk >= fit["unknown_threshold"]) & alias & result["query_valid"]
+            )
             accepted = (
-                (confidence >= fit["accept_threshold"]) & alias & ~predicted_unknown
+                (confidence >= fit["accept_threshold"])
+                & alias
+                & ~predicted_unknown
+                & result["query_valid"]
             )
             family = lock["family"]
             ratio = lambda a, b: ratio_interval(a, b, rows, family=family)
@@ -239,6 +244,8 @@ def final(root):
             ) ** 2
             missing = known & (gold_count == 0)
             brier[missing] += 1
+            gold_mass[~result["query_valid"]] = 1e-12
+            brier[~result["query_valid"]] = 2.0
 
             def bound(r, side):
                 return (

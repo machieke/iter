@@ -1,0 +1,232 @@
+{
+  "directions": {
+    "0-1": {
+      "kind": "lowrank",
+      "cells": [
+        "metric-0-1-0-lowrank",
+        "metric-0-1-1-lowrank",
+        "metric-0-1-2-lowrank"
+      ],
+      "development": {
+        "diagonal": 0.3337469387169207,
+        "lowrank": 0.33702831899135405,
+        "full": 0.33132309570361645,
+        "map": 0.19526591228178994,
+        "joint": 0.17981742562323869,
+        "householder": 0.002747187405424265
+      }
+    },
+    "0-2": {
+      "kind": "diagonal",
+      "cells": [
+        "metric-0-2-0-diagonal",
+        "metric-0-2-1-diagonal",
+        "metric-0-2-2-diagonal"
+      ],
+      "development": {
+        "diagonal": 0.4744765586112019,
+        "lowrank": 0.4694532274760186,
+        "full": 0.47232488306231263,
+        "map": 0.38304074822779266,
+        "joint": 0.3718555810024948,
+        "householder": 0.0008357113498683746
+      }
+    },
+    "1-0": {
+      "kind": "map",
+      "cells": [
+        "metric-1-0-0-map",
+        "metric-1-0-1-map",
+        "metric-1-0-2-map"
+      ],
+      "development": {
+        "diagonal": 0.28793868289399066,
+        "lowrank": 0.29810777268338123,
+        "full": 0.31234752473140864,
+        "map": 0.3646212984837276,
+        "joint": 0.34839059036246933,
+        "householder": 0.0008296536857049353
+      }
+    },
+    "1-2": {
+      "kind": "map",
+      "cells": [
+        "metric-1-2-0-map",
+        "metric-1-2-1-map",
+        "metric-1-2-2-map"
+      ],
+      "development": {
+        "diagonal": 0.32824997981781634,
+        "lowrank": 0.3268300310421475,
+        "full": 0.33416651588460294,
+        "map": 0.33482228606555564,
+        "joint": 0.3269243978910315,
+        "householder": 0.0006816964991958867
+      }
+    },
+    "2-0": {
+      "kind": "map",
+      "cells": [
+        "metric-2-0-0-map",
+        "metric-2-0-1-map",
+        "metric-2-0-2-map"
+      ],
+      "development": {
+        "diagonal": 0.3031373491204931,
+        "lowrank": 0.3055747132691615,
+        "full": 0.34045607420272556,
+        "map": 0.36677689198595825,
+        "joint": 0.363878620461952,
+        "householder": 0.0009751938679777981
+      }
+    },
+    "2-1": {
+      "kind": "map",
+      "cells": [
+        "metric-2-1-0-map",
+        "metric-2-1-1-map",
+        "metric-2-1-2-map"
+      ],
+      "development": {
+        "diagonal": 0.11491834941551933,
+        "lowrank": 0.11787582312370248,
+        "full": 0.10350054237352468,
+        "map": 0.1487959193652519,
+        "joint": 0.14517886163545943,
+        "householder": 0.0010786738923481776
+      }
+    }
+  },
+  "students": {
+    "0": {
+      "kind": "residual-fullkl",
+      "cells": [
+        "student-0-0-residual-fullkl",
+        "student-0-1-residual-fullkl",
+        "student-0-2-residual-fullkl"
+      ],
+      "development": {
+        "orthogonal": 0.37740844423126013,
+        "ridge": 0.5705677585302824,
+        "residual-fullkl": 0.6039042689991327,
+        "linear-fullkl": 0.5862392856843263,
+        "shared-fullkl": 0.3291401213187135,
+        "residual-sampled": 0.5902080387925955,
+        "residual-pairwise": 0.5738982711181533,
+        "residual-supervised": 0.5985472927696062
+      }
+    },
+    "1": {
+      "kind": "residual-supervised",
+      "cells": [
+        "student-1-0-residual-supervised",
+        "student-1-1-residual-supervised",
+        "student-1-2-residual-supervised"
+      ],
+      "development": {
+        "orthogonal": 0.4059640281048891,
+        "ridge": 0.6178687899042934,
+        "residual-fullkl": 0.6147149314749046,
+        "linear-fullkl": 0.6143398235497459,
+        "shared-fullkl": 0.46095937365361767,
+        "residual-sampled": 0.6236509966615704,
+        "residual-pairwise": 0.621840636505842,
+        "residual-supervised": 0.6470017567387112
+      }
+    },
+    "2": {
+      "kind": "ridge",
+      "cells": [
+        "student-2-0-ridge",
+        "student-2-1-ridge",
+        "student-2-2-ridge"
+      ],
+      "development": {
+        "orthogonal": 0.2622863708600242,
+        "ridge": 0.5917413649174192,
+        "residual-fullkl": 0.5820902495800665,
+        "linear-fullkl": 0.5342373577988778,
+        "shared-fullkl": 0.3006513286638832,
+        "residual-sampled": 0.5766924731130344,
+        "residual-pairwise": 0.5745456696722369,
+        "residual-supervised": 0.5807829421149864
+      }
+    }
+  },
+  "native_metrics": {
+    "0": {
+      "kind": "diagonal",
+      "cells": [
+        "native-metric-0-0-diagonal",
+        "native-metric-0-1-diagonal",
+        "native-metric-0-2-diagonal"
+      ],
+      "development": {
+        "diagonal": 0.75,
+        "lowrank": 0.75,
+        "full": 0.5,
+        "map": 0.5
+      }
+    },
+    "1": {
+      "kind": "diagonal",
+      "cells": [
+        "native-metric-1-0-diagonal",
+        "native-metric-1-1-diagonal",
+        "native-metric-1-2-diagonal"
+      ],
+      "development": {
+        "diagonal": 0.5,
+        "lowrank": 0.5,
+        "full": 0.5,
+        "map": 0.25
+      }
+    },
+    "2": {
+      "kind": "map",
+      "cells": [
+        "native-metric-2-0-map",
+        "native-metric-2-1-map",
+        "native-metric-2-2-map"
+      ],
+      "development": {
+        "diagonal": 0.5,
+        "lowrank": 0.5,
+        "full": 0.5,
+        "map": 0.75
+      }
+    }
+  },
+  "seed_policy": "Mean all three fixed seeds; chosen seed 0 for live cost timing, no best-seed search",
+  "input_hash": "121cbb077c8775e50a93e4cc2d7f0f7a1c45648ff8ed653f1d00eedc6d2490c5",
+  "fresh_development_only": true,
+  "prior_final_labels_used": false,
+  "calibration_methods": [
+    "frozen-0-1-0-selected",
+    "frozen-0-2-0-selected",
+    "frozen-1-0-0-selected",
+    "frozen-1-2-0-selected",
+    "frozen-2-0-0-selected",
+    "frozen-2-1-0-selected",
+    "fusion-0-1-2",
+    "metric-0-1-0-lowrank",
+    "metric-0-2-0-diagonal",
+    "metric-1-0-0-map",
+    "metric-1-2-0-map",
+    "metric-2-0-0-map",
+    "metric-2-1-0-map",
+    "native-0",
+    "native-1",
+    "native-2",
+    "native-metric-0-0-diagonal",
+    "native-metric-1-0-diagonal",
+    "native-metric-2-0-map",
+    "student-0-0-native-supervised",
+    "student-0-0-residual-fullkl",
+    "student-1-0-native-supervised",
+    "student-1-0-residual-supervised",
+    "student-2-0-native-supervised",
+    "student-2-0-ridge"
+  ],
+  "grounding_family": 100
+}

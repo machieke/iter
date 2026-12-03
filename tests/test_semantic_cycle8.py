@@ -300,3 +300,96 @@ def test_metric_factorial_keeps_declared_fixed_parts():
     assert np.isfinite(diagnostic["losses"]).all()
     fixed_metric, _ = train(q, p, n, q, q, linear, bias, "map", 0, steps=4)
     assert np.array_equal(fixed_metric["factor"], np.eye(6))
+
+
+def test_paired_checkpoint_resume_never_resets_budget_or_counts_partial_stage(tmp_path):
+    from perception.paired_checkpoint import PairedCheckpoint
+
+    identity = dict(
+        pair_ids=["a", "b", "c"],
+        models=["family1:revision", "family2:revision"],
+        width=4,
+        precision="float32",
+        budget_seconds=60,
+    )
+    checkpoint = PairedCheckpoint(tmp_path, identity, now=100)
+    checkpoint.put(
+        identity["models"][0], ["a", "b"], np.ones((2, 4), np.float32), now=110
+    )
+    with pytest.raises(ValueError):
+        checkpoint.complete_stage(["a", "b"])
+    resumed = PairedCheckpoint(tmp_path, identity, now=150)
+    assert resumed.state["deadline_epoch"] == 160
+    resumed.put(
+        identity["models"][1], ["a", "b"], np.ones((2, 4), np.float32) * 2, now=150
+    )
+    assert resumed.complete_stage(["a", "b"])["complete"]
+    with pytest.raises(TimeoutError):
+        resumed.put(identity["models"][0], ["c"], np.ones((1, 4), np.float32), now=161)
+    with pytest.raises(ValueError):
+        PairedCheckpoint(tmp_path, dict(identity, budget_seconds=120), now=150)
+    with pytest.raises(ValueError):
+        resumed.put(identity["models"][0], ["a"], np.ones((1, 4), np.float32), now=151)
+    shard = next(tmp_path.glob("shard-*.npy"))
+    values = np.load(shard)
+    values[0, 0] += 1
+    np.save(shard, values)
+    with pytest.raises(ValueError):
+        resumed.verify()
+
+
+def test_episodic_snapshot_reads_cannot_use_future_versions(tmp_path):
+    import sqlite3
+
+    from experiments.semantic.cycle8_active import dispatch
+
+    db = sqlite3.connect(tmp_path / "episodic.db")
+    db.execute(
+        "CREATE TABLE snapshots (dialogue TEXT,turn INTEGER,state TEXT,version TEXT)"
+    )
+    db.execute(
+        "INSERT INTO snapshots VALUES (?,?,?,?)", ("d", 1, '{"slot":"old"}', "v1")
+    )
+    db.execute(
+        "INSERT INTO snapshots VALUES (?,?,?,?)", ("d", 3, '{"slot":"future"}', "v3")
+    )
+    row = dict(dialogue="d", turn=2, version="v1", base={})
+    assert dispatch(db, row, "episodic") == {"slot": "old"}
+    with pytest.raises(ValueError):
+        dispatch(db, dict(row, version="v3"), "episodic")
+    db.close()
+
+
+def test_relation_factors_are_neutral_when_absent_and_failures_are_errors():
+    from experiments.semantic.cycle8_relations import infer, summary
+
+    rows = [
+        dict(
+            id="d",
+            pairs=[["a", "b"], ["b", "a"]],
+            targets=[[0], [1]],
+            logits=np.array([[2.0, 0.0, -1.0], [0.0, 2.0, -1.0]]),
+            failed=False,
+        )
+    ]
+    table = np.array([[0.0, 0.5, 0.0], [0.5, 0.0, 0.0], [0.0, 0.0, 0.0]])
+    neutral, diagnostic = infer(rows, table, 1.0, 1.0, "automatic", "neutral", "factor")
+    unary, _ = infer(rows, table, 1.0, 1.0, "automatic", "neutral", "unary")
+    assert diagnostic["nonneutral_factor_count"] == 0
+    assert np.allclose(
+        [r["probability"] for r in neutral],
+        [r["probability"] for r in unary],
+        atol=1e-10,
+    )
+    supported, diagnostic = infer(
+        rows, table, 1.0, 1.0, "automatic", "supported", "factor"
+    )
+    assert diagnostic["independently_informative_graphs"] == 1
+    assert diagnostic["maximum_exact_bp_marginal_error"] <= 1e-9
+    failed = [dict(r, failed=True, targets=[2]) for r in supported]
+    metrics, correct = summary(failed)
+    assert (
+        np.array_equal(correct, [0, 0])
+        and metrics["nll"] > 20
+        and metrics["brier"] == 2
+    )

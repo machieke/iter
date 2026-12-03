@@ -8,10 +8,12 @@ from pathlib import Path
 import numpy as np
 
 from perception.contracts import digest
+
 from .cycle4_corpus import save
 from .cycle5_extract import Cache
 from .cycle5_visibility import make_encoder
-from .cycle7_extract import MODES, Data as PreviousData
+from .cycle7_extract import MODES
+from .cycle7_extract import Data as PreviousData
 from .cycle8_data import Data
 from .cycle8_resources import check_lease
 

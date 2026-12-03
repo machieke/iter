@@ -56,7 +56,12 @@ def main():
         "selection",
     )
     job("calibration-selection", "experiments.semantic.cycle8_calibration", "selection")
-    job("width-router-selection", "experiments.semantic.cycle8_width", "selection")
+    job(
+        "width-router-selection-retry-1",
+        "experiments.semantic.cycle8_width",
+        "selection",
+    )
+    job("encoder-router-selection", "experiments.semantic.cycle8_router", "selection")
     job(
         "resident-index-benchmark", "experiments.semantic.cycle8_benchmark", "benchmark"
     )

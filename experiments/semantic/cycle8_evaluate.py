@@ -21,6 +21,19 @@ BASIS_NAMES = {"orthogonal": "adawidth-adaptation", "mrl": "native-mrl"}
 
 def registry(root):
     root = Path(root)
+    from .cycle6_extract import Data as TrainingData
+
+    training = TrainingData(".semantic/cycle-6")
+    training_rows = [r for r in training.rows if r["split"] == "train"]
+    exposure = dict(
+        supervised_query_concepts=sorted(
+            {s for r in training_rows for s in r["senses"]}
+        ),
+        supervised_query_expressions=sorted({r["expression"] for r in training_rows}),
+        inventory_concepts=sorted(p["id"] for p in training.inventory),
+        scope="Query-label exposure distinct from offline prototype/negative exposure; final labels never read",
+    )
+    save(root / "training-exposure.json", exposure)
     prior = read("alignment-selection", ".semantic/cycle-7")
     development = read("map-development-metrics", ".semantic/cycle-7")
     maps = read("map-registry", ".semantic/cycle-7")
@@ -196,6 +209,7 @@ def evaluate(e, case, split):
         )
         probability_squares.append(float(np.sum(probability**2)))
     value.update(
+        query_valid=qvalid,
         dispersion=np.array(dispersion),
         gold_probability=np.array(gold_probability),
         probability_squares=np.array(probability_squares),
@@ -271,7 +285,7 @@ def score_cases(root, split, names=None):
 
 def select(root):
     root = Path(root)
-    cases = registry(root)
+    registry(root)
     metrics = score_cases(root, "development")
     lock = dict(
         directions={},
@@ -356,6 +370,7 @@ def final(root):
     e = Evaluation(root, True)
     rows = [r for r in e.rows if r["split"] == "final"]
     lock = read("retrieval-selection", root)
+    live_cost = read("student-live-cost", root)
 
     def average(names, key):
         values = np.array([load_result(root, "final", n)[key] for n in names])
@@ -368,7 +383,39 @@ def final(root):
         teacher=metrics["fusion-0-1-2"],
         family=dict(frozen=6, metric=6, student=3),
         scope="Fresh FEWS population; no longitudinal comparison to exposed prior finals",
+        retrieval_recall_gates={},
     )
+    for name in lock["calibration_methods"]:
+        value = load_result(root, "final", name)
+        known = value["known"]
+        global_recall = ratio_interval(
+            (value["rank"] <= 20) & known,
+            known,
+            rows,
+            family=len(lock["calibration_methods"]),
+        )
+        lexical_recall = ratio_interval(
+            (value["lexical_rr"] >= 0.1) & known,
+            known,
+            rows,
+            family=len(lock["calibration_methods"]),
+        )
+        report["retrieval_recall_gates"][name] = dict(
+            global_recall20=global_recall,
+            lexical_recall10=lexical_recall,
+            global_gate=(
+                "PASS"
+                if global_recall["conservative_envelope"]
+                and global_recall["conservative_envelope"][0] >= 0.95
+                else "FAIL"
+            ),
+            lexical_gate=(
+                "PASS"
+                if lexical_recall["conservative_envelope"]
+                and lexical_recall["conservative_envelope"][0] >= 0.95
+                else "FAIL"
+            ),
+        )
     for direction, selection in lock["directions"].items():
         a, b = map(int, direction.split("-"))
         baseline = average([f"frozen-{a}-{b}-{s}-baseline" for s in range(3)], "rr")
@@ -400,8 +447,20 @@ def final(root):
                 ),
             )
         report["directions"][direction] = treatments
+        interaction = (
+            average([f"metric-{a}-{b}-{s}-joint" for s in range(3)], "rr")
+            - average([f"metric-{a}-{b}-{s}-map" for s in range(3)], "rr")
+            - average([f"metric-{a}-{b}-{s}-lowrank" for s in range(3)], "rr")
+            + baseline
+        )
+        report["directions"][direction]["map_metric_interaction"] = paired(
+            interaction, np.zeros(len(rows)), rows, family=6
+        )
     teacher = load_result(root, "final", "fusion-0-1-2")
     training = set(read("teacher-training", root)["inventory_ids"])
+    exposure = read("training-exposure", root)
+    trained_concepts = set(exposure["supervised_query_concepts"])
+    trained_expressions = set(exposure["supervised_query_expressions"])
     for model, selection in lock["students"].items():
         names = selection["cells"]
         rr = average(names, "rr")
@@ -416,6 +475,44 @@ def final(root):
         recall = ratio_interval(r20 * known, known, rows, family=3)
         ni = paired(rr, teacher["rr"], rows, family=3)
         native_gain = paired(rr, native["rr"], rows, family=3)
+        matched_native = paired(
+            rr,
+            average([f"student-{model}-{s}-native-supervised" for s in range(3)], "rr"),
+            rows,
+            family=3,
+        )
+        strata = {}
+        for label, mask in (
+            (
+                "unseen_supervised_query_concept",
+                np.array(
+                    [
+                        bool(r["targets"]) and not set(r["targets"]) & trained_concepts
+                        for r in rows
+                    ]
+                ),
+            ),
+            (
+                "unseen_training_expression",
+                np.array(
+                    [
+                        bool(r["targets"])
+                        and r["expression"] not in trained_expressions
+                        for r in rows
+                    ]
+                ),
+            ),
+        ):
+            subset = [r for r, m in zip(rows, mask) if m]
+            strata[label] = dict(
+                rows=len(subset),
+                mrr=float(np.mean(rr[mask])) if mask.any() else None,
+                recall20=float(np.mean(r20[mask])) if mask.any() else None,
+                teacher_comparison=paired(
+                    rr[mask], teacher["rr"][mask], subset, family=6
+                ),
+                prototype_definition_exposure="Allowed offline inventory and teacher negatives may include these concepts; not unseen-definition generalization",
+            )
         top = load_result(root, "final", names[0])["top20"]
         overlap = [len(set(a) & set(b)) / 20 for a, b in zip(top, teacher["top20"])]
         report["students"][model] = dict(
@@ -423,6 +520,8 @@ def final(root):
             metrics=[metrics[n] for n in names],
             teacher_noninferiority=ni,
             native_gain=native_gain,
+            matched_supervised_native_comparison=matched_native,
+            heldout_strata=strata,
             recall20=recall,
             teacher_top20_overlap=float(np.mean(overlap)),
             complementary_rescue=dict(
@@ -448,7 +547,16 @@ def final(root):
                 else "FAIL"
             ),
             teacher_gate="PASS" if gate(ni, -0.05, False) else "FAIL",
-            cost_gate="PENDING_MEASURED_LIVE_COST",
+            cost_gate=live_cost["methods"]["student-" + model]["cost_gate"],
+            end_to_end_cost=live_cost["methods"]["student-" + model],
+        )
+        value = report["students"][model]
+        value["h2_gate"] = (
+            "PASS"
+            if all(
+                value[k] == "PASS" for k in ("recall_gate", "teacher_gate", "cost_gate")
+            )
+            else "FAIL"
         )
     save(root / "retrieval-results.json", report)
     save("docs/semantic-perception/cycle-8-metric-distillation-results.json", report)

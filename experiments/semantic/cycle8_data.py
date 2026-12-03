@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from perception.contracts import digest
+
 from .cycle5_extract import Cache
 from .cycle7_evaluate import Evaluation as PreviousEvaluation
 from .cycle7_extract import MODES

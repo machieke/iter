@@ -34,9 +34,19 @@ def main():
         existing = root / "jobs" / (name + ".json")
         if existing.exists():
             receipt = json.loads(existing.read_text())
-            if receipt["status"] != "COMPLETED":
-                raise RuntimeError("Immutable failed attempt: " + name)
-            return receipt
+            if receipt["status"] == "COMPLETED":
+                return receipt
+            if receipt["status"] == "RUNNING":
+                raise RuntimeError(
+                    "Previous supervisor still registered running: " + name
+                )
+            name = name + "-retry-1"
+            existing = root / "jobs" / (name + ".json")
+            if existing.exists():
+                receipt = json.loads(existing.read_text())
+                if receipt["status"] == "COMPLETED":
+                    return receipt
+                raise RuntimeError("Preserve repeated failed attempt: " + name)
         run(root, name, [".venv-semantic/bin/python", "-m", module, *args], True, 18000)
         result = json.loads(existing.read_text())
         if result["status"] != "COMPLETED":
@@ -106,6 +116,10 @@ def main():
             arm,
             "full",
         )
+    save(
+        root / "neural-queue-complete.json",
+        dict(completed_epoch=time.time(), selected=selected),
+    )
 
 
 if __name__ == "__main__":

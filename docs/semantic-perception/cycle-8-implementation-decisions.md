@@ -29,3 +29,47 @@ Numerical jobs use one BLAS thread while native inference is serialized. Shared
 host contention is measured in wall time. Full-distribution admission uses the
 first complete fixed-budget learned fit and a conservative remaining-grid
 forecast; an incomplete fit never counts as a completed cell.
+
+Secondary fixed-prefix comparisons use a family of 65 eligible model/basis/width
+contrasts (13 model/basis combinations, five widths), averaging the three seeds.
+The four primary BGE PSD router contrasts retain their own preregistered family.
+Unsupported MRL contracts remain unavailable. A failed initial width-selection
+attempt referenced the Cycle 8 directory instead of the frozen Cycle 7 registry;
+its receipt is preserved and the corrected attempt uses the same frozen arrays.
+
+The equal-budget encoder-routing control uses text length, candidate count,
+expression token count and span position before encoding. Five connected
+source/expression development folds estimate native reciprocal-rank utility;
+a fixed grid of cost penalties selects the highest out-of-fold utility within
+the strongest development native's measured pilot mean encoder budget. Direct
+query timing includes routing, one encoder and native search. Actual cost parity
+within one percent and staying within the reference budget are separate checks;
+the nominal constraint does not guarantee either. No final labels select routes.
+
+Relation diagnostics classify eight training-selected Wikidata predicates plus
+NONE for a fixed source-indexed occurrence/pair inventory. Missing scope remains
+UNKNOWN. Inverse-pair components have two variables and 81 exact assignments;
+these bounded diagnostics do not implement a general lexical ConceptID graph.
+Same-context unary observations enter a single tempered composite factor, and
+training-derived inverse-relation compatibility is a separate factor. Actual
+pinned PLN deduction consumes the bounded pairwise support; this is not a full
+joint PLN graph solver. Its strength/confidence conversion is calibrated apart
+from development factor-weight selection. Document-bootstrap known-relation
+macro and accuracy contrasts use four comparisons per automatic/oracle arm.
+Missing independent lexical and scope annotation blocks H4 regardless of these
+diagnostic results. Failed inputs receive zero correctness, NLL -log(1e-12) and
+Brier 2, rather than receiving credit for a NONE or unknown prediction.
+
+Episodic timing includes dispatch, SQLite snapshot reads/deserialization and the
+conditional prediction. All policies receive precomputed contextual features;
+original observation extraction and offline snapshot construction are separate.
+This is a task-slot memory action, not an implemented neural anytime controller.
+Selective risk uses nonempty accepted states and conservative bounds; zero
+acceptance cannot satisfy the quality/cost gate. Real clarification is absent.
+
+Held-out positive query concepts and expressions are reported separately from
+offline prototype exposure. Teacher inventories may contain final concepts;
+this is disclosed and is not a held-out-inventory claim. Direct student timing
+uses fresh query forwards without result caching, with startup and offline
+prototype work separate. The three native controls and router are also timed.
+Existing weights and dependencies are reused; this is not independent replication.

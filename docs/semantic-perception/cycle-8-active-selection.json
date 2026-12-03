@@ -1,0 +1,113 @@
+{
+  "model": {
+    "mean": [
+      1.206163655685441,
+      3.893730074388948,
+      60.05632306057386,
+      7.107332624867163,
+      1.0584484590860785,
+      0.41870350690754515,
+      0.02763018065887354
+    ],
+    "scale": [
+      1.0411329206933941,
+      2.8578383750550347,
+      29.01709003702073,
+      5.367093760648127,
+      1.0898943268640116,
+      0.4933466126476075,
+      0.163910810429428
+    ],
+    "weights": [
+      0.30261967101260306,
+      -0.11958344076501354,
+      0.11849286082141745,
+      0.0026396531811782595,
+      -0.006655695506545867,
+      0.03183795677192781,
+      0.013483951445464997,
+      -0.015383087734522344
+    ],
+    "rows": 941
+  },
+  "threshold": 0.1,
+  "development_action_fraction": 0.8926673751328374,
+  "development": [
+    {
+      "threshold": 0,
+      "quality": 0.5207300385573299,
+      "mean_seconds": 8.044110527285185e-06,
+      "action_fraction": 0.9776833156216791
+    },
+    {
+      "threshold": 0.001,
+      "quality": 0.5207300385573299,
+      "mean_seconds": 8.044110527285185e-06,
+      "action_fraction": 0.9776833156216791
+    },
+    {
+      "threshold": 0.003,
+      "quality": 0.5207300385573299,
+      "mean_seconds": 8.044110527285185e-06,
+      "action_fraction": 0.9776833156216791
+    },
+    {
+      "threshold": 0.01,
+      "quality": 0.5202941478451374,
+      "mean_seconds": 8.000352552204828e-06,
+      "action_fraction": 0.9723698193411264
+    },
+    {
+      "threshold": 0.03,
+      "quality": 0.520104610142316,
+      "mean_seconds": 7.959867897204292e-06,
+      "action_fraction": 0.9670563230605739
+    },
+    {
+      "threshold": 0.1,
+      "quality": 0.5170121624540066,
+      "mean_seconds": 7.34007486818194e-06,
+      "action_fraction": 0.8926673751328374
+    },
+    {
+      "threshold": 0.3,
+      "quality": 0.44224498602159007,
+      "mean_seconds": 4.3524586896798395e-06,
+      "action_fraction": 0.4952178533475027
+    },
+    {
+      "threshold": 1.0,
+      "quality": 0.21989770524808347,
+      "mean_seconds": 4.3191197828075964e-07,
+      "action_fraction": 0.0
+    }
+  ],
+  "expected_increment_seconds": 7.782406574481352e-06,
+  "fold_counts": [
+    154,
+    208,
+    195,
+    177,
+    207
+  ],
+  "fit_scope": "Development dialogue-grouped out-of-fold selection, no future turns or final labels",
+  "actions": [
+    "base",
+    "versioned-episodic-snapshot",
+    "abstain"
+  ],
+  "stronger_extractor": "Measured separately in relation extraction; not secretly invoked by this episodic pilot",
+  "clarification": "UNAVAILABLE: no real authorized responses",
+  "independent_relation_acquisition": "UNAVAILABLE independent lexical/scope gold",
+  "quality_margin": 0.01,
+  "risk_increase_margin": 0.01,
+  "cost_saving": 0.25,
+  "cost_parity_tolerance": 0.01,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "family": 3,
+  "timing_scope": "Direct local policy dispatch/read/deserialize; conditional prediction included in final timing, features precomputed for all policies; original conservative extraction and offline snapshot construction separate, no neural encoder saving"
+}

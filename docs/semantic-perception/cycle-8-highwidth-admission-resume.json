@@ -1,0 +1,189 @@
+{
+  "models": [
+    "Qwen/Qwen3-Embedding-8B",
+    "nvidia/Nemotron-3-Embed-8B-BF16"
+  ],
+  "native_contracts": {
+    "qwen": {
+      "path": ".semantic/cycle-5/models/4",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+      "pooling": "last-token",
+      "family": "Qwen3",
+      "causal": true,
+      "width": 4096,
+      "encoder_dtype": "bfloat16",
+      "stored_dtype": "float32",
+      "score_dtype": "float64",
+      "quantization": "No weight quantizer; explicit BF16 execution identity, not interchangeable with prior FP32 views",
+      "transformers": "5.3.0",
+      "torch": "2.15.0+cpu",
+      "carrier": "json-occurrence-readout-v1",
+      "query_instruction": "Instruct: Represent the contextual meaning of the specified target occurrence.\nQuery: ",
+      "document_instruction": "",
+      "pooling_accumulation_dtype": "float32",
+      "max_tokens": 512,
+      "attention_adapter": "Explicit 4D bidirectional padding mask for noncausal config; explicit padding-aware positions; no remote code",
+      "threads": 4,
+      "preload_aggregate_rss": 353394688,
+      "asset_lock_sha256": "4df3c3327b97a4632d055a1b94bfe409eb7225b01222dfca651d76608694344a",
+      "checkpoint_loading": {
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "mismatched_keys": [],
+        "error_msgs": []
+      },
+      "causal_suffix_access": "complete-context final token, not bidirectional late chunking"
+    },
+    "nemotron": {
+      "path": ".semantic/cycle-7/highwidth-models/nvidia--Nemotron-3-Embed-8B-BF16",
+      "model": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "revision": "d1f2f25730bbd775b99b29185134bc86653bf2d1",
+      "pooling": "masked-mean",
+      "family": "Ministral3",
+      "causal": false,
+      "width": 4096,
+      "encoder_dtype": "bfloat16",
+      "stored_dtype": "float32",
+      "score_dtype": "float64",
+      "quantization": "No weight quantizer; explicit BF16 execution identity, not interchangeable with prior FP32 views",
+      "transformers": "5.3.0",
+      "torch": "2.15.0+cpu",
+      "carrier": "json-occurrence-readout-v1",
+      "query_instruction": "query: ",
+      "document_instruction": "passage: ",
+      "pooling_accumulation_dtype": "float32",
+      "max_tokens": 512,
+      "attention_adapter": "Explicit 4D bidirectional padding mask for noncausal config; explicit padding-aware positions; no remote code",
+      "threads": 4,
+      "preload_aggregate_rss": 353251328,
+      "asset_lock_sha256": "a32dcc24310de46f9f666de755ddba11dccca7024e4a278c0f8220a4c86bda93",
+      "checkpoint_loading": {
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "mismatched_keys": [],
+        "error_msgs": []
+      },
+      "causal_suffix_access": "bidirectional mean over explicit occurrence carrier"
+    }
+  },
+  "width": 4096,
+  "stages": [
+    {
+      "pairs": 1000,
+      "pair_hash": "56b1969092b2c1a74e9441d3b7183e70495cd26b10c2f95fc93941e822a3e71b",
+      "status": "RESOURCE_BLOCKED",
+      "reason": "Independent cumulative tier not admitted; 1k measured Cycle 7 forecast already exceeds the entire main six-hour neural window",
+      "minimum_vector_bytes": 32768000,
+      "complete_pair_forecast_seconds": 30332.98,
+      "forecast_scope": "Linear scaling of prior complete 1k measured throughput; requires a new length-stratified pilot before any larger admission"
+    },
+    {
+      "pairs": 5000,
+      "pair_hash": "0bfd318200e13997f038b91cb2e4412f7db8b216d8eb838767cfa0997cbd7dae",
+      "status": "RESOURCE_BLOCKED",
+      "reason": "Independent cumulative tier not admitted; 1k measured Cycle 7 forecast already exceeds the entire main six-hour neural window",
+      "minimum_vector_bytes": 163840000,
+      "complete_pair_forecast_seconds": 151664.9,
+      "forecast_scope": "Linear scaling of prior complete 1k measured throughput; requires a new length-stratified pilot before any larger admission"
+    },
+    {
+      "pairs": 10000,
+      "pair_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+      "status": "RESOURCE_BLOCKED",
+      "reason": "Independent cumulative tier not admitted; 1k measured Cycle 7 forecast already exceeds the entire main six-hour neural window",
+      "minimum_vector_bytes": 327680000,
+      "complete_pair_forecast_seconds": 303329.8,
+      "forecast_scope": "Linear scaling of prior complete 1k measured throughput; requires a new length-stratified pilot before any larger admission"
+    },
+    {
+      "pairs": 25000,
+      "pair_hash": "148819fd5aa51767f7fd8bf857473f1aefbd185fb4c96be68be7965c64c3c7d0",
+      "status": "RESOURCE_BLOCKED",
+      "reason": "Independent cumulative tier not admitted; 1k measured Cycle 7 forecast already exceeds the entire main six-hour neural window",
+      "minimum_vector_bytes": 819200000,
+      "complete_pair_forecast_seconds": 758324.5,
+      "forecast_scope": "Linear scaling of prior complete 1k measured throughput; requires a new length-stratified pilot before any larger admission"
+    },
+    {
+      "pairs": 50000,
+      "pair_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+      "status": "RESOURCE_BLOCKED",
+      "reason": "Independent cumulative tier not admitted; 1k measured Cycle 7 forecast already exceeds the entire main six-hour neural window",
+      "minimum_vector_bytes": 1638400000,
+      "complete_pair_forecast_seconds": 1516649.0,
+      "forecast_scope": "Linear scaling of prior complete 1k measured throughput; requires a new length-stratified pilot before any larger admission"
+    }
+  ],
+  "exact_pair_ids_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+  "pair_source": "Cycle 5 fixed training order seed 0; no semantic final labels",
+  "prior_admission": {
+    "status": "RESOURCE_OR_VISIBILITY_BLOCKED",
+    "joint_forecast_seconds": 30332.980087806936,
+    "available_seconds": 10390.292435646057,
+    "exact_pairs": 1000,
+    "independent_families": true,
+    "screen_hashes": {
+      "qwen": "db34a06342aa77a9a832fb9d1ada640cd5c29c95e32f74b28fc6c49f96737165",
+      "nemotron": "744c05b977e759700ffdf261741290fdce5aef0ab18db108afcfb9c7cdd0656e"
+    },
+    "admission_epoch": 1796288657.2587988
+  },
+  "cumulative_budget_policy": "A separately authorized, feasible cumulative deadline is written once; re-opening checkpoints cannot reset or extend it",
+  "authorization": "No paid GPU/API authorization; no new high-width execution admitted in Cycle 8",
+  "cpu_plan": {
+    "minimum_complete_1k_forecast_hours": 8.425827777777778,
+    "proposed_wall_hours": 14,
+    "safety_factor": 1.5,
+    "verification_reserve_seconds": 600,
+    "ram_bytes": 34359738368,
+    "requires_independent_host_admission": true
+  },
+  "gpu_plan": {
+    "status": "UNAUTHORIZED",
+    "requirements": [
+      "Explicit cost ceiling and authorized GPU host",
+      "Both pinned full native widths, exact pair IDs and source roles",
+      "New length-stratified throughput and peak memory pilot",
+      "Complete-stage forecast including all controls and verification"
+    ]
+  },
+  "padding_screen": {
+    "tolerance": 0.001,
+    "preserved_failures": {
+      "qwen_bf16": 0.0014491,
+      "nemotron": 0.0004643
+    },
+    "diagnosis": [
+      "Unpadded single-item reference at each length stratum",
+      "Compare left/right padding with tokenizer masks and explicit position IDs",
+      "Verify target visibility, target switch, last non-pad pooling and prototype collisions",
+      "Repeat complete paired screen in FP32 before considering a changed precision contract",
+      "Lock a new precision contract before downstream fitting; do not alter tolerance after final results"
+    ],
+    "status": "DEFERRED_SEPARATE_TIER"
+  },
+  "resume_contract": {
+    "implementation": "perception/paired_checkpoint.py",
+    "atomic_write": "Fsync array temp then atomic rename; fsync immutable completion record then atomic rename",
+    "identity_fields": [
+      "pair_ids",
+      "models",
+      "width",
+      "precision",
+      "budget_seconds"
+    ],
+    "orphans": "Uncommitted arrays never count as completed shards; inspect and remove only after checksum audit",
+    "completion": "Both full native model vectors for every exact stage pair; no partial fit",
+    "model_loading_cost_included": true
+  },
+  "higher_widths": {
+    "widths": [
+      5120,
+      5376
+    ],
+    "status": "DEFERRED",
+    "requirements": "Independent family/license verification and complete resource admission"
+  },
+  "prior_admission_identity_hash": "45a853e65509187c634b23e240bf4a99291e702a8156a07eee2d9187f29cadd4"
+}
