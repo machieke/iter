@@ -457,3 +457,59 @@ def test_cost_uncertainty_uses_total_cost_and_preserves_constant_saving():
     assert result["estimate"] != pytest.approx(np.mean(1 - treatment / reference))
     with pytest.raises(ValueError):
         cost_saving(treatment, np.zeros(24), rows)
+
+
+def test_extraction_report_accepts_success_records_with_null_error(
+    tmp_path, monkeypatch
+):
+    from experiments.semantic import cycle8_relations as relations
+    from perception.contracts import digest
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "docs/semantic-perception").mkdir(parents=True)
+    root = tmp_path / "evidence"
+    root.mkdir()
+    source, corpus = [], {}
+    for split in ("calibration", "development", "final"):
+        row = dict(
+            id=split,
+            split=split,
+            occurrences=[
+                dict(id="a", start=0, end=1),
+                dict(id="b", start=2, end=3),
+            ],
+            pairs=[["a", "b"]],
+        )
+        source.append(row)
+        corpus[split] = [
+            dict(
+                id=split,
+                labels=dict(
+                    clusters=[
+                        dict(mentions=[dict(start=0, end=1)]),
+                        dict(mentions=[dict(start=2, end=3)]),
+                    ],
+                    relations=[dict(subject=0, object=1, predicate="P17")],
+                ),
+            )
+        ]
+        for arm in ("conservative", "parser", "coref", "unconstrained", "constrained"):
+            directory = root / ("relations-" + arm)
+            directory.mkdir(exist_ok=True)
+            record = dict(
+                status="VALID", relations=[], clusters=[], seconds=0.0, error=None
+            )
+            (directory / (digest(split) + ".json")).write_text(json.dumps(record))
+    monkeypatch.setattr(relations, "load", lambda *_: corpus)
+    monkeypatch.setattr(
+        relations, "inputs", lambda *_: (source, dict(predicates=["P17"]))
+    )
+    relations.extraction(root, True)
+    report = json.loads((root / "extraction-results.json").read_text())
+    assert len(report["cells"]) == 18
+    for split in corpus:
+        assert report["cells"]["gold/" + split]["relation_f1"] == 1.0
+        automatic = report["cells"]["constrained/" + split]
+        assert automatic["counts"]["valid"] == 1
+        assert automatic["counts"]["unsupported_reference_packets"] == 0
+        assert automatic["relation_f1"] == 0.0

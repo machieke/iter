@@ -132,6 +132,12 @@ def resources(root):
                 selections_or_evidence_changed=False,
                 preserved_partial_report=".semantic/cycle-8/failed-attempts/final-relations/relational-results.json",
             ),
+            dict(
+                stage="final-relations-retry-1",
+                error="Completed all 24 graph diagnostics; extraction summary treated a successful record's null error as text",
+                consequence="Failed receipt and completed graph outputs retained; final-extraction-retry-1 resumes only extraction reporting with null errors treated as absent",
+                selections_or_evidence_changed=False,
+            ),
         ],
         research_failures_are_separate=True,
     )
@@ -183,7 +189,7 @@ def validate(root):
         )
     live = read("student-live-cost", root)
     runtime = read("worker-results", root / "runtime-verification")
-    final_test_name = "fresh-tests-final-serialization"
+    final_test_name = "fresh-tests-final-reporting"
     final_tests = receipts(root)[final_test_name]
     if final_tests["status"] != "COMPLETED":
         raise ValueError("Final implementation suite did not complete")

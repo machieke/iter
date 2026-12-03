@@ -524,7 +524,7 @@ def extraction(root, final=False):
                     counts["unindexed_coreference_spans"] += record.get(
                         "unindexed_coreference_spans", 0
                     )
-                    error = record.get("error", "")
+                    error = record.get("error") or ""
                     for category, needle in (
                         (
                             "unsupported_reference_packets",
@@ -734,10 +734,15 @@ def final(root, petta):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=["selection", "final", "extraction"])
+    p.add_argument(
+        "--final",
+        action="store_true",
+        help="Include locked final annotations when resuming extraction reporting only",
+    )
     p.add_argument("--root", default=".semantic/cycle-8")
     p.add_argument("--petta", default="/tmp/iter-cycle5-petta-clean-akvg6w11")
     a = p.parse_args()
     if a.stage == "extraction":
-        extraction(a.root)
+        extraction(a.root, a.final)
     else:
         {"selection": select, "final": final}[a.stage](a.root, a.petta)

@@ -138,6 +138,20 @@ deadline. It never fits or reselects methods using final labels. Final costs are
 measured only for already frozen policies. Oracle width choices use final labels
 solely as an explicitly unattainable upper reference.
 
+The recorded run's first `final-relations` attempt stopped when a NumPy boolean
+could not be serialized in the report. Its receipt, logs and twelve-cell partial
+report remain preserved. The output-type repair was committed as
+`fbcc321e410fa3476e836deed538b34bb299a6cf` and retried under the unique name
+`final-relations-retry-1`, with identical locked selections and evidence and
+validated existing PLN caches. The remaining final stages resumed directly;
+the initial label-release receipt and cumulative budgets were not reset.
+That retry completed all 24 graph diagnostics, then found a second reporting
+error when successful extraction records contained `error: null`. The separate
+`final-extraction-retry-1` attempt resumes only the extraction summary with
+`cycle8_relations extraction --final`; the graph diagnostics are not rerun.
+See the [recovery receipt](cycle-8-final-evaluation-recovery.json) for checksum
+and retained-cell comparisons.
+
 ## Fresh-checkout verification
 
 Create a detached worktree at the recorded tested source revision. In it create
