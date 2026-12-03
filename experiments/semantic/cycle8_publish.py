@@ -24,6 +24,13 @@ def receipts(root):
         if not path.name.endswith(".lease.json"):
             value = json.loads(path.read_text())
             if "name" in value:
+                for suffix, key in (
+                    (".log", "log_sha256"),
+                    (".samples.jsonl", "samples_sha256"),
+                ):
+                    artifact = path.with_name(value["name"] + suffix)
+                    if artifact.exists():
+                        value[key] = sha(artifact)
                 values[value["name"]] = value
     return values
 
@@ -414,16 +421,79 @@ def verify_manifest():
     )
 
 
+def audit(root):
+    def tree(revision):
+        return {
+            line.split("\t", 1)[1]: line.split("\t", 1)[0]
+            for line in subprocess.check_output(
+                ["git", "ls-tree", "-r", revision], text=True
+            ).splitlines()
+        }
+
+    baseline, current = tree(BASELINE), tree("HEAD")
+    altered = [
+        name for name, identity in baseline.items() if current.get(name) != identity
+    ]
+    working_tree_altered = [
+        name
+        for name in subprocess.check_output(
+            ["git", "diff", "--name-only", BASELINE, "--"], text=True
+        ).splitlines()
+        if name in baseline
+    ]
+    if altered or working_tree_altered:
+        raise ValueError("Frozen baseline paths changed: " + str(altered))
+    original = read("plan", root)["cells"]
+    final = read("cell-results", root)["cells"]
+    if {r["id"] for r in original} != {r["id"] for r in final} or len(final) != len(
+        {r["id"] for r in final}
+    ):
+        raise ValueError("Planned/final identities differ or duplicate")
+    jobs = receipts(root)
+    if any(v["status"] == "RUNNING" for v in jobs.values()):
+        raise ValueError("Research jobs remain running")
+
+    def invalid(value):
+        raise ValueError("Nonstandard JSON numeric value: " + value)
+
+    files = sorted(PUBLIC.glob("cycle-8-*.json"))
+    for path in files:
+        json.loads(path.read_text(), parse_constant=invalid)
+    result = dict(
+        status="PASS",
+        baseline=BASELINE,
+        baseline_tracked_paths=len(baseline),
+        prior_paths_changed=altered,
+        prior_working_tree_paths_changed=working_tree_altered,
+        exact_planned_final_identity_match=True,
+        unique_records=len(final),
+        public_json_files_checked=len(files),
+        all_registered_jobs_closed=True,
+        registered_attempts=len(jobs),
+        failed_attempts=[k for k, v in jobs.items() if v["status"] == "FAILED"],
+        jobs_have_log_hashes=all("log_sha256" in v for v in jobs.values()),
+        original_instructions_sha256=sha("iter-cycle-8-codex-instructions.md"),
+        artifact_manifest="Generated after this audit; excludes itself to avoid a self-hash cycle",
+        remote_publication="Local packaging audit only; final Git and GitHub API SHA verified after commit/push",
+    )
+    save(PUBLIC / "cycle-8-publication-audit.json", result)
+    return result
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "stage", choices=["resources", "validate", "cells", "manifest", "verify"]
+        "stage",
+        choices=["resources", "validate", "cells", "audit", "manifest", "verify"],
     )
     p.add_argument("--root", default=".semantic/cycle-8")
     a = p.parse_args()
     if a.stage in {"manifest", "verify"}:
         {"manifest": manifest, "verify": verify_manifest}[a.stage]()
     else:
-        {"resources": resources, "validate": validate, "cells": cell_registry}[a.stage](
-            Path(a.root)
-        )
+        {
+            "resources": resources,
+            "validate": validate,
+            "cells": cell_registry,
+            "audit": audit,
+        }[a.stage](Path(a.root))
