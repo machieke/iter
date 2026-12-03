@@ -1,0 +1,285 @@
+{
+  "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+  "clean_checkout": true,
+  "dependencies_and_weights_reused": true,
+  "independent_replication_claimed": false,
+  "verified_artifacts": 225,
+  "metric_refits": {
+    "metric-0-1-0-lowrank": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.954886132851243,
+      "exact": true
+    },
+    "metric-0-2-0-diagonal": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 2.054151799529791,
+      "exact": true
+    },
+    "metric-1-0-0-map": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.4879715759307146,
+      "exact": true
+    },
+    "metric-1-2-0-map": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.44294467382133,
+      "exact": true
+    },
+    "metric-2-0-0-map": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.4051237162202597,
+      "exact": true
+    },
+    "metric-2-1-0-map": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.276296243071556,
+      "exact": true
+    },
+    "native-metric-0-0-diagonal": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 2.1238696686923504,
+      "exact": true
+    },
+    "native-metric-1-0-diagonal": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 2.1683957632631063,
+      "exact": true
+    },
+    "native-metric-2-0-map": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "factor": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 3.7035761065781116,
+      "exact": true
+    }
+  },
+  "student_refits": {
+    "student-0-0-residual-fullkl": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "prototype_projection": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 35.87856714054942,
+      "exact": true
+    },
+    "student-1-0-residual-supervised": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "prototype_projection": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 36.11214326322079,
+      "exact": true
+    },
+    "student-2-0-ridge": {
+      "errors": {
+        "linear": 0.0,
+        "offset": 0.0,
+        "prototype_projection": 0.0
+      },
+      "tolerance": 1e-08,
+      "seconds": 0.4606047421693802,
+      "exact": true
+    }
+  },
+  "frozen_baseline_refits": {
+    "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+    "checkout": "/tmp/iter-cycle8-validation-u09_sqg8",
+    "source_tree_clean": true,
+    "reused_environment": true,
+    "reused_pinned_weights": true,
+    "independent_download": false,
+    "cache_audit": {
+      "0": {
+        "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "verified_rows": 18402,
+        "expected_rows": 18402,
+        "shard_count": 289
+      },
+      "1": {
+        "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "verified_rows": 18402,
+        "expected_rows": 18402,
+        "shard_count": 289
+      },
+      "2": {
+        "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "verified_rows": 18402,
+        "expected_rows": 18402,
+        "shard_count": 289
+      },
+      "candidate-0": {
+        "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+        "verified_pairs": 19278,
+        "expected_pairs": 19278,
+        "failed_over_budget": 0
+      },
+      "candidate-1": {
+        "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807",
+        "verified_pairs": 19278,
+        "expected_pairs": 19278,
+        "failed_over_budget": 0
+      }
+    },
+    "selected_refits": {
+      "0-1/baseline": {
+        "kind": "orthogonal",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "0-1/selected": {
+        "kind": "selected-symmetric",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "0-2/baseline": {
+        "kind": "orthogonal",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "0-2/selected": {
+        "kind": "selected-source",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "1-0/baseline": {
+        "kind": "scaled",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "1-0/selected": {
+        "kind": "selected-source",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "1-2/baseline": {
+        "kind": "orthogonal",
+        "seed": 0,
+        "n": 50000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "1-2/selected": {
+        "kind": "ridge",
+        "seed": 0,
+        "n": 50000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "2-0/baseline": {
+        "kind": "scaled",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "2-0/selected": {
+        "kind": "orthogonal",
+        "seed": 0,
+        "n": 10000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "2-1/baseline": {
+        "kind": "scaled",
+        "seed": 0,
+        "n": 50000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      },
+      "2-1/selected": {
+        "kind": "selected-symmetric",
+        "seed": 0,
+        "n": 50000,
+        "error": 0.0,
+        "tolerance": 1e-08,
+        "reused_training_vectors": true,
+        "fresh_neural_encoding": false
+      }
+    },
+    "status": "PASS",
+    "all_map_readout_hashes_verified": 777,
+    "scope": "Fresh numerical refits using verified cached training vectors; all map/readout file hashes independently rechecked"
+  },
+  "status": "PASS"
+}

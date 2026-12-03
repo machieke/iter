@@ -1,0 +1,1132 @@
+{
+  "status": "PASS",
+  "fresh_checkout": {
+    "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+    "checkout": "/tmp/iter-cycle8-validation-u09_sqg8",
+    "source_tree_clean_before": true,
+    "reused_environment": true,
+    "reused_source_archives": true,
+    "reused_pinned_weights": true,
+    "independent_replication_claimed": false,
+    "checks": {
+      "fresh-tests": {
+        "name": "fresh-tests",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T11:36:30.808953+00:00",
+        "deadline_epoch": 1796299590.808644,
+        "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+        "status": "COMPLETED",
+        "pid": 4079204,
+        "start_stamp": "890925924",
+        "exit_code": 0,
+        "failure": null,
+        "completed_utc": "2026-12-03T11:38:30.454044+00:00",
+        "seconds": 119.64306113682687,
+        "peak_sampled_rss_bytes": 5240770560,
+        "samples": 114,
+        "max_sample_gap_seconds": 1.0942764282226562
+      },
+      "fresh-selected-refits": {
+        "name": "fresh-selected-refits",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle8_reproduce",
+          "fits",
+          "--output",
+          "/home/purplezky/work/takopi/iter/.semantic/cycle-8/fresh-refits.json"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T11:38:30.455639+00:00",
+        "deadline_epoch": 1796299710.4552894,
+        "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+        "status": "COMPLETED",
+        "pid": 4080775,
+        "start_stamp": "890937888",
+        "exit_code": 0,
+        "failure": null,
+        "completed_utc": "2026-12-03T11:41:56.348331+00:00",
+        "seconds": 205.8890070170164,
+        "peak_sampled_rss_bytes": 7079972864,
+        "samples": 196,
+        "max_sample_gap_seconds": 1.0855712890625
+      },
+      "fresh-corpus-rebuild": {
+        "name": "fresh-corpus-rebuild",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle8_reproduce",
+          "corpus",
+          "--output",
+          "/home/purplezky/work/takopi/iter/.semantic/cycle-8/fresh-corpus.json"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T11:41:56.349857+00:00",
+        "deadline_epoch": 1796299916.3494241,
+        "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+        "status": "COMPLETED",
+        "pid": 4083161,
+        "start_stamp": "890958478",
+        "exit_code": 0,
+        "failure": null,
+        "completed_utc": "2026-12-03T11:43:01.281562+00:00",
+        "seconds": 64.92862427420914,
+        "peak_sampled_rss_bytes": 6111854592,
+        "samples": 62,
+        "max_sample_gap_seconds": 1.0602514743804932
+      }
+    },
+    "tests": {
+      "passed": 221,
+      "seconds": 116.77
+    },
+    "source_tree_clean_after": true,
+    "status": "PASS"
+  },
+  "final_source_tests": {
+    "receipt": {
+      "name": "fresh-tests-final-reporting",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T14:44:19.186537+00:00",
+      "deadline_epoch": 1796309659.1862626,
+      "revision": "f66c7ad8e9d854a98c72536dffb81165602da344",
+      "status": "COMPLETED",
+      "pid": 3065,
+      "start_stamp": "892052761",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-03T14:45:49.248696+00:00",
+      "seconds": 90.05932343751192,
+      "peak_sampled_rss_bytes": 567631872,
+      "samples": 85,
+      "max_sample_gap_seconds": 1.069671630859375,
+      "log_sha256": "0fdd77845959bad32d6f1c9c2dd999b5bc6ccffa598e13f56b91fd492ca0eea9",
+      "samples_sha256": "9de56608c8df06ee9e5ed11bcb77253e688fff78d61dd6ebeeac41e94cb19bfa"
+    },
+    "checkout": {
+      "checkout": "/tmp/iter-cycle8-final-reporting-tests-a90c2t56",
+      "revision": "f66c7ad8e9d854a98c72536dffb81165602da344",
+      "reused_dependencies": true,
+      "reason": "Regression coverage for NumPy adequacy serialization and null extraction error reporting"
+    },
+    "source_tree_clean_after": true,
+    "passed": 224,
+    "seconds": 88.28
+  },
+  "refit_corpus_code_changes_since_verification": [],
+  "cached_refits": {
+    "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+    "clean_checkout": true,
+    "dependencies_and_weights_reused": true,
+    "independent_replication_claimed": false,
+    "verified_artifacts": 225,
+    "metric_refits": {
+      "metric-0-1-0-lowrank": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.954886132851243,
+        "exact": true
+      },
+      "metric-0-2-0-diagonal": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 2.054151799529791,
+        "exact": true
+      },
+      "metric-1-0-0-map": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.4879715759307146,
+        "exact": true
+      },
+      "metric-1-2-0-map": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.44294467382133,
+        "exact": true
+      },
+      "metric-2-0-0-map": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.4051237162202597,
+        "exact": true
+      },
+      "metric-2-1-0-map": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.276296243071556,
+        "exact": true
+      },
+      "native-metric-0-0-diagonal": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 2.1238696686923504,
+        "exact": true
+      },
+      "native-metric-1-0-diagonal": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 2.1683957632631063,
+        "exact": true
+      },
+      "native-metric-2-0-map": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "factor": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 3.7035761065781116,
+        "exact": true
+      }
+    },
+    "student_refits": {
+      "student-0-0-residual-fullkl": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "prototype_projection": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 35.87856714054942,
+        "exact": true
+      },
+      "student-1-0-residual-supervised": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "prototype_projection": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 36.11214326322079,
+        "exact": true
+      },
+      "student-2-0-ridge": {
+        "errors": {
+          "linear": 0.0,
+          "offset": 0.0,
+          "prototype_projection": 0.0
+        },
+        "tolerance": 1e-08,
+        "seconds": 0.4606047421693802,
+        "exact": true
+      }
+    },
+    "frozen_baseline_refits": {
+      "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+      "checkout": "/tmp/iter-cycle8-validation-u09_sqg8",
+      "source_tree_clean": true,
+      "reused_environment": true,
+      "reused_pinned_weights": true,
+      "independent_download": false,
+      "cache_audit": {
+        "0": {
+          "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+          "verified_rows": 18402,
+          "expected_rows": 18402,
+          "shard_count": 289
+        },
+        "1": {
+          "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+          "verified_rows": 18402,
+          "expected_rows": 18402,
+          "shard_count": 289
+        },
+        "2": {
+          "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+          "verified_rows": 18402,
+          "expected_rows": 18402,
+          "shard_count": 289
+        },
+        "candidate-0": {
+          "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+          "verified_pairs": 19278,
+          "expected_pairs": 19278,
+          "failed_over_budget": 0
+        },
+        "candidate-1": {
+          "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807",
+          "verified_pairs": 19278,
+          "expected_pairs": 19278,
+          "failed_over_budget": 0
+        }
+      },
+      "selected_refits": {
+        "0-1/baseline": {
+          "kind": "orthogonal",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "0-1/selected": {
+          "kind": "selected-symmetric",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "0-2/baseline": {
+          "kind": "orthogonal",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "0-2/selected": {
+          "kind": "selected-source",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "1-0/baseline": {
+          "kind": "scaled",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "1-0/selected": {
+          "kind": "selected-source",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "1-2/baseline": {
+          "kind": "orthogonal",
+          "seed": 0,
+          "n": 50000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "1-2/selected": {
+          "kind": "ridge",
+          "seed": 0,
+          "n": 50000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "2-0/baseline": {
+          "kind": "scaled",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "2-0/selected": {
+          "kind": "orthogonal",
+          "seed": 0,
+          "n": 10000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "2-1/baseline": {
+          "kind": "scaled",
+          "seed": 0,
+          "n": 50000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        },
+        "2-1/selected": {
+          "kind": "selected-symmetric",
+          "seed": 0,
+          "n": 50000,
+          "error": 0.0,
+          "tolerance": 1e-08,
+          "reused_training_vectors": true,
+          "fresh_neural_encoding": false
+        }
+      },
+      "status": "PASS",
+      "all_map_readout_hashes_verified": 777,
+      "scope": "Fresh numerical refits using verified cached training vectors; all map/readout file hashes independently rechecked"
+    },
+    "status": "PASS"
+  },
+  "corpus_reconstruction": {
+    "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+    "clean_checkout": true,
+    "dependencies_and_weights_reused": true,
+    "independent_replication_claimed": false,
+    "artifacts": {
+      "rows.jsonl": {
+        "expected": "80a29ad3c9d46f05c6cd141621aaf26d0d2602e00176b707b529888714c1c747",
+        "reproduced": "80a29ad3c9d46f05c6cd141621aaf26d0d2602e00176b707b529888714c1c747",
+        "exact": true
+      },
+      "inventory.json": {
+        "expected": "5185617dd9b0c91f097bdb4ed8b659143a9da79d8086a602825222fa0b5d54f7",
+        "reproduced": "5185617dd9b0c91f097bdb4ed8b659143a9da79d8086a602825222fa0b5d54f7",
+        "exact": true
+      },
+      "manifest.json.gz": {
+        "expected": "cced7533b7b133ba8a5104b1230e3d7af9e74ea8d0cc6e2752179ad727938ca6",
+        "reproduced": "cced7533b7b133ba8a5104b1230e3d7af9e74ea8d0cc6e2752179ad727938ca6",
+        "exact": true
+      },
+      "multiwoz-corpus.json": {
+        "expected": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+        "reproduced": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+        "exact": true
+      },
+      "multiwoz-schemas.json": {
+        "expected": "9df989dc23e0c85844c22f89440819eae98e0ae7e479b7962b62af561c22554d",
+        "reproduced": "9df989dc23e0c85844c22f89440819eae98e0ae7e479b7962b62af561c22554d",
+        "exact": true
+      },
+      "multiwoz-manifest.json": {
+        "expected": "06e4a5079f17c4db9cb100bf2cdc1fdf7a7ee0ed14728aa9d543fef0fbe93285",
+        "reproduced": "06e4a5079f17c4db9cb100bf2cdc1fdf7a7ee0ed14728aa9d543fef0fbe93285",
+        "exact": true
+      },
+      "redocred-corpus.json": {
+        "expected": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+        "reproduced": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+        "exact": true
+      },
+      "redocred-manifest.json": {
+        "expected": "eb14d0fccd2d4f6d4201ccc9ee107af3a8211c1109da34e099e62038c1c071cc",
+        "reproduced": "eb14d0fccd2d4f6d4201ccc9ee107af3a8211c1109da34e099e62038c1c071cc",
+        "exact": true
+      },
+      "relation-vocabulary.json": {
+        "expected": "e76fe680f070f4859b63e0e65e81f76ec5de54ff60e3c082843b44f1869ef3d6",
+        "reproduced": "e76fe680f070f4859b63e0e65e81f76ec5de54ff60e3c082843b44f1869ef3d6",
+        "exact": true
+      },
+      "sealed-final-labels.json": {
+        "expected": "c8f68837ad9dc34a020651b6f1c1e47ab8646755d4ad990329b59a8a65065c65",
+        "reproduced": "c8f68837ad9dc34a020651b6f1c1e47ab8646755d4ad990329b59a8a65065c65",
+        "exact": true
+      },
+      "multiwoz-sealed-labels.json": {
+        "expected": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+        "reproduced": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+        "exact": true
+      },
+      "redocred-sealed-labels.json": {
+        "expected": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0",
+        "reproduced": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0",
+        "exact": true
+      }
+    },
+    "status": "PASS",
+    "reused_source_archives": true,
+    "scope": "All three primary/auxiliary corpus manifests reconstructed, no new label-based selection"
+  },
+  "fresh_inference": {
+    "0": {
+      "query_maximum_absolute_error": 3.814697265625e-05,
+      "prototype_maximum_absolute_error": 3.2901763916015625e-05,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 293,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    },
+    "1": {
+      "query_maximum_absolute_error": 1.71661376953125e-05,
+      "prototype_maximum_absolute_error": 7.62939453125e-06,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 326,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    },
+    "2": {
+      "query_maximum_absolute_error": 2.810731530189514e-06,
+      "prototype_maximum_absolute_error": 2.8312206268310547e-06,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 356,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    }
+  },
+  "cache_results_reused": false,
+  "reused_dependencies_weights_and_source_archives": true,
+  "independent_replication_claimed": false,
+  "worker_channel": {
+    "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+    "candidate_calibration_id": "candidate-calibration:19fcbdaa0a7e4669b8cf8375551a4d1609f36584799d4f9d36942039639b3eb3",
+    "calibration_projection": "Frozen Cycle 7 calibration reused only for lifecycle regression; eight candidate-0 fields, omitted NLI-only coefficients zero; no Cycle 8 semantic utility claim",
+    "target_expression": "pisshole",
+    "source_observation_ids": [
+      "fews-observation:c020cd3eacc976ac9082ab5fc2fc9c18fe1b623cca53fd0c4b5c8076617f034c",
+      "fews-observation:c020cd3eacc976ac9082ab5fc2fc9c18fe1b623cca53fd0c4b5c8076617f034c"
+    ],
+    "inventory_concepts": 2,
+    "packet_kind": "prior-relative replacing context snapshot",
+    "known_threshold": 0.96,
+    "unknown_threshold": 0.42,
+    "interpretation": "Development examples assembled into a synthetic lifecycle fixture; not held-out natural correction quality",
+    "actual_candidate_model": true,
+    "query_embedding_encoders": 0,
+    "hosted_llm_invoked": false,
+    "pln_in_this_worker": false,
+    "pln_scope": "Actual natural PLN quality and actual persistent-worker command bridge separately measured",
+    "processed": {
+      "done": 4
+    },
+    "cold_message_seconds": 3.361524313688278,
+    "warm_message_seconds": [
+      0.3145799729973078,
+      0.32376636005938053
+    ],
+    "restart_message_seconds": 3.4386696815490723,
+    "replay_drift": 0.0,
+    "replay_compared_hypotheses": 3,
+    "packets_before_restart": 34,
+    "packets_after_restart": 68,
+    "worker_cancelled_cleanly": true,
+    "output_probability_fields_separate_from_evidence_confidence": true,
+    "memory_bytes": 317694,
+    "raw_messages_published": false,
+    "actual_anytime_budget_probes": {
+      "fixed/1-operations": {
+        "seconds": 0.1753156241029501,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "fixed/2-operations": {
+        "seconds": 3.3305089976638556,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "fixed/4-operations": {
+        "seconds": 3.332869144156575,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "fixed/0.05-seconds": {
+        "seconds": 0.0630602166056633,
+        "stages": [
+          "suspended"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "fixed/0.5-seconds": {
+        "seconds": 0.5197747610509396,
+        "stages": [
+          "suspended"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "fixed/5.0-seconds": {
+        "seconds": 3.323295461013913,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/1-operations": {
+        "seconds": 0.16527505964040756,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/2-operations": {
+        "seconds": 3.358928795903921,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/4-operations": {
+        "seconds": 3.276629466563463,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/0.05-seconds": {
+        "seconds": 0.06192103959619999,
+        "stages": [
+          "suspended"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/0.5-seconds": {
+        "seconds": 0.5206496194005013,
+        "stages": [
+          "suspended"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      },
+      "adaptive/5.0-seconds": {
+        "seconds": 3.3732264395803213,
+        "stages": [
+          "complete"
+        ],
+        "processed": {
+          "done": 1
+        },
+        "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+        "grounding_without_candidate_evidence": false
+      }
+    },
+    "real_channel_subprocess": true,
+    "channel_interpreter": "/usr/bin/python3",
+    "channel_interpreter_scope": "Existing Iter system interpreter with its installed openai import; research worker uses the separate Python 3.11 semantic environment. No hosted API call.",
+    "channel_return_unchanged": true,
+    "semantic_context_published_as_untrusted_data": true,
+    "reused_environment": true,
+    "checkout_revision": "479398ed9be042003fd609633e18626214befc87",
+    "clean_checkout": false
+  },
+  "pln_cycle_regression": {
+    "status": "PASS",
+    "revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+    "program_hash": "1db81493a1f838a6e89212205879fe72f002e06b8124844cffffccd24fea5c17",
+    "seconds": 0.6291127633303404,
+    "stage_count": 9,
+    "candidate_comparisons": 18,
+    "rule_cycles": 2,
+    "tolerance": 1e-10,
+    "comparisons": [
+      {
+        "stage": "initial",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "initial",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "duplicate-same-stamp",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "duplicate-same-stamp",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "conflicting-candidate-source",
+        "active_source_stamps": [
+          100,
+          200
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "conflicting-candidate-source",
+        "active_source_stamps": [
+          100,
+          200
+        ],
+        "candidate": "finance",
+        "retained": [
+          [
+            0.77328,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.77328,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-river-source",
+        "active_source_stamps": [
+          200
+        ],
+        "candidate": "riverbank",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-river-source",
+        "active_source_stamps": [
+          200
+        ],
+        "candidate": "finance",
+        "retained": [
+          [
+            0.77328,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.77328,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-all",
+        "active_source_stamps": [],
+        "candidate": "riverbank",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-all",
+        "active_source_stamps": [],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "independent-river-source",
+        "active_source_stamps": [
+          300
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.50224,
+            0.5670000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.50224,
+            0.5670000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "independent-river-source",
+        "active_source_stamps": [
+          300
+        ],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "independent-same-candidate-sources",
+        "active_source_stamps": [
+          100,
+          300
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.6489684210526316,
+            0.6995454545454546
+          ]
+        ],
+        "rebuild": [
+          [
+            0.6489684210526316,
+            0.6995454545454546
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "independent-same-candidate-sources",
+        "active_source_stamps": [
+          100,
+          300
+        ],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-one-same-candidate-source",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "riverbank",
+        "retained": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "rebuild": [
+          [
+            0.7345600000000001,
+            0.6480000000000001
+          ]
+        ],
+        "maximum_truth_difference": 0.0,
+        "expected_support": true,
+        "agrees": true
+      },
+      {
+        "stage": "withdraw-one-same-candidate-source",
+        "active_source_stamps": [
+          100
+        ],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "final-withdrawal",
+        "active_source_stamps": [],
+        "candidate": "riverbank",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      },
+      {
+        "stage": "final-withdrawal",
+        "active_source_stamps": [],
+        "candidate": "finance",
+        "retained": [],
+        "rebuild": [],
+        "maximum_truth_difference": 0.0,
+        "expected_support": false,
+        "agrees": true
+      }
+    ],
+    "withdrawal_owner": "Application prunes every belief carrying any withdrawn source stamp; PLN does not automatically retract sources",
+    "source_conflict": "Simultaneous supports for incompatible candidate interpretations; no independently annotated logical contradiction gold",
+    "repeated_evidence": "Same source stamp repeated; independent sources use distinct stamps",
+    "scope": "Authored engine mechanics; no natural semantic utility or probability calibration claim"
+  },
+  "memory_contract": {
+    "status": "PASS",
+    "concepts": 32,
+    "native_views": 96,
+    "derived_views": 32,
+    "identity_is_vector_hash": false,
+    "deterministic_restart": true,
+    "source_query": "fews-observation:cd8b05f5da7ec67ef1309310f965d412e3e1d57da7f5f646254107a784a5c68a",
+    "retrieval": {
+      "native": [
+        "fews:abruption.noun.0",
+        "fews:ablaze.adjective.0",
+        "fews:ablaze.adverb.0",
+        "fews:abruption.noun.1",
+        "fews:ablaze.adjective.2"
+      ],
+      "transferred": [
+        "fews:abruption.noun.0",
+        "fews:ablaze.adjective.0",
+        "fews:ablaze.adverb.0",
+        "fews:abruption.noun.1",
+        "fews:abase.verb.0"
+      ]
+    },
+    "same_symbolic_ids": true,
+    "geometric_equivalence_claimed": false,
+    "snapshot_head": "2c6758c4f759848e846e6788ed1c681d0f5c9c79eb3bef6b669ae75ad6f6b7e6",
+    "originals_immutable": true,
+    "automatic_concepts_created": 0,
+    "explicit_existing_dictionary_imports": 32,
+    "enabled_by_default": false,
+    "contract_tests": "tests/test_semantic_cycle8.py",
+    "persistent_database_sha256": "797fa1a2a0b30327df73b5df9625c0a3ad80ca289bb5b30246f9f9eb81a6b12c"
+  },
+  "leakage": "PASS",
+  "preserved_earlier_reports": true,
+  "defaults_unchanged": true,
+  "changed_paths": [
+    "docs/semantic-perception/cycle-8-active-selection.json",
+    "docs/semantic-perception/cycle-8-baseline-refits.json",
+    "docs/semantic-perception/cycle-8-baseline-tests.json",
+    "docs/semantic-perception/cycle-8-calibration-lock.json",
+    "docs/semantic-perception/cycle-8-corpus.json",
+    "docs/semantic-perception/cycle-8-dialogue-selection.json",
+    "docs/semantic-perception/cycle-8-encoder-router-selection.json",
+    "docs/semantic-perception/cycle-8-evidence-file-lock.json",
+    "docs/semantic-perception/cycle-8-highwidth-admission-resume.json",
+    "docs/semantic-perception/cycle-8-implementation-decisions.md",
+    "docs/semantic-perception/cycle-8-leakage-annotation-audit.json",
+    "docs/semantic-perception/cycle-8-metric-registry.json",
+    "docs/semantic-perception/cycle-8-model-map-readout-student-registry.json",
+    "docs/semantic-perception/cycle-8-model-view-lock.json",
+    "docs/semantic-perception/cycle-8-multi-view-contracts.json",
+    "docs/semantic-perception/cycle-8-multiwoz-corpus.json",
+    "docs/semantic-perception/cycle-8-native-admission.json",
+    "docs/semantic-perception/cycle-8-numerical-checks.json",
+    "docs/semantic-perception/cycle-8-planned-cells-preregistered.json",
+    "docs/semantic-perception/cycle-8-pln-cycle-regression.json",
+    "docs/semantic-perception/cycle-8-power-plan.json",
+    "docs/semantic-perception/cycle-8-primary-calibration.json",
+    "docs/semantic-perception/cycle-8-protocol.md",
+    "docs/semantic-perception/cycle-8-redocred-corpus.json",
+    "docs/semantic-perception/cycle-8-relational-selection.json",
+    "docs/semantic-perception/cycle-8-reproduction.md",
+    "docs/semantic-perception/cycle-8-resident-index-benchmarks.json",
+    "docs/semantic-perception/cycle-8-resource-plan.json",
+    "docs/semantic-perception/cycle-8-retrieval-selection.json",
+    "docs/semantic-perception/cycle-8-selection-lock.json",
+    "docs/semantic-perception/cycle-8-source-acquisition.json",
+    "docs/semantic-perception/cycle-8-split-manifest.json.gz",
+    "docs/semantic-perception/cycle-8-student-admission.json",
+    "docs/semantic-perception/cycle-8-student-live-cost.json",
+    "docs/semantic-perception/cycle-8-student-registry.json",
+    "docs/semantic-perception/cycle-8-teacher-training.json",
+    "docs/semantic-perception/cycle-8-width-selection.json",
+    "experiments/semantic/cycle8_active.py",
+    "experiments/semantic/cycle8_audit.py",
+    "experiments/semantic/cycle8_aux_corpus.py",
+    "experiments/semantic/cycle8_benchmark.py",
+    "experiments/semantic/cycle8_calibration.py",
+    "experiments/semantic/cycle8_corpus.py",
+    "experiments/semantic/cycle8_data.py",
+    "experiments/semantic/cycle8_dialogue.py",
+    "experiments/semantic/cycle8_evaluate.py",
+    "experiments/semantic/cycle8_extract.py",
+    "experiments/semantic/cycle8_figures.py",
+    "experiments/semantic/cycle8_final_queue.py",
+    "experiments/semantic/cycle8_finish_queue.py",
+    "experiments/semantic/cycle8_followup_queue.py",
+    "experiments/semantic/cycle8_highwidth.py",
+    "experiments/semantic/cycle8_live.py",
+    "experiments/semantic/cycle8_lock.py",
+    "experiments/semantic/cycle8_metric.py",
+    "experiments/semantic/cycle8_neural_queue.py",
+    "experiments/semantic/cycle8_numerical.py",
+    "experiments/semantic/cycle8_observations.py",
+    "experiments/semantic/cycle8_plan.py",
+    "experiments/semantic/cycle8_pln_regression.py",
+    "experiments/semantic/cycle8_publish.py",
+    "experiments/semantic/cycle8_relations.py",
+    "experiments/semantic/cycle8_report.py",
+    "experiments/semantic/cycle8_reproduce.py",
+    "experiments/semantic/cycle8_resources.py",
+    "experiments/semantic/cycle8_router.py",
+    "experiments/semantic/cycle8_runtime.py",
+    "experiments/semantic/cycle8_selection_queue.py",
+    "experiments/semantic/cycle8_statistics.py",
+    "experiments/semantic/cycle8_student.py",
+    "experiments/semantic/cycle8_validation.py",
+    "experiments/semantic/cycle8_width.py",
+    "iter-cycle-8-codex-instructions.md",
+    "perception/concept_memory.py",
+    "perception/constrained_observations.py",
+    "perception/metric_learning.py",
+    "perception/paired_checkpoint.py",
+    "tests/test_semantic_cycle8.py"
+  ],
+  "final_release": {
+    "revision": "e98400be2c73c0bceed96ac20f5c7c955e83873a",
+    "sources": {
+      "sealed-final-labels.json": "c8f68837ad9dc34a020651b6f1c1e47ab8646755d4ad990329b59a8a65065c65",
+      "multiwoz-sealed-labels.json": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+      "redocred-sealed-labels.json": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0"
+    },
+    "reason": "All global selection, calibration and exact evidence locks committed before annotation release"
+  },
+  "numerical_parity_scope": "Strict FP32 full-ranking gate reported independently; its research failure does not invalidate FP64 reference execution"
+}

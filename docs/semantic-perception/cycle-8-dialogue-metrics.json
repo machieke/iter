@@ -1,0 +1,399 @@
+{
+  "corpus_hash": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+  "methods": {
+    "conservative/snapshot": {
+      "correction_events": 254,
+      "corrected": 120,
+      "correction_accuracy": 0.47244094488188976,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.47619047619047616,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 23,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.09997298027560118,
+      "gold_slot_accuracy": 0.4939987665449025,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 585,
+        "predicted": 1018,
+        "gold": 1008,
+        "precision": 0.574656188605108,
+        "recall": 0.5803571428571429,
+        "f1": 0.577492596248766
+      },
+      "recovered_correction_latency": {
+        "observed": 127,
+        "right_censored": 127,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 581,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.5002105198800564,
+      "trajectory_sha256": "926aa80040a79458199ee6de267232c8bddf38b73d14e2e643982315a70b4fe1"
+    },
+    "conservative/incremental": {
+      "correction_events": 254,
+      "corrected": 86,
+      "correction_accuracy": 0.33858267716535434,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.3412698412698413,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 23,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.09754120507970819,
+      "gold_slot_accuracy": 0.48911238673561364,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 585,
+        "predicted": 1018,
+        "gold": 1008,
+        "precision": 0.574656188605108,
+        "recall": 0.5803571428571429,
+        "f1": 0.577492596248766
+      },
+      "recovered_correction_latency": {
+        "observed": 94,
+        "right_censored": 160,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 581,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.4766252338886261,
+      "trajectory_sha256": "9438ea8c2aac08a09c582dccd50b38d721bdf019369b822f338f95a1e2742cbc"
+    },
+    "conservative/hybrid": {
+      "correction_events": 254,
+      "corrected": 91,
+      "correction_accuracy": 0.35826771653543305,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.3611111111111111,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 23,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.0978114023236963,
+      "gold_slot_accuracy": 0.48982399544570426,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 585,
+        "predicted": 1018,
+        "gold": 1008,
+        "precision": 0.574656188605108,
+        "recall": 0.5803571428571429,
+        "f1": 0.577492596248766
+      },
+      "recovered_correction_latency": {
+        "observed": 98,
+        "right_censored": 156,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 581,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.47678644210100174,
+      "trajectory_sha256": "91a6ebafbe3a780365f15671f97c5d6ba4128bb057ef89acaebd1be2c62eb2bb"
+    },
+    "parser/snapshot": {
+      "correction_events": 254,
+      "corrected": 112,
+      "correction_accuracy": 0.4409448818897638,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.4444444444444444,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 14,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.03269386652256147,
+      "gold_slot_accuracy": 0.4602210731059348,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 599,
+        "predicted": 5182,
+        "gold": 1008,
+        "precision": 0.1155924353531455,
+        "recall": 0.5942460317460317,
+        "f1": 0.19353796445880453
+      },
+      "recovered_correction_latency": {
+        "observed": 120,
+        "right_censored": 134,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 894,
+      "maximum_replay_drift": 0.0,
+      "seconds": 1.1945387069135904,
+      "trajectory_sha256": "91fe6525c76b31c5e40f251997bb59fe67632f7f8ecc858174fe3fd988e90a2c"
+    },
+    "parser/incremental": {
+      "correction_events": 254,
+      "corrected": 86,
+      "correction_accuracy": 0.33858267716535434,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.3412698412698413,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 14,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.03728721967035936,
+      "gold_slot_accuracy": 0.4893495896389772,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 599,
+        "predicted": 5182,
+        "gold": 1008,
+        "precision": 0.1155924353531455,
+        "recall": 0.5942460317460317,
+        "f1": 0.19353796445880453
+      },
+      "recovered_correction_latency": {
+        "observed": 94,
+        "right_censored": 160,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 894,
+      "maximum_replay_drift": 0.0,
+      "seconds": 1.2189177498221397,
+      "trajectory_sha256": "c39167afcb4791bbd83212d294bb5c221f6931e1f34913acf07024bdba7d3659"
+    },
+    "parser/hybrid": {
+      "correction_events": 254,
+      "corrected": 89,
+      "correction_accuracy": 0.35039370078740156,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.3531746031746032,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.0,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 14,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.0380978114023237,
+      "gold_slot_accuracy": 0.48859054034821386,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 599,
+        "predicted": 5182,
+        "gold": 1008,
+        "precision": 0.1155924353531455,
+        "recall": 0.5942460317460317,
+        "f1": 0.19353796445880453
+      },
+      "recovered_correction_latency": {
+        "observed": 97,
+        "right_censored": 157,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 894,
+      "maximum_replay_drift": 0.0,
+      "seconds": 1.232005076482892,
+      "trajectory_sha256": "8d0061a02ac231772d4c5e04b78449f607b357bcd56443408350cfb25431a745"
+    },
+    "gold/snapshot": {
+      "correction_events": 254,
+      "corrected": 82,
+      "correction_accuracy": 0.3228346456692913,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.32142857142857145,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.5,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 33,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.07889759524452851,
+      "gold_slot_accuracy": 0.2105887376061483,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 1008,
+        "predicted": 1008,
+        "gold": 1008,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "recovered_correction_latency": {
+        "observed": 82,
+        "right_censored": 172,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 123,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.1011675950139761,
+      "trajectory_sha256": "6a28cbcdc3d79b960bb7d1a4fe500e3f01f130a3735a3d1a9cc791ea307e1512"
+    },
+    "gold/incremental": {
+      "correction_events": 254,
+      "corrected": 81,
+      "correction_accuracy": 0.3188976377952756,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.31746031746031744,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.5,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 33,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.07889759524452851,
+      "gold_slot_accuracy": 0.21054129702547558,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 1008,
+        "predicted": 1008,
+        "gold": 1008,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "recovered_correction_latency": {
+        "observed": 81,
+        "right_censored": 173,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 123,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.10225698538124561,
+      "trajectory_sha256": "2a06d115c9392478cb850326798144d68b9463d0c2a0d874fa28fc45c715234f"
+    },
+    "gold/hybrid": {
+      "correction_events": 254,
+      "corrected": 81,
+      "correction_accuracy": 0.3188976377952756,
+      "correction_subgroups": {
+        "disjoint_replacement_events": 252,
+        "disjoint_replacement_accuracy": 0.31746031746031744,
+        "overlapping_acceptable_set_changes": 2,
+        "overlapping_set_change_accuracy": 0.5,
+        "primary_population": "All preregistered nonempty state changes, unchanged; subgroups are descriptive"
+      },
+      "deletion_events": 47,
+      "resolved_deletions": 33,
+      "deletion_scope": "Descriptive same-turn removal; not included in the nonempty-change primary gate",
+      "user_turns": 3701,
+      "joint_state_accuracy": 0.07889759524452851,
+      "gold_slot_accuracy": 0.21054129702547558,
+      "gold_slot_denominator": 21079,
+      "component_exact_span_link": {
+        "true_positive": 1008,
+        "predicted": 1008,
+        "gold": 1008,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "recovered_correction_latency": {
+        "observed": 81,
+        "right_censored": 173,
+        "median_user_turns": 0.0,
+        "scope": "Right-censor at the next incompatible gold slot change/deletion or dialogue end"
+      },
+      "ledger_packets_on_fixed64": 123,
+      "maximum_replay_drift": 0.0,
+      "seconds": 0.10333969257771969,
+      "trajectory_sha256": "2a06d115c9392478cb850326798144d68b9463d0c2a0d874fa28fc45c715234f"
+    }
+  },
+  "comparisons": {
+    "conservative/incremental": {
+      "baseline": "conservative/snapshot",
+      "estimate": -0.13385826771653545,
+      "nominal": [
+        -0.17787241362756237,
+        -0.09349593495934959
+      ],
+      "adjusted": [
+        -0.18972332015810275,
+        -0.08536585365853659
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 3,
+      "dialogues": 171,
+      "events": 254,
+      "adequate": true,
+      "gate": "FAIL"
+    },
+    "parser/incremental": {
+      "baseline": "parser/snapshot",
+      "estimate": -0.10236220472440945,
+      "nominal": [
+        -0.15209555774617034,
+        -0.05644594507060503
+      ],
+      "adjusted": [
+        -0.16111035174047747,
+        -0.04441219669501215
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 3,
+      "dialogues": 171,
+      "events": 254,
+      "adequate": true,
+      "gate": "FAIL"
+    },
+    "parser/hybrid": {
+      "baseline": "parser/snapshot",
+      "estimate": -0.09055118110236221,
+      "nominal": [
+        -0.1375491022380085,
+        -0.0489746142359383
+      ],
+      "adjusted": [
+        -0.14575566461463402,
+        -0.0396435232766168
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 3,
+      "dialogues": 171,
+      "events": 254,
+      "adequate": true,
+      "gate": "FAIL"
+    }
+  },
+  "gold_scope": "Oracle noncategorical spans and slot links only; not full gold slot-state delivery",
+  "coreference_scope": "No gold coreference or scope annotations; component gates inconclusive"
+}

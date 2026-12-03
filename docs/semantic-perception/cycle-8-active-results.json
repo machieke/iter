@@ -1,0 +1,527 @@
+{
+  "methods": {
+    "base": {
+      "rows": 3701,
+      "actions": {
+        "base": 3701
+      },
+      "quality": 0.2260590579629112,
+      "exact_state_accuracy": 0.06592812753309917,
+      "correction_events": 254,
+      "correction_accuracy": 0.43700787401574803,
+      "mean_seconds": 4.7069225780042477e-07,
+      "latency_quantiles": [
+        4.61315115292867e-07,
+        6.488213936487833e-07,
+        7.518877585728964e-07
+      ],
+      "total_seconds": 0.0017420320461193721,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 2636
+    },
+    "always-episodic": {
+      "rows": 3701,
+      "actions": {
+        "episodic": 3701
+      },
+      "quality": 0.5439998195822169,
+      "exact_state_accuracy": 0.09970278303161308,
+      "correction_events": 254,
+      "correction_accuracy": 0.46062992125984253,
+      "mean_seconds": 8.025235564152765e-06,
+      "latency_quantiles": [
+        7.894511024157206e-06,
+        9.488935271898905e-06,
+        1.1292596658070883e-05
+      ],
+      "total_seconds": 0.029701396822929382,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 3643
+    },
+    "conditional": {
+      "rows": 3701,
+      "actions": {
+        "episodic": 3309,
+        "base": 392
+      },
+      "quality": 0.5372479396756251,
+      "exact_state_accuracy": 0.09727100783572007,
+      "correction_events": 254,
+      "correction_accuracy": 0.46062992125984253,
+      "mean_seconds": 2.211957967282415e-05,
+      "latency_quantiles": [
+        2.2503236929575603e-05,
+        2.6715919375419617e-05,
+        2.88629283507665e-05
+      ],
+      "total_seconds": 0.08186456436912218,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 3643
+    },
+    "fixed": {
+      "rows": 3701,
+      "actions": {
+        "episodic": 3304,
+        "base": 397
+      },
+      "quality": 0.5093036595945891,
+      "exact_state_accuracy": 0.09754120507970819,
+      "correction_events": 254,
+      "correction_accuracy": 0.46062992125984253,
+      "mean_seconds": 7.233317962565058e-06,
+      "latency_quantiles": [
+        7.796411712964376e-06,
+        9.339302778244019e-06,
+        1.1117508014043173e-05
+      ],
+      "total_seconds": 0.026770509779453278,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 3538
+    },
+    "random": {
+      "rows": 3701,
+      "actions": {
+        "episodic": 3304,
+        "base": 397
+      },
+      "quality": 0.5093636222150447,
+      "exact_state_accuracy": 0.09754120507970819,
+      "correction_events": 254,
+      "correction_accuracy": 0.4566929133858268,
+      "mean_seconds": 7.216947051379999e-06,
+      "latency_quantiles": [
+        7.78337319691976e-06,
+        9.390835960706076e-06,
+        1.0869776209195455e-05
+      ],
+      "total_seconds": 0.02670992103715738,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 3542
+    },
+    "abstain": {
+      "rows": 3701,
+      "actions": {
+        "abstain": 3701
+      },
+      "quality": 0.01648203188327479,
+      "exact_state_accuracy": 0.01648203188327479,
+      "correction_events": 254,
+      "correction_accuracy": 0.0,
+      "mean_seconds": 2.5302766921508856e-07,
+      "latency_quantiles": [
+        2.4711092313130695e-07,
+        3.358970085779826e-07,
+        3.9550165335337323e-07
+      ],
+      "total_seconds": 0.0009364554037650427,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "accepted_outputs": 0
+    }
+  },
+  "comparisons": {
+    "always-episodic": {
+      "quality": {
+        "estimate": -0.0067518799065916695,
+        "nominal": [
+          -0.008164059968851743,
+          -0.005454113926811404
+        ],
+        "adjusted": [
+          -0.008471546220053128,
+          -0.005195309389221382
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "state_error_increase": {
+        "estimate": 0.002431775195893002,
+        "nominal": [
+          0.0008094926519175592,
+          0.0043454939343083475
+        ],
+        "adjusted": [
+          0.0005292110803336479,
+          0.00478698281552778
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "selective_risk": {
+        "conditional": {
+          "value": 0.9110623112819105,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3643,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.8991166944941664,
+            0.9217165995120915
+          ],
+          "conservative_envelope": [
+            0.8953367917672778,
+            0.9243756109404874
+          ]
+        },
+        "baseline": {
+          "value": 0.9085918199286303,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3643,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8918442588275951,
+                0.9229494798863691
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8918442588275951,
+                0.9229494798863691
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.8965104312044899,
+            0.9193896410013965
+          ],
+          "conservative_envelope": [
+            0.8918442588275951,
+            0.9229494798863691
+          ]
+        },
+        "conservative_increase_upper": 0.032531352112892264
+      },
+      "cost_saving": {
+        "estimate": -1.7562530091488155,
+        "groups": 500,
+        "nominal": [
+          -1.7711496566346028,
+          -1.7404779995834183
+        ],
+        "adjusted": [
+          -1.7748171147782845,
+          -1.7373396558904755
+        ],
+        "valid_replicates": 2000,
+        "adequate": true,
+        "repetitions": 2000,
+        "family": 3,
+        "seed": 7,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand"
+      },
+      "actual_cost_ratio": 2.7562530091488155,
+      "matched_cost": false,
+      "gate": "FAIL",
+      "scope": "Direct dispatch costs; randomized repeated measurement. Fixed/random use the frozen development action fraction, final cost parity must be measured."
+    },
+    "fixed": {
+      "quality": {
+        "estimate": 0.027944280081036003,
+        "nominal": [
+          0.023617996341407536,
+          0.03221545796643529
+        ],
+        "adjusted": [
+          0.022765945090421562,
+          0.033412528939856405
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "state_error_increase": {
+        "estimate": 0.0002701972439881113,
+        "nominal": [
+          -0.0019183600902411145,
+          0.0024398846013178703
+        ],
+        "adjusted": [
+          -0.0024298580455930727,
+          0.002922437449807971
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "selective_risk": {
+        "conditional": {
+          "value": 0.9110623112819105,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3643,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.8991166944941664,
+            0.9217165995120915
+          ],
+          "conservative_envelope": [
+            0.8953367917672778,
+            0.9243756109404874
+          ]
+        },
+        "baseline": {
+          "value": 0.9081401921989825,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3538,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8920610482942224,
+                0.9220350041276336
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8920610482942224,
+                0.9220350041276336
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.895846112739078,
+            0.919114132971095
+          ],
+          "conservative_envelope": [
+            0.8920610482942224,
+            0.9220350041276336
+          ]
+        },
+        "conservative_increase_upper": 0.03231456264626498
+      },
+      "cost_saving": {
+        "estimate": -2.0580129046311373,
+        "groups": 500,
+        "nominal": [
+          -2.096808397342387,
+          -2.0220907547622757
+        ],
+        "adjusted": [
+          -2.1048126135968235,
+          -2.0132668743709394
+        ],
+        "valid_replicates": 2000,
+        "adequate": true,
+        "repetitions": 2000,
+        "family": 3,
+        "seed": 7,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand"
+      },
+      "actual_cost_ratio": 3.0580129046311373,
+      "matched_cost": false,
+      "gate": "FAIL",
+      "scope": "Direct dispatch costs; randomized repeated measurement. Fixed/random use the frozen development action fraction, final cost parity must be measured."
+    },
+    "random": {
+      "quality": {
+        "estimate": 0.027884317460580427,
+        "nominal": [
+          0.02356474821893363,
+          0.03250568865864627
+        ],
+        "adjusted": [
+          0.02242744847567933,
+          0.033749149090681704
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "state_error_increase": {
+        "estimate": 0.0002701972439881113,
+        "nominal": [
+          -0.002187122276061163,
+          0.0026696569795725744
+        ],
+        "adjusted": [
+          -0.002910265586108258,
+          0.002966832213504738
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "dialogues": 500,
+        "events": 3701,
+        "adequate": true
+      },
+      "selective_risk": {
+        "conditional": {
+          "value": 0.9110623112819105,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3643,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8953367917672778,
+                0.9243756109404874
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.8991166944941664,
+            0.9217165995120915
+          ],
+          "conservative_envelope": [
+            0.8953367917672778,
+            0.9243756109404874
+          ]
+        },
+        "baseline": {
+          "value": 0.9082439299830605,
+          "family": 3,
+          "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+          "denominator": 3542,
+          "groups": {
+            "document": {
+              "interval": [
+                0.8918399283919447,
+                0.9222921209035401
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            },
+            "expression": {
+              "interval": [
+                0.8918399283919447,
+                0.9222921209035401
+              ],
+              "denominator_groups": 500,
+              "adequate": true
+            }
+          },
+          "wilson_iid_reference": [
+            0.8959628837761565,
+            0.9192059907697713
+          ],
+          "conservative_envelope": [
+            0.8918399283919447,
+            0.9222921209035401
+          ]
+        },
+        "conservative_increase_upper": 0.032535682548542666
+      },
+      "cost_saving": {
+        "estimate": -2.0649496962284792,
+        "groups": 500,
+        "nominal": [
+          -2.104315381520812,
+          -2.0273084378540744
+        ],
+        "adjusted": [
+          -2.1115707159433716,
+          -2.0208644783309295
+        ],
+        "valid_replicates": 2000,
+        "adequate": true,
+        "repetitions": 2000,
+        "family": 3,
+        "seed": 7,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand"
+      },
+      "actual_cost_ratio": 3.0649496962284792,
+      "matched_cost": false,
+      "gate": "FAIL",
+      "scope": "Direct dispatch costs; randomized repeated measurement. Fixed/random use the frozen development action fraction, final cost parity must be measured."
+    }
+  },
+  "ledger_replay_maximum_drift": 0.0,
+  "future_turn_access": false,
+  "clarification": "NOT_EXECUTED",
+  "timing_scope": "Direct local policy dispatch/read/deserialize; conditional prediction included in final timing, features precomputed for all policies; original conservative extraction and offline snapshot construction separate, no neural encoder saving",
+  "policy_scope": "Task-slot episodic memory, not lexical WSD or scope resolution"
+}

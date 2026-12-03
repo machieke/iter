@@ -1,0 +1,179 @@
+{
+  "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b",
+  "candidate_calibration_id": "candidate-calibration:19fcbdaa0a7e4669b8cf8375551a4d1609f36584799d4f9d36942039639b3eb3",
+  "calibration_projection": "Frozen Cycle 7 calibration reused only for lifecycle regression; eight candidate-0 fields, omitted NLI-only coefficients zero; no Cycle 8 semantic utility claim",
+  "target_expression": "pisshole",
+  "source_observation_ids": [
+    "fews-observation:c020cd3eacc976ac9082ab5fc2fc9c18fe1b623cca53fd0c4b5c8076617f034c",
+    "fews-observation:c020cd3eacc976ac9082ab5fc2fc9c18fe1b623cca53fd0c4b5c8076617f034c"
+  ],
+  "inventory_concepts": 2,
+  "packet_kind": "prior-relative replacing context snapshot",
+  "known_threshold": 0.96,
+  "unknown_threshold": 0.42,
+  "interpretation": "Development examples assembled into a synthetic lifecycle fixture; not held-out natural correction quality",
+  "actual_candidate_model": true,
+  "query_embedding_encoders": 0,
+  "hosted_llm_invoked": false,
+  "pln_in_this_worker": false,
+  "pln_scope": "Actual natural PLN quality and actual persistent-worker command bridge separately measured",
+  "processed": {
+    "done": 4
+  },
+  "cold_message_seconds": 3.361524313688278,
+  "warm_message_seconds": [
+    0.3145799729973078,
+    0.32376636005938053
+  ],
+  "restart_message_seconds": 3.4386696815490723,
+  "replay_drift": 0.0,
+  "replay_compared_hypotheses": 3,
+  "packets_before_restart": 34,
+  "packets_after_restart": 68,
+  "worker_cancelled_cleanly": true,
+  "output_probability_fields_separate_from_evidence_confidence": true,
+  "memory_bytes": 317694,
+  "raw_messages_published": false,
+  "actual_anytime_budget_probes": {
+    "fixed/1-operations": {
+      "seconds": 0.1753156241029501,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "fixed/2-operations": {
+      "seconds": 3.3305089976638556,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "fixed/4-operations": {
+      "seconds": 3.332869144156575,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "fixed/0.05-seconds": {
+      "seconds": 0.0630602166056633,
+      "stages": [
+        "suspended"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "fixed/0.5-seconds": {
+      "seconds": 0.5197747610509396,
+      "stages": [
+        "suspended"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "fixed/5.0-seconds": {
+      "seconds": 3.323295461013913,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/1-operations": {
+      "seconds": 0.16527505964040756,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/2-operations": {
+      "seconds": 3.358928795903921,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/4-operations": {
+      "seconds": 3.276629466563463,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/0.05-seconds": {
+      "seconds": 0.06192103959619999,
+      "stages": [
+        "suspended"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/0.5-seconds": {
+      "seconds": 0.5206496194005013,
+      "stages": [
+        "suspended"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    },
+    "adaptive/5.0-seconds": {
+      "seconds": 3.3732264395803213,
+      "stages": [
+        "complete"
+      ],
+      "processed": {
+        "done": 1
+      },
+      "ingress": "Explicit local SQLite enqueue; real channel separately verified",
+      "grounding_without_candidate_evidence": false
+    }
+  },
+  "real_channel_subprocess": true,
+  "channel_interpreter": "/usr/bin/python3",
+  "channel_interpreter_scope": "Existing Iter system interpreter with its installed openai import; research worker uses the separate Python 3.11 semantic environment. No hosted API call.",
+  "channel_return_unchanged": true,
+  "semantic_context_published_as_untrusted_data": true,
+  "reused_environment": true,
+  "checkout_revision": "479398ed9be042003fd609633e18626214befc87",
+  "clean_checkout": false
+}

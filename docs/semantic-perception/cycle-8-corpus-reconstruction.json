@@ -1,0 +1,71 @@
+{
+  "revision": "60b881431526f26baa5c42aad37b6bb8e654f7a4",
+  "clean_checkout": true,
+  "dependencies_and_weights_reused": true,
+  "independent_replication_claimed": false,
+  "artifacts": {
+    "rows.jsonl": {
+      "expected": "80a29ad3c9d46f05c6cd141621aaf26d0d2602e00176b707b529888714c1c747",
+      "reproduced": "80a29ad3c9d46f05c6cd141621aaf26d0d2602e00176b707b529888714c1c747",
+      "exact": true
+    },
+    "inventory.json": {
+      "expected": "5185617dd9b0c91f097bdb4ed8b659143a9da79d8086a602825222fa0b5d54f7",
+      "reproduced": "5185617dd9b0c91f097bdb4ed8b659143a9da79d8086a602825222fa0b5d54f7",
+      "exact": true
+    },
+    "manifest.json.gz": {
+      "expected": "cced7533b7b133ba8a5104b1230e3d7af9e74ea8d0cc6e2752179ad727938ca6",
+      "reproduced": "cced7533b7b133ba8a5104b1230e3d7af9e74ea8d0cc6e2752179ad727938ca6",
+      "exact": true
+    },
+    "multiwoz-corpus.json": {
+      "expected": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+      "reproduced": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+      "exact": true
+    },
+    "multiwoz-schemas.json": {
+      "expected": "9df989dc23e0c85844c22f89440819eae98e0ae7e479b7962b62af561c22554d",
+      "reproduced": "9df989dc23e0c85844c22f89440819eae98e0ae7e479b7962b62af561c22554d",
+      "exact": true
+    },
+    "multiwoz-manifest.json": {
+      "expected": "06e4a5079f17c4db9cb100bf2cdc1fdf7a7ee0ed14728aa9d543fef0fbe93285",
+      "reproduced": "06e4a5079f17c4db9cb100bf2cdc1fdf7a7ee0ed14728aa9d543fef0fbe93285",
+      "exact": true
+    },
+    "redocred-corpus.json": {
+      "expected": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+      "reproduced": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+      "exact": true
+    },
+    "redocred-manifest.json": {
+      "expected": "eb14d0fccd2d4f6d4201ccc9ee107af3a8211c1109da34e099e62038c1c071cc",
+      "reproduced": "eb14d0fccd2d4f6d4201ccc9ee107af3a8211c1109da34e099e62038c1c071cc",
+      "exact": true
+    },
+    "relation-vocabulary.json": {
+      "expected": "e76fe680f070f4859b63e0e65e81f76ec5de54ff60e3c082843b44f1869ef3d6",
+      "reproduced": "e76fe680f070f4859b63e0e65e81f76ec5de54ff60e3c082843b44f1869ef3d6",
+      "exact": true
+    },
+    "sealed-final-labels.json": {
+      "expected": "c8f68837ad9dc34a020651b6f1c1e47ab8646755d4ad990329b59a8a65065c65",
+      "reproduced": "c8f68837ad9dc34a020651b6f1c1e47ab8646755d4ad990329b59a8a65065c65",
+      "exact": true
+    },
+    "multiwoz-sealed-labels.json": {
+      "expected": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+      "reproduced": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+      "exact": true
+    },
+    "redocred-sealed-labels.json": {
+      "expected": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0",
+      "reproduced": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0",
+      "exact": true
+    }
+  },
+  "status": "PASS",
+  "reused_source_archives": true,
+  "scope": "All three primary/auxiliary corpus manifests reconstructed, no new label-based selection"
+}

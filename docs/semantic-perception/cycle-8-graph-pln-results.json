@@ -1,0 +1,1795 @@
+{
+  "cells": {
+    "automatic/unary/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.09841415286064148,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pairwise/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.12720718793570995,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/factor/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488947745119,
+        "brier": 0.9282435882915591,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 9.987896620877734e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 4.303725181147456,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pln/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.81494140625,
+        "macro": 0.0,
+        "per_class": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0
+        },
+        "nll": 1.2080687166179436,
+        "brier": 0.44092943610613866,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.1242781225591898,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.588104762136936,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.69541828148067,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.611862068995833,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.595246210694313,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6072249338030815,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.652581790462136,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.618083484470844,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6019172463566065,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.632251314818859,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.626498294994235,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.589643023908138,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.643581936135888,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.685031520202756,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.64865293353796,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.567532816901803,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.671617489308119,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.05137676496102368,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/unary/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.11823701858520508,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pairwise/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.14193197712302208,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/factor/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488947745119,
+        "brier": 0.9282435882915591,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 9.987896620877734e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 4.319812424480915,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pln/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.81494140625,
+        "macro": 0.0,
+        "per_class": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0
+        },
+        "nll": 1.2080687166179436,
+        "brier": 0.44092943610613866,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.12595688365399837,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.655587339773774,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.683071866631508,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.670761741697788,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.631773293018341,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.627264862880111,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.601437769830227,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.668520707637072,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.64334836602211,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.612763740122318,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.625731788575649,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.5585875529795885,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.676125019788742,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.667072642594576,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.7155031859874725,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.661104820668697,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.646892139688134,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.05137676496102368,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/unary/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.09780959412455559,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pairwise/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488948379743,
+        "brier": 0.9282435884016115,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.12385964766144753,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/factor/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.0185546875,
+        "macro": 0.18456686930091187,
+        "per_class": {
+          "0": 0.13,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.5714285714285714,
+          "4": 0.0851063829787234,
+          "5": 0.2,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "nll": 2.522488947745119,
+        "brier": 0.9282435882915591,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 9.987896620877734e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 4.346614254638553,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "automatic/pln/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 0.81494140625,
+        "macro": 0.0,
+        "per_class": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0
+        },
+        "nll": 1.2080687166179436,
+        "brier": 0.44092943610613866,
+        "failed_inputs": 8
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.12624088488519192,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.645403103902936,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.628795951604843,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.659566076472402,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.579190352931619,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.610388135537505,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.590900305658579,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.596096787601709,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.646236602216959,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.64230871014297,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.667878806591034,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.798351861536503,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.5883633475750685,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.617749650031328,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.637615971267223,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.5996478870511055,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.614079112187028,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.05137676496102368,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/unary/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.10896269790828228,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pairwise/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.13242428377270699,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/factor/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.1348287644079318,
+        "brier": 0.017966114828170312,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 8.86034579039574e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 4.996183102950454,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pln/neutral": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.00625607461560322,
+        "brier": 4.4040042899176085e-05,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.13318599201738834,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.699973128736019,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.65786986425519,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.874756246805191,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.748466584831476,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.627040730789304,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.659027332440019,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.641931273043156,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.790687257423997,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.702111752703786,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.940818777307868,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.628670211881399,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.857322672381997,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6580627504736185,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.661412248387933,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.622997909784317,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.613268105313182,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.042679082381636035,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/unary/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.10242822580039501,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pairwise/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.13103892840445042,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/factor/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.1348287644079318,
+        "brier": 0.017966114828170312,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 8.86034579039574e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 4.991553632542491,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pln/shuffled": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.00625607461560322,
+        "brier": 4.4040042899176085e-05,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.13246572203934193,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.587859960272908,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.603671820834279,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.570885522291064,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.693123800680041,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6092675775289536,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.590349026024342,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.606796333566308,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.66185787320137,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.660648239776492,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.65062060393393,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.5747943595051765,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.603748070076108,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6547878831624985,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.662087071686983,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6489101611077785,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.588957849889994,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.042679082381636035,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/unary/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.10243999399244785,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pairwise/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.13482876430659485,
+        "brier": 0.017966114803172888,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.13245704397559166,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/factor/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.1348287644079318,
+        "brier": 0.017966114828170312,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 8.86034579039574e-11,
+        "maximum_bp_iterations": 33,
+        "seconds": 5.009531864896417,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    },
+    "gold/pln/supported": {
+      "status": "COMPLETED",
+      "metrics": {
+        "pairs": 2048,
+        "known_pairs": 178,
+        "missing_supported_relation": 1870,
+        "accuracy": 1.0,
+        "macro": 1.0,
+        "per_class": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0
+        },
+        "nll": 0.00625607461560322,
+        "brier": 4.4040042899176085e-05,
+        "failed_inputs": 0
+      },
+      "diagnostic": {
+        "documents": 256,
+        "informative_graphs": 0,
+        "independently_informative_graphs": 0,
+        "nonneutral_factor_count": 0,
+        "maximum_exact_bp_marginal_error": 0.0,
+        "maximum_bp_iterations": 0,
+        "seconds": 0.1308400221168995,
+        "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+        "scope": "Relation-classification variables; not lexical WSD or independent scope grounding",
+        "pln_receipts": [
+          {
+            "queries": 1152,
+            "seconds": 4.576973492279649,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.648493584245443,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.6078654285520315,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.590164942666888,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.624626142904162,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.675269089639187,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.642982525750995,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.634583428502083,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.775757670402527,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.626613384112716,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.646665604785085,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.617670280858874,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.728864423930645,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.664682313799858,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.650118576362729,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          },
+          {
+            "queries": 1152,
+            "seconds": 4.699350981041789,
+            "maximum_truth_drift": 0.0,
+            "withdrawals": 1151
+          }
+        ],
+        "strength_range": [
+          0.042679082381636035,
+          0.789785880312328
+        ],
+        "confidence_range": [
+          0.6480000000000001,
+          0.6480000000000001
+        ]
+      },
+      "propagation_admission": "UNAVAILABLE_INFORMATIVE_COHORT"
+    }
+  },
+  "comparisons": {
+    "automatic/pairwise": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "automatic/factor": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "automatic/pln": {
+      "accuracy_difference": {
+        "estimate": 0.79638671875,
+        "nominal": [
+          0.7607421875,
+          0.830078125
+        ],
+        "adjusted": [
+          0.7497528076171875,
+          0.8374084472656251
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": -0.18456686930091187,
+        "nominal": [
+          -0.2790115484661579,
+          -0.1004123591665418
+        ],
+        "adjusted": [
+          -0.309659017051887,
+          -0.08247656843828007
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "automatic/pln-versus-factor": {
+      "accuracy_difference": {
+        "estimate": 0.79638671875,
+        "nominal": [
+          0.7607421875,
+          0.830078125
+        ],
+        "adjusted": [
+          0.7497528076171875,
+          0.8374084472656251
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": -0.18456686930091187,
+        "nominal": [
+          -0.2790115484661579,
+          -0.1004123591665418
+        ],
+        "adjusted": [
+          -0.309659017051887,
+          -0.08247656843828007
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      }
+    },
+    "gold/pairwise": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "gold/factor": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "gold/pln": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      },
+      "scope": "Document-grouped pair accuracy diagnostic; full natural lexical/scope macro gate unavailable"
+    },
+    "gold/pln-versus-factor": {
+      "accuracy_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 256,
+        "events": 2048,
+        "adequate": true
+      },
+      "known_relation_macro_difference": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "family": 4,
+        "repetitions": 2000,
+        "seed": 7,
+        "documents": 256,
+        "known_classes": 8,
+        "known_class_observations": 231,
+        "adequate": true,
+        "scope": "Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro"
+      }
+    }
+  },
+  "h4_gate": "UNAVAILABLE_ANNOTATION",
+  "reason": "Independent lexical/scope gold absent; natural relation-classification diagnostic is not lexical grounding",
+  "minimum_informative_graphs": 200
+}

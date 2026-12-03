@@ -1,0 +1,226 @@
+{
+  "job_failures": {
+    "final-relations-retry-1": {
+      "name": "final-relations-retry-1",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle8_relations",
+        "final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T14:37:49.651750+00:00",
+      "deadline_epoch": 1796310469.6515527,
+      "revision": "fbcc321e410fa3476e836deed538b34bb299a6cf",
+      "status": "FAILED",
+      "pid": 4192400,
+      "start_stamp": "892013808",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-03T14:42:28.998516+00:00",
+      "seconds": 279.3441296592355,
+      "peak_sampled_rss_bytes": 886333440,
+      "samples": 264,
+      "max_sample_gap_seconds": 1.093822717666626,
+      "log_sha256": "cd8012911f5b8849917255fed58377fe539abaecefe9fe1b900bd4ee1481b105",
+      "samples_sha256": "4f5268aa9d8eb974f7c84e0cddf7fc00badb971a816a57f6e55785f09c067acc"
+    },
+    "final-relations": {
+      "name": "final-relations",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle8_relations",
+        "final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T14:31:24.186999+00:00",
+      "deadline_epoch": 1796321564.4545817,
+      "revision": "e98400be2c73c0bceed96ac20f5c7c955e83873a",
+      "status": "FAILED",
+      "pid": 4188297,
+      "start_stamp": "891975261",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-03T14:35:34.333789+00:00",
+      "seconds": 250.1438192706555,
+      "peak_sampled_rss_bytes": 415256576,
+      "samples": 236,
+      "max_sample_gap_seconds": 1.0841169357299805,
+      "log_sha256": "6cfcd54ebcb13b267f4c81c90447e7e0fe60d48d1b0ee1d1c3dc82a28a650b37",
+      "samples_sha256": "6880ea8421994f65725c0dd72aea1a436ac5d94900e01e9cc0070ce2dd354aa1"
+    },
+    "relation-constrained-pilot": {
+      "name": "relation-constrained-pilot",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle8_observations",
+        "constrained",
+        "pilot"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-03T11:09:45.721309+00:00",
+      "deadline_epoch": 1796314185.7208753,
+      "revision": "d14aa582688e4a21d4fc434dd223c4849ec022f0",
+      "status": "FAILED",
+      "pid": 4059082,
+      "start_stamp": "890765415",
+      "failure": "Outer supervisor exited on SIGTERM, cause unknown; child stopped on stale lease. Original deadlines retained.",
+      "exit_code": 1,
+      "completed_epoch": 1796296334.8889687,
+      "receipt_reconciled_after_supervisor_exit": true,
+      "log_sha256": "b6e0c0d867774ae296e8e42af3d995100aed1a3c64d2ca3cadbcc985e04e40ae",
+      "samples_sha256": "9ee0216bc7c5c3fb725c5005703d06801102ae963e749b0537870fbc6929d54a"
+    },
+    "width-router-selection": {
+      "name": "width-router-selection",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle8_width",
+        "selection"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T11:29:57.400154+00:00",
+      "deadline_epoch": 1796315397.399714,
+      "revision": "d14aa582688e4a21d4fc434dd223c4849ec022f0",
+      "status": "FAILED",
+      "pid": 4074681,
+      "start_stamp": "890886585",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-03T11:29:58.472089+00:00",
+      "seconds": 1.0506638828665018,
+      "peak_sampled_rss_bytes": 2219786240,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.049286842346191406,
+      "log_sha256": "198b50af44461340fbd0848191bdc5fba968c3770fc5525a6f5ff2a2868ee502",
+      "samples_sha256": "4035bc7ba46cf0ffb0c77f8ecf56a6c291f0795a50bbc40e33374274adeccb05"
+    }
+  },
+  "orchestration_incidents": [
+    {
+      "stage": "initial numerical orchestration",
+      "error": "Caller treated cycle8_resources.run return None as a receipt after successful multiwoz-conservative completion",
+      "consequence": "Queue stopped; completed receipt retained and later queue reads receipt file",
+      "research_output_changed": false
+    },
+    {
+      "stage": "width-router-selection",
+      "error": "Frozen readout registry path incorrectly pointed at Cycle 8",
+      "consequence": "Failed receipt retained; explicit corrected retry reused unchanged Cycle 7 geometry"
+    },
+    {
+      "stage": "relation-constrained-pilot",
+      "error": "Outer supervisor exited 143; cause not established",
+      "consequence": "Child stopped on stale lease; original partial cache and failed receipt retained; explicit retry completed"
+    },
+    {
+      "stage": "final-relations",
+      "error": "NumPy boolean in known-relation macro interval was not JSON serializable",
+      "consequence": "Original failed receipt, log and partial 12-cell report retained; explicit retry converts only the report adequacy flag to a Python boolean, reusing exact validated PLN caches",
+      "selections_or_evidence_changed": false,
+      "preserved_partial_report": ".semantic/cycle-8/failed-attempts/final-relations/relational-results.json"
+    },
+    {
+      "stage": "final-relations-retry-1",
+      "error": "Completed all 24 graph diagnostics; extraction summary treated a successful record's null error as text",
+      "consequence": "Failed receipt and completed graph outputs retained; final-extraction-retry-1 resumes only extraction reporting with null errors treated as absent",
+      "selections_or_evidence_changed": false
+    }
+  ],
+  "research_failures_are_separate": true,
+  "extraction_invalid_or_missing_documents": {
+    "conservative/calibration": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "parser/calibration": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "coref/calibration": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "unconstrained/calibration": {
+      "documents": 64,
+      "invalid_abstain": 64,
+      "missing_outputs": 0
+    },
+    "constrained/calibration": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "gold/calibration": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "conservative/development": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "parser/development": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "coref/development": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "unconstrained/development": {
+      "documents": 64,
+      "invalid_abstain": 64,
+      "missing_outputs": 0
+    },
+    "constrained/development": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "gold/development": {
+      "documents": 64,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "conservative/final": {
+      "documents": 256,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "parser/final": {
+      "documents": 256,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "coref/final": {
+      "documents": 256,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    },
+    "unconstrained/final": {
+      "documents": 256,
+      "invalid_abstain": 256,
+      "missing_outputs": 0
+    },
+    "constrained/final": {
+      "documents": 256,
+      "invalid_abstain": 1,
+      "missing_outputs": 0
+    },
+    "gold/final": {
+      "documents": 256,
+      "invalid_abstain": 0,
+      "missing_outputs": 0
+    }
+  }
+}

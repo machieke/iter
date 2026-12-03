@@ -1,0 +1,139 @@
+{
+  "status": "COMPLETED",
+  "global_mrr": 0.6753343855976922,
+  "model_counts": [
+    0,
+    597,
+    802
+  ],
+  "strongest_native": 1,
+  "mrr_difference": {
+    "estimate": 0.05105133420465472,
+    "observations": 1079,
+    "repetitions": 2000,
+    "seed": 7,
+    "family": 1,
+    "groups": {
+      "document": {
+        "groups": 977,
+        "nominal": [
+          0.02882651734211418,
+          0.07350737380875474
+        ],
+        "adjusted": [
+          0.02882651734211418,
+          0.07350737380875474
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      },
+      "expression": {
+        "groups": 809,
+        "nominal": [
+          0.02537451068912303,
+          0.07720350651317984
+        ],
+        "adjusted": [
+          0.02537451068912303,
+          0.07720350651317984
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      }
+    }
+  },
+  "macro_difference": {
+    "estimate": 0.18201754385964913,
+    "observations": 1079,
+    "repetitions": 2000,
+    "seed": 7,
+    "family": 1,
+    "groups": {
+      "document": {
+        "groups": 977,
+        "nominal": [
+          0.12582883986928103,
+          0.2542735042735043
+        ],
+        "adjusted": [
+          0.12582883986928103,
+          0.2542735042735043
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      },
+      "expression": {
+        "groups": 809,
+        "nominal": [
+          0.12214124624122953,
+          0.24492836081529823
+        ],
+        "adjusted": [
+          0.12214124624122953,
+          0.24492836081529823
+        ],
+        "valid_replicates": 2000,
+        "adequate": true
+      }
+    }
+  },
+  "live_cost": {
+    "method": "pre-encoder-native-router",
+    "mean_seconds": 0.18151925707934424,
+    "latency_quantiles": [
+      0.18601489067077637,
+      0.22300434531643987,
+      0.23569887029007075
+    ],
+    "saving": 0.7716257444346257,
+    "paired_cost_saving": {
+      "estimate": 0.7716257444346257,
+      "observations": 32,
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 3,
+      "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+      "groups": {
+        "document": {
+          "groups": 30,
+          "nominal": [
+            0.7410202188577547,
+            0.7956222728973467
+          ],
+          "adjusted": [
+            0.7364283428082217,
+            0.8002814920505681
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        },
+        "expression": {
+          "groups": 30,
+          "nominal": [
+            0.740217204736278,
+            0.7975998962378087
+          ],
+          "adjusted": [
+            0.7326874861628644,
+            0.8020710414065582
+          ],
+          "valid_replicates": 2000,
+          "adequate": true
+        }
+      }
+    },
+    "component_mean": {
+      "encode": 0.17797027726192027,
+      "transform": 3.739696694537997e-05,
+      "retrieval": 0.0035115828504785895
+    },
+    "query_encoder_passes": 1,
+    "cached_top20_parity_rows": 96,
+    "comparisons": 96,
+    "cost_gate": "REFERENCE",
+    "actual_relative_cost_to_strongest_native": 1.4791330222993897,
+    "actual_cost_parity_within_one_percent": false,
+    "actual_cost_within_reference_budget": false
+  },
+  "scope": "Pre-encoder text length, candidate count, expression token count and span position only; measured pilot mean encoder cost bounds OOF expected cost relative to strongest development native. Actual end-to-end parity is tested separately; not guaranteed by this nominal constraint."
+}

@@ -71,7 +71,7 @@ def run(root=".semantic/cycle-8"):
         "",
         "## Execution and evidence",
         "",
-        f"The exact registry contains **{cells['planned']} planned records**, **{cells['executed']} executed**, with final statuses {cells['status_counts']}. These include controls, contract tests and administrative checks. Failed execution attempts are preserved separately from cells that later completed successfully.",
+        f"The exact registry contains **{cells['planned']} planned records**, **{cells['executed']} executed**, with final statuses {cells['status_counts']}. Final failed cells: {cells['status_counts'].get('FAILED', 0)}; failed execution attempts: {resources['job_status_counts'].get('FAILED', 0)}. These include controls, contract tests and administrative checks. Failed execution attempts are preserved separately from cells that later completed successfully.",
         "",
         "The final lexical cohort has 1,399 mentions: 1,079 known, 240 controlled aliased unknown and 80 empty-alias inputs, spanning 1,028 expressions and 1,257 source proxies. It contains 76 ambiguous expressions, 157 multiword mentions and no independently labeled unresolved contexts. The 5,000/200/200/200 coverage targets were not met; exclusions and margins were not relaxed. Calibration/development contain only 124/123 mentions and two ambiguous expressions each. This small selection population limits confidence in generalization.",
         "",
@@ -114,6 +114,8 @@ def run(root=".semantic/cycle-8"):
     lines += [
         "",
         f"The three-encoder teacher has MRR {number(r['teacher']['global_mrr'])}. Its training-only standardized score fusion is a ranking target, not calibrated truth. The 81 student cells include analytical projections, full-inventory KL, sampled listwise, pairwise and supervised objectives. Sampled KL has no importance correction and is not full-inventory KL. One student query uses one native encoder and its adapter; teacher prototypes and any projection are prepared offline. Teacher queries are never invoked inside student inference.",
+        "",
+        f"Across {len(r['retrieval_recall_gates'])} selected seed-0 method checks, {sum(v['global_gate']=='PASS' for v in r['retrieval_recall_gates'].values())} pass the global Recall@20 lower-bound gate and {sum(v['lexical_gate']=='PASS' for v in r['retrieval_recall_gates'].values())} pass the alias-assisted lexical Recall@10 lower-bound gate. These use the full known-query cohort, including unambiguous aliases; they do not establish calibrated grounding.",
         "",
         "The latency experiment measures 32 fixed development queries, three randomized repetitions, new native forwards and exact retrieval, with all three encoders resident. Startup and offline index work are separate. Cost intervals bootstrap the same ratio of summed times as the point estimate; both savings and their intervals are percentages. These are warm shared-host measurements. H2 additionally requires Recall@20 lower bound .95, both teacher-MRR lower bounds −.05 and direct savings/lower bounds at least 25%. A native improvement alone does not pass H2.",
         "",
@@ -166,6 +168,8 @@ def run(root=".semantic/cycle-8"):
         "",
         f"The 24 graph/PLN records are completed relation-classification diagnostics. Full H4 status is **{g['h4_gate']}**. Inverse-pair components have two variables and 81 exact assignments; they do not establish broad natural lexical graph quality. Supported-edge admission requires 200 independently informative documents. Per-cell admission, edge counts, exact/BP errors, proper scores and document-bootstrap known-relation macro differences are in the [graph/PLN report](cycle-8-graph-pln-results.json). Neutral missing factors remain neutral, and zero selected weight is allowed.",
         "",
+        "Development selected factor weight zero for both automatic and gold observations. Every final diagnostic therefore has zero nonneutral factors and fails informative-cohort admission. No natural propagation utility test is established by these executed diagnostics.",
+        "",
         "Actual pinned PLN deduction consumes bounded pairwise support, with strength and confidence separately calibrated before candidate normalization. It is not a full joint PLN graph solver. Automatic and oracle observations are separate; calibration uses calibration data and factor weights use development. Failed inputs count as errors with explicit proper-score penalties. Authored cycles, repeated/independent/conflicting support, withdrawal and retained-state/rebuild checks are mechanics diagnostics, not independent natural semantic gold.",
         "",
         "![Extraction validity and quality](cycle-8-extraction-validity-quality.png)",
@@ -179,7 +183,7 @@ def run(root=".semantic/cycle-8"):
     ]
     for name, v in d["comparisons"].items():
         lines.append(
-            f"| {name} versus {v['baseline']} | {number(v['estimate'])} | {v['adjusted']} | {v['gate']} |"
+            f"| {name} versus {v['baseline']} | {number(v['estimate'])} | [{number(v['adjusted'][0])}, {number(v['adjusted'][1])}] | {v['gate']} |"
         )
     lines += [
         "",
@@ -241,7 +245,7 @@ def run(root=".semantic/cycle-8"):
     matrix = [
         "# Cycle 8 package matrix",
         "",
-        f"{cells['planned']} planned records; {cells['executed']} executed. Final statuses: {cells['status_counts']}. Attempt failures and research gates are separate dimensions.",
+        f"{cells['planned']} planned records; {cells['executed']} executed. Final statuses: {cells['status_counts']}. Final failed cells: {cells['status_counts'].get('FAILED', 0)}; failed attempts: {resources['job_status_counts'].get('FAILED', 0)}. Attempt failures and research gates are separate dimensions.",
         "",
         "| Package | Completed | Failed | Unavailable | Resource blocked | Unauthorized | Deferred | Scope |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
