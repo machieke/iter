@@ -13,7 +13,7 @@ def number(x, digits=4):
     return "unavailable" if x is None else f"{x:.{digits}f}"
 
 
-def bounds(value):
+def bounds(value, scale=1, suffix=""):
     intervals = [
         g["adjusted"]
         for g in value.get("groups", {}).values()
@@ -22,7 +22,7 @@ def bounds(value):
     return (
         "unavailable"
         if not intervals
-        else f"[{min(v[0] for v in intervals):.4f}, {max(v[1] for v in intervals):.4f}]"
+        else f"[{scale * min(v[0] for v in intervals):.4f}{suffix}, {scale * max(v[1] for v in intervals):.4f}{suffix}]"
     )
 
 
@@ -73,7 +73,7 @@ def run(root=".semantic/cycle-8"):
         "",
         "The final lexical cohort has 1,399 mentions: 1,079 known, 240 controlled aliased unknown and 80 empty-alias inputs, spanning 1,028 expressions and 1,257 source proxies. It contains 76 ambiguous expressions, 157 multiword mentions and no independently labeled unresolved contexts. The 5,000/200/200/200 coverage targets were not met; exclusions and margins were not relaxed. Calibration/development contain only 124/123 mentions and two ambiguous expressions each. This small selection population limits confidence in generalization.",
         "",
-        "Re-DocRED contributes 256 final documents with 6,613 annotated mentions and 8,724 relations; MultiWOZ contributes 500 final dialogues, 3,701 user turns, 254 nonempty state corrections and 47 deletions. Their labels support relation/coreference and task-slot diagnostics, respectively. Neither supplies the complete lexical/scope gold required for H4. No independent human review was performed. Pretraining exposure is unknown.",
+        "Re-DocRED contributes 256 final documents with 6,613 annotated mentions and 8,724 relations; MultiWOZ contributes 500 final dialogues, 3,701 user turns, 254 nonempty state corrections and 47 deletions. Their existing human annotations support relation/coreference and task-slot diagnostics, respectively. Neither supplies the complete lexical/scope gold required for H4. No new independent human review was commissioned for this cycle. Pretraining exposure is unknown.",
         "",
         "The [leakage and annotation audit](cycle-8-leakage-annotation-audit.json) found no prohibited source/expression, exact/near context or auxiliary overlap. Source groups are normalized bibliographic proxies, not verified work identities. The [global selection](cycle-8-selection-lock.json), [calibration](cycle-8-calibration-lock.json) and [evidence locks](cycle-8-evidence-file-lock.json) were committed before releasing any final annotations.",
         "",
@@ -105,13 +105,13 @@ def run(root=".semantic/cycle-8"):
         m = int(model)
         cost = live["methods"][f"student-{m}"]
         lines.append(
-            f"| {NAMES[m]} / {v['selected']['kind']} | {number(np.mean([s['global_mrr'] for s in v['metrics']]))} | {number(v['recall20']['value'])} | {number(v['teacher_noninferiority']['estimate'])} {bounds(v['teacher_noninferiority'])} | {100*cost['saving']:.2f}% {bounds(cost['paired_cost_saving'])} | {v['h2_gate']} |"
+            f"| {NAMES[m]} / {v['selected']['kind']} | {number(np.mean([s['global_mrr'] for s in v['metrics']]))} | {number(v['recall20']['value'])} | {number(v['teacher_noninferiority']['estimate'])} {bounds(v['teacher_noninferiority'])} | {100*cost['saving']:.2f}% {bounds(cost['paired_cost_saving'], 100, '%')} | {v['h2_gate']} |"
         )
     lines += [
         "",
         f"The three-encoder teacher has MRR {number(r['teacher']['global_mrr'])}. Its training-only standardized score fusion is a ranking target, not calibrated truth. The 81 student cells include analytical projections, full-inventory KL, sampled listwise, pairwise and supervised objectives. Sampled KL has no importance correction and is not full-inventory KL. One student query uses one native encoder and its adapter; teacher prototypes and any projection are prepared offline. Teacher queries are never invoked inside student inference.",
         "",
-        "The latency experiment measures 32 fixed development queries, three randomized repetitions, new native forwards and exact retrieval, with all three encoders resident. Startup and offline index work are separate. Cost intervals bootstrap the same ratio of summed times as the point estimate; intervals in the table are fractions, while points are percentages. These are warm shared-host measurements. H2 additionally requires Recall@20 lower bound .95, both teacher-MRR lower bounds −.05 and direct savings/lower bounds at least 25%. A native improvement alone does not pass H2.",
+        "The latency experiment measures 32 fixed development queries, three randomized repetitions, new native forwards and exact retrieval, with all three encoders resident. Startup and offline index work are separate. Cost intervals bootstrap the same ratio of summed times as the point estimate; both savings and their intervals are percentages. These are warm shared-host measurements. H2 additionally requires Recall@20 lower bound .95, both teacher-MRR lower bounds −.05 and direct savings/lower bounds at least 25%. A native improvement alone does not pass H2.",
         "",
         "The [detailed results](cycle-8-metric-distillation-results.json) retain matched supervised native comparisons, two-native controls, teacher top-20 overlap, complementary rescues and held-out positive-query concept/expression strata. Prototype/negative exposure is reported separately: unseen positive query concepts do not imply unseen definitions. The [encoder router](cycle-8-encoder-router-results.json) chooses before one query encoder using contextual metadata and a development nominal budget. Its measured actual budget and one-percent parity checks are reported separately; nominal equality is not claimed as actual equality.",
         "",
