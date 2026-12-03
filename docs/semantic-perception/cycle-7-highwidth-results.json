@@ -1,0 +1,201 @@
+{
+  "scope": "Independent native 4096D checkpoint admission; authored screens are engineering diagnostics, not fresh functional confirmation",
+  "models": {
+    "qwen": {
+      "screen": {
+        "identity": {
+          "path": ".semantic/cycle-5/models/4",
+          "model": "Qwen/Qwen3-Embedding-8B",
+          "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+          "pooling": "last-token",
+          "family": "Qwen3",
+          "causal": true,
+          "width": 4096,
+          "encoder_dtype": "bfloat16",
+          "stored_dtype": "float32",
+          "score_dtype": "float64",
+          "quantization": "No weight quantizer; explicit BF16 execution identity, not interchangeable with prior FP32 views",
+          "transformers": "5.3.0",
+          "torch": "2.15.0+cpu",
+          "carrier": "json-occurrence-readout-v1",
+          "query_instruction": "Instruct: Represent the contextual meaning of the specified target occurrence.\nQuery: ",
+          "document_instruction": "",
+          "pooling_accumulation_dtype": "float32",
+          "max_tokens": 512,
+          "attention_adapter": "Explicit 4D bidirectional padding mask for noncausal config; explicit padding-aware positions; no remote code",
+          "threads": 4,
+          "preload_aggregate_rss": 353394688,
+          "asset_lock_sha256": "4df3c3327b97a4632d055a1b94bfe409eb7225b01222dfca651d76608694344a",
+          "checkpoint_loading": {
+            "missing_keys": [],
+            "unexpected_keys": [],
+            "mismatched_keys": [],
+            "error_msgs": []
+          },
+          "causal_suffix_access": "complete-context final token, not bidirectional late chunking"
+        },
+        "status": "FAIL",
+        "scope": "Authored visibility/engineering screen; not semantic quality confirmation",
+        "suffix_accuracy": 1.0,
+        "suffix_deltas": [
+          0.8264350295066833,
+          0.8077346086502075,
+          0.8441020846366882,
+          0.7760815620422363,
+          0.7979817986488342,
+          0.8135210275650024,
+          0.8694692850112915,
+          0.7806851267814636
+        ],
+        "target_switch_delta": 0.16615065932273865,
+        "padding_max_abs_error": 0.0014491081237792969,
+        "padding_threshold": 0.001,
+        "maximum_same_alias_prototype_cosine": 0.8101980686187744,
+        "screen_seconds": 252.44812044873834,
+        "screen_rows": 16,
+        "screen_prototypes": 16,
+        "throughput_sample_rows": 16,
+        "throughput_seconds": [
+          7.247893828898668,
+          8.876392835751176,
+          8.664781782776117,
+          9.426805147901177,
+          8.874871164560318,
+          8.580274691805243,
+          9.21868547424674,
+          10.206312753260136,
+          10.03469106182456,
+          10.180434793233871,
+          10.909268932417035,
+          9.940356075763702,
+          10.285468310117722,
+          11.670280173420906,
+          11.306106206029654,
+          16.582217818126082
+        ],
+        "mean_seconds_per_row": 10.12530256563332,
+        "pilot_training_ids_hash": "56b1969092b2c1a74e9441d3b7183e70495cd26b10c2f95fc93941e822a3e71b",
+        "pilot_rows": 1000,
+        "over_budget_pilot_rows": 0,
+        "tokens": 2458,
+        "strict_fp32_reference_eligibility": "Not established; BF16 is a separate encoder identity"
+      },
+      "screen-sha256": "db34a06342aa77a9a832fb9d1ada640cd5c29c95e32f74b28fc6c49f96737165",
+      "forward_events": {
+        "started": 54,
+        "completed": 53,
+        "completed_rows": 55,
+        "measured_seconds": 435.9558191001415,
+        "attempt_files": {
+          "forwards-attempt-1.jsonl": "752da085c0edee1cccdf3830ac8edb864aec43a1f29dc8afe63784f9afbc02a4",
+          "forwards.jsonl": "7a3fa5219a76e0bb9d3c6e2180f6eb36d003d1e036986fce350dfbaaf6934942"
+        }
+      }
+    },
+    "nemotron": {
+      "screen": {
+        "identity": {
+          "path": ".semantic/cycle-7/highwidth-models/nvidia--Nemotron-3-Embed-8B-BF16",
+          "model": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "revision": "d1f2f25730bbd775b99b29185134bc86653bf2d1",
+          "pooling": "masked-mean",
+          "family": "Ministral3",
+          "causal": false,
+          "width": 4096,
+          "encoder_dtype": "bfloat16",
+          "stored_dtype": "float32",
+          "score_dtype": "float64",
+          "quantization": "No weight quantizer; explicit BF16 execution identity, not interchangeable with prior FP32 views",
+          "transformers": "5.3.0",
+          "torch": "2.15.0+cpu",
+          "carrier": "json-occurrence-readout-v1",
+          "query_instruction": "query: ",
+          "document_instruction": "passage: ",
+          "pooling_accumulation_dtype": "float32",
+          "max_tokens": 512,
+          "attention_adapter": "Explicit 4D bidirectional padding mask for noncausal config; explicit padding-aware positions; no remote code",
+          "threads": 4,
+          "preload_aggregate_rss": 353251328,
+          "asset_lock_sha256": "a32dcc24310de46f9f666de755ddba11dccca7024e4a278c0f8220a4c86bda93",
+          "checkpoint_loading": {
+            "missing_keys": [],
+            "unexpected_keys": [],
+            "mismatched_keys": [],
+            "error_msgs": []
+          },
+          "causal_suffix_access": "bidirectional mean over explicit occurrence carrier"
+        },
+        "status": "PASS",
+        "scope": "Authored visibility/engineering screen; not semantic quality confirmation",
+        "suffix_accuracy": 1.0,
+        "suffix_deltas": [
+          0.8258258700370789,
+          0.765534520149231,
+          0.8021129369735718,
+          0.7701510190963745,
+          0.7438546419143677,
+          0.7467465996742249,
+          0.8533009886741638,
+          0.6957232356071472
+        ],
+        "target_switch_delta": 0.19914326071739197,
+        "padding_max_abs_error": 0.0004643290303647518,
+        "padding_threshold": 0.001,
+        "maximum_same_alias_prototype_cosine": 0.7794662714004517,
+        "screen_seconds": 235.06662890315056,
+        "screen_rows": 16,
+        "screen_prototypes": 16,
+        "throughput_sample_rows": 16,
+        "throughput_seconds": [
+          6.534732397645712,
+          7.013106275349855,
+          7.8437563218176365,
+          8.537737997248769,
+          8.847909353673458,
+          9.417890710756183,
+          9.095412403345108,
+          9.21156521141529,
+          9.530100997537374,
+          9.770109061151743,
+          10.247693805024028,
+          9.250930747017264,
+          11.228869490325451,
+          10.767013940960169,
+          12.122879169881344,
+          15.727238669991493
+        ],
+        "mean_seconds_per_row": 9.696684159571305,
+        "pilot_training_ids_hash": "56b1969092b2c1a74e9441d3b7183e70495cd26b10c2f95fc93941e822a3e71b",
+        "pilot_rows": 1000,
+        "over_budget_pilot_rows": 0,
+        "tokens": 2073,
+        "strict_fp32_reference_eligibility": "Not established; BF16 is a separate encoder identity"
+      },
+      "screen-sha256": "744c05b977e759700ffdf261741290fdce5aef0ab18db108afcfb9c7cdd0656e",
+      "forward_events": {
+        "started": 51,
+        "completed": 51,
+        "completed_rows": 53,
+        "measured_seconds": 390.068494040519,
+        "attempt_files": {
+          "forwards.jsonl": "e501497e1c38a0634a7a0306cc4838018d9f2af23e5a784ba3764313d3d4f06a"
+        }
+      }
+    }
+  },
+  "joint_admission": {
+    "status": "RESOURCE_OR_VISIBILITY_BLOCKED",
+    "joint_forecast_seconds": 30332.980087806936,
+    "available_seconds": 10390.292435646057,
+    "exact_pairs": 1000,
+    "independent_families": true,
+    "screen_hashes": {
+      "qwen": "db34a06342aa77a9a832fb9d1ada640cd5c29c95e32f74b28fc6c49f96737165",
+      "nemotron": "744c05b977e759700ffdf261741290fdce5aef0ab18db108afcfb9c7cdd0656e"
+    },
+    "admission_epoch": 1796288657.2587988
+  },
+  "larger_cells": "Require the preceding complete pair, quality evaluation and a fresh forecast under the original absolute window; no partial or compressed substitutes",
+  "precision": "Explicit BF16 encoder identity; FP64 reference equivalence not established",
+  "api_calls": 0
+}
