@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "previous_cycle6_intersections": {
+    "source_group": 0,
+    "expression": 0,
+    "context_hash": 0
+  },
+  "within_cycle_group_disjointness": {
+    "source_group": true,
+    "expression": true,
+    "context_hash": true
+  },
+  "unique_ids": true,
+  "final_gold_in_public_rows": false,
+  "final_label_mode": "0o0",
+  "dialogue_final_intersection": 0,
+  "dialogue_final_label_mode": "0o0",
+  "candidate_construction": "All definitions of the expression, with predeclared hash withholding; never filter by per-query gold",
+  "coverage_limits": {
+    "observations": 3871,
+    "expressions": 2437,
+    "documents": 3364,
+    "ambiguous_expressions": 272,
+    "multiword_mentions": 479,
+    "strata": {
+      "known": 2985,
+      "aliased": 668,
+      "empty_alias": 218
+    },
+    "unresolved_contexts": 0
+  },
+  "near_duplicate_scope": "Five-token Jaccard >=.8 and exact normalized contexts excluded in corpus builder; approximate author/title grouping remains a limitation"
+}

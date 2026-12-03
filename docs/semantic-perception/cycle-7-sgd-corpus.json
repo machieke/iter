@@ -1,0 +1,52 @@
+{
+  "source_revision": "e852981ae34990f4358979625854259302feaa78",
+  "license": "CC BY-SA 4.0",
+  "source": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue",
+  "counts": {
+    "train": {
+      "dialogues": 1000,
+      "user_turns": 10341,
+      "correction_events": 2300,
+      "deleted_slots": 27,
+      "annotated_spans": 4110,
+      "corrections_with_explicit_cue": 223
+    },
+    "calibration": {
+      "dialogues": 1246,
+      "user_turns": 12166,
+      "correction_events": 2352,
+      "deleted_slots": 0,
+      "annotated_spans": 4630,
+      "corrections_with_explicit_cue": 208
+    },
+    "development": {
+      "dialogues": 1236,
+      "user_turns": 12197,
+      "correction_events": 2367,
+      "deleted_slots": 0,
+      "annotated_spans": 4718,
+      "corrections_with_explicit_cue": 212
+    },
+    "final": {
+      "dialogues": 2000,
+      "user_turns": 20064,
+      "correction_events": 3944,
+      "deleted_slots": 73,
+      "annotated_spans": 8225,
+      "corrections_with_explicit_cue": 383
+    }
+  },
+  "exclusions": {
+    "train_hash_cap": 15142,
+    "final_hash_cap": 201
+  },
+  "corpus_sha256": "ff9904db99337ee925605812abc7ef452e4e40ee1d725ba85b078eaf97a8e8ce",
+  "schemas_sha256": "17ecfacee2b1df6b20a765dda76d5a80f40aad4c61b49dea6e1c99b9fab03b7b",
+  "labels_sha256": "8ece993eef1e174eeab5f10cfd5cc15c018248d6af659d0fe6c1ba643351d830",
+  "manifest_sha256": "f009b529bce82f594388e06198b14e06715d2eff2581b1362e092fff25e29787",
+  "population": "Crowd-worker paraphrases of simulated tasks",
+  "state": "Carry inactive services; update each annotated active service, including within-service deletions",
+  "duplicate_unit": "Whole dialogue exact and five-token-shingle Jaccard >=.8; shared greetings are not independent documents",
+  "inference_inputs": "Text plus all published schemas and training vocabulary; no gold service IDs",
+  "independent_human_review": false
+}

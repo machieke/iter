@@ -1,0 +1,256 @@
+{
+  "corpus_hash": "ff9904db99337ee925605812abc7ef452e4e40ee1d725ba85b078eaf97a8e8ce",
+  "vocabulary_hash": "8ca316a2488a92c325d882b86b03f3def1a58bf5600a025357b70fc5d9df6735",
+  "arms": {
+    "automatic": {
+      "none": {
+        "candidate_fit": {
+          "mean": [
+            0.4773184620891777
+          ],
+          "scale": [
+            0.2951437623934521
+          ],
+          "weights": [
+            -2.02651215170711,
+            0.6044113725383152
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            -1.9972163854707872,
+            0.15414550176710687,
+            1.1243350972047161
+          ],
+          "scale": [
+            0.6493864427766338,
+            0.27010620261788915,
+            0.3270655472479339
+          ],
+          "weights": [
+            0.595490254642863,
+            -0.6315144218954557,
+            0.17696851467887895,
+            -0.758313550541009
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 0.3694866435292241,
+        "calibration_candidates": 959,
+        "calibration_cases": 429,
+        "fitted_unknown_prior": 0.6037296037296037,
+        "known_retrieval_misses": 46
+      },
+      "relational": {
+        "candidate_fit": {
+          "mean": [
+            0.4293171686696851
+          ],
+          "scale": [
+            0.26552078800023643
+          ],
+          "weights": [
+            -2.0270326480121454,
+            0.6056899851528924
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            -1.9978335494785058,
+            0.15468183470127694,
+            1.1243350972047161
+          ],
+          "scale": [
+            0.6510923564778386,
+            0.27073431528989655,
+            0.3270655472479339
+          ],
+          "weights": [
+            0.5953858709245845,
+            -0.6309374384746756,
+            0.18079815497808682,
+            -0.7598824196095866
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 0.3694239034259001,
+        "calibration_candidates": 959,
+        "calibration_cases": 429,
+        "fitted_unknown_prior": 0.6037296037296037,
+        "known_retrieval_misses": 46
+      },
+      "pln": {
+        "candidate_fit": {
+          "mean": [
+            0.4489759822108902,
+            0.6480000000000135
+          ],
+          "scale": [
+            0.25442607121550237,
+            1e-08
+          ],
+          "weights": [
+            -2.0270425998563524,
+            0.6057142739909962,
+            2.70056325215804e-10
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            -1.9978424919187234,
+            0.15469838113971254,
+            1.1243350972047161
+          ],
+          "scale": [
+            0.6511284354205457,
+            0.27074506815172955,
+            0.3270655472479339
+          ],
+          "weights": [
+            0.5953854120869306,
+            -0.6309362840724542,
+            0.18083939255199005,
+            -0.7598980253612044
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 0.3694226796915453,
+        "calibration_candidates": 959,
+        "calibration_cases": 429,
+        "fitted_unknown_prior": 0.6037296037296037,
+        "known_retrieval_misses": 46
+      }
+    },
+    "gold": {
+      "none": {
+        "candidate_fit": {
+          "mean": [
+            0.6321205588285576
+          ],
+          "scale": [
+            1e-08
+          ],
+          "weights": [
+            15.559356793193379,
+            1.7274356160161127e-11
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            5.326087517670033,
+            0.0,
+            0.23726961180705836
+          ],
+          "scale": [
+            7.382634201511065,
+            1e-08,
+            0.3288858369853323
+          ],
+          "weights": [
+            1.8246014288780372,
+            -2.2494413898317926,
+            0.0,
+            -2.249441389831792
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 1.7484658928268687e-07,
+        "calibration_candidates": 89,
+        "calibration_cases": 260,
+        "fitted_unknown_prior": 0.6576923076923077,
+        "known_retrieval_misses": 0
+      },
+      "relational": {
+        "candidate_fit": {
+          "mean": [
+            0.5689085029457018
+          ],
+          "scale": [
+            1e-08
+          ],
+          "weights": [
+            15.559356793193379,
+            1.7274356160161127e-11
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            5.326087517670033,
+            0.0,
+            0.23726961180705836
+          ],
+          "scale": [
+            7.382634201511065,
+            1e-08,
+            0.3288858369853323
+          ],
+          "weights": [
+            1.8246014288780372,
+            -2.2494413898317926,
+            0.0,
+            -2.249441389831792
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 1.7484658928268687e-07,
+        "calibration_candidates": 89,
+        "calibration_cases": 260,
+        "fitted_unknown_prior": 0.6576923076923077,
+        "known_retrieval_misses": 0
+      },
+      "pln": {
+        "candidate_fit": {
+          "mean": [
+            0.5827407699341286,
+            0.6480000000000014
+          ],
+          "scale": [
+            1e-08,
+            1e-08
+          ],
+          "weights": [
+            15.559356793193379,
+            1.3819484928128901e-10,
+            -1.9001791776177235e-10
+          ],
+          "l2": 0.01
+        },
+        "unknown_fit": {
+          "mean": [
+            5.326087517670033,
+            0.0,
+            0.23726961180705836
+          ],
+          "scale": [
+            7.382634201511065,
+            1e-08,
+            0.3288858369853323
+          ],
+          "weights": [
+            1.8246014288780372,
+            -2.2494413898317926,
+            0.0,
+            -2.249441389831792
+          ],
+          "l2": 1.0
+        },
+        "calibration_nll": 1.7484658928268687e-07,
+        "calibration_candidates": 89,
+        "calibration_cases": 260,
+        "fitted_unknown_prior": 0.6576923076923077,
+        "known_retrieval_misses": 0
+      }
+    }
+  },
+  "natural_endpoint": "Slot-value binding compatibility with current annotated dialogue state, not lexical WSD",
+  "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+  "label_contract": "full-inventory-knownness-v2",
+  "automatic_inputs": "Conservative text/public-schema/training-vocabulary observations; no gold service or relations",
+  "subset": "First 64 dialogues per split sorted by SHA256 of source-prefixed ID",
+  "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8"
+}

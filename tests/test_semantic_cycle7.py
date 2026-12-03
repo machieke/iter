@@ -1,0 +1,212 @@
+import numpy as np
+import pytest
+
+from perception.active import ConditionalEvidencePolicy, EvidenceAction
+from perception.contracts import UNKNOWN
+from perception.factor_graph import Factor, FactorGraph, Variable
+from perception.representations import unit
+from perception.spectral import (
+    Spectrum,
+    compose,
+    conditioned_map,
+    householder,
+    ordered_psd_basis,
+    procrustes,
+)
+from perception.structured_observations import validate_observations
+
+
+def test_spectral_identity_rotation_and_native_reconstruction():
+    rng = np.random.default_rng(7)
+    x = rng.normal(size=(300, 16)) * np.geomspace(0.01, 5, 16) + 2
+    rotation = np.linalg.qr(rng.normal(size=(16, 16)))[0]
+    y = x @ rotation + 3
+    sx, sy = Spectrum.fit(x), Spectrum.fit(y)
+    assert np.array_equal(sx.operator(0), np.eye(16))
+    for alpha in (0, 0.25, 0.5, 0.75, 1):
+        mapping = conditioned_map(x, y, sx, sy, alpha, alpha)
+        assert np.allclose(x @ mapping["linear"] + mapping["offset"], y, atol=1e-8)
+        conditioned = (x - sx.mean) @ mapping["conditioned"]
+        assert np.allclose(
+            conditioned, (y - sy.mean) @ mapping["target_operator"], atol=1e-8
+        )
+    q, p = x[:50], x[50:100]
+    assert np.allclose(
+        unit(q) @ unit(p).T, unit(q @ rotation) @ unit(p @ rotation).T, atol=1e-12
+    )
+
+
+def test_spectral_floors_repeated_subspaces_and_affine_paths():
+    x = np.tile(np.arange(8), (20, 1))
+    spec = Spectrum.fit(x)
+    for alpha in (0, 0.5, 1):
+        assert np.isfinite(spec.operator(alpha)).all()
+    assert spec.diagnostics()["effective_rank"] == 0
+    rng = np.random.default_rng(0)
+    previous = np.linalg.qr(rng.normal(size=(8, 8)))[0]
+    _, basis = ordered_psd_basis(np.eye(8), previous)
+    assert np.allclose(abs(basis.T @ previous), np.eye(8), atol=1e-10)
+    a, b, c, d = (
+        rng.normal(size=(8, 8)),
+        rng.normal(size=8),
+        rng.normal(size=(8, 8)),
+        rng.normal(size=8),
+    )
+    linear, offset = compose((a, b), (c, d))
+    assert np.allclose((x @ a + b) @ c + d, x @ linear + offset)
+    assert np.allclose(
+        (x[0] - x[1]) @ linear, ((x @ a + b) @ c + d)[0] - ((x @ a + b) @ c + d)[1]
+    )
+
+
+def test_householder_parity_and_rectangular_rank():
+    rng = np.random.default_rng(1)
+    for count in (1, 8, 32, 128):
+        rotation = householder(rng.normal(size=(count, 16)))
+        assert np.allclose(rotation.T @ rotation, np.eye(16), atol=1e-12)
+        assert np.isclose(np.linalg.det(rotation), (-1) ** count)
+    with pytest.raises(ValueError):
+        householder(np.zeros((1, 16)))
+    x, y = rng.normal(size=(100, 16)), rng.normal(size=(100, 8))
+    a = procrustes(x, y)
+    assert a.shape == (16, 8) and np.linalg.matrix_rank(a) == 8
+    assert np.allclose(a.T @ a, np.eye(8))
+    assert not np.allclose(a @ a.T, np.eye(16))
+
+
+def graph(cycle=False):
+    variables = [
+        Variable(
+            str(i),
+            ("sense", UNKNOWN),
+            tuple(np.log([0.55 + 0.05 * i, 0.45 - 0.05 * i])),
+            frozenset({f"unary-{i}"}),
+        )
+        for i in range(3)
+    ]
+    factors = [
+        Factor(
+            f"f-{i}",
+            (str(i), str(i + 1)),
+            np.array([[0.4, -0.1], [-0.2, 0.3]]),
+            frozenset({f"relation-{i}"}),
+            "compatibility",
+        )
+        for i in range(2)
+    ]
+    if cycle:
+        factors.append(
+            Factor(
+                "closing",
+                ("2", "0"),
+                np.array([[0.1, 0], [0, 0.1]]),
+                frozenset({"closing-evidence"}),
+                "compatibility",
+            )
+        )
+    return FactorGraph(variables, factors)
+
+
+def test_tree_marginals_match_exact_and_absent_evidence_neutral():
+    model = graph()
+    exact, bp = model.exact(), model.belief_propagation()
+    assert bp["converged"]
+    for v in exact["marginals"]:
+        assert np.allclose(exact["marginals"][v], bp["marginals"][v], atol=1e-9)
+    neutral = Factor("absent", ("0", "2"), np.zeros((2, 2)), frozenset(), "unobserved")
+    other = FactorGraph(
+        list(model.variables.values()), model.factors + (neutral,)
+    ).exact()
+    for v in exact["marginals"]:
+        assert np.allclose(exact["marginals"][v], other["marginals"][v])
+    assert set(model.decisions(exact["marginals"], 0.99).values()) == {"UNRESOLVED"}
+
+
+def test_graph_deduplication_bounds_and_cyclic_approximation():
+    model = graph(True)
+    result = model.belief_propagation(maximum_iterations=1, tolerance=1e-15)
+    assert not result["converged"] and result["residual"] > 0
+    with pytest.raises(ValueError, match="state budget"):
+        model.exact(maximum_states=4)
+    repeated = Factor(
+        "repeat", ("0", "1"), np.zeros((2, 2)), frozenset({"unary-0"}), "derived"
+    )
+    with pytest.raises(ValueError, match="counted twice"):
+        FactorGraph(list(model.variables.values()), (repeated,))
+    result = model.belief_propagation()
+    assert result["converged"]
+    # Approximation error is measured, not assumed zero on cycles.
+    error = max(
+        np.max(abs(result["marginals"][v] - model.exact()["marginals"][v]))
+        for v in model.variables
+    )
+    assert 0 < error < 0.01
+
+
+def test_active_policy_cost_permissions_redundancy_and_unknown_outcomes():
+    local = EvidenceAction(
+        "lookup",
+        "episodic-retrieval",
+        0.1,
+        "local-memory",
+        "local",
+        (("useful", 0.5, 0.1), ("miss", 0.5, 0.5)),
+        "empty retrieval",
+        frozenset({"packet-1"}),
+    )
+    ask = EvidenceAction(
+        "ask",
+        "clarification",
+        0.01,
+        "user",
+        "explicit",
+        (("answer", 1, 0.01),),
+        "no response",
+    )
+    oracle = EvidenceAction(
+        "oracle",
+        "clarification",
+        0,
+        "simulation",
+        "oracle-simulation",
+        (("gold", 1, 0),),
+        "not an observed answer",
+    )
+    policy = ConditionalEvidencePolicy()
+    assert policy.choose([local, ask, oracle], 0.8, 0.2) == local
+    assert policy.choose([local, ask], 0.8, 0.2, explicit_permissions={"ask"}) == ask
+    assert policy.choose([local], 0.8, 0.2, observed_ids={"packet-1"}) is None
+    assert policy.choose([local], 0.2, 0.2) is None
+    with pytest.raises(ValueError, match="sum to one"):
+        EvidenceAction(
+            "bad", "widen", 0.1, "encoder", "local", (("success", 0.5, 0.1),), "failure"
+        )
+
+
+def test_generated_observations_require_real_occurrences_and_preserve_scope():
+    text = "Alice said Alice might not go."
+    payload = {
+        "spans": [
+            {
+                "text": "Alice",
+                "occurrence": 1,
+                "kind": "ENTITY",
+                "modality": "quoted",
+                "polarity": "negative",
+                "confidence": 0.7,
+            }
+        ],
+        "relations": [],
+    }
+    value = validate_observations(payload, text, "turn-1", "pinned-model")
+    span = value["spans"][0]
+    assert span["start"] == 11 and span["end"] == 16
+    assert span["modality"] == "quoted" and not span["provenance"]["asserted_fact"]
+    with pytest.raises(ValueError, match="Ambiguous"):
+        validate_observations({"spans": [{"text": "Alice"}]}, text, "turn-1", "model")
+    with pytest.raises(ValueError, match="Hallucinated"):
+        validate_observations({"spans": [{"text": "Bob"}]}, text, "turn-1", "model")
+    with pytest.raises(ValueError, match="retraction"):
+        validate_observations(
+            {"spans": [], "retractions": ["prior"]}, text, "turn-1", "model"
+        )
