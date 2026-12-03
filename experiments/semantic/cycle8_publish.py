@@ -125,6 +125,13 @@ def resources(root):
                 error="Outer supervisor exited 143; cause not established",
                 consequence="Child stopped on stale lease; original partial cache and failed receipt retained; explicit retry completed",
             ),
+            dict(
+                stage="final-relations",
+                error="NumPy boolean in known-relation macro interval was not JSON serializable",
+                consequence="Original failed receipt, log and partial 12-cell report retained; explicit retry converts only the report adequacy flag to a Python boolean, reusing exact validated PLN caches",
+                selections_or_evidence_changed=False,
+                preserved_partial_report=".semantic/cycle-8/failed-attempts/final-relations/relational-results.json",
+            ),
         ],
         research_failures_are_separate=True,
     )
@@ -176,7 +183,7 @@ def validate(root):
         )
     live = read("student-live-cost", root)
     runtime = read("worker-results", root / "runtime-verification")
-    final_test_name = "fresh-tests-integrity"
+    final_test_name = "fresh-tests-final-serialization"
     final_tests = receipts(root)[final_test_name]
     if final_tests["status"] != "COMPLETED":
         raise ValueError("Final implementation suite did not complete")

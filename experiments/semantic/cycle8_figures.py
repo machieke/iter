@@ -70,7 +70,11 @@ def main(root=".semantic/cycle-8"):
             (0.13, "metric", COLORS[1]),
         ):
             interval(
-                axes[0], v[kind]["gain"], i + offset, color, kind if i == 0 else None
+                axes[0],
+                v[kind]["gain"],
+                i + offset,
+                color,
+                ("metric/map" if kind == "metric" else kind) if i == 0 else None,
             )
             interval(axes[1], v[kind]["native_noninferiority"], i + offset, color)
     for ax in axes:
@@ -163,7 +167,10 @@ def main(root=".semantic/cycle-8"):
             100 * value["end_to_end"]["estimated_total_saving"], i, "s", color=COLORS[2]
         )
     for ax in axes:
-        ax.set_yticks(range(4), policies)
+        ax.set_yticks(
+            range(4),
+            [f"{name} ({methods[name]['mean_width']:.0f}D)" for name in policies],
+        )
         ax.invert_yaxis()
         ax.grid(axis="x", alpha=0.15)
     axes[0].axvline(-0.01, color="#555", linestyle="--")
@@ -183,7 +190,7 @@ def main(root=".semantic/cycle-8"):
         xlabel="Sum of measured components (%) · point only",
     )
     fig.suptitle(
-        "H3 · frozen BGE PSD geometry · family 4 adjusted bounds; modeled total is not direct latency",
+        "H3 · frozen BGE PSD geometry · family 4 adjusted bounds\nPassing policies retain 1024D; modeled total is not direct latency",
         fontsize=11,
     )
     write(fig, "width-quality-cost", files)

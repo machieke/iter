@@ -401,7 +401,7 @@ def test_paired_checkpoint_binds_row_ids_and_preserves_original_budget(tmp_path)
 
 
 def test_relation_factors_are_neutral_when_absent_and_failures_are_errors():
-    from experiments.semantic.cycle8_relations import infer, summary
+    from experiments.semantic.cycle8_relations import infer, macro_interval, summary
 
     rows = [
         dict(
@@ -433,6 +433,11 @@ def test_relation_factors_are_neutral_when_absent_and_failures_are_errors():
         and metrics["nll"] > 20
         and metrics["brier"] == 2
     )
+    # A complete document cohort must remain serializable at the report boundary.
+    cohort = [dict(supported[i % 2], document=f"document-{i // 4}") for i in range(20)]
+    interval = macro_interval(np.ones(20), np.zeros(20), cohort)
+    exported = json.loads(json.dumps(interval, allow_nan=False))
+    assert exported["adequate"] is True and exported["estimate"] == 1.0
 
 
 def test_cost_uncertainty_uses_total_cost_and_preserves_constant_saving():

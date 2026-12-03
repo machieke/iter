@@ -381,7 +381,7 @@ def macro_interval(a, b, rows, family=4):
         documents=len(names),
         known_classes=len(classes),
         known_class_observations=int(counts.sum()),
-        adequate=len(names) >= 5 and counts.sum() >= 20,
+        adequate=bool(len(names) >= 5 and counts.sum() >= 20),
         scope="Multi-gold class membership; equal weight per observed known relation class, document bootstrap; not lexical WSD macro",
     )
 

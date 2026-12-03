@@ -111,6 +111,12 @@ immutable: a corrected attempt gets a new name and an explanation.
 
 ## Commit-bound label release
 
+This run committed the exact global locks as
+`e98400be2c73c0bceed96ac20f5c7c955e83873a` at 2026-12-03 14:17:51 UTC.
+Only afterward did the release step make the three final annotation files
+readable. Their checksums and the release revision are preserved in the
+[validation receipt](cycle-8-validation.json).
+
 All three final files must still have mode 000 when freezing. The global locks
 bind every selection/calibration, fitted registry and array, exact native cache,
 development/calibration scores, corpus input, automatic observation and episodic

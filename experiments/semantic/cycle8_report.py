@@ -63,7 +63,9 @@ def run(root=".semantic/cycle-8"):
     lines = [
         "# Cycle 8 results",
         "",
-        f"On the fresh FEWS population, {h1['frozen']}/6 frozen treatments and {h1['metric']}/6 newly selected metric treatments pass the transfer-gain gate. {sum(v['h2_gate']=='PASS' for v in r['students'].values())}/3 students pass the combined teacher-quality/recall/direct-cost gate. {h3}/4 primary BGE width policies pass the combined quality/retrieval-cost gate. H4 remains unavailable because independent lexical and scope annotation is missing.",
+        f"On the fresh FEWS population, {h1['frozen']}/6 frozen treatments and {h1['metric']}/6 newly selected metric/map treatments pass the transfer-gain gate. {sum(v['h2_gate']=='PASS' for v in r['students'].values())}/3 students pass the combined teacher-quality/recall/direct-cost gate. {h3}/4 primary BGE width policies pass the combined quality/retrieval-cost gate. H4 remains unavailable because independent lexical and scope annotation is missing.",
+        "",
+        "All three passing BGE policies use the full 1,024 dimensions. Their cost-gate passes do not demonstrate adaptive resolution reduction: the timings compare different index/read paths at the same width. The 256-dimensional policy fails the combined gate.",
         "",
         "All features remain opt-in. The cycle creates no ontology entries automatically and changes no production defaults. Earlier reports remain intact. Fresh test populations differ from earlier cycles; these numbers are not a longitudinal improvement estimate.",
         "",
@@ -79,7 +81,7 @@ def run(root=".semantic/cycle-8"):
         "",
         "## Transfer and metric learning",
         "",
-        "| Direction | Frozen ΔMRR [adjusted envelope] | Gain / native NI | Selected metric ΔMRR [adjusted envelope] | Gain / native NI |",
+        "| Direction | Frozen ΔMRR [adjusted envelope] | Gain / native NI | Selected metric/map ΔMRR [adjusted envelope] | Gain / native NI |",
         "|---|---|---|---|---|",
     ]
     for direction, v in r["directions"].items():
@@ -91,6 +93,8 @@ def run(root=".semantic/cycle-8"):
     lines += [
         "",
         f"Target-native noninferiority passes {native['frozen']}/6 frozen and {native['metric']}/6 newly selected treatments. Transfer gain requires at least .03 MRR and positive lower bounds under both document and expression grouping; native noninferiority uses −.05. Each six-direction family is adjusted separately. The table shows the envelope of the two adjusted intervals, and each point averages the three fixed seeds.",
+        "",
+        "The sole passing new treatment is Mixedbread → Qwen with a learned map and fixed identity metric. This pass does not establish an independent metric-learning benefit. Development selected metric-only treatments for the two Qwen-source directions and map-only treatments for the other four directions; none of the new selected treatments establishes target-native noninferiority.",
         "",
         "The 144 new metric cells distinguish fixed-map learned metrics, learned maps with identity metric, joint optimization, Householder controls and matched native controls. All use the same training-only labels/hard negatives and 60-step cap. The full PSD family is a bounded neighborhood of identity. Parameter counts, convergence, spectrum bounds, norm/score distributions, hubness, rank/condition diagnostics and map–metric interactions are in the [registry](cycle-8-metric-registry.json), [full final metrics](cycle-8-final-method-metrics.json), [numerical audit](cycle-8-numerical-checks.json) and [metric/distillation results](cycle-8-metric-distillation-results.json). Missing exact Qwen 50k seed populations remain 144 unavailable records.",
         "",
@@ -130,6 +134,8 @@ def run(root=".semantic/cycle-8"):
     lines += [
         "",
         "Both quality lower bounds must exceed −.01 and measured retrieval/transform savings and their lower bounds must reach 25%. Full encoder cost is always charged; no early exit saving is claimed. Encoder-inclusive values sum separately measured components and are not direct single-query latency. The primary comparison uses the frozen Cycle 7 BGE PSD geometry and an optimized unrotated full-native reference. Router decision/transform/read work is charged cumulatively. Fixed/global/random actual cost parity is explicitly checked.",
+        "",
+        "The conditional, global and random policies all retain 1,024 dimensions and reproduce native quality. Their 27–29% observed retrieval/transform savings compare cumulative chunked index reads with a single contiguous native-index read. This experiment does not isolate the cause of that timing difference or establish savings from lower resolution. A matched full-width chunked-native control is needed before attributing these passes to adaptive width. This interpretation leaves the locked numerical gate outcomes unchanged.",
         "",
         "The [resident benchmark](cycle-8-resident-index-benchmarks.json) completed 180 cells across real inventories of 5,899, 13,151 and 27,025 concepts, resident/file-backed storage, batch 1/16, five widths and three seeds. It reports first-read and warm p50/p95/p99, throughput, index/build bytes and sampled RSS. Batch-16 latency is elapsed batch cost divided by 16, not request-level waiting latency. There is no OS cache eviction or physical DRAM-traffic claim. The [width report](cycle-8-width-results.json) includes a separate 65-comparison prefix family; 30 unsupported BGE/Mixedbread MRL cells remain unavailable. The [pre-final power plan](cycle-8-power-plan.json) is a simulation under declared assumptions, not proof of achieved power.",
         "",
@@ -203,6 +209,8 @@ def run(root=".semantic/cycle-8"):
         f"Peak sampled aggregate RSS was {resources['samples']['peak_aggregate_rss_bytes']/1024**3:.2f} GiB and peak new artifacts {resources['samples']['peak_new_artifact_bytes']/1024**3:.2f} GiB. Minimum observed free space was {resources['samples']['minimum_free_bytes']/1024**3:.2f} GiB. Recorded maximum sample gap was {resources['samples']['maximum_sample_gap_seconds']:.3f}s. API and paid GPU spend were $0; local CPU cost was unmetered. The [resource report](cycle-8-resource-report.json) gives absolute windows, every receipt, reused dependency versions and observed limits.",
         "",
         "One outer pilot supervisor terminated with exit 143; its cause is unknown. The child stopped on a stale lease. The unobserved gap is not claimed as continuously verified resource compliance. The failed attempt and partial outputs remain, as do the failed initial width-selection path and orchestration error; explicit retries are distinguished from research failures in the [failure census](cycle-8-failure-census.json).",
+        "",
+        "Final relation evaluation encountered one output-serialization failure after twelve diagnostic cells: a NumPy boolean adequacy flag could not be written to JSON. The failed receipt, log and partial report were preserved. The explicit retry changes only that flag's output type, reuses validated PLN caches and keeps all locked evidence, selections and gates unchanged. The final fresh-checkout suite includes a regression check for this report boundary.",
         "",
         "Independent 4096D fitting did not run. The complete prior 1k forecast is 30,332.98 seconds; the separate 14-hour CPU proposal includes a safety factor and reserve. The Qwen BF16 padding failure remains failed at the original .001 tolerance. Atomic shard/resume tests use small arrays and do not count as a 4096D fit. Larger widths are deferred and paid compute unauthorized. See the [high-width plan](cycle-8-highwidth-admission-resume.json).",
         "",
