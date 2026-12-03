@@ -1,0 +1,33 @@
+{
+  "revision": "6423463b2ccbf76d6995a24d12e6bbf07d44be7f",
+  "checkout": "/tmp/iter-cycle7-verify-u__pkueo",
+  "source_tree_clean": true,
+  "reused_environment": true,
+  "reused_pinned_weights": true,
+  "independent_download": false,
+  "artifacts": {
+    "rows.jsonl": {
+      "expected": "d9eb3aa337dde4b070e3059adbfa707fc959ba6c7560ee4cc365b2535161d3a2",
+      "reproduced": "d9eb3aa337dde4b070e3059adbfa707fc959ba6c7560ee4cc365b2535161d3a2",
+      "exact": true
+    },
+    "inventory.json": {
+      "expected": "3792a7e30d2a1256f443ff4aa288fd6df1fc68ee23e2fa7216c00e1946c6869d",
+      "reproduced": "3792a7e30d2a1256f443ff4aa288fd6df1fc68ee23e2fa7216c00e1946c6869d",
+      "exact": true
+    },
+    "manifest.json.gz": {
+      "expected": "d63e4b25cb3f2bf2c810a62a8f445823b3481989df0c3a3fd030e29e34dfec3c",
+      "reproduced": "d63e4b25cb3f2bf2c810a62a8f445823b3481989df0c3a3fd030e29e34dfec3c",
+      "exact": true
+    },
+    "sealed-final-labels.json": {
+      "expected": "bf310bc60cfbcb1ef1f4b83469f91ccb5d05af327ecb5975f88bf6f435bbed32",
+      "reproduced": "bf310bc60cfbcb1ef1f4b83469f91ccb5d05af327ecb5975f88bf6f435bbed32",
+      "exact": true
+    }
+  },
+  "status": "PASS",
+  "reused_source_archive": true,
+  "scope": "Deterministic FEWS packaging reconstruction; auxiliary corpus hashes separately verified"
+}

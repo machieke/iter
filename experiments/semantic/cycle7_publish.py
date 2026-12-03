@@ -32,12 +32,8 @@ def highwidth(root):
             if path.exists():
                 record[name] = json.loads(path.read_text())
                 record[name + "-sha256"] = sha(path)
-        forward_path = directory / model / "forwards.jsonl"
-        forwards = (
-            [json.loads(line) for line in forward_path.open()]
-            if forward_path.exists()
-            else []
-        )
+        forward_paths = sorted((directory / model).glob("forwards*.jsonl"))
+        forwards = [json.loads(line) for p in forward_paths for line in p.open()]
         record["forward_events"] = dict(
             started=sum(r["event"] == "start" for r in forwards),
             completed=sum(r["event"] == "complete" for r in forwards),
@@ -45,7 +41,7 @@ def highwidth(root):
             measured_seconds=sum(
                 r["seconds"] for r in forwards if r["event"] == "complete"
             ),
-            sha256=sha(forward_path) if forward_path.exists() else None,
+            attempt_files={p.name: sha(p) for p in forward_paths},
         )
         report["models"][model] = record
     save(root / "highwidth-results.json", report)
@@ -120,6 +116,7 @@ def reconcile(root):
         "live-action-results",
         "neural-scheduling-events",
         "final-label-release",
+        "highwidth-loading-metadata-repair",
     ):
         save(public / ("cycle-7-" + name + ".json"), read(name))
     grid = read("conditioning-development-metrics")
@@ -234,6 +231,11 @@ def reconcile(root):
                     )
                     if high_admission["status"] == "ADMITTED":
                         status = "FAILED" if n == 1000 else "DEFERRED"
+                    elif (
+                        high_admission["joint_forecast_seconds"]
+                        >= high_admission["available_seconds"]
+                    ):
+                        status = "RESOURCE_BLOCKED"
                     reason = "Complete independent-family native 4096D pair not admitted/completed; see joint forecasts and preserved screen/pilot attempts. A failed prerequisite screen defers the unexecuted fit; it is not itself a failed fit."
             elif width == 3072:
                 status = "UNAUTHORIZED"
@@ -396,6 +398,29 @@ def reconcile(root):
                     artifact="cycle-7-width-results.json",
                 )
             )
+    for name, result in evidence["numerical-results"]["cells"].items():
+        cells.append(
+            dict(
+                id="numeric-eligibility-" + name,
+                package="numerical",
+                status=(
+                    "PASSED"
+                    if result["strict_development_parity"] == "PASS"
+                    else "FAILED"
+                ),
+                artifact="cycle-7-numerical-results.json",
+                reason="Strict full global FP32 order diagnostic; primary arithmetic remains FP64",
+            )
+        )
+    for name in evidence["numerical-results"]["invariants"]:
+        cells.append(
+            dict(
+                id="rotation-invariant-" + name,
+                package="WP07",
+                status="PASSED",
+                artifact="cycle-7-numerical-results.json",
+            )
+        )
     additions = [
         (
             "independent-unresolved-context-gold",
@@ -449,11 +474,39 @@ def reconcile(root):
         cells.append(dict(id=name, package="additional", status=status, reason=reason))
     if len({c["id"] for c in cells}) != len(cells):
         raise ValueError("Duplicate final cell ID")
+    for cell in cells:
+        identifier = cell["id"]
+        cell["record_type"] = (
+            "research_gate"
+            if identifier.startswith("gate-")
+            else (
+                "numerical_gate"
+                if identifier.startswith(
+                    ("numeric-eligibility-", "rotation-invariant-")
+                )
+                else (
+                    "engineering_gate"
+                    if identifier.startswith(("memory-", "highwidth-screen-"))
+                    or identifier in {"baseline", "publication"}
+                    else (
+                        "availability"
+                        if cell["package"] == "additional"
+                        and cell["status"] in {"UNAVAILABLE", "UNAUTHORIZED"}
+                        else "experiment"
+                    )
+                )
+            )
+        )
     registry = dict(
         schema="cycle7-reconciled-cells-v1",
         preregistered_cells=original_count,
         additional_cells=len(cells) - original_count,
         counts=dict(Counter(c["status"] for c in cells)),
+        counts_by_record_type={
+            kind: dict(Counter(c["status"] for c in cells if c["record_type"] == kind))
+            for kind in sorted({c["record_type"] for c in cells})
+        },
+        accounting_note="Rows include planned experiments, added controls, explicit gates and availability decisions. Failed numerical/quality gates are distinct from crashed jobs; job failures are in the resource report.",
         cells=cells,
     )
     save(public / "cycle-7-planned-cells.json", registry)
@@ -475,6 +528,7 @@ def reconcile(root):
         preserved_repairs=[
             "cycle-7-readout-eligibility-repair.json",
             "cycle-7-active-prefix-repair.json",
+            "cycle-7-highwidth-loading-metadata-repair.json",
         ],
         all_prior_cycles_preserved=True,
     )

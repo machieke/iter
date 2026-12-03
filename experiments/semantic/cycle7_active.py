@@ -436,9 +436,14 @@ def final(root):
         comparison["declared_budget_equal"] = (
             abs(a["declared_action_seconds"] - b["declared_action_seconds"]) < 1e-8
         )
-        comparison["actual_cost_ratio"] = a["actual_action_seconds"] / max(
-            1e-12, b["actual_action_seconds"]
+        comparison["actual_cost_ratio"] = (
+            a["actual_action_seconds"] / b["actual_action_seconds"]
+            if b["actual_action_seconds"] > 0
+            else None
         )
+        comparison["actual_budget_matched"] = abs(
+            a["actual_action_seconds"] - b["actual_action_seconds"]
+        ) <= 0.01 * max(a["actual_action_seconds"], b["actual_action_seconds"], 1e-12)
         names = sorted({r["dialogue"] for r in rows})
         group = np.array([names.index(r["dialogue"]) for r in rows])
         draws = np.random.default_rng(7).multinomial(
@@ -450,7 +455,11 @@ def final(root):
         costs = [total(measured[n]["cost"]) for n in ("conditional", control)]
         valid = costs[1] > 0
         saving = 1 - costs[0][valid] / costs[1][valid]
-        comparison["actual_cost_saving"] = 1 - comparison["actual_cost_ratio"]
+        comparison["actual_cost_saving"] = (
+            1 - comparison["actual_cost_ratio"]
+            if comparison["actual_cost_ratio"] is not None
+            else None
+        )
         comparison["actual_cost_saving_adjusted"] = (
             np.quantile(saving, [0.025 / 4, 1 - 0.025 / 4]).tolist()
             if len(saving)
@@ -492,13 +501,14 @@ def final(root):
             "PASS"
             if comparison["estimate"] >= 0.05
             and comparison["adjusted"][0] > 0
-            and abs(comparison["actual_cost_ratio"] - 1) <= 0.01
+            and comparison["actual_budget_matched"]
             and comparison["selective_risk_gate"] == "PASS"
             else "FAIL_OR_COST_UNMATCHED"
         )
         comparison["task_binding_cost_diagnostic"] = (
             "PASS"
-            if comparison["actual_cost_saving"] >= 0.25
+            if comparison["actual_cost_saving"] is not None
+            and comparison["actual_cost_saving"] >= 0.25
             and comparison["actual_cost_saving_adjusted"]
             and comparison["actual_cost_saving_adjusted"][0] >= 0.25
             and comparison["adjusted"][0] >= -0.01

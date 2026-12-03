@@ -1,0 +1,5300 @@
+{
+  "directions": {
+    "0-1": {
+      "baseline": {
+        "group": [
+          0,
+          1,
+          10000,
+          "orthogonal",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "0-1-10000-0-orthogonal/native",
+          "0-1-10000-1-orthogonal/native",
+          "0-1-10000-2-orthogonal/native"
+        ],
+        "mean_development_mrr": 0.2379423363300909
+      },
+      "selected": {
+        "group": [
+          0,
+          1,
+          10000,
+          "selected-symmetric",
+          null,
+          null,
+          "conditioned"
+        ],
+        "cells": [
+          "0-1-10000-0-selected-symmetric/conditioned",
+          "0-1-10000-1-selected-symmetric/conditioned",
+          "0-1-10000-2-selected-symmetric/conditioned"
+        ],
+        "mean_development_mrr": 0.2735190660590822
+      },
+      "complete_groups": [
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-orthogonal/native",
+            "0-1-5000-1-orthogonal/native",
+            "0-1-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.20666592199885706
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-orthogonal/conditioned",
+            "0-1-5000-1-orthogonal/conditioned",
+            "0-1-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.21030063364839327
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-scaled/native",
+            "0-1-5000-1-scaled/native",
+            "0-1-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.0989880146670878
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-scaled/conditioned",
+            "0-1-5000-1-scaled/conditioned",
+            "0-1-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.21030063364839327
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-ridge/native",
+            "0-1-5000-1-ridge/native",
+            "0-1-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.09300131320114353
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-ridge/conditioned",
+            "0-1-5000-1-ridge/conditioned",
+            "0-1-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.1256468630211233
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-symmetric/native",
+            "0-1-5000-1-selected-symmetric/native",
+            "0-1-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.2127163237419599
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-symmetric/conditioned",
+            "0-1-5000-1-selected-symmetric/conditioned",
+            "0-1-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.22424973248741456
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-source/native",
+            "0-1-5000-1-selected-source/native",
+            "0-1-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.21303842793500746
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-source/conditioned",
+            "0-1-5000-1-selected-source/conditioned",
+            "0-1-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.2290107729628796
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-target/native",
+            "0-1-5000-1-selected-target/native",
+            "0-1-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.1983145419277774
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-5000-0-selected-target/conditioned",
+            "0-1-5000-1-selected-target/conditioned",
+            "0-1-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.219484351530246
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-symmetric/native",
+            "0-1-10000-1-selected-symmetric/native",
+            "0-1-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.25444093161029335
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-symmetric/conditioned",
+            "0-1-10000-1-selected-symmetric/conditioned",
+            "0-1-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.2735190660590822
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-source/native",
+            "0-1-10000-1-selected-source/native",
+            "0-1-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.2569442056822129
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-source/conditioned",
+            "0-1-10000-1-selected-source/conditioned",
+            "0-1-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.26905926917487916
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-target/native",
+            "0-1-10000-1-selected-target/native",
+            "0-1-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.22905227755276222
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-selected-target/conditioned",
+            "0-1-10000-1-selected-target/conditioned",
+            "0-1-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.2533190865829682
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-orthogonal/native",
+            "0-1-10000-1-orthogonal/native",
+            "0-1-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.2379423363300909
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-orthogonal/conditioned",
+            "0-1-10000-1-orthogonal/conditioned",
+            "0-1-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.25872270656293067
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-scaled/native",
+            "0-1-10000-1-scaled/native",
+            "0-1-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.1271231922271028
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-scaled/conditioned",
+            "0-1-10000-1-scaled/conditioned",
+            "0-1-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.25872270656293067
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-1-10000-0-ridge/native",
+            "0-1-10000-1-ridge/native",
+            "0-1-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.08032223700627515
+        },
+        {
+          "group": [
+            0,
+            1,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-1-10000-0-ridge/conditioned",
+            "0-1-10000-1-ridge/conditioned",
+            "0-1-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.1894943050087136
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-8-reconstruction/native",
+            "0-1-1-householder-8-reconstruction/native",
+            "0-1-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0026392672917739148
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-32-reconstruction/native",
+            "0-1-1-householder-32-reconstruction/native",
+            "0-1-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.004751475899825963
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-128-reconstruction/native",
+            "0-1-1-householder-128-reconstruction/native",
+            "0-1-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0169290771886914
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-full-orthogonal-1024-reconstruction/native",
+            "0-1-1-full-orthogonal-1024-reconstruction/native",
+            "0-1-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.16094079986927404
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-dense-1024-reconstruction/native",
+            "0-1-1-dense-1024-reconstruction/native",
+            "0-1-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.10954638663823645
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-8-supervised/native",
+            "0-1-1-householder-8-supervised/native",
+            "0-1-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.002652225727590511
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-32-supervised/native",
+            "0-1-1-householder-32-supervised/native",
+            "0-1-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.005129067759069381
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-householder-128-supervised/native",
+            "0-1-1-householder-128-supervised/native",
+            "0-1-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.019339778247153796
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-full-orthogonal-1024-supervised/native",
+            "0-1-1-full-orthogonal-1024-supervised/native",
+            "0-1-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.16555434913195133
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-dense-1024-supervised/native",
+            "0-1-1-dense-1024-supervised/native",
+            "0-1-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.11288699222128536
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-supervised-ridge/native",
+            "0-1-1-supervised-ridge/native",
+            "0-1-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.13816930249469417
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-rectangular-pca512/native",
+            "0-1-1-rectangular-pca512/native",
+            "0-1-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.19859256793584742
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-supervised-ridge-lambda0.0001/native",
+            "0-1-1-supervised-ridge-lambda0.0001/native",
+            "0-1-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.13816930249469417
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-supervised-ridge-lambda0.01/native",
+            "0-1-1-supervised-ridge-lambda0.01/native",
+            "0-1-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.13816930246712536
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-dense-lr0.0003/native",
+            "0-1-1-dense-lr0.0003/native",
+            "0-1-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.17329470907305636
+        },
+        {
+          "group": [
+            0,
+            1,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-1-0-dense-lr0.003/native",
+            "0-1-1-dense-lr0.003/native",
+            "0-1-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.1008755511739592
+        }
+      ]
+    },
+    "0-2": {
+      "baseline": {
+        "group": [
+          0,
+          2,
+          10000,
+          "orthogonal",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "0-2-10000-0-orthogonal/native",
+          "0-2-10000-1-orthogonal/native",
+          "0-2-10000-2-orthogonal/native"
+        ],
+        "mean_development_mrr": 0.372714251957387
+      },
+      "selected": {
+        "group": [
+          0,
+          2,
+          10000,
+          "selected-source",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "0-2-10000-0-selected-source/native",
+          "0-2-10000-1-selected-source/native",
+          "0-2-10000-2-selected-source/native"
+        ],
+        "mean_development_mrr": 0.372714251957387
+      },
+      "complete_groups": [
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-orthogonal/native",
+            "0-2-5000-1-orthogonal/native",
+            "0-2-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.32898288111574137
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-orthogonal/conditioned",
+            "0-2-5000-1-orthogonal/conditioned",
+            "0-2-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.3286281376313937
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-scaled/native",
+            "0-2-5000-1-scaled/native",
+            "0-2-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.2607743220146646
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-scaled/conditioned",
+            "0-2-5000-1-scaled/conditioned",
+            "0-2-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.3286281376313937
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-ridge/native",
+            "0-2-5000-1-ridge/native",
+            "0-2-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.1696003902468083
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-ridge/conditioned",
+            "0-2-5000-1-ridge/conditioned",
+            "0-2-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.20810649068923567
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-symmetric/native",
+            "0-2-5000-1-selected-symmetric/native",
+            "0-2-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.32898288111574137
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-symmetric/conditioned",
+            "0-2-5000-1-selected-symmetric/conditioned",
+            "0-2-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.3286281376313937
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-source/native",
+            "0-2-5000-1-selected-source/native",
+            "0-2-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.32898288111574137
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-source/conditioned",
+            "0-2-5000-1-selected-source/conditioned",
+            "0-2-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.3286281376313937
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-target/native",
+            "0-2-5000-1-selected-target/native",
+            "0-2-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.32898288111574137
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-5000-0-selected-target/conditioned",
+            "0-2-5000-1-selected-target/conditioned",
+            "0-2-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.3286281376313937
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-symmetric/native",
+            "0-2-10000-1-selected-symmetric/native",
+            "0-2-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.372714251957387
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-symmetric/conditioned",
+            "0-2-10000-1-selected-symmetric/conditioned",
+            "0-2-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.36839843905814657
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-source/native",
+            "0-2-10000-1-selected-source/native",
+            "0-2-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.372714251957387
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-source/conditioned",
+            "0-2-10000-1-selected-source/conditioned",
+            "0-2-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.36839843905814657
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-target/native",
+            "0-2-10000-1-selected-target/native",
+            "0-2-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.372714251957387
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-selected-target/conditioned",
+            "0-2-10000-1-selected-target/conditioned",
+            "0-2-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.36839843905814657
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-orthogonal/native",
+            "0-2-10000-1-orthogonal/native",
+            "0-2-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.372714251957387
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-orthogonal/conditioned",
+            "0-2-10000-1-orthogonal/conditioned",
+            "0-2-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.36839843905814657
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-scaled/native",
+            "0-2-10000-1-scaled/native",
+            "0-2-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.32754860324677515
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-scaled/conditioned",
+            "0-2-10000-1-scaled/conditioned",
+            "0-2-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.36839843905814657
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "0-2-10000-0-ridge/native",
+            "0-2-10000-1-ridge/native",
+            "0-2-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.2555475407991075
+        },
+        {
+          "group": [
+            0,
+            2,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "0-2-10000-0-ridge/conditioned",
+            "0-2-10000-1-ridge/conditioned",
+            "0-2-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.3119029232847181
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-8-reconstruction/native",
+            "0-2-1-householder-8-reconstruction/native",
+            "0-2-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0017926864381873442
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-32-reconstruction/native",
+            "0-2-1-householder-32-reconstruction/native",
+            "0-2-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.010732937319057938
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-128-reconstruction/native",
+            "0-2-1-householder-128-reconstruction/native",
+            "0-2-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.07552591393348647
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-full-orthogonal-1024-reconstruction/native",
+            "0-2-1-full-orthogonal-1024-reconstruction/native",
+            "0-2-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.2818836976715092
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-dense-1024-reconstruction/native",
+            "0-2-1-dense-1024-reconstruction/native",
+            "0-2-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.22710752045540536
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-8-supervised/native",
+            "0-2-1-householder-8-supervised/native",
+            "0-2-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.0017995590447244909
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-32-supervised/native",
+            "0-2-1-householder-32-supervised/native",
+            "0-2-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.0120577020401608
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-householder-128-supervised/native",
+            "0-2-1-householder-128-supervised/native",
+            "0-2-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.076752393469376
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-full-orthogonal-1024-supervised/native",
+            "0-2-1-full-orthogonal-1024-supervised/native",
+            "0-2-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.2762805403575004
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-dense-1024-supervised/native",
+            "0-2-1-dense-1024-supervised/native",
+            "0-2-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.23715853208381235
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-supervised-ridge/native",
+            "0-2-1-supervised-ridge/native",
+            "0-2-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.26097963987329437
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-rectangular-pca512/native",
+            "0-2-1-rectangular-pca512/native",
+            "0-2-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.32473985982479686
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-supervised-ridge-lambda0.0001/native",
+            "0-2-1-supervised-ridge-lambda0.0001/native",
+            "0-2-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.26097963987329437
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-supervised-ridge-lambda0.01/native",
+            "0-2-1-supervised-ridge-lambda0.01/native",
+            "0-2-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.26097963987329437
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-dense-lr0.0003/native",
+            "0-2-1-dense-lr0.0003/native",
+            "0-2-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.29085592428357193
+        },
+        {
+          "group": [
+            0,
+            2,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "0-2-0-dense-lr0.003/native",
+            "0-2-1-dense-lr0.003/native",
+            "0-2-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.1972450159813035
+        }
+      ]
+    },
+    "1-0": {
+      "baseline": {
+        "group": [
+          1,
+          0,
+          10000,
+          "scaled",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "1-0-10000-0-scaled/native",
+          "1-0-10000-1-scaled/native",
+          "1-0-10000-2-scaled/native"
+        ],
+        "mean_development_mrr": 0.2562064111019422
+      },
+      "selected": {
+        "group": [
+          1,
+          0,
+          10000,
+          "selected-source",
+          null,
+          null,
+          "conditioned"
+        ],
+        "cells": [
+          "1-0-10000-0-selected-source/conditioned",
+          "1-0-10000-1-selected-source/conditioned",
+          "1-0-10000-2-selected-source/conditioned"
+        ],
+        "mean_development_mrr": 0.36245211101416347
+      },
+      "complete_groups": [
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-orthogonal/native",
+            "1-0-5000-1-orthogonal/native",
+            "1-0-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.014652222034470619
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-orthogonal/conditioned",
+            "1-0-5000-1-orthogonal/conditioned",
+            "1-0-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.27220023000195026
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-scaled/native",
+            "1-0-5000-1-scaled/native",
+            "1-0-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.2025979829873812
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-scaled/conditioned",
+            "1-0-5000-1-scaled/conditioned",
+            "1-0-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.27220023000195026
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-ridge/native",
+            "1-0-5000-1-ridge/native",
+            "1-0-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.09801619289932374
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-ridge/conditioned",
+            "1-0-5000-1-ridge/conditioned",
+            "1-0-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.22755011674483253
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-symmetric/native",
+            "1-0-5000-1-selected-symmetric/native",
+            "1-0-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.03186275412499043
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-symmetric/conditioned",
+            "1-0-5000-1-selected-symmetric/conditioned",
+            "1-0-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.29999009399904436
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-source/native",
+            "1-0-5000-1-selected-source/native",
+            "1-0-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.014387298163349082
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-source/conditioned",
+            "1-0-5000-1-selected-source/conditioned",
+            "1-0-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.31601139804594974
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-target/native",
+            "1-0-5000-1-selected-target/native",
+            "1-0-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.0325649688033517
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-5000-0-selected-target/conditioned",
+            "1-0-5000-1-selected-target/conditioned",
+            "1-0-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.2926583437260897
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-symmetric/native",
+            "1-0-10000-1-selected-symmetric/native",
+            "1-0-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.05279317376615702
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-symmetric/conditioned",
+            "1-0-10000-1-selected-symmetric/conditioned",
+            "1-0-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.35458106163220665
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-source/native",
+            "1-0-10000-1-selected-source/native",
+            "1-0-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.023499123596218825
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-source/conditioned",
+            "1-0-10000-1-selected-source/conditioned",
+            "1-0-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.36245211101416347
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-target/native",
+            "1-0-10000-1-selected-target/native",
+            "1-0-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.05173941376265079
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-selected-target/conditioned",
+            "1-0-10000-1-selected-target/conditioned",
+            "1-0-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.3380127721416953
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-orthogonal/native",
+            "1-0-10000-1-orthogonal/native",
+            "1-0-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.022078583376639354
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-orthogonal/conditioned",
+            "1-0-10000-1-orthogonal/conditioned",
+            "1-0-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.3274580317020205
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-scaled/native",
+            "1-0-10000-1-scaled/native",
+            "1-0-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.2562064111019422
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-scaled/conditioned",
+            "1-0-10000-1-scaled/conditioned",
+            "1-0-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.3274580317020205
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-0-10000-0-ridge/native",
+            "1-0-10000-1-ridge/native",
+            "1-0-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.14258108957797155
+        },
+        {
+          "group": [
+            1,
+            0,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-0-10000-0-ridge/conditioned",
+            "1-0-10000-1-ridge/conditioned",
+            "1-0-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.3297876664860937
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-8-reconstruction/native",
+            "1-0-1-householder-8-reconstruction/native",
+            "1-0-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0004514981778503898
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-32-reconstruction/native",
+            "1-0-1-householder-32-reconstruction/native",
+            "1-0-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0005836571586767471
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-128-reconstruction/native",
+            "1-0-1-householder-128-reconstruction/native",
+            "1-0-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0008740821558989904
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-full-orthogonal-1024-reconstruction/native",
+            "1-0-1-full-orthogonal-1024-reconstruction/native",
+            "1-0-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.013535475045189947
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-dense-1024-reconstruction/native",
+            "1-0-1-dense-1024-reconstruction/native",
+            "1-0-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.061031873425726725
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-8-supervised/native",
+            "1-0-1-householder-8-supervised/native",
+            "1-0-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.00043583536422697007
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-32-supervised/native",
+            "1-0-1-householder-32-supervised/native",
+            "1-0-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.00047749422379313004
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-householder-128-supervised/native",
+            "1-0-1-householder-128-supervised/native",
+            "1-0-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.0007713681344572425
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-full-orthogonal-1024-supervised/native",
+            "1-0-1-full-orthogonal-1024-supervised/native",
+            "1-0-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.0053135399861882725
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-dense-1024-supervised/native",
+            "1-0-1-dense-1024-supervised/native",
+            "1-0-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.07232923820273364
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-supervised-ridge/native",
+            "1-0-1-supervised-ridge/native",
+            "1-0-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.021983702638267738
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-rectangular-pca512/native",
+            "1-0-1-rectangular-pca512/native",
+            "1-0-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.012980145034767986
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-supervised-ridge-lambda0.0001/native",
+            "1-0-1-supervised-ridge-lambda0.0001/native",
+            "1-0-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.021983702638267738
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-supervised-ridge-lambda0.01/native",
+            "1-0-1-supervised-ridge-lambda0.01/native",
+            "1-0-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.021983702638267738
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-dense-lr0.0003/native",
+            "1-0-1-dense-lr0.0003/native",
+            "1-0-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.02454930333411608
+        },
+        {
+          "group": [
+            1,
+            0,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-0-0-dense-lr0.003/native",
+            "1-0-1-dense-lr0.003/native",
+            "1-0-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.1070583832426325
+        }
+      ]
+    },
+    "1-2": {
+      "baseline": {
+        "group": [
+          1,
+          2,
+          50000,
+          "orthogonal",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "1-2-50000-0-orthogonal/native",
+          "1-2-50000-1-orthogonal/native",
+          "1-2-50000-2-orthogonal/native"
+        ],
+        "mean_development_mrr": 0.25257091878305277
+      },
+      "selected": {
+        "group": [
+          1,
+          2,
+          50000,
+          "ridge",
+          null,
+          null,
+          "conditioned"
+        ],
+        "cells": [
+          "1-2-50000-0-ridge/conditioned",
+          "1-2-50000-1-ridge/conditioned",
+          "1-2-50000-2-ridge/conditioned"
+        ],
+        "mean_development_mrr": 0.295406189949099
+      },
+      "complete_groups": [
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-orthogonal/native",
+            "1-2-5000-1-orthogonal/native",
+            "1-2-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.13763780840411508
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-orthogonal/conditioned",
+            "1-2-5000-1-orthogonal/conditioned",
+            "1-2-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.1716153918954395
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-scaled/native",
+            "1-2-5000-1-scaled/native",
+            "1-2-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.10956109025957339
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-scaled/conditioned",
+            "1-2-5000-1-scaled/conditioned",
+            "1-2-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.1716153918954395
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-ridge/native",
+            "1-2-5000-1-ridge/native",
+            "1-2-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.09423677238806911
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-ridge/conditioned",
+            "1-2-5000-1-ridge/conditioned",
+            "1-2-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.1616320134275284
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-symmetric/native",
+            "1-2-5000-1-selected-symmetric/native",
+            "1-2-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.13763780840411508
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-symmetric/conditioned",
+            "1-2-5000-1-selected-symmetric/conditioned",
+            "1-2-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.1716153918954395
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-source/native",
+            "1-2-5000-1-selected-source/native",
+            "1-2-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.13763780840411508
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-source/conditioned",
+            "1-2-5000-1-selected-source/conditioned",
+            "1-2-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.1716153918954395
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-target/native",
+            "1-2-5000-1-selected-target/native",
+            "1-2-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.13763780840411508
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-5000-0-selected-target/conditioned",
+            "1-2-5000-1-selected-target/conditioned",
+            "1-2-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.1716153918954395
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-symmetric/native",
+            "1-2-10000-1-selected-symmetric/native",
+            "1-2-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.17950793561515765
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-symmetric/conditioned",
+            "1-2-10000-1-selected-symmetric/conditioned",
+            "1-2-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.20421825715923148
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-source/native",
+            "1-2-10000-1-selected-source/native",
+            "1-2-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.17950793561515765
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-source/conditioned",
+            "1-2-10000-1-selected-source/conditioned",
+            "1-2-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.20421825715923148
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-target/native",
+            "1-2-10000-1-selected-target/native",
+            "1-2-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.17950793561515765
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-selected-target/conditioned",
+            "1-2-10000-1-selected-target/conditioned",
+            "1-2-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.20421825715923148
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-orthogonal/native",
+            "1-2-10000-1-orthogonal/native",
+            "1-2-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.17950793561515765
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-orthogonal/conditioned",
+            "1-2-10000-1-orthogonal/conditioned",
+            "1-2-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.20421825715923148
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-scaled/native",
+            "1-2-10000-1-scaled/native",
+            "1-2-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.1601923460092145
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-scaled/conditioned",
+            "1-2-10000-1-scaled/conditioned",
+            "1-2-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.20421825715923148
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-10000-0-ridge/native",
+            "1-2-10000-1-ridge/native",
+            "1-2-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.14616242485403272
+        },
+        {
+          "group": [
+            1,
+            2,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-10000-0-ridge/conditioned",
+            "1-2-10000-1-ridge/conditioned",
+            "1-2-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.22285453469910388
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-8-reconstruction/native",
+            "1-2-1-householder-8-reconstruction/native",
+            "1-2-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0006094784426368817
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-32-reconstruction/native",
+            "1-2-1-householder-32-reconstruction/native",
+            "1-2-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.001818352189199827
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-128-reconstruction/native",
+            "1-2-1-householder-128-reconstruction/native",
+            "1-2-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.011887376130730471
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-full-orthogonal-1024-reconstruction/native",
+            "1-2-1-full-orthogonal-1024-reconstruction/native",
+            "1-2-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.1307299734649311
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-dense-1024-reconstruction/native",
+            "1-2-1-dense-1024-reconstruction/native",
+            "1-2-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.10749922879672548
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-8-supervised/native",
+            "1-2-1-householder-8-supervised/native",
+            "1-2-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.0005626418773026175
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-32-supervised/native",
+            "1-2-1-householder-32-supervised/native",
+            "1-2-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.0025694667664988933
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-householder-128-supervised/native",
+            "1-2-1-householder-128-supervised/native",
+            "1-2-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.012370591510759468
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-full-orthogonal-1024-supervised/native",
+            "1-2-1-full-orthogonal-1024-supervised/native",
+            "1-2-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.13033387308804356
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-dense-1024-supervised/native",
+            "1-2-1-dense-1024-supervised/native",
+            "1-2-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.11716290275081631
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-supervised-ridge/native",
+            "1-2-1-supervised-ridge/native",
+            "1-2-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.11817146428266963
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-rectangular-pca512/native",
+            "1-2-1-rectangular-pca512/native",
+            "1-2-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.12651203571011893
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-supervised-ridge-lambda0.0001/native",
+            "1-2-1-supervised-ridge-lambda0.0001/native",
+            "1-2-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.11817146428266963
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-supervised-ridge-lambda0.01/native",
+            "1-2-1-supervised-ridge-lambda0.01/native",
+            "1-2-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.11817146417386233
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-dense-lr0.0003/native",
+            "1-2-1-dense-lr0.0003/native",
+            "1-2-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.13902036937153542
+        },
+        {
+          "group": [
+            1,
+            2,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "1-2-0-dense-lr0.003/native",
+            "1-2-1-dense-lr0.003/native",
+            "1-2-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.09904102976110525
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-symmetric/native",
+            "1-2-50000-1-selected-symmetric/native",
+            "1-2-50000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.25257091878305277
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-symmetric/conditioned",
+            "1-2-50000-1-selected-symmetric/conditioned",
+            "1-2-50000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.26695558000726544
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-source/native",
+            "1-2-50000-1-selected-source/native",
+            "1-2-50000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.25257091878305277
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-source/conditioned",
+            "1-2-50000-1-selected-source/conditioned",
+            "1-2-50000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.26695558000726544
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-target/native",
+            "1-2-50000-1-selected-target/native",
+            "1-2-50000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.25257091878305277
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-selected-target/conditioned",
+            "1-2-50000-1-selected-target/conditioned",
+            "1-2-50000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.26695558000726544
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-orthogonal/native",
+            "1-2-50000-1-orthogonal/native",
+            "1-2-50000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.25257091878305277
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-orthogonal/conditioned",
+            "1-2-50000-1-orthogonal/conditioned",
+            "1-2-50000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.26695558000726544
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-scaled/native",
+            "1-2-50000-1-scaled/native",
+            "1-2-50000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.23801165684557515
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-scaled/conditioned",
+            "1-2-50000-1-scaled/conditioned",
+            "1-2-50000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.26695558000726544
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "1-2-50000-0-ridge/native",
+            "1-2-50000-1-ridge/native",
+            "1-2-50000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.2096927969510005
+        },
+        {
+          "group": [
+            1,
+            2,
+            50000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "1-2-50000-0-ridge/conditioned",
+            "1-2-50000-1-ridge/conditioned",
+            "1-2-50000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.295406189949099
+        }
+      ]
+    },
+    "2-0": {
+      "baseline": {
+        "group": [
+          2,
+          0,
+          10000,
+          "scaled",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "2-0-10000-0-scaled/native",
+          "2-0-10000-1-scaled/native",
+          "2-0-10000-2-scaled/native"
+        ],
+        "mean_development_mrr": 0.21511358705197228
+      },
+      "selected": {
+        "group": [
+          2,
+          0,
+          10000,
+          "orthogonal",
+          null,
+          null,
+          "conditioned"
+        ],
+        "cells": [
+          "2-0-10000-0-orthogonal/conditioned",
+          "2-0-10000-1-orthogonal/conditioned",
+          "2-0-10000-2-orthogonal/conditioned"
+        ],
+        "mean_development_mrr": 0.30619520115029647
+      },
+      "complete_groups": [
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-orthogonal/native",
+            "2-0-5000-1-orthogonal/native",
+            "2-0-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.0011409914475418485
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-orthogonal/conditioned",
+            "2-0-5000-1-orthogonal/conditioned",
+            "2-0-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.2540251874285375
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-scaled/native",
+            "2-0-5000-1-scaled/native",
+            "2-0-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.1716409832022511
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-scaled/conditioned",
+            "2-0-5000-1-scaled/conditioned",
+            "2-0-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.2540251874285375
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-ridge/native",
+            "2-0-5000-1-ridge/native",
+            "2-0-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.10740409112923016
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-ridge/conditioned",
+            "2-0-5000-1-ridge/conditioned",
+            "2-0-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.18729115360088555
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-symmetric/native",
+            "2-0-5000-1-selected-symmetric/native",
+            "2-0-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.0011409914475418485
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-symmetric/conditioned",
+            "2-0-5000-1-selected-symmetric/conditioned",
+            "2-0-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.2540251874285375
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-source/native",
+            "2-0-5000-1-selected-source/native",
+            "2-0-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.0011409914475418485
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-source/conditioned",
+            "2-0-5000-1-selected-source/conditioned",
+            "2-0-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.2540251874285375
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-target/native",
+            "2-0-5000-1-selected-target/native",
+            "2-0-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.0011409914475418485
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-5000-0-selected-target/conditioned",
+            "2-0-5000-1-selected-target/conditioned",
+            "2-0-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.2540251874285375
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-symmetric/native",
+            "2-0-10000-1-selected-symmetric/native",
+            "2-0-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.0013984197390208288
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-symmetric/conditioned",
+            "2-0-10000-1-selected-symmetric/conditioned",
+            "2-0-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.30619520115029647
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-source/native",
+            "2-0-10000-1-selected-source/native",
+            "2-0-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.0013984197390208288
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-source/conditioned",
+            "2-0-10000-1-selected-source/conditioned",
+            "2-0-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.30619520115029647
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-target/native",
+            "2-0-10000-1-selected-target/native",
+            "2-0-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.0013984197390208288
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-selected-target/conditioned",
+            "2-0-10000-1-selected-target/conditioned",
+            "2-0-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.30619520115029647
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-orthogonal/native",
+            "2-0-10000-1-orthogonal/native",
+            "2-0-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.0013984197390208288
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-orthogonal/conditioned",
+            "2-0-10000-1-orthogonal/conditioned",
+            "2-0-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.30619520115029647
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-scaled/native",
+            "2-0-10000-1-scaled/native",
+            "2-0-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.21511358705197228
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-scaled/conditioned",
+            "2-0-10000-1-scaled/conditioned",
+            "2-0-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.30619520115029647
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-0-10000-0-ridge/native",
+            "2-0-10000-1-ridge/native",
+            "2-0-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.1429644813202712
+        },
+        {
+          "group": [
+            2,
+            0,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-0-10000-0-ridge/conditioned",
+            "2-0-10000-1-ridge/conditioned",
+            "2-0-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.24763037063474921
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-8-reconstruction/native",
+            "2-0-1-householder-8-reconstruction/native",
+            "2-0-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.00040669881559557305
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-32-reconstruction/native",
+            "2-0-1-householder-32-reconstruction/native",
+            "2-0-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0004695208003225001
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-128-reconstruction/native",
+            "2-0-1-householder-128-reconstruction/native",
+            "2-0-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.000627958136121486
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-full-orthogonal-1024-reconstruction/native",
+            "2-0-1-full-orthogonal-1024-reconstruction/native",
+            "2-0-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0010931890417552749
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-dense-1024-reconstruction/native",
+            "2-0-1-dense-1024-reconstruction/native",
+            "2-0-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.06166747891064498
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-8-supervised/native",
+            "2-0-1-householder-8-supervised/native",
+            "2-0-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.0004085300028951766
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-32-supervised/native",
+            "2-0-1-householder-32-supervised/native",
+            "2-0-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.000464108078376643
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-householder-128-supervised/native",
+            "2-0-1-householder-128-supervised/native",
+            "2-0-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.000577875470283124
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-full-orthogonal-1024-supervised/native",
+            "2-0-1-full-orthogonal-1024-supervised/native",
+            "2-0-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.0009441164834323823
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-dense-1024-supervised/native",
+            "2-0-1-dense-1024-supervised/native",
+            "2-0-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.0802635340941008
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-supervised-ridge/native",
+            "2-0-1-supervised-ridge/native",
+            "2-0-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.0024321898502855537
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-rectangular-pca512/native",
+            "2-0-1-rectangular-pca512/native",
+            "2-0-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.001167176825894266
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-supervised-ridge-lambda0.0001/native",
+            "2-0-1-supervised-ridge-lambda0.0001/native",
+            "2-0-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.0024321898502855537
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-supervised-ridge-lambda0.01/native",
+            "2-0-1-supervised-ridge-lambda0.01/native",
+            "2-0-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.0024321898502855537
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-dense-lr0.0003/native",
+            "2-0-1-dense-lr0.0003/native",
+            "2-0-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.012751928830103565
+        },
+        {
+          "group": [
+            2,
+            0,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-0-0-dense-lr0.003/native",
+            "2-0-1-dense-lr0.003/native",
+            "2-0-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.13326453646518838
+        }
+      ]
+    },
+    "2-1": {
+      "baseline": {
+        "group": [
+          2,
+          1,
+          50000,
+          "scaled",
+          null,
+          null,
+          "native"
+        ],
+        "cells": [
+          "2-1-50000-0-scaled/native",
+          "2-1-50000-1-scaled/native",
+          "2-1-50000-2-scaled/native"
+        ],
+        "mean_development_mrr": 0.07456510847960147
+      },
+      "selected": {
+        "group": [
+          2,
+          1,
+          50000,
+          "selected-symmetric",
+          null,
+          null,
+          "conditioned"
+        ],
+        "cells": [
+          "2-1-50000-0-selected-symmetric/conditioned",
+          "2-1-50000-1-selected-symmetric/conditioned",
+          "2-1-50000-2-selected-symmetric/conditioned"
+        ],
+        "mean_development_mrr": 0.15682058490867615
+      },
+      "complete_groups": [
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-orthogonal/native",
+            "2-1-5000-1-orthogonal/native",
+            "2-1-5000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.014973505264162803
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-orthogonal/conditioned",
+            "2-1-5000-1-orthogonal/conditioned",
+            "2-1-5000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.09843726159521532
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-scaled/native",
+            "2-1-5000-1-scaled/native",
+            "2-1-5000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.04864616983943465
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-scaled/conditioned",
+            "2-1-5000-1-scaled/conditioned",
+            "2-1-5000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.09843726159521532
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-ridge/native",
+            "2-1-5000-1-ridge/native",
+            "2-1-5000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.032365515277082764
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-ridge/conditioned",
+            "2-1-5000-1-ridge/conditioned",
+            "2-1-5000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.0739086084078115
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-symmetric/native",
+            "2-1-5000-1-selected-symmetric/native",
+            "2-1-5000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.018816024746654104
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-symmetric/conditioned",
+            "2-1-5000-1-selected-symmetric/conditioned",
+            "2-1-5000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.10188311864738625
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-source/native",
+            "2-1-5000-1-selected-source/native",
+            "2-1-5000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.01702414481767541
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-source/conditioned",
+            "2-1-5000-1-selected-source/conditioned",
+            "2-1-5000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.10240616097464668
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-target/native",
+            "2-1-5000-1-selected-target/native",
+            "2-1-5000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.014159398367655106
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-5000-0-selected-target/conditioned",
+            "2-1-5000-1-selected-target/conditioned",
+            "2-1-5000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.10328921064917529
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-symmetric/native",
+            "2-1-10000-1-selected-symmetric/native",
+            "2-1-10000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.024600841914682165
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-symmetric/conditioned",
+            "2-1-10000-1-selected-symmetric/conditioned",
+            "2-1-10000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.11872817677441795
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-source/native",
+            "2-1-10000-1-selected-source/native",
+            "2-1-10000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.024232025806047636
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-source/conditioned",
+            "2-1-10000-1-selected-source/conditioned",
+            "2-1-10000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.12188855812620353
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-target/native",
+            "2-1-10000-1-selected-target/native",
+            "2-1-10000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.021028284089662716
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-selected-target/conditioned",
+            "2-1-10000-1-selected-target/conditioned",
+            "2-1-10000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.12121511733615377
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-orthogonal/native",
+            "2-1-10000-1-orthogonal/native",
+            "2-1-10000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.019076605560931506
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-orthogonal/conditioned",
+            "2-1-10000-1-orthogonal/conditioned",
+            "2-1-10000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.11660112457272671
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-scaled/native",
+            "2-1-10000-1-scaled/native",
+            "2-1-10000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.05364873207620019
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-scaled/conditioned",
+            "2-1-10000-1-scaled/conditioned",
+            "2-1-10000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.11660112457272671
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-10000-0-ridge/native",
+            "2-1-10000-1-ridge/native",
+            "2-1-10000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.034478044757330954
+        },
+        {
+          "group": [
+            2,
+            1,
+            10000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-10000-0-ridge/conditioned",
+            "2-1-10000-1-ridge/conditioned",
+            "2-1-10000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.09566481709483572
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            8,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-8-reconstruction/native",
+            "2-1-1-householder-8-reconstruction/native",
+            "2-1-2-householder-8-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0009597514734912184
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            32,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-32-reconstruction/native",
+            "2-1-1-householder-32-reconstruction/native",
+            "2-1-2-householder-32-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.0016018537151370183
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            128,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-128-reconstruction/native",
+            "2-1-1-householder-128-reconstruction/native",
+            "2-1-2-householder-128-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.002372912878688909
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "full-orthogonal",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-full-orthogonal-1024-reconstruction/native",
+            "2-1-1-full-orthogonal-1024-reconstruction/native",
+            "2-1-2-full-orthogonal-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.01712449677679691
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "dense",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-dense-1024-reconstruction/native",
+            "2-1-1-dense-1024-reconstruction/native",
+            "2-1-2-dense-1024-reconstruction/native"
+          ],
+          "mean_development_mrr": 0.017931124932726625
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            8,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-8-supervised/native",
+            "2-1-1-householder-8-supervised/native",
+            "2-1-2-householder-8-supervised/native"
+          ],
+          "mean_development_mrr": 0.0010808089169417146
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            32,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-32-supervised/native",
+            "2-1-1-householder-32-supervised/native",
+            "2-1-2-householder-32-supervised/native"
+          ],
+          "mean_development_mrr": 0.0016081416285658543
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "householder",
+            128,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-householder-128-supervised/native",
+            "2-1-1-householder-128-supervised/native",
+            "2-1-2-householder-128-supervised/native"
+          ],
+          "mean_development_mrr": 0.0024493634274902966
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "full-orthogonal",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-full-orthogonal-1024-supervised/native",
+            "2-1-1-full-orthogonal-1024-supervised/native",
+            "2-1-2-full-orthogonal-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.017696460226837966
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "dense",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-dense-1024-supervised/native",
+            "2-1-1-dense-1024-supervised/native",
+            "2-1-2-dense-1024-supervised/native"
+          ],
+          "mean_development_mrr": 0.02903411992445831
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "supervised-ridge",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-supervised-ridge/native",
+            "2-1-1-supervised-ridge/native",
+            "2-1-2-supervised-ridge/native"
+          ],
+          "mean_development_mrr": 0.018094295875655395
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "rectangular-pca512",
+            null,
+            "reconstruction",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-rectangular-pca512/native",
+            "2-1-1-rectangular-pca512/native",
+            "2-1-2-rectangular-pca512/native"
+          ],
+          "mean_development_mrr": 0.01410377102140098
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "supervised-ridge-lambda0.0001",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-supervised-ridge-lambda0.0001/native",
+            "2-1-1-supervised-ridge-lambda0.0001/native",
+            "2-1-2-supervised-ridge-lambda0.0001/native"
+          ],
+          "mean_development_mrr": 0.018094295875655395
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "supervised-ridge-lambda0.01",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-supervised-ridge-lambda0.01/native",
+            "2-1-1-supervised-ridge-lambda0.01/native",
+            "2-1-2-supervised-ridge-lambda0.01/native"
+          ],
+          "mean_development_mrr": 0.018094292444493443
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "dense-lr0.0003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-dense-lr0.0003/native",
+            "2-1-1-dense-lr0.0003/native",
+            "2-1-2-dense-lr0.0003/native"
+          ],
+          "mean_development_mrr": 0.014794968371938054
+        },
+        {
+          "group": [
+            2,
+            1,
+            5000,
+            "dense-lr0.003",
+            null,
+            "supervised",
+            "native"
+          ],
+          "cells": [
+            "2-1-0-dense-lr0.003/native",
+            "2-1-1-dense-lr0.003/native",
+            "2-1-2-dense-lr0.003/native"
+          ],
+          "mean_development_mrr": 0.04775051552627694
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-symmetric",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-symmetric/native",
+            "2-1-50000-1-selected-symmetric/native",
+            "2-1-50000-2-selected-symmetric/native"
+          ],
+          "mean_development_mrr": 0.039935736981052225
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-symmetric",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-symmetric/conditioned",
+            "2-1-50000-1-selected-symmetric/conditioned",
+            "2-1-50000-2-selected-symmetric/conditioned"
+          ],
+          "mean_development_mrr": 0.15682058490867615
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-source",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-source/native",
+            "2-1-50000-1-selected-source/native",
+            "2-1-50000-2-selected-source/native"
+          ],
+          "mean_development_mrr": 0.041491567655074536
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-source",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-source/conditioned",
+            "2-1-50000-1-selected-source/conditioned",
+            "2-1-50000-2-selected-source/conditioned"
+          ],
+          "mean_development_mrr": 0.15460156201146394
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-target",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-target/native",
+            "2-1-50000-1-selected-target/native",
+            "2-1-50000-2-selected-target/native"
+          ],
+          "mean_development_mrr": 0.0288067104657062
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "selected-target",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-selected-target/conditioned",
+            "2-1-50000-1-selected-target/conditioned",
+            "2-1-50000-2-selected-target/conditioned"
+          ],
+          "mean_development_mrr": 0.15568868853623521
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "orthogonal",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-orthogonal/native",
+            "2-1-50000-1-orthogonal/native",
+            "2-1-50000-2-orthogonal/native"
+          ],
+          "mean_development_mrr": 0.03143765937137331
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "orthogonal",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-orthogonal/conditioned",
+            "2-1-50000-1-orthogonal/conditioned",
+            "2-1-50000-2-orthogonal/conditioned"
+          ],
+          "mean_development_mrr": 0.15471386812443352
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "scaled",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-scaled/native",
+            "2-1-50000-1-scaled/native",
+            "2-1-50000-2-scaled/native"
+          ],
+          "mean_development_mrr": 0.07456510847960147
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "scaled",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-scaled/conditioned",
+            "2-1-50000-1-scaled/conditioned",
+            "2-1-50000-2-scaled/conditioned"
+          ],
+          "mean_development_mrr": 0.15471386812443352
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "ridge",
+            null,
+            null,
+            "native"
+          ],
+          "cells": [
+            "2-1-50000-0-ridge/native",
+            "2-1-50000-1-ridge/native",
+            "2-1-50000-2-ridge/native"
+          ],
+          "mean_development_mrr": 0.037959001963525564
+        },
+        {
+          "group": [
+            2,
+            1,
+            50000,
+            "ridge",
+            null,
+            null,
+            "conditioned"
+          ],
+          "cells": [
+            "2-1-50000-0-ridge/conditioned",
+            "2-1-50000-1-ridge/conditioned",
+            "2-1-50000-2-ridge/conditioned"
+          ],
+          "mean_development_mrr": 0.1329014039308213
+        }
+      ]
+    }
+  },
+  "metric": "Mean development global MRR across fixed seeds 0/1/2; no best-seed selection",
+  "input_hash": "2c16ccf3be30e06f6407b081afe1a01ca41d63eac41c68e0407ae430bae0c8b0",
+  "maps": {
+    "0-1-10000-0-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-0-selected-symmetric.npz",
+      "sha256": "e0f64cc29418e0a87b216f16cf45caa6dd268c3cc928d09fab82b7a12866ad4d",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 0,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-1-10000-0-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-0-orthogonal.npz",
+      "sha256": "5dd8db9655614ba323b2cbd08baa6716ffe9b6f82cc45bd559e9d4eac76374ef",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 0,
+        "kind": "orthogonal",
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-0-selected-source": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-0-selected-source.npz",
+      "sha256": "f79b127cbc42499ac700617af91048059cc47af4c421ad47d1852ac4e00ef8d0",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 0,
+        "kind": "selected-source",
+        "alpha_source": 0,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-0-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-0-orthogonal.npz",
+      "sha256": "25d97248a5f086e4660cefc86e117410b3240f28187e0f5a8f6a4c58fdac9696",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 0,
+        "kind": "orthogonal",
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-0-selected-source": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-0-selected-source.npz",
+      "sha256": "30f2bd12706f9d572ab21d5f10bb58920dfe2926bc1ae844e3bbea623123734c",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 0,
+        "kind": "selected-source",
+        "alpha_source": 0.25,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-0-scaled": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-0-scaled.npz",
+      "sha256": "09feb32f1b05a9638c2ac4c36e48c721e497f912411ca64270af436aef12e76b",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 0,
+        "kind": "scaled",
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-0-orthogonal": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-0-orthogonal.npz",
+      "sha256": "f0d8f52505dda36c481a4f6bddac9406d16e2906b4d197e4717714cd1ec049b6",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 0,
+        "kind": "orthogonal",
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-0-scaled": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-0-scaled.npz",
+      "sha256": "ea7464548714e155e64cd144e6c86e18902e5848bfe81eec94d31db0e9bbbaf2",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 0,
+        "kind": "scaled",
+        "training_ids_hash": "2b5152fb6beb149c6d6f95bb18f19f72cce119f5144e03290218d54a3e47c9c1",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "0-1-10000-1-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-1-selected-symmetric.npz",
+      "sha256": "8209d5712e8045e27e2660406985438a65dcfe5ceccd6b9504e322466003975d",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 1,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-1-10000-1-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-1-orthogonal.npz",
+      "sha256": "cb5dc8cfc7135145dac0610d47ea93d57e9fe2191f55427a79062b7f0212cb68",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 1,
+        "kind": "orthogonal",
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-1-selected-source": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-1-selected-source.npz",
+      "sha256": "525398764ed7f78faff98c1643b60d3d99869ffdd3b61f5ce54c4286b4e2a0ce",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 1,
+        "kind": "selected-source",
+        "alpha_source": 0,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-1-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-1-orthogonal.npz",
+      "sha256": "6006f6f4d38dafdf6cec39052a1a62775ded63860b8941b2a0ea762b6ce525a2",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 1,
+        "kind": "orthogonal",
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-1-selected-source": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-1-selected-source.npz",
+      "sha256": "43cc740fcc49abf20f967d926b8b19fba80006b7e7615372e36230909d2af4d8",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 1,
+        "kind": "selected-source",
+        "alpha_source": 0.25,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-1-scaled": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-1-scaled.npz",
+      "sha256": "05f81ffae92b6b201ca2eb0b4beef246b6dc17d3002088e4427f58fa9bbfa3f0",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 1,
+        "kind": "scaled",
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-1-orthogonal": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-1-orthogonal.npz",
+      "sha256": "7abb5b9b9e9bea7c16504e70e5a8210affc02b9421a336d22021348ae9378737",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 1,
+        "kind": "orthogonal",
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-1-scaled": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-1-scaled.npz",
+      "sha256": "e580c9ba3b858a96df52de179003d65c4cb45c3f73b9bcd876757fad5708fac8",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 1,
+        "kind": "scaled",
+        "training_ids_hash": "c9be9eeb98495b592764ac0b446339a2b59ec7d5a09fc62f5d8ad6230fb79266",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "0-1-10000-2-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-2-selected-symmetric.npz",
+      "sha256": "b5cae202129a4690ebec1ba58567880a701470359eaebe4c7b463c0757ecfcf2",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 2,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-1-10000-2-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-1-10000-2-orthogonal.npz",
+      "sha256": "12c1a71ce16aa6ac36f0f4f617e10a3bf3f625401bf34cc54b73a3f129ea630b",
+      "identity": {
+        "source": 0,
+        "target": 1,
+        "n": 10000,
+        "seed": 2,
+        "kind": "orthogonal",
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-2-selected-source": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-2-selected-source.npz",
+      "sha256": "aa30aefe9f3132188b04ee2146d0fad625666a891c124fa429de09357fe996e5",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 2,
+        "kind": "selected-source",
+        "alpha_source": 0,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "0-2-10000-2-orthogonal": {
+      "path": ".semantic/cycle-7/maps/0-2-10000-2-orthogonal.npz",
+      "sha256": "9cc0c6ade5e889daae1cd5e1f326baef2b117d9b563e8574d1a12adc32a0d382",
+      "identity": {
+        "source": 0,
+        "target": 2,
+        "n": 10000,
+        "seed": 2,
+        "kind": "orthogonal",
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-2-selected-source": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-2-selected-source.npz",
+      "sha256": "44d33699f900bb3d808585e45eebae0b7fe846f6f8dcc16a875b609449237024",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 2,
+        "kind": "selected-source",
+        "alpha_source": 0.25,
+        "alpha_target": 0,
+        "epsilon": 0.0001,
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "1-0-10000-2-scaled": {
+      "path": ".semantic/cycle-7/maps/1-0-10000-2-scaled.npz",
+      "sha256": "81136fd072eeb2b77a23d9d3b04fe3b40a8525b76a744dea0ae75812a21474b6",
+      "identity": {
+        "source": 1,
+        "target": 0,
+        "n": 10000,
+        "seed": 2,
+        "kind": "scaled",
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-2-orthogonal": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-2-orthogonal.npz",
+      "sha256": "0edf266d5e6c0574e8dd588f22073ab021b19b909fdac1a7a8c4830cd0bba24a",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 2,
+        "kind": "orthogonal",
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "2-0-10000-2-scaled": {
+      "path": ".semantic/cycle-7/maps/2-0-10000-2-scaled.npz",
+      "sha256": "04e95a265708d39b284caa6a38efd2cbcd2aebe0498aa63e4a513fa7ce428341",
+      "identity": {
+        "source": 2,
+        "target": 0,
+        "n": 10000,
+        "seed": 2,
+        "kind": "scaled",
+        "training_ids_hash": "dbc0d0d5d2d83efbb8f2cf588fbc32f12e228587d26496d28af1e819a3dc076e",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-0-orthogonal": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-0-orthogonal.npz",
+      "sha256": "338c4437d0e2015063f9b41cc453c3fd5a6c1c221dcbf428892d350188a927bb",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 0,
+        "kind": "orthogonal",
+        "training_ids_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-0-ridge": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-0-ridge.npz",
+      "sha256": "ce295565b42a0cd8b1c708e768655f3fb6de2d2d53311333eab1e5957ac2e994",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 0,
+        "kind": "ridge",
+        "training_ids_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-0-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-0-selected-symmetric.npz",
+      "sha256": "c8f450596ad2f60349fe7f395d0bacc9fe23fce0515486fd625b5f0c88ae30c4",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 0,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-0-scaled": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-0-scaled.npz",
+      "sha256": "a87c2f28132e1d4c16a20aad16ea7891f6a89afcf65ab24856f1169fc92146e5",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 0,
+        "kind": "scaled",
+        "training_ids_hash": "8e65878cd5e052350959b230e2ff0a8f24325a95d83134f663717a0267ca4bf7",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-1-orthogonal": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-1-orthogonal.npz",
+      "sha256": "81276e689ee4fd8530d1de1713c08026e57911819f72e12b5c7a1c4a2bf61611",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 1,
+        "kind": "orthogonal",
+        "training_ids_hash": "0f2af2f4a7f468a32f47075409eb5b86569337f8a70acfeabe267f46733d4c7f",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-1-ridge": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-1-ridge.npz",
+      "sha256": "faa91bbbb8136db36af9f8bef7348c5d60b1c99489b04ec91c63674ba98c267f",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 1,
+        "kind": "ridge",
+        "training_ids_hash": "0f2af2f4a7f468a32f47075409eb5b86569337f8a70acfeabe267f46733d4c7f",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-1-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-1-selected-symmetric.npz",
+      "sha256": "46ad994244c7264cf55e95ac627b41380a837502db6462e624ed7a73cded849f",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 1,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "0f2af2f4a7f468a32f47075409eb5b86569337f8a70acfeabe267f46733d4c7f",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-1-scaled": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-1-scaled.npz",
+      "sha256": "b8edf1f742c53bf45c356d29cfc27ec1e217b7b39984f3cc0aef4b1e2b845caa",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 1,
+        "kind": "scaled",
+        "training_ids_hash": "0f2af2f4a7f468a32f47075409eb5b86569337f8a70acfeabe267f46733d4c7f",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-2-orthogonal": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-2-orthogonal.npz",
+      "sha256": "e16c9150fc92b079bbfa94431ef589a235c009d95021af18612cbd13e6dfc7fc",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 2,
+        "kind": "orthogonal",
+        "training_ids_hash": "2c00d4437a4fb022bcca918d350d676c675a450aecc64aedbb0e95cd1ec8c7d8",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "1-2-50000-2-ridge": {
+      "path": ".semantic/cycle-7/maps/1-2-50000-2-ridge.npz",
+      "sha256": "62f0cc75749eef2c6e7767a707554272785a16a206a8a084f7f524e67ca5db9d",
+      "identity": {
+        "source": 1,
+        "target": 2,
+        "n": 50000,
+        "seed": 2,
+        "kind": "ridge",
+        "training_ids_hash": "2c00d4437a4fb022bcca918d350d676c675a450aecc64aedbb0e95cd1ec8c7d8",
+        "source_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "target_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-2-selected-symmetric": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-2-selected-symmetric.npz",
+      "sha256": "5c120547f8b2a82779043884cc080a3caadd92f4ec6d4d9513df3da8a2c07d8d",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 2,
+        "kind": "selected-symmetric",
+        "alpha_source": 0.25,
+        "alpha_target": 0.25,
+        "epsilon": 0.01,
+        "training_ids_hash": "2c00d4437a4fb022bcca918d350d676c675a450aecc64aedbb0e95cd1ec8c7d8",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    },
+    "2-1-50000-2-scaled": {
+      "path": ".semantic/cycle-7/maps/2-1-50000-2-scaled.npz",
+      "sha256": "9fa2ca96d64fb92589e438374abc20996a9712ffa4f1a9b69d2b33ed71eb5345",
+      "identity": {
+        "source": 2,
+        "target": 1,
+        "n": 50000,
+        "seed": 2,
+        "kind": "scaled",
+        "training_ids_hash": "2c00d4437a4fb022bcca918d350d676c675a450aecc64aedbb0e95cd1ec8c7d8",
+        "source_space": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c",
+        "target_space": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792",
+        "precision": "float64"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "actions": [
+    {
+      "id": "sgd:dev:12_00036:16",
+      "action": "episodic",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.00037508568493649364,
+      "measured_execution_seconds": 0.00022769533097743988,
+      "details": {
+        "evidence_packets": 7,
+        "duplicates_rejected": 0,
+        "binding_count": 5,
+        "state_hash": "24d903f39780503c49753efecf1e604d014d9a983a3c7446522fe242ecc5a5b7"
+      }
+    },
+    {
+      "id": "sgd:dev:20_00096:0",
+      "action": "abstain",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.0,
+      "measured_execution_seconds": 7.394701242446899e-07,
+      "details": {}
+    },
+    {
+      "id": "sgd:dev:19_00086:14",
+      "action": "episodic",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.00037508568493649364,
+      "measured_execution_seconds": 0.00013389065861701965,
+      "details": {
+        "evidence_packets": 4,
+        "duplicates_rejected": 0,
+        "binding_count": 4,
+        "state_hash": "95f7260bd2c01313050a311961a30624404dd8b46d3782a4b1626df8b4550ce8"
+      }
+    },
+    {
+      "id": "sgd:dev:17_00077:26",
+      "action": "base",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.0,
+      "measured_execution_seconds": 3.1851232051849365e-07,
+      "details": {}
+    },
+    {
+      "id": "sgd:dev:14_00049:16",
+      "action": "episodic",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.00037508568493649364,
+      "measured_execution_seconds": 0.00015016086399555206,
+      "details": {
+        "evidence_packets": 10,
+        "duplicates_rejected": 0,
+        "binding_count": 8,
+        "state_hash": "f1cbd3d144ce2f2a7678231ffc0fdb90e5a697b4996af1008188b4f1a92e154f"
+      }
+    },
+    {
+      "id": "sgd:dev:3_00120:2",
+      "action": "episodic",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.00037508568493649364,
+      "measured_execution_seconds": 9.523145854473114e-05,
+      "details": {
+        "evidence_packets": 2,
+        "duplicates_rejected": 0,
+        "binding_count": 2,
+        "state_hash": "7296edda6b45a0ea219600c29c4a118bbef20f563567df8f102c7f7cbbdf4447"
+      }
+    },
+    {
+      "id": "sgd:dev:9_00109:8",
+      "action": "base",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.0,
+      "measured_execution_seconds": 3.0547380447387695e-07,
+      "details": {}
+    },
+    {
+      "id": "sgd:dev:12_00032:0",
+      "action": "abstain",
+      "source": "Pinned local packet store or extractor",
+      "permission": "local",
+      "declared_cost": 0.0,
+      "measured_execution_seconds": 2.3283064365386963e-07,
+      "details": {}
+    }
+  ],
+  "selected_observer": "generative",
+  "fresh_extractor": [
+    {
+      "id": "sgd:dev:3_00120:2",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 7.148128401488066,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:17_00077:26",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.783032214269042,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:14_00049:16",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.920633915811777,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:12_00032:0",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.830631334334612,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:9_00109:8",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.93861242197454,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:19_00086:14",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.9473732355982065,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:20_00096:0",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.77026954293251,
+      "observation_parity": true
+    },
+    {
+      "id": "sgd:dev:12_00036:16",
+      "action": "generative",
+      "status": "INVALID_ABSTAIN",
+      "seconds": 6.88696139678359,
+      "observation_parity": true
+    }
+  ],
+  "seconds": 68.76080723851919,
+  "scope": "Eight development rows; actual chosen local action dispatch plus forced selected-extractor diagnostic on the same rows. No external actions, no human answers, no final labels; final policy outcome comparisons remain held-out replay.",
+  "all_outputs_remain_untrusted": true
+}

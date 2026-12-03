@@ -1,0 +1,119 @@
+{
+  "directions": {
+    "0-1": {
+      "status": "EXACT_CACHE_BLOCKED",
+      "development_view": "conditioned",
+      "development_5000": 0.22424973248741456,
+      "development_10000": 0.2735190660590822,
+      "gain": 0.049269333571667656,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "0/0": 50000,
+        "0/1": 25143,
+        "0/2": 27358,
+        "1/0": 50000,
+        "1/1": 50000,
+        "1/2": 50000
+      },
+      "three_seed_forecast_seconds": 429.28094821516424,
+      "available_seconds": 19466.265058755875,
+      "reserved_final_numerical_seconds": 1800
+    },
+    "0-2": {
+      "status": "EXACT_CACHE_BLOCKED",
+      "development_view": "native",
+      "development_5000": 0.32898288111574137,
+      "development_10000": 0.372714251957387,
+      "gain": 0.043731370841645634,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "0/0": 50000,
+        "0/1": 25143,
+        "0/2": 27358,
+        "2/0": 50000,
+        "2/1": 50000,
+        "2/2": 50000
+      },
+      "three_seed_forecast_seconds": 420.8269357820973,
+      "available_seconds": 19466.21008706093,
+      "reserved_final_numerical_seconds": 1800
+    },
+    "1-0": {
+      "status": "EXACT_CACHE_BLOCKED",
+      "development_view": "conditioned",
+      "development_5000": 0.29999009399904436,
+      "development_10000": 0.35458106163220665,
+      "gain": 0.05459096763316229,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "1/0": 50000,
+        "1/1": 50000,
+        "1/2": 50000,
+        "0/0": 50000,
+        "0/1": 25143,
+        "0/2": 27358
+      },
+      "three_seed_forecast_seconds": 435.39312701672316,
+      "available_seconds": 19466.152913093567,
+      "reserved_final_numerical_seconds": 1800
+    },
+    "1-2": {
+      "status": "ADMITTED",
+      "development_view": "conditioned",
+      "development_5000": 0.1716153918954395,
+      "development_10000": 0.20421825715923148,
+      "gain": 0.03260286526379197,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "1/0": 50000,
+        "1/1": 50000,
+        "1/2": 50000,
+        "2/0": 50000,
+        "2/1": 50000,
+        "2/2": 50000
+      },
+      "three_seed_forecast_seconds": 423.20639594458044,
+      "available_seconds": 19466.103643894196,
+      "reserved_final_numerical_seconds": 1800
+    },
+    "2-0": {
+      "status": "EXACT_CACHE_BLOCKED",
+      "development_view": "conditioned",
+      "development_5000": 0.2540251874285375,
+      "development_10000": 0.30619520115029647,
+      "gain": 0.052170013721758945,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "2/0": 50000,
+        "2/1": 50000,
+        "2/2": 50000,
+        "0/0": 50000,
+        "0/1": 25143,
+        "0/2": 27358
+      },
+      "three_seed_forecast_seconds": 416.785755478777,
+      "available_seconds": 19466.068428516388,
+      "reserved_final_numerical_seconds": 1800
+    },
+    "2-1": {
+      "status": "ADMITTED",
+      "development_view": "conditioned",
+      "development_5000": 0.10188311864738625,
+      "development_10000": 0.11872817677441795,
+      "gain": 0.0168450581270317,
+      "threshold": 0.01,
+      "exact_cache_coverage": {
+        "2/0": 50000,
+        "2/1": 50000,
+        "2/2": 50000,
+        "1/0": 50000,
+        "1/1": 50000,
+        "1/2": 50000
+      },
+      "three_seed_forecast_seconds": 410.2603271836415,
+      "available_seconds": 19466.03248643875,
+      "reserved_final_numerical_seconds": 1800
+    }
+  },
+  "scope": "All three exact seeds, development only; no partial 50k cells or substituted model families"
+}
