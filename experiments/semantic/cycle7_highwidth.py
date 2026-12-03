@@ -178,7 +178,9 @@ def make_model(root, name):
         threads=4,
         preload_aggregate_rss=memory,
         asset_lock_sha256=sha(path / "asset-lock.json"),
-        checkpoint_loading=loading,
+        checkpoint_loading={
+            k: sorted(v) if isinstance(v, set) else v for k, v in loading.items()
+        },
         causal_suffix_access=(
             "complete-context final token, not bidirectional late chunking"
             if spec["causal"]
