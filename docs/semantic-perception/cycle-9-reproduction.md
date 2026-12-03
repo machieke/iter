@@ -41,6 +41,7 @@ exposed documents and contexts, and writes a new sealed final-label file. It doe
 not fetch or transmit private data.
 
 ```sh
+mkdir -p .semantic/cycle-9-rebuild
 .venv-semantic/bin/python -m experiments.semantic.cycle9_corpus \
   --root .semantic/cycle-9-rebuild
 ```
@@ -147,3 +148,11 @@ Fresh checkout validation repeats the full suite, actual channel/PLN receipt,
 corpus hash reconstruction and cache-disabled neural controls using the same
 pinned environment and weights. Reused environment/model assets are disclosed;
 no claim of rebuilding the operating system or redownloading weights is made.
+
+The original implementation/selection lock remains intact. The compatibility
+amendment records one post-evaluation, behavior-equivalent syntax repair to
+`atom_service.py`: nested context managers replace formatting unsupported by
+Iter's actual Python 3.8.10 interpreter. Fresh agent execution caught this issue;
+the worker/encoder use Python 3.11. The added system-interpreter regression check
+and renewed complete fresh suite cover the repair. No semantic algorithm, model,
+final-data selection or acceptance threshold changed.

@@ -111,11 +111,9 @@ def main():
     parser.add_argument("--directory", required=True)
     parser.add_argument("--socket", required=True)
     args = parser.parse_args()
-    with (
-        AtomSpace(args.directory, args.runtime) as space,
-        AtomServer(args.socket, space) as server,
-    ):
-        server.serve_forever(poll_interval=0.1)
+    with AtomSpace(args.directory, args.runtime) as space:
+        with AtomServer(args.socket, space) as server:
+            server.serve_forever(poll_interval=0.1)
 
 
 if __name__ == "__main__":

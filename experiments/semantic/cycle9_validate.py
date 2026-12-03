@@ -24,7 +24,20 @@ def run(output, runtime):
     selection = json.loads(
         Path("docs/semantic-perception/cycle-9-selection.json").read_text()
     )
+    amendment_path = Path(
+        "docs/semantic-perception/cycle-9-compatibility-amendment.json"
+    )
+    amendment = (
+        json.loads(amendment_path.read_text()) if amendment_path.exists() else None
+    )
+    if (
+        amendment
+        and selection["source_hashes"][amendment["path"]] != amendment["old_sha256"]
+    ):
+        raise ValueError("Compatibility amendment does not match the frozen source")
     for path, expected in selection["source_hashes"].items():
+        if amendment and path == amendment["path"]:
+            expected = amendment["new_sha256"]
         if sha(path) != expected:
             raise ValueError("Frozen implementation changed: " + path)
     observed = []
@@ -108,6 +121,7 @@ def run(output, runtime):
         ).strip(),
         frozen_implementation=selection["implementation_commit"],
         frozen_source_hashes_verified=len(selection["source_hashes"]),
+        compatibility_amendment=amendment,
         concurrent_distinct_deltas=16,
         concurrent_threads=4,
         observed_native_atom_counts=observed,

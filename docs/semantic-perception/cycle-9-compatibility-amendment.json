@@ -1,0 +1,13 @@
+{
+  "kind": "Post-final compatibility repair; no semantic algorithm or gate changes",
+  "path": "perception/atom_service.py",
+  "old_sha256": "b9e22f1a1e18b0858b957b4aded06e613cb22aa4af33844e81df92718ce76b09",
+  "new_sha256": "97d8b0ef04b0eb6512445950671f37706805a8919885551c2a86727883ed3718",
+  "frozen_implementation": "38624fc6433f0cffe95ccd09e0d3ee53c68d0abc",
+  "failed_job": "fresh-agent-channel",
+  "reason": "ruff introduced parenthesized multi-context with syntax unsupported by the actual Python 3.8.10 agent interpreter",
+  "repair": "Two equivalent nested with statements; resource ownership and dispatch behavior unchanged",
+  "final_component_or_neural_labels_used_to_choose_repair": false,
+  "original_selection_lock_preserved": true,
+  "regression_test": "tests/test_semantic_atom_compatibility.py"
+}
