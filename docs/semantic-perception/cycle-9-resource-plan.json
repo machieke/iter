@@ -1,0 +1,43 @@
+{
+  "baseline": "c2967b19936703990921ece8641523efa64b96fa",
+  "branch": "research/semantic-perception",
+  "remote": "ssh://git@github.com/machieke/iter",
+  "verified_local_git_and_github_api": true,
+  "started_utc": "2026-12-03T16:57:51.302390+00:00",
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 8589934592,
+    "minimum_free_disk_bytes": 32212254720,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "windows": {
+    "primary": {
+      "start_utc": "2026-12-03T16:57:51.302390+00:00",
+      "start_epoch": 1796317071.302387,
+      "deadline_epoch": 1796331471.302387,
+      "hours": 4,
+      "includes": "Cycle 9 absolute window including retries and validation; no reset"
+    },
+    "numerical": {
+      "start_utc": "2026-12-03T16:57:51.302390+00:00",
+      "start_epoch": 1796317071.302387,
+      "deadline_epoch": 1796345871.302387,
+      "hours": 8,
+      "includes": "Cycle 9 absolute window including retries and validation; no reset"
+    }
+  },
+  "host": {
+    "cpu": 8,
+    "available_disk_bytes": 53811941376
+  },
+  "scope": "Actual runtime, safety and integration first; bounded CPU-only contextual pooling and component evaluation; no broad embedding sweep, no new 8B fitting",
+  "supervisor": "Reuse unchanged experiments.semantic.cycle8_resources with --root .semantic/cycle-9; legacy environment key CYCLE8_RESOURCE_LEASE points only to Cycle 9 jobs",
+  "reuse": "Existing verified PeTTa, dependencies and model weights; no new paid service",
+  "baseline_timeout_seconds": 600,
+  "neural_verification_reserve_seconds": 600
+}
