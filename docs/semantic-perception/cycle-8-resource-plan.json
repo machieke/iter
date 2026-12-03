@@ -1,0 +1,27 @@
+{
+  "limits": {
+    "primary_inference_hours": 6,
+    "aggregate_rss_bytes": 34359738368,
+    "new_artifact_bytes": 32212254720,
+    "minimum_free_disk_bytes": 32212254720,
+    "cache_numerical_hours": 8,
+    "baseline_timeout_seconds": 1200,
+    "inference_threads": 4,
+    "maximum_sampling_gap_seconds": 5,
+    "api_budget_usd": 0
+  },
+  "numerical_tier": {
+    "start_utc": "2026-12-03T10:12:44.454584+00:00",
+    "start_epoch": 1796292764.4545817,
+    "deadline_epoch": 1796321564.4545817,
+    "hours": 8,
+    "includes": "All cached numerical experiments and retries; no reset"
+  },
+  "neural_tier": "Starts with first new forward; never reset; ten-minute verification reserve",
+  "highwidth_tier": "Separate admission required; previous complete pair forecast 30332.98 seconds; no paid resources authorized",
+  "hardware": "Architecture:                       x86_64\nCPU op-mode(s):                     32-bit, 64-bit\nByte Order:                         Little Endian\nAddress sizes:                      46 bits physical, 48 bits virtual\nCPU(s):                             8\nOn-line CPU(s) list:                0-7\nThread(s) per core:                 2\nCore(s) per socket:                 4\nSocket(s):                          1\nNUMA node(s):                       1\nVendor ID:                          GenuineIntel\nCPU family:                         6\nModel:                              85\nModel name:                         Intel(R) Xeon(R) W-2225 CPU @ 4.10GHz\nStepping:                           7\nCPU MHz:                            1370.202\nCPU max MHz:                        4600.0000\nCPU min MHz:                        1200.0000\nBogoMIPS:                           8199.79\nVirtualization:                     VT-x\nL1d cache:                          128 KiB\nL1i cache:                          128 KiB\nL2 cache:                           4 MiB\nL3 cache:                           8.3 MiB\nNUMA node0 CPU(s):                  0-7\nVulnerability Gather data sampling: Mitigation; Microcode\nVulnerability Itlb multihit:        KVM: Mitigation: Split huge pages\nVulnerability L1tf:                 Not affected\nVulnerability Mds:                  Not affected\nVulnerability Meltdown:             Not affected\nVulnerability Mmio stale data:      Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Retbleed:             Mitigation; Enhanced IBRS\nVulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:           Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                Not affected\nVulnerability Tsx async abort:      Mitigation; TSX disabled\nFlags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req avx512_vnni md_clear flush_l1d arch_capabilities\n",
+  "python": "3.11.14",
+  "free_bytes": "Filesystem         1B-blocks          Used   Available Use% Mounted on\n/dev/nvme1n1p1 1967844950016 1790009204736 77799133184  96% /\n",
+  "monitored_scope": "Cycle 8 artifacts and registered process trees; prior weights/caches reused, installed environment tracked separately",
+  "api_spend_authorized_usd": 0
+}
