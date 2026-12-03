@@ -1,0 +1,70 @@
+{
+  "alignment": "BLOCKED_CONTRACT: existing frozen spectral maps use incompatible contextual carriers/pooling; no map refit on final data",
+  "bootstrap": {
+    "component_family": 7,
+    "primary_family": 6,
+    "replicates": 2000,
+    "seed": 7
+  },
+  "calibration": "NO_FIT: no independently reviewed lexical ambiguity/scope posterior labels; every score remains explicitly uncalibrated",
+  "component_baseline": "C",
+  "component_endpoint": "macro exact entity-span F1; not full contextual graph F1",
+  "defaults": "OFF; no permanent ontology promotion",
+  "development_scores": {
+    "A": 0.0,
+    "B": 0.0063360450563204,
+    "C": 0.32997650713809507,
+    "D": 0.32997650713809507,
+    "E": 0.3338402537000184,
+    "F": 0.3291928209791113,
+    "G": 0.3291928209791113
+  },
+  "development_sha256": "f03338d76e35469ce7d009280de33496dbae56e58beac768501c800de6c00d5b",
+  "final_documents": 64,
+  "final_neural_documents": 16,
+  "graph_backend": "same actual PeTTa insertion/query backend across A-G; vectors do not select relationships",
+  "implementation_commit": "38624fc6433f0cffe95ccd09e0d3ee53c68d0abc",
+  "neural_order": "first 16 in frozen corpus hash order",
+  "oracle_substitutions": "gold entity spans replace entity proposal pool; gold referents replace scoring reference edges at covered mentions; gold relations retain automatic endpoint coverage; gold atoms complete human component graph with UNKNOWN scope",
+  "primary_gates": "All six remain BLOCKED_ANNOTATION; no independent contextual graph/QA/revision sequences available",
+  "sample_minimum": {
+    "independent_groups": 5,
+    "observations": 20
+  },
+  "schema_version": 1,
+  "secondary_boundaries": {
+    "embedding": {
+      "cosine_threshold": 0.5,
+      "forced_breaks": [
+        ".",
+        "!",
+        "?",
+        "newline"
+      ],
+      "max_words": 12,
+      "tuned": false,
+      "word_cap": 96
+    },
+    "sentence": "spaCy input sentence intervals"
+  },
+  "selection_population": "16 fresh development documents; tie in favor of earlier A-D arm",
+  "source_hashes": {
+    "experiments/semantic/cycle9_agent.py": "5124d8ec59064fc5b6177582c1470210bcd8eec2bb1c3dbb790e5cd2ddecd169",
+    "experiments/semantic/cycle9_agent_bridge.pl": "6ef6722a5ed5b934afe8d5d2c2f66a641a456040adc4808687ec7de9c9bbcfb6",
+    "experiments/semantic/cycle9_corpus.py": "c7d91ba153a1bfa595e8f4b7ee0bc4ffaf0fc4eb607656527d96b0d02326c888",
+    "experiments/semantic/cycle9_evaluate.py": "b41e8f441e3cca1bac5967b14e8ddcb49a6cca20281fadb954ecb2cae806edfc",
+    "experiments/semantic/cycle9_neural.py": "8d9ceae5bc6489e3c3702e9a66f5ffd8b0de567d79f6477cb2bbd578b36b053c",
+    "experiments/semantic/cycle9_scenarios.py": "c3a7bdb1cc3f52e1969468ba4571df81560092f62a2caba6966be3710f08e6bb",
+    "perception/atom_lattice.py": "f696461a8431527827e5b482a4dc47838fbd696e9f0875d8191f19873e930045",
+    "perception/atom_pipeline.py": "d908807039a37ed296a7918fb760835afaec29293bf98a4afde87f9b90be7bd1",
+    "perception/atom_service.py": "b9e22f1a1e18b0858b957b4aded06e613cb22aa4af33844e81df92718ce76b09",
+    "perception/atom_views.py": "b95309bf0295b19ee160408d93761637de0d9c19096dd0d387016c568fed02d8",
+    "perception/atom_worker.py": "ebc4ebc4780c392d2d6b2627449eb3a792deaee0847b0ba08be48eba513263aa",
+    "perception/atomspace.py": "af028a31695340a21e93884630ab45a502f4f488af67993182e7667606b9f588",
+    "perception/atomspace_bridge.pl": "5118e584e546e99ec21a023ad61173d159e9e312a3905d9cca8b368a443de932",
+    "perception/late_chunking.py": "aa7e08917f845a49c7fe71b09bc14ad05c356c9eea175380db24a9947410b655",
+    "perception/worker.py": "770bc83ff36af2c81451403ebb9fd45164669f8a0bc8d8d9a443a485bfcbd207",
+    "tests/test_semantic_cycle9.py": "87eaf224991395c7500ab9c601b4b146772089abf4e96a275015caaa101c46aa",
+    "tools/semantic_atoms.py": "8197733235dbe29237acbcdb1a73e39ef5368afee8a9364fe90d598ad5f075bc"
+  }
+}
