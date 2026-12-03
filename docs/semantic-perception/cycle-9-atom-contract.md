@@ -29,7 +29,7 @@ embedding coordinates or model selection.
 | Event | id, message, predicate | Event instance anchored to predicate character offset |
 | Proposition | id, message, expression | Ordered n-ary `Relation` with explicit `Arg` roles |
 | Assertion | id, message, proposition, speaker, polarity, modality, temporal, attribution, quotation | A scoped claim, never an unconditional world fact |
-| Evidence | id, message, occurrence | Observation provenance |
+| Evidence | id, message, occurrence or external annotation anchor | Observation provenance; component oracles identify human annotation explicitly |
 | Support | evidence, assertion, message, correlation group, kind | Explicit support; correlated snapshots share a provenance group |
 | Active | evidence | Current support membership |
 | Hypothesis | id, referent, candidate concept or UNKNOWN, score, score kind, message | Competing interpretations, explicitly uncalibrated |

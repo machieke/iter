@@ -1,5 +1,14 @@
 # Specification coverage
 
+Cycle 9 now provides an opt-in actual PeTTa AtomSpace loop shared by the worker
+and existing Iter agent tools, with scoped claims, native queries/PLN, selective
+correction, durable resume and contextual vector views. The final fresh suite
+passes 245 tests. Semantic research gates remain blocked by missing independent
+contextual annotations; component coreference/relation quality is weak and scores
+remain uncalibrated. See [Cycle 9 results](cycle-9-results.md) and its
+[package matrix](cycle-9-package-matrix.md). Earlier status and negative results
+below remain historical evidence; ontology promotion stays disabled.
+
 This is the initial experimental Iter extension. It is not completion of all
 acceptance criteria in the Omega specification. The source specification remains
 unchanged.

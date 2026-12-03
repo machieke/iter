@@ -1,0 +1,100 @@
+{
+  "unexpected_failed_jobs": {
+    "atom-engineering-tests-2": {
+      "receipt": {
+        "name": "atom-engineering-tests-2",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_semantic_cycle9.py"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T17:24:43.374985+00:00",
+        "deadline_epoch": 1796318983.374792,
+        "revision": "a04f54353ebff6ffc0cca528c047af4882e62d86",
+        "status": "FAILED",
+        "pid": 96611,
+        "start_stamp": "893015180",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-03T17:24:48.575220+00:00",
+        "seconds": 5.1987829096615314,
+        "peak_sampled_rss_bytes": 371064832,
+        "samples": 5,
+        "max_sample_gap_seconds": 1.0451116561889648
+      },
+      "resolution": "Development native identity check used an improper root list unsupported by PeTTa match; corrected before final locks; subsequent tests passed."
+    },
+    "fresh-agent-channel": {
+      "receipt": {
+        "name": "fresh-agent-channel",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle9_agent",
+          "--root",
+          ".semantic/cycle-9/fresh-agent"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T17:50:07.123627+00:00",
+        "deadline_epoch": 1796320387.1234279,
+        "revision": "ac55af5fddf35f3506a4405c4143060df1da3f32",
+        "status": "FAILED",
+        "pid": 119332,
+        "start_stamp": "893167555",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-03T17:50:12.372922+00:00",
+        "seconds": 5.247881133109331,
+        "peak_sampled_rss_bytes": 1127092224,
+        "samples": 5,
+        "max_sample_gap_seconds": 1.0528104305267334
+      },
+      "resolution": "Actual Python 3.8 tool import rejected formatting-only parenthesized context managers; equivalent nested with syntax repaired under a recorded compatibility amendment. Fresh actual agent receipt and complete 245-test suite passed afterward."
+    },
+    "fresh-corpus-rebuild": {
+      "receipt": {
+        "name": "fresh-corpus-rebuild",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle9_corpus",
+          "--root",
+          ".semantic/cycle-9/fresh-corpus"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-03T17:48:13.166881+00:00",
+        "deadline_epoch": 1796320693.166375,
+        "revision": "ac55af5fddf35f3506a4405c4143060df1da3f32",
+        "status": "FAILED",
+        "pid": 117198,
+        "start_stamp": "893156159",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-03T17:48:28.140188+00:00",
+        "seconds": 14.969994183629751,
+        "peak_sampled_rss_bytes": 4138397696,
+        "samples": 14,
+        "max_sample_gap_seconds": 1.1013383865356445
+      },
+      "resolution": "Reproduction output root had not been created; retried with a new precreated root; all three locked corpus hashes match. No labels or cohort rules changed."
+    }
+  },
+  "expected_fault_injections": "Native rollback, interrupted durable intent, immutable identity conflicts, corrupt journal, query bound, cancellation and unsafe root rejection are passing engineering tests",
+  "development_changes": "Oracle substitution/scoring revised on development only; all preliminary development outputs retained; no semantic model or metric changes after final release",
+  "final_automatic_graph_cells": 448,
+  "final_oracle_graph_cells": 256,
+  "final_graph_failed_inputs": 0,
+  "final_neural_measured_cells": 96,
+  "final_neural_failed_inputs": 0,
+  "blocked": {
+    "full_semantic_gates": "Missing independent contextual graph, scope, QA and correction gold; 0/200 independently reviewed messages and 0/100 sequences",
+    "calibration": "No independent lexical ambiguity/evidence-reliability labels; no fitted posterior",
+    "cross_model_alignment": "Cycle 8 BGE layer 12 first-target carrier differs from Cycle 9 layer 24 contextual mean/head/window carriers",
+    "automatic_wikidata_relations": "Unsupported output schema; all 2191 final gold relations remain missed in automatic arms",
+    "learned_relational_compatibility": "No independently reviewed end-to-end comparison; actual diagnostic PLN and native joins executed",
+    "high_width": "Not admitted into this primary atomization cycle; prior 4096D/BF16 failures remain unchanged"
+  }
+}

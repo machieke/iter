@@ -1,0 +1,2330 @@
+{
+  "documents": 16,
+  "aggregates": {
+    "A": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 16,
+      "encoded_sequences": 16,
+      "tokens": 4269,
+      "seconds": 12.081880321726203
+    },
+    "B": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 362,
+      "encoded_sequences": 362,
+      "tokens": 6843,
+      "seconds": 69.56291023269296
+    },
+    "C": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 1531,
+      "encoded_sequences": 1531,
+      "tokens": 6572,
+      "seconds": 151.46175056882203
+    },
+    "C-batch8": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 192,
+      "encoded_sequences": 1531,
+      "tokens": 6572,
+      "seconds": 50.310503931716084
+    },
+    "D": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 16,
+      "encoded_sequences": 16,
+      "tokens": 4269,
+      "seconds": 12.206248613074422
+    },
+    "E": {
+      "documents": 16,
+      "failed": 0,
+      "forward_calls": 16,
+      "encoded_sequences": 16,
+      "tokens": 4269,
+      "seconds": 11.914162164554
+    },
+    "F": {
+      "standalone_representation_cost": {
+        "documents": 16,
+        "failed": 0,
+        "forward_calls": 16,
+        "encoded_sequences": 16,
+        "tokens": 4269,
+        "seconds": 11.914162164554
+      },
+      "additional_query_forwards": 0,
+      "exact_E_values_reused": true
+    },
+    "G": {
+      "standalone_representation_cost": {
+        "documents": 16,
+        "failed": 0,
+        "forward_calls": 16,
+        "encoded_sequences": 16,
+        "tokens": 4269,
+        "seconds": 11.914162164554
+      },
+      "additional_query_forwards": 0,
+      "exact_E_values_reused": true
+    }
+  },
+  "actual_forward_calls": 2162,
+  "actual_encoded_sequences": 3501,
+  "actual_tokens": 38165,
+  "model_load_seconds": 9.088394325226545,
+  "controls": {
+    "suffix_cosine": 0.9472417048637132,
+    "prefix_cosine": 0.9562674107083607,
+    "target_switch_cosine": 0.9077945830469101,
+    "target_switch_forwards": 1,
+    "padding_max_abs": 6.794929504394531e-06,
+    "padding_tolerance": 1e-05,
+    "padding_pass": true,
+    "orthogonal_fp64_gram_max_abs": 1.3322676295501878e-15,
+    "orthogonal_pass": true,
+    "unicode": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.1922699250280857,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:7554562f2c92abbfe49e39bd7a0d9a6ab1b9593e797affa5059e04ceb423bab1",
+          "tokens": 3,
+          "prefix_runs": 2,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": false
+    },
+    "long_context": {
+      "forward_calls": 2,
+      "encoded_sequences": 2,
+      "tokens": 968,
+      "seconds": 2.6880938578397036,
+      "window_count": 2,
+      "window_bounds": [
+        [
+          0,
+          510
+        ],
+        [
+          446,
+          900
+        ]
+      ],
+      "source_tokens": 900,
+      "truncated_tokens": 0,
+      "pooling_token_work": 901,
+      "prefix_token_work": 964,
+      "spans": [
+        {
+          "id": "occurrence:31809fc8003cc3a40d962a32a26277e5bbd07ffadf94d9b07a17df6bf2116c64",
+          "tokens": 900,
+          "prefix_runs": 1,
+          "cross_window": true,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:82d41b239aea0c9230a93952e89f2f1ede20754b5feb3ff4a1addc284b3e73a5",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": false
+    },
+    "actual_views": {
+      "actual_views": 39,
+      "native_stats": {
+        "atoms": 262,
+        "unique_atoms": 262
+      },
+      "stages": [
+        {
+          "stage": 0,
+          "seconds": 0.00512668676674366,
+          "commit": {
+            "added": 14,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 13,
+          "withdrawals": 0,
+          "detail": {}
+        },
+        {
+          "stage": 1,
+          "seconds": 0.7641899101436138,
+          "commit": {
+            "added": 53,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 58,
+          "withdrawals": 0,
+          "detail": {
+            "proposed": 7,
+            "retained": 7,
+            "omitted": 0,
+            "extractor": "en_core_web_sm",
+            "mode": "hierarchical",
+            "offsets": "half-open Unicode code points",
+            "discontinuous_policy": "Explicit component intervals supported; parser's contiguous spans are not relabeled discontinuous"
+          }
+        },
+        {
+          "stage": 2,
+          "seconds": 0.02072465606033802,
+          "commit": {
+            "added": 63,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 68,
+          "withdrawals": 0,
+          "detail": {
+            "proposed": 7,
+            "retained": 7,
+            "omitted": 0,
+            "extractor": "en_core_web_sm",
+            "mode": "hierarchical",
+            "offsets": "half-open Unicode code points",
+            "discontinuous_policy": "Explicit component intervals supported; parser's contiguous spans are not relabeled discontinuous"
+          }
+        },
+        {
+          "stage": 3,
+          "seconds": 0.23281525261700153,
+          "commit": {
+            "added": 23,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 22,
+          "withdrawals": 0,
+          "detail": {
+            "forward_calls": 1,
+            "encoded_sequences": 1,
+            "tokens": 11,
+            "seconds": 0.2137015052139759,
+            "window_count": 1,
+            "window_bounds": [
+              [
+                0,
+                9
+              ]
+            ],
+            "source_tokens": 9,
+            "truncated_tokens": 0,
+            "pooling_token_work": 18,
+            "prefix_token_work": 9,
+            "spans": [
+              {
+                "id": "occurrence:d3026d1c45d140afd1c36fbcb5a92990a1d006b8fa1adda8c5d160cfb8dfae9a",
+                "tokens": 1,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:1c308cd087fe83b3e648b89c74b4e13a6abbe4b3f872d5f41189307ee7c0519b",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:76aa804d6b1c0320dbedc4cdbf679ad378842170a7c499b20983ea61e9994177",
+                "tokens": 9,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:c7f8c743fffe53e77da3205571df55fec952e5501c5c767e07480be58182f781",
+                "tokens": 1,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:c57d62a68c715cf385d1829de826a5898fa1cbc2887d7374fac5d0336763c29b",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:17b3dcb8d5b63b4c0529e77d2fdc6a3c9fbdf8b33fd53e5d21910c57728b64c6",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:a49c7a4991359427a94f35f4f5e63a48d95bec62b9ccdaba41f54347d7e644fc",
+                "tokens": 1,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              }
+            ],
+            "model_contracts": {
+              "mean-prefix": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "mean-prefix",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              },
+              "head-token": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "head-token",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              },
+              "fixed-center-attention": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "fixed-center-attention",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              }
+            },
+            "cache_reused": false,
+            "independent_evidence": false,
+            "native_retrieval": {
+              "prior_views": 0,
+              "queried_occurrences": 5,
+              "fanout": 32,
+              "top_k": 8,
+              "additional_query_forwards": 0,
+              "posterior": false,
+              "permanent_promotions": 0,
+              "interpretation": "Native cosine proposes candidates only; no vector similarity merges referents"
+            },
+            "feedback": {
+              "prior_claims": 0,
+              "depth": 2,
+              "fanout": 16,
+              "derived_support_reused": false
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "seconds": 0.0033764801919460297,
+          "commit": {
+            "added": 1,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 0,
+          "withdrawals": 0,
+          "detail": {}
+        }
+      ],
+      "followup_stages": [
+        {
+          "stage": 0,
+          "seconds": 0.004624912515282631,
+          "commit": {
+            "added": 14,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 13,
+          "withdrawals": 0,
+          "detail": {}
+        },
+        {
+          "stage": 1,
+          "seconds": 0.01986568607389927,
+          "commit": {
+            "added": 45,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 48,
+          "withdrawals": 0,
+          "detail": {
+            "proposed": 6,
+            "retained": 6,
+            "omitted": 0,
+            "extractor": "en_core_web_sm",
+            "mode": "hierarchical",
+            "offsets": "half-open Unicode code points",
+            "discontinuous_policy": "Explicit component intervals supported; parser's contiguous spans are not relabeled discontinuous"
+          }
+        },
+        {
+          "stage": 2,
+          "seconds": 0.01696554757654667,
+          "commit": {
+            "added": 52,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 55,
+          "withdrawals": 0,
+          "detail": {
+            "proposed": 6,
+            "retained": 6,
+            "omitted": 0,
+            "extractor": "en_core_web_sm",
+            "mode": "hierarchical",
+            "offsets": "half-open Unicode code points",
+            "discontinuous_policy": "Explicit component intervals supported; parser's contiguous spans are not relabeled discontinuous"
+          }
+        },
+        {
+          "stage": 3,
+          "seconds": 0.2448929026722908,
+          "commit": {
+            "added": 70,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 69,
+          "withdrawals": 0,
+          "detail": {
+            "forward_calls": 1,
+            "encoded_sequences": 1,
+            "tokens": 11,
+            "seconds": 0.2122421022504568,
+            "window_count": 1,
+            "window_bounds": [
+              [
+                0,
+                9
+              ]
+            ],
+            "source_tokens": 9,
+            "truncated_tokens": 0,
+            "pooling_token_work": 17,
+            "prefix_token_work": 9,
+            "spans": [
+              {
+                "id": "occurrence:e2ebe675f7ad10cbf0118efd23083d6937045ce7aa82e24d81b971a2a1fb1fc6",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:4c643b175fc923685f007e99a03fc845a7c06c89f5a08bb29d3ec484ef77df98",
+                "tokens": 9,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:d1481db4d8ca2d5337583736bdfd79d847c5705f3faa58654bd06413e9604b5e",
+                "tokens": 1,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:5706651a5df195207efca521d0eed0dc1b46ee8d42fc50f25482388255ddc268",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:f622f0a1704122b7cd57088b7566d078ca6b1d5508df404943974a99f0c7bdcd",
+                "tokens": 2,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              },
+              {
+                "id": "occurrence:21f310d6fba62d62064ec15f73fb414b931ba516d64ff3fb333bf6dfb0bcd7f2",
+                "tokens": 1,
+                "prefix_runs": 1,
+                "cross_window": false,
+                "head_control": "parser head"
+              }
+            ],
+            "model_contracts": {
+              "mean-prefix": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "mean-prefix",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              },
+              "head-token": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "head-token",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              },
+              "fixed-center-attention": {
+                "model": "BAAI/bge-m3",
+                "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+                "layer": "24",
+                "pooling": "fixed-center-attention",
+                "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+                "normalization": "l2-after-pooling",
+                "width": 1024,
+                "precision": "float32",
+                "transform_id": "original"
+              }
+            },
+            "cache_reused": false,
+            "independent_evidence": false,
+            "native_retrieval": {
+              "prior_views": 4,
+              "queried_occurrences": 4,
+              "fanout": 32,
+              "top_k": 8,
+              "additional_query_forwards": 0,
+              "posterior": false,
+              "permanent_promotions": 0,
+              "interpretation": "Native cosine proposes candidates only; no vector similarity merges referents"
+            },
+            "feedback": {
+              "prior_claims": 2,
+              "depth": 2,
+              "fanout": 16,
+              "derived_support_reused": false
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "seconds": 0.0031583216041326523,
+          "commit": {
+            "added": 1,
+            "removed": 0,
+            "replayed": false
+          },
+          "proposed_atoms": 0,
+          "withdrawals": 0,
+          "detail": {}
+        }
+      ],
+      "actual_query": [
+        [
+          "View",
+          "view:1eb43940085d3000a9f87c97024590fedf17ebab76dc6e767c14b75007a20567",
+          "occurrence:d3026d1c45d140afd1c36fbcb5a92990a1d006b8fa1adda8c5d160cfb8dfae9a",
+          "view-contract:a9849fac8b97837baba833815f6787e127e4adf8ab2cff39dbe0779860ab9d05",
+          "/home/purplezky/work/takopi/iter/.semantic/cycle-9/views/b13be51b884705657c3496809a409daa7c0eb6f7348cacfb68db3bca4c27bec6.npy",
+          "b13be51b884705657c3496809a409daa7c0eb6f7348cacfb68db3bca4c27bec6"
+        ],
+        [
+          "View",
+          "view:2044363e5e052f34c18bcb302688b3b811480805557be413c1d6d067934ab14c",
+          "occurrence:1c308cd087fe83b3e648b89c74b4e13a6abbe4b3f872d5f41189307ee7c0519b",
+          "view-contract:a9849fac8b97837baba833815f6787e127e4adf8ab2cff39dbe0779860ab9d05",
+          "/home/purplezky/work/takopi/iter/.semantic/cycle-9/views/b013d81c084c5f66ad2427155371ef230c2191416e9913a129d4e42193802607.npy",
+          "b013d81c084c5f66ad2427155371ef230c2191416e9913a129d4e42193802607"
+        ],
+        [
+          "View",
+          "view:28f97df57d54ecfb575e2d59f28ca1cf1962fbd736d69e8bf40791d40345e86b",
+          "occurrence:17b3dcb8d5b63b4c0529e77d2fdc6a3c9fbdf8b33fd53e5d21910c57728b64c6",
+          "view-contract:02d75371180dfbe0b392c643946da8b8ddc364df434f5d7ada519abbef16e52c",
+          "/home/purplezky/work/takopi/iter/.semantic/cycle-9/views/c4e4379543ccd74d201757a50dcd36cf271fae6f827a0e7c80c6439d5676c486.npy",
+          "c4e4379543ccd74d201757a50dcd36cf271fae6f827a0e7c80c6439d5676c486"
+        ]
+      ]
+    },
+    "contextual_receipts": [
+      {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 11,
+        "seconds": 0.34878469444811344,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            9
+          ]
+        ],
+        "source_tokens": 9,
+        "truncated_tokens": 0,
+        "pooling_token_work": 1,
+        "prefix_token_work": 9,
+        "spans": [
+          {
+            "id": "occurrence:21c9e3988c022f7261cf261f407bcec041ca7206ef0cf924c7732f4f40a9766f",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": false
+      },
+      {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 12,
+        "seconds": 0.23828850127756596,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            10
+          ]
+        ],
+        "source_tokens": 10,
+        "truncated_tokens": 0,
+        "pooling_token_work": 1,
+        "prefix_token_work": 10,
+        "spans": [
+          {
+            "id": "occurrence:290fe77942b8b7c9298bcd151186aedacc8861f513050633a7a0e653d0186ca6",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": false
+      },
+      {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 12,
+        "seconds": 0.20088194496929646,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            10
+          ]
+        ],
+        "source_tokens": 10,
+        "truncated_tokens": 0,
+        "pooling_token_work": 1,
+        "prefix_token_work": 10,
+        "spans": [
+          {
+            "id": "occurrence:fa00219289afa7859a4b33397b718cfdc343923c6127f7f32f2d55a632bcc7c1",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": false
+      },
+      {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 13,
+        "seconds": 0.23239663057029247,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            11
+          ]
+        ],
+        "source_tokens": 11,
+        "truncated_tokens": 0,
+        "pooling_token_work": 1,
+        "prefix_token_work": 11,
+        "spans": [
+          {
+            "id": "occurrence:923bb3ef873b89fe4f9cb2b27fbcbbf880681944a54697fd8876a3f62d8239d9",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": false
+      }
+    ],
+    "alignment": "UNAVAILABLE_REPRESENTATION_CONTRACT: prior frozen maps use different carriers/pooling; no fabricated cross-model score"
+  },
+  "boundaries": {
+    "sentence_control": {
+      "rows": [
+        {
+          "id": "redocred:111a282736da904c857ff5a4a6eaeb82e5e2fb1de9154f16e7649971e86b662e",
+          "tp": 0,
+          "predicted": 11,
+          "gold": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b8f5142b7b1c8f5fd648c5c6a1647ac00fb2c8e56a37fd1bc312e556c9f901d1",
+          "tp": 0,
+          "predicted": 11,
+          "gold": 38,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:9af740f7fb0d0da406c812c481b33a2f21ec4bf9b8ba7cab263af498a9e249b9",
+          "tp": 0,
+          "predicted": 4,
+          "gold": 26,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:649fa8dbe1ea77fc7efe88274596d838747b1644b923bbbffba34e0da72aeb11",
+          "tp": 0,
+          "predicted": 5,
+          "gold": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:4f5bf59e6c7edb72627c457642a20e1a404ba0e3cfa85ca707b2b4674955162b",
+          "tp": 0,
+          "predicted": 6,
+          "gold": 23,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:859c8a3e909ba2c1222b702db8f814748fd05a68df128362700aae6da456b26c",
+          "tp": 0,
+          "predicted": 6,
+          "gold": 19,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:2b099d10b56f394ede184a548cfe47606a64fa316239c6d68b40cc20178a24f9",
+          "tp": 0,
+          "predicted": 5,
+          "gold": 17,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:f283934ce63c2621aa74a4c2649a3e365db5ac040e305ea7bf6e897efac238eb",
+          "tp": 0,
+          "predicted": 6,
+          "gold": 18,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:7e96f2d6d9b84fb935cc407e4684e09312e7dd06f3ce3f2e0e933be18bdd08d7",
+          "tp": 0,
+          "predicted": 15,
+          "gold": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:e7b6fec3a34563780a8665be9107c3b5d5ceddb60d50871d083a086a535a1acc",
+          "tp": 0,
+          "predicted": 8,
+          "gold": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b9ae007af878b2161d575e0df3ad84a6266dcdf9c3dcaee1d4266793266f7b09",
+          "tp": 0,
+          "predicted": 7,
+          "gold": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:a711f5b85b6e03c3e88f10d15c3324571360d576cce3ac1a0dc630b861da42b1",
+          "tp": 0,
+          "predicted": 7,
+          "gold": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:5b768f7ae22209e1dd85e438eedca94d38e7f3ed6608b025079b86cd8907503f",
+          "tp": 0,
+          "predicted": 6,
+          "gold": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:7a8598c4b1db38bcd3748392b7f4a23df16761f89d5c87f2c161f7834f0d217c",
+          "tp": 0,
+          "predicted": 7,
+          "gold": 32,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:d089119ebae612e3589474a1901e572b1131e9412e1743d9e30b2fbeb2a0ff8f",
+          "tp": 0,
+          "predicted": 4,
+          "gold": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b1fa04eb9ad14cac60a1e1a0ab8b18e7fd55095bec10fe9c0148279c13ccd0ef",
+          "tp": 0,
+          "predicted": 8,
+          "gold": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "macro_f1": 0.0,
+      "groups": 16,
+      "status": "INCONCLUSIVE: 16 groups below the preregistered 20-observation minimum",
+      "scope": "Fixed secondary boundary proposals; no independent full semantic graph claim"
+    },
+    "embedding_boundary_control": {
+      "rows": [
+        {
+          "id": "redocred:111a282736da904c857ff5a4a6eaeb82e5e2fb1de9154f16e7649971e86b662e",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b8f5142b7b1c8f5fd648c5c6a1647ac00fb2c8e56a37fd1bc312e556c9f901d1",
+          "tp": 0,
+          "predicted": 9,
+          "gold": 38,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:9af740f7fb0d0da406c812c481b33a2f21ec4bf9b8ba7cab263af498a9e249b9",
+          "tp": 0,
+          "predicted": 9,
+          "gold": 26,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:649fa8dbe1ea77fc7efe88274596d838747b1644b923bbbffba34e0da72aeb11",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:4f5bf59e6c7edb72627c457642a20e1a404ba0e3cfa85ca707b2b4674955162b",
+          "tp": 1,
+          "predicted": 10,
+          "gold": 23,
+          "precision": 0.1,
+          "recall": 0.043478260869565216,
+          "f1": 0.06060606060606061
+        },
+        {
+          "id": "redocred:859c8a3e909ba2c1222b702db8f814748fd05a68df128362700aae6da456b26c",
+          "tp": 0,
+          "predicted": 9,
+          "gold": 19,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:2b099d10b56f394ede184a548cfe47606a64fa316239c6d68b40cc20178a24f9",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 17,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:f283934ce63c2621aa74a4c2649a3e365db5ac040e305ea7bf6e897efac238eb",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 18,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:7e96f2d6d9b84fb935cc407e4684e09312e7dd06f3ce3f2e0e933be18bdd08d7",
+          "tp": 0,
+          "predicted": 11,
+          "gold": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:e7b6fec3a34563780a8665be9107c3b5d5ceddb60d50871d083a086a535a1acc",
+          "tp": 0,
+          "predicted": 9,
+          "gold": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b9ae007af878b2161d575e0df3ad84a6266dcdf9c3dcaee1d4266793266f7b09",
+          "tp": 1,
+          "predicted": 11,
+          "gold": 29,
+          "precision": 0.09090909090909091,
+          "recall": 0.034482758620689655,
+          "f1": 0.05
+        },
+        {
+          "id": "redocred:a711f5b85b6e03c3e88f10d15c3324571360d576cce3ac1a0dc630b861da42b1",
+          "tp": 1,
+          "predicted": 10,
+          "gold": 27,
+          "precision": 0.1,
+          "recall": 0.037037037037037035,
+          "f1": 0.05405405405405406
+        },
+        {
+          "id": "redocred:5b768f7ae22209e1dd85e438eedca94d38e7f3ed6608b025079b86cd8907503f",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:7a8598c4b1db38bcd3748392b7f4a23df16761f89d5c87f2c161f7834f0d217c",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 32,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:d089119ebae612e3589474a1901e572b1131e9412e1743d9e30b2fbeb2a0ff8f",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": "redocred:b1fa04eb9ad14cac60a1e1a0ab8b18e7fd55095bec10fe9c0148279c13ccd0ef",
+          "tp": 0,
+          "predicted": 10,
+          "gold": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "macro_f1": 0.010291257166257166,
+      "groups": 16,
+      "status": "INCONCLUSIVE: 16 groups below the preregistered 20-observation minimum",
+      "scope": "Fixed secondary boundary proposals; no independent full semantic graph claim"
+    }
+  },
+  "graph_noninferiority_gate": "BLOCKED_ANNOTATION",
+  "latency_scope": "Measured CPU jobs, sometimes concurrent with validation; fixed arm order; not isolated production throughput",
+  "rows": [
+    {
+      "id": "redocred:111a282736da904c857ff5a4a6eaeb82e5e2fb1de9154f16e7649971e86b662e",
+      "spans": {
+        "whole": 1,
+        "fixed": 32,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6702508212915351,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 389,
+          "seconds": 1.0490443967282772,
+          "window_count": 1,
+          "source_tokens": 387,
+          "truncated_tokens": 0,
+          "pooling_token_work": 387,
+          "prefix_token_work": 387
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 32,
+          "encoded_sequences": 32,
+          "tokens": 613,
+          "seconds": 6.196898901835084
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 465,
+          "seconds": 10.80018868111074
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 465,
+          "seconds": 3.305598519742489
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 389,
+          "seconds": 1.2145064678043127,
+          "window_count": 1,
+          "source_tokens": 387,
+          "truncated_tokens": 0,
+          "pooling_token_work": 273,
+          "prefix_token_work": 387
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 389,
+          "seconds": 1.0748495738953352,
+          "window_count": 1,
+          "source_tokens": 387,
+          "truncated_tokens": 0,
+          "pooling_token_work": 273,
+          "prefix_token_work": 387
+        }
+      }
+    },
+    {
+      "id": "redocred:b8f5142b7b1c8f5fd648c5c6a1647ac00fb2c8e56a37fd1bc312e556c9f901d1",
+      "spans": {
+        "whole": 1,
+        "fixed": 36,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6559818281158414,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 455,
+          "seconds": 1.2654058393090963,
+          "window_count": 1,
+          "source_tokens": 453,
+          "truncated_tokens": 0,
+          "pooling_token_work": 453,
+          "prefix_token_work": 453
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 36,
+          "encoded_sequences": 36,
+          "tokens": 737,
+          "seconds": 7.291354387998581
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 457,
+          "seconds": 10.586877962574363
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 457,
+          "seconds": 3.7049410957843065
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 455,
+          "seconds": 1.3821018300950527,
+          "window_count": 1,
+          "source_tokens": 453,
+          "truncated_tokens": 0,
+          "pooling_token_work": 264,
+          "prefix_token_work": 453
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 455,
+          "seconds": 1.2719732969999313,
+          "window_count": 1,
+          "source_tokens": 453,
+          "truncated_tokens": 0,
+          "pooling_token_work": 264,
+          "prefix_token_work": 453
+        }
+      }
+    },
+    {
+      "id": "redocred:9af740f7fb0d0da406c812c481b33a2f21ec4bf9b8ba7cab263af498a9e249b9",
+      "spans": {
+        "whole": 1,
+        "fixed": 20,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6886141846124092,
+      "isolated_padding_max_abs": 3.5762786865234375e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 216,
+          "seconds": 0.6267222091555595,
+          "window_count": 1,
+          "source_tokens": 214,
+          "truncated_tokens": 0,
+          "pooling_token_work": 214,
+          "prefix_token_work": 214
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 20,
+          "encoded_sequences": 20,
+          "tokens": 355,
+          "seconds": 3.8953523952513933
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 385,
+          "seconds": 8.938659006729722
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 385,
+          "seconds": 3.2294198144227266
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 216,
+          "seconds": 0.5794489271938801,
+          "window_count": 1,
+          "source_tokens": 214,
+          "truncated_tokens": 0,
+          "pooling_token_work": 190,
+          "prefix_token_work": 214
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 216,
+          "seconds": 0.605789128690958,
+          "window_count": 1,
+          "source_tokens": 214,
+          "truncated_tokens": 0,
+          "pooling_token_work": 342,
+          "prefix_token_work": 214
+        }
+      }
+    },
+    {
+      "id": "redocred:649fa8dbe1ea77fc7efe88274596d838747b1644b923bbbffba34e0da72aeb11",
+      "spans": {
+        "whole": 1,
+        "fixed": 21,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.7079010195513048,
+      "isolated_padding_max_abs": 2.60770320892334e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 249,
+          "seconds": 0.6683505475521088,
+          "window_count": 1,
+          "source_tokens": 247,
+          "truncated_tokens": 0,
+          "pooling_token_work": 247,
+          "prefix_token_work": 247
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 21,
+          "encoded_sequences": 21,
+          "tokens": 395,
+          "seconds": 4.034938210621476
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 409,
+          "seconds": 9.40162425674498
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 409,
+          "seconds": 3.0153333600610495
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 249,
+          "seconds": 0.7547496948391199,
+          "window_count": 1,
+          "source_tokens": 247,
+          "truncated_tokens": 0,
+          "pooling_token_work": 217,
+          "prefix_token_work": 247
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 249,
+          "seconds": 0.8378669954836369,
+          "window_count": 1,
+          "source_tokens": 247,
+          "truncated_tokens": 0,
+          "pooling_token_work": 364,
+          "prefix_token_work": 247
+        }
+      }
+    },
+    {
+      "id": "redocred:4f5bf59e6c7edb72627c457642a20e1a404ba0e3cfa85ca707b2b4674955162b",
+      "spans": {
+        "whole": 1,
+        "fixed": 23,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6951326393300032,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 271,
+          "seconds": 0.7912433557212353,
+          "window_count": 1,
+          "source_tokens": 269,
+          "truncated_tokens": 0,
+          "pooling_token_work": 269,
+          "prefix_token_work": 269
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 23,
+          "encoded_sequences": 23,
+          "tokens": 438,
+          "seconds": 4.802271468564868
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 418,
+          "seconds": 9.913795683532953
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 418,
+          "seconds": 2.9112386610358953
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 271,
+          "seconds": 0.6926915589720011,
+          "window_count": 1,
+          "source_tokens": 269,
+          "truncated_tokens": 0,
+          "pooling_token_work": 223,
+          "prefix_token_work": 269
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 271,
+          "seconds": 0.7314747590571642,
+          "window_count": 1,
+          "source_tokens": 269,
+          "truncated_tokens": 0,
+          "pooling_token_work": 288,
+          "prefix_token_work": 269
+        }
+      }
+    },
+    {
+      "id": "redocred:859c8a3e909ba2c1222b702db8f814748fd05a68df128362700aae6da456b26c",
+      "spans": {
+        "whole": 1,
+        "fixed": 24,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.690559314079619,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 268,
+          "seconds": 0.6990205533802509,
+          "window_count": 1,
+          "source_tokens": 266,
+          "truncated_tokens": 0,
+          "pooling_token_work": 266,
+          "prefix_token_work": 266
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 24,
+          "encoded_sequences": 24,
+          "tokens": 444,
+          "seconds": 4.354152822867036
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 423,
+          "seconds": 9.525636659935117
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 423,
+          "seconds": 2.9711105432361364
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 268,
+          "seconds": 0.6438712831586599,
+          "window_count": 1,
+          "source_tokens": 266,
+          "truncated_tokens": 0,
+          "pooling_token_work": 231,
+          "prefix_token_work": 266
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 268,
+          "seconds": 0.711025083437562,
+          "window_count": 1,
+          "source_tokens": 266,
+          "truncated_tokens": 0,
+          "pooling_token_work": 288,
+          "prefix_token_work": 266
+        }
+      }
+    },
+    {
+      "id": "redocred:2b099d10b56f394ede184a548cfe47606a64fa316239c6d68b40cc20178a24f9",
+      "spans": {
+        "whole": 1,
+        "fixed": 19,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6944637967866325,
+      "isolated_padding_max_abs": 4.76837158203125e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 206,
+          "seconds": 0.7460949122905731,
+          "window_count": 1,
+          "source_tokens": 204,
+          "truncated_tokens": 0,
+          "pooling_token_work": 204,
+          "prefix_token_work": 204
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 19,
+          "encoded_sequences": 19,
+          "tokens": 336,
+          "seconds": 3.4081807751208544
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 407,
+          "seconds": 9.146458210423589
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 407,
+          "seconds": 3.0257662534713745
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 206,
+          "seconds": 0.5724278837442398,
+          "window_count": 1,
+          "source_tokens": 204,
+          "truncated_tokens": 0,
+          "pooling_token_work": 214,
+          "prefix_token_work": 204
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 206,
+          "seconds": 0.5907622128725052,
+          "window_count": 1,
+          "source_tokens": 204,
+          "truncated_tokens": 0,
+          "pooling_token_work": 390,
+          "prefix_token_work": 204
+        }
+      }
+    },
+    {
+      "id": "redocred:f283934ce63c2621aa74a4c2649a3e365db5ac040e305ea7bf6e897efac238eb",
+      "spans": {
+        "whole": 1,
+        "fixed": 16,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6739155450483837,
+      "isolated_padding_max_abs": 4.76837158203125e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 189,
+          "seconds": 0.5062728561460972,
+          "window_count": 1,
+          "source_tokens": 187,
+          "truncated_tokens": 0,
+          "pooling_token_work": 187,
+          "prefix_token_work": 187
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 16,
+          "encoded_sequences": 16,
+          "tokens": 292,
+          "seconds": 2.9994365964084864
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 378,
+          "seconds": 8.519167942926288
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 378,
+          "seconds": 2.8379878848791122
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 189,
+          "seconds": 0.503842368721962,
+          "window_count": 1,
+          "source_tokens": 187,
+          "truncated_tokens": 0,
+          "pooling_token_work": 184,
+          "prefix_token_work": 187
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 189,
+          "seconds": 0.47730426862835884,
+          "window_count": 1,
+          "source_tokens": 187,
+          "truncated_tokens": 0,
+          "pooling_token_work": 444,
+          "prefix_token_work": 187
+        }
+      }
+    },
+    {
+      "id": "redocred:7e96f2d6d9b84fb935cc407e4684e09312e7dd06f3ce3f2e0e933be18bdd08d7",
+      "spans": {
+        "whole": 1,
+        "fixed": 34,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6493008231450786,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 375,
+          "seconds": 0.8917003683745861,
+          "window_count": 1,
+          "source_tokens": 373,
+          "truncated_tokens": 0,
+          "pooling_token_work": 373,
+          "prefix_token_work": 373
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 34,
+          "encoded_sequences": 34,
+          "tokens": 606,
+          "seconds": 6.381182672455907
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 380,
+          "seconds": 8.86623852699995
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 380,
+          "seconds": 2.829999014735222
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 375,
+          "seconds": 0.8540448993444443,
+          "window_count": 1,
+          "source_tokens": 373,
+          "truncated_tokens": 0,
+          "pooling_token_work": 187,
+          "prefix_token_work": 373
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 375,
+          "seconds": 0.9412891324609518,
+          "window_count": 1,
+          "source_tokens": 373,
+          "truncated_tokens": 0,
+          "pooling_token_work": 187,
+          "prefix_token_work": 373
+        }
+      }
+    },
+    {
+      "id": "redocred:e7b6fec3a34563780a8665be9107c3b5d5ceddb60d50871d083a086a535a1acc",
+      "spans": {
+        "whole": 1,
+        "fixed": 24,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6879946986590295,
+      "isolated_padding_max_abs": 3.427267074584961e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 277,
+          "seconds": 0.6991672422736883,
+          "window_count": 1,
+          "source_tokens": 275,
+          "truncated_tokens": 0,
+          "pooling_token_work": 275,
+          "prefix_token_work": 275
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 24,
+          "encoded_sequences": 24,
+          "tokens": 448,
+          "seconds": 4.378907972946763
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 418,
+          "seconds": 9.198447892442346
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 418,
+          "seconds": 3.035300752148032
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 277,
+          "seconds": 0.8229991216212511,
+          "window_count": 1,
+          "source_tokens": 275,
+          "truncated_tokens": 0,
+          "pooling_token_work": 226,
+          "prefix_token_work": 275
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 277,
+          "seconds": 0.7149836793541908,
+          "window_count": 1,
+          "source_tokens": 275,
+          "truncated_tokens": 0,
+          "pooling_token_work": 293,
+          "prefix_token_work": 275
+        }
+      }
+    },
+    {
+      "id": "redocred:b9ae007af878b2161d575e0df3ad84a6266dcdf9c3dcaee1d4266793266f7b09",
+      "spans": {
+        "whole": 1,
+        "fixed": 17,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.7176952131060559,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 207,
+          "seconds": 0.5731786210089922,
+          "window_count": 1,
+          "source_tokens": 205,
+          "truncated_tokens": 0,
+          "pooling_token_work": 205,
+          "prefix_token_work": 205
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 17,
+          "encoded_sequences": 17,
+          "tokens": 332,
+          "seconds": 3.271545145660639
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 421,
+          "seconds": 9.000418970361352
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 421,
+          "seconds": 3.281751776114106
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 207,
+          "seconds": 0.5740942526608706,
+          "window_count": 1,
+          "source_tokens": 205,
+          "truncated_tokens": 0,
+          "pooling_token_work": 227,
+          "prefix_token_work": 205
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 207,
+          "seconds": 0.538972171023488,
+          "window_count": 1,
+          "source_tokens": 205,
+          "truncated_tokens": 0,
+          "pooling_token_work": 372,
+          "prefix_token_work": 205
+        }
+      }
+    },
+    {
+      "id": "redocred:a711f5b85b6e03c3e88f10d15c3324571360d576cce3ac1a0dc630b861da42b1",
+      "spans": {
+        "whole": 1,
+        "fixed": 20,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6603594283821111,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 248,
+          "seconds": 0.6077470649033785,
+          "window_count": 1,
+          "source_tokens": 246,
+          "truncated_tokens": 0,
+          "pooling_token_work": 246,
+          "prefix_token_work": 246
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 20,
+          "encoded_sequences": 20,
+          "tokens": 394,
+          "seconds": 3.702952576801181
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 394,
+          "seconds": 8.937957560643554
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 394,
+          "seconds": 2.906093353405595
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 248,
+          "seconds": 0.6630803141742945,
+          "window_count": 1,
+          "source_tokens": 246,
+          "truncated_tokens": 0,
+          "pooling_token_work": 202,
+          "prefix_token_work": 246
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 248,
+          "seconds": 0.72118947096169,
+          "window_count": 1,
+          "source_tokens": 246,
+          "truncated_tokens": 0,
+          "pooling_token_work": 294,
+          "prefix_token_work": 246
+        }
+      }
+    },
+    {
+      "id": "redocred:5b768f7ae22209e1dd85e438eedca94d38e7f3ed6608b025079b86cd8907503f",
+      "spans": {
+        "whole": 1,
+        "fixed": 16,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6940970111222863,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 194,
+          "seconds": 0.6883629448711872,
+          "window_count": 1,
+          "source_tokens": 192,
+          "truncated_tokens": 0,
+          "pooling_token_work": 192,
+          "prefix_token_work": 192
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 16,
+          "encoded_sequences": 16,
+          "tokens": 303,
+          "seconds": 3.3416788447648287
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 409,
+          "seconds": 10.548262188211083
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 409,
+          "seconds": 3.4612293858081102
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 194,
+          "seconds": 0.72331284545362,
+          "window_count": 1,
+          "source_tokens": 192,
+          "truncated_tokens": 0,
+          "pooling_token_work": 217,
+          "prefix_token_work": 192
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 194,
+          "seconds": 0.652208998799324,
+          "window_count": 1,
+          "source_tokens": 192,
+          "truncated_tokens": 0,
+          "pooling_token_work": 358,
+          "prefix_token_work": 192
+        }
+      }
+    },
+    {
+      "id": "redocred:7a8598c4b1db38bcd3748392b7f4a23df16761f89d5c87f2c161f7834f0d217c",
+      "spans": {
+        "whole": 1,
+        "fixed": 25,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.7107386436422377,
+      "isolated_padding_max_abs": 2.5960616767406464e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 284,
+          "seconds": 0.8430982176214457,
+          "window_count": 1,
+          "source_tokens": 282,
+          "truncated_tokens": 0,
+          "pooling_token_work": 282,
+          "prefix_token_work": 282
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 25,
+          "encoded_sequences": 25,
+          "tokens": 459,
+          "seconds": 4.8574599120765924
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 421,
+          "seconds": 9.900097861886024
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 421,
+          "seconds": 3.345166189596057
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 284,
+          "seconds": 0.8212187178432941,
+          "window_count": 1,
+          "source_tokens": 282,
+          "truncated_tokens": 0,
+          "pooling_token_work": 229,
+          "prefix_token_work": 282
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 284,
+          "seconds": 0.9013040903955698,
+          "window_count": 1,
+          "source_tokens": 282,
+          "truncated_tokens": 0,
+          "pooling_token_work": 299,
+          "prefix_token_work": 282
+        }
+      }
+    },
+    {
+      "id": "redocred:d089119ebae612e3589474a1901e572b1131e9412e1743d9e30b2fbeb2a0ff8f",
+      "spans": {
+        "whole": 1,
+        "fixed": 14,
+        "syntactic": 91,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.7055685859006687,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 178,
+          "seconds": 0.5980522278696299,
+          "window_count": 1,
+          "source_tokens": 176,
+          "truncated_tokens": 0,
+          "pooling_token_work": 176,
+          "prefix_token_work": 176
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 14,
+          "encoded_sequences": 14,
+          "tokens": 275,
+          "seconds": 2.891863675788045
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 91,
+          "encoded_sequences": 91,
+          "tokens": 383,
+          "seconds": 9.27590124309063
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 91,
+          "tokens": 383,
+          "seconds": 3.450834883376956
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 178,
+          "seconds": 0.6455642189830542,
+          "window_count": 1,
+          "source_tokens": 176,
+          "truncated_tokens": 0,
+          "pooling_token_work": 199,
+          "prefix_token_work": 176
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 178,
+          "seconds": 0.48823848739266396,
+          "window_count": 1,
+          "source_tokens": 176,
+          "truncated_tokens": 0,
+          "pooling_token_work": 447,
+          "prefix_token_work": 176
+        }
+      }
+    },
+    {
+      "id": "redocred:b1fa04eb9ad14cac60a1e1a0ab8b18e7fd55095bec10fe9c0148279c13ccd0ef",
+      "spans": {
+        "whole": 1,
+        "fixed": 21,
+        "syntactic": 96,
+        "hierarchical": 96
+      },
+      "contextual_vs_isolated_mean_cosine": 0.6873742976446705,
+      "isolated_padding_max_abs": 2.980232238769531e-07,
+      "costs": {
+        "A": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 263,
+          "seconds": 0.8284189645200968,
+          "window_count": 1,
+          "source_tokens": 261,
+          "truncated_tokens": 0,
+          "pooling_token_work": 261,
+          "prefix_token_work": 261
+        },
+        "B": {
+          "status": "PASS",
+          "forward_calls": 21,
+          "encoded_sequences": 21,
+          "tokens": 416,
+          "seconds": 3.7547338735312223
+        },
+        "C": {
+          "status": "PASS",
+          "forward_calls": 96,
+          "encoded_sequences": 96,
+          "tokens": 404,
+          "seconds": 8.902017921209335
+        },
+        "C-batch8": {
+          "status": "PASS",
+          "forward_calls": 12,
+          "encoded_sequences": 96,
+          "tokens": 404,
+          "seconds": 2.9987324438989162
+        },
+        "D": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 263,
+          "seconds": 0.758294228464365,
+          "window_count": 1,
+          "source_tokens": 261,
+          "truncated_tokens": 0,
+          "pooling_token_work": 212,
+          "prefix_token_work": 261
+        },
+        "E": {
+          "status": "PASS",
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 263,
+          "seconds": 0.6549308151006699,
+          "window_count": 1,
+          "source_tokens": 261,
+          "truncated_tokens": 0,
+          "pooling_token_work": 445,
+          "prefix_token_work": 261
+        }
+      }
+    }
+  ]
+}

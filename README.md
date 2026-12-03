@@ -29,6 +29,8 @@ available results visible to Iter on subsequent cycles.
 - [Cycle 4 work packages and gates](docs/semantic-perception/cycle-4-package-matrix.md) · [Protocol](docs/semantic-perception/cycle-4-protocol.md) · [Reproduction](docs/semantic-perception/cycle-4-reproduction.md)
 - [Cycle 7: spectral alignment, contextual evidence and calibrated-grounding limits](docs/semantic-perception/cycle-7-results.md)
 - [Cycle 7 work packages and gates](docs/semantic-perception/cycle-7-package-matrix.md) · [Protocol](docs/semantic-perception/cycle-7-protocol.md) · [Reproduction](docs/semantic-perception/cycle-7-reproduction.md)
+- [Cycle 9: actual contextual AtomSpace, Late Chunking and semantic-quality limits](docs/semantic-perception/cycle-9-results.md)
+- [Cycle 9 atom contract](docs/semantic-perception/cycle-9-atom-contract.md) · [Work packages](docs/semantic-perception/cycle-9-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-9-reproduction.md)
 
 Run the optional tests in a separate environment:
 

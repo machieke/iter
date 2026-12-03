@@ -1,0 +1,169 @@
+{
+  "audit": {
+    "status": "PASS",
+    "git_revision": "5e30410e432c2cc952b33cfce259938e0cc6a77d",
+    "frozen_implementation": "38624fc6433f0cffe95ccd09e0d3ee53c68d0abc",
+    "frozen_source_hashes_verified": 17,
+    "compatibility_amendment": {
+      "kind": "Post-final compatibility repair; no semantic algorithm or gate changes",
+      "path": "perception/atom_service.py",
+      "old_sha256": "b9e22f1a1e18b0858b957b4aded06e613cb22aa4af33844e81df92718ce76b09",
+      "new_sha256": "97d8b0ef04b0eb6512445950671f37706805a8919885551c2a86727883ed3718",
+      "frozen_implementation": "38624fc6433f0cffe95ccd09e0d3ee53c68d0abc",
+      "failed_job": "fresh-agent-channel",
+      "reason": "ruff introduced parenthesized multi-context with syntax unsupported by the actual Python 3.8.10 agent interpreter",
+      "repair": "Two equivalent nested with statements; resource ownership and dispatch behavior unchanged",
+      "final_component_or_neural_labels_used_to_choose_repair": false,
+      "original_selection_lock_preserved": true,
+      "regression_test": "tests/test_semantic_atom_compatibility.py"
+    },
+    "concurrent_distinct_deltas": 16,
+    "concurrent_threads": 4,
+    "observed_native_atom_counts": [
+      16,
+      36,
+      56,
+      64
+    ],
+    "native_atomic_visibility": true,
+    "restart_exact": true,
+    "journal_sha256": "8bae8ecd476100643a86a465ed095b30fc852ceb0856b7596301f9d8931edf0c",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "python": "3.11.14 (main, Feb 12 2026, 00:42:50) [Clang 21.1.4 ]",
+    "interpreter": "/tmp/iter-cycle9-verify-20cbs5yw/.venv-semantic/bin/python",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pytest": "8.4.2",
+      "spacy": "3.8.7",
+      "en_core_web_sm": "3.8.0",
+      "torch": "2.15.0+cpu",
+      "transformers": "4.57.3",
+      "tokenizers": "0.22.2",
+      "sentencepiece": "0.2.3",
+      "safetensors": "0.8.0",
+      "psutil": "NOT_INSTALLED",
+      "scikit-learn": "NOT_INSTALLED",
+      "matplotlib": "3.11.2"
+    },
+    "system_agent": {
+      "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+      "openai": "2.2.0"
+    },
+    "swipl": "SWI-Prolog version 10.0.1 for x86_64-linux",
+    "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+    "runtime_clean": true,
+    "validation_script_sha256": "0028e18d1e8d42bc38e34f1090c31c2ece7f774665d5c4427ca9a4b9c82b5104"
+  },
+  "fresh_checkout": {
+    "path": "/tmp/iter-cycle9-verify-20cbs5yw",
+    "revision": "5e30410e432c2cc952b33cfce259938e0cc6a77d",
+    "environment": "reused verified .venv-semantic and pinned assets; new isolated source checkout and new output directories",
+    "original_revision": "ac55af5fddf35f3506a4405c4143060df1da3f32",
+    "reason_for_revision_update": "Python 3.8 syntax compatibility amendment; frozen semantic code unchanged"
+  },
+  "baseline_tests": 224,
+  "final_fresh_tests": 245,
+  "full_suite_log_sha256": "2856f4c5a94c6ea6b01715de6bef005fd630038c1b90fd2f274257cfba696642",
+  "fresh_full_suite_receipt": {
+    "name": "fresh-full-regression-2",
+    "command": [
+      ".venv-semantic/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "inference": false,
+    "started_utc": "2026-12-03T17:53:07.641681+00:00",
+    "deadline_epoch": 1796320987.641481,
+    "revision": "5e30410e432c2cc952b33cfce259938e0cc6a77d",
+    "status": "COMPLETED",
+    "pid": 121447,
+    "start_stamp": "893185607",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-03T17:54:45.832517+00:00",
+    "seconds": 98.18957700952888,
+    "peak_sampled_rss_bytes": 774643712,
+    "samples": 92,
+    "max_sample_gap_seconds": 1.0829463005065918
+  },
+  "fresh_agent_receipt": {
+    "name": "fresh-agent-channel-2",
+    "command": [
+      ".venv-semantic/bin/python",
+      "-m",
+      "experiments.semantic.cycle9_agent",
+      "--root",
+      ".semantic/cycle-9/fresh-agent-2"
+    ],
+    "inference": false,
+    "started_utc": "2026-12-03T17:53:07.640321+00:00",
+    "deadline_epoch": 1796320567.6401205,
+    "revision": "5e30410e432c2cc952b33cfce259938e0cc6a77d",
+    "status": "COMPLETED",
+    "pid": 121446,
+    "start_stamp": "893185607",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-03T17:53:12.928680+00:00",
+    "seconds": 5.28669505007565,
+    "peak_sampled_rss_bytes": 768098304,
+    "samples": 5,
+    "max_sample_gap_seconds": 1.070394515991211
+  },
+  "corpus_artifact_hashes_identical": true,
+  "corpus_hashes": {
+    "component-corpus.json": "c89a13cfcb75735fa9c59a2f6d5bf43dff5be7d2f7ec8d2f9061c060730fc58d",
+    "component-final-labels.json": "051cf136df878524b4974bde34d71581ad6824635152671bd5ba9764467688e2",
+    "component-manifest.json": "5fb66c653d3be9f062801b79901aa2bc355aa16a159b7dbcf4f367e6b8cb7994"
+  },
+  "actual_neural_graphs_exact": true,
+  "actual_neural_graph_atoms": 262,
+  "cache_disabled_control_max_abs": 0.0,
+  "native_vector_score_replay_drift": 0.0,
+  "posterior_replay_drift": "NOT_APPLICABLE: no calibrated posterior emitted",
+  "cache_disabled_inference_receipt": {
+    "name": "fresh-neural-verification",
+    "command": [
+      ".venv-semantic/bin/python",
+      "-m",
+      "experiments.semantic.cycle9_neural",
+      "--verification",
+      "--output",
+      ".semantic/cycle-9/fresh-neural"
+    ],
+    "inference": true,
+    "started_utc": "2026-12-03T17:51:23.336595+00:00",
+    "deadline_epoch": 1796320883.336382,
+    "revision": "ac55af5fddf35f3506a4405c4143060df1da3f32",
+    "status": "COMPLETED",
+    "pid": 120173,
+    "start_stamp": "893175176",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-03T17:51:55.274402+00:00",
+    "seconds": 31.935074608772993,
+    "peak_sampled_rss_bytes": 2088083456,
+    "samples": 30,
+    "max_sample_gap_seconds": 1.0835387706756592
+  },
+  "resource_scope": "Existing pinned environment/assets reused; code checkout isolated; fresh graph outputs and new encoder forwards",
+  "unexpected_failed_jobs": {
+    "atom-engineering-tests-2": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "b0cae855c84d7847891a286652aea7b26eaf334341b6888287cea2e920dfe11c"
+    },
+    "fresh-agent-channel": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "c5cecd56019ac450e3b36b2d020b872591ef74cea8e4dd8a8c7b0bf519133f93"
+    },
+    "fresh-corpus-rebuild": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "4faaee80f6433a08ee71e89331c2de6b2dd8344242b0e4af2d4ea3d28d47b7e6"
+    }
+  }
+}
