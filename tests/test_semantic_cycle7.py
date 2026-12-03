@@ -210,3 +210,84 @@ def test_generated_observations_require_real_occurrences_and_preserve_scope():
         validate_observations(
             {"spans": [], "retractions": ["prior"]}, text, "turn-1", "model"
         )
+
+
+def test_fresh_score_multigold_ties_and_missing_inputs():
+    from experiments.semantic.cycle7_evaluate import score
+
+    inventory = [dict(id="a"), dict(id="b"), dict(id="c")]
+    rows = [
+        dict(
+            id="1",
+            expression="word",
+            document="d1",
+            target="b",
+            targets=["b", "c"],
+            candidates=["a", "b", "c"],
+        ),
+        dict(
+            id="2",
+            expression="word",
+            document="d2",
+            target="a",
+            targets=["a"],
+            candidates=["a", "b"],
+        ),
+        dict(
+            id="3",
+            expression="other",
+            document="d3",
+            target=UNKNOWN,
+            targets=[],
+            candidates=["a"],
+        ),
+    ]
+    result = score(
+        np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]),
+        np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]),
+        rows,
+        inventory,
+        query_valid=np.array([True, False, True]),
+    )
+    assert result["rr"][0] == 0.5  # Equal scores tie by stable concept ID.
+    assert result["correct"][0] == 0
+    assert result["rr"][1] == result["correct"][1] == 0  # Failed query is not dropped.
+    assert np.isnan(result["rr"][2])  # Unknown is a separate retrieval endpoint.
+    assert result["summary"]["known"] == 2
+
+
+def test_router_folds_preserve_both_grouping_axes():
+    from experiments.semantic.cycle7_width import folds
+
+    rows = [
+        dict(id=str(i), document=d, expression=e)
+        for i, (d, e) in enumerate([("d1", "x"), ("d1", "y"), ("d2", "y"), ("d3", "z")])
+    ]
+    assignment = folds(rows)
+    assert len(set(assignment[:3])) == 1
+    assert np.array_equal(assignment, folds(rows))
+
+
+def test_final_lock_rejects_mutated_artifact(tmp_path, monkeypatch):
+    import json
+
+    from experiments.semantic.cycle6_corpus import sha
+    from experiments.semantic.cycle7_lock import freeze, verify_final_locks
+
+    for name in ("sealed-final-labels.json", "sgd-sealed-labels.json"):
+        (tmp_path / name).write_text("{}")
+    with pytest.raises(ValueError, match="inaccessible"):
+        freeze(tmp_path)
+    source = tmp_path / "selection.json"
+    source.write_text("{}")
+    value = json.dumps(dict(sources={"selection.json": sha(source)})).encode()
+    for name in ("selection-lock.json", "calibration-lock.json"):
+        (tmp_path / name).write_bytes(value)
+    monkeypatch.setattr(
+        "experiments.semantic.cycle7_lock.subprocess.check_output",
+        lambda *a, **k: value,
+    )
+    verify_final_locks(tmp_path)
+    source.write_text('{"changed":true}')
+    with pytest.raises(ValueError, match="Locked artifact changed"):
+        verify_final_locks(tmp_path)

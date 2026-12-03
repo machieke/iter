@@ -58,7 +58,17 @@ def transform(x, vectors):
     return x
 
 
-def train(x, y, triples, kind, seed, count=32, steps=100):
+def train(
+    x,
+    y,
+    triples,
+    kind,
+    seed,
+    count=32,
+    steps=100,
+    learning_rate=None,
+    ridge_lambda=1e-3,
+):
     import torch
 
     torch.set_num_threads(1)
@@ -78,9 +88,12 @@ def train(x, y, triples, kind, seed, count=32, steps=100):
     else:
         u, _, vt = np.linalg.svd((x - mx).T @ (y - my), full_matrices=False)
         parameter = torch.nn.Parameter(torch.as_tensor(u @ vt, dtype=torch.float64))
-    optimizer = torch.optim.Adam(
-        [parameter], lr=0.01 if kind == "householder" else 0.001
+    rate = (
+        learning_rate
+        if learning_rate is not None
+        else (0.01 if kind == "householder" else 0.001)
     )
+    optimizer = torch.optim.Adam([parameter], lr=rate)
     losses = []
     started = time.monotonic()
     for step in range(steps):
@@ -99,12 +112,31 @@ def train(x, y, triples, kind, seed, count=32, steps=100):
                 if kind == "householder"
                 else source @ parameter
             ) + torch.as_tensor(my)
-            z = torch.nn.functional.normalize(z, dim=1)
-            positive = torch.sum(z * torch.nn.functional.normalize(p[ti], dim=1), dim=1)
-            negative = torch.sum(z * torch.nn.functional.normalize(n[ti], dim=1), dim=1)
-            loss = (
-                loss + torch.nn.functional.softplus((negative - positive) / 0.1).mean()
-            )
+            if kind == "supervised-ridge":
+                # Squared linear margin + reconstruction + L2 is a convex
+                # ridge objective in W. The fixed target offset is included;
+                # do not normalize the prediction (that would break linearity).
+                difference = torch.nn.functional.normalize(
+                    p[ti], dim=1
+                ) - torch.nn.functional.normalize(n[ti], dim=1)
+                margin = torch.sum(z * difference, dim=1)
+                loss = (
+                    loss
+                    + torch.mean((margin - 1) ** 2)
+                    + ridge_lambda * torch.mean(parameter**2)
+                )
+            else:
+                z = torch.nn.functional.normalize(z, dim=1)
+                positive = torch.sum(
+                    z * torch.nn.functional.normalize(p[ti], dim=1), dim=1
+                )
+                negative = torch.sum(
+                    z * torch.nn.functional.normalize(n[ti], dim=1), dim=1
+                )
+                loss = (
+                    loss
+                    + torch.nn.functional.softplus((negative - positive) / 0.1).mean()
+                )
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -126,6 +158,8 @@ def train(x, y, triples, kind, seed, count=32, steps=100):
             losses=losses,
             parameter_count=raw.size,
             updates=steps,
+            learning_rate=rate,
+            ridge_lambda=ridge_lambda if kind == "supervised-ridge" else None,
             converged=bool(
                 abs(np.mean(losses[-10:]) - np.mean(losses[-20:-10])) < 1e-4
             ),
@@ -232,10 +266,10 @@ def readouts(root):
             name = f"{model}-{seed}-{kind}"
             if name in registry:
                 continue
-            if kind == "native-mrl" and model == 1:
+            if kind == "native-mrl" and model in (1, 2):
                 registry[name] = dict(
                     status="UNAVAILABLE",
-                    reason="No MRL claim for the selected BGE layer-12 view",
+                    reason="No MRL claim for the selected BGE layer-12 or Mixedbread last-target-token view; sentence-level MRL documentation does not establish hidden-span prefix eligibility",
                     identity=dict(model=model, seed=seed, kind=kind),
                 )
                 save(path, registry)

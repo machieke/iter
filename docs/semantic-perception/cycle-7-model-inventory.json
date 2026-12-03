@@ -22,7 +22,10 @@
       "status": "REUSED_PINNED_NATIVE_CONTROL",
       "remote_code_authorized": false,
       "documented_mrl": false,
-      "metadata_sha256": "b0bdf18ffd420d3314238e64f80b662250e2ca76582f74a194f734621238e058"
+      "metadata_sha256": "b0bdf18ffd420d3314238e64f80b662250e2ca76582f74a194f734621238e058",
+      "selected_cycle7_pooling": "first target token at layer 12",
+      "selected_view_mrl_eligible": false,
+      "selected_cycle7_cache_normalization": "none; L2 at cosine scoring"
     },
     {
       "model_id": "Babelscape/wikineural-multilingual-ner",
@@ -120,7 +123,10 @@
       "status": "REUSED_PINNED_NATIVE_CONTROL",
       "remote_code_authorized": false,
       "documented_mrl": true,
-      "metadata_sha256": "88896f0a901d11fa2a439b48eb9aedd2ad368ff75d11229ca0995cc6790d87ca"
+      "metadata_sha256": "88896f0a901d11fa2a439b48eb9aedd2ad368ff75d11229ca0995cc6790d87ca",
+      "selected_cycle7_pooling": "last nonpadding token at layer 28, context-complete target-conditioned carrier",
+      "selected_view_mrl_eligible": true,
+      "selected_cycle7_cache_normalization": "none; L2 at cosine scoring"
     },
     {
       "model_id": "Qwen/Qwen3-Embedding-4B",
@@ -333,7 +339,10 @@
       "status": "REUSED_PINNED_NATIVE_CONTROL",
       "remote_code_authorized": false,
       "documented_mrl": true,
-      "metadata_sha256": "a5325f5f0641166f2fbdb8088cd48c94c69258903efc87ad75fe8a8927142da6"
+      "metadata_sha256": "a5325f5f0641166f2fbdb8088cd48c94c69258903efc87ad75fe8a8927142da6",
+      "selected_cycle7_pooling": "last target token at layer 24",
+      "selected_view_mrl_eligible": false,
+      "selected_cycle7_cache_normalization": "none; L2 at cosine scoring"
     },
     {
       "model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
@@ -358,7 +367,8 @@
       "status": "PINNED_ASSETS_PREPARING",
       "remote_code_authorized": false,
       "documented_mrl": false,
-      "metadata_sha256": "4115dff747e963a7ac629a004b076335da864ac9239e614cf4925c96ee2e9fb4"
+      "metadata_sha256": "4115dff747e963a7ac629a004b076335da864ac9239e614cf4925c96ee2e9fb4",
+      "runtime": "Isolated Transformers 5.3.0 standard Ministral3 implementation; BF16 weights, FP32 mean-pool accumulation; explicit bidirectional 4D padding mask and padding-aware positions; miniature random architecture check passed. query:/passage: prefixes per pinned model card."
     },
     {
       "model_id": "nvidia/Nemotron-3.5-Embed-8B-BF16",

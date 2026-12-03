@@ -33,12 +33,16 @@ def run(root):
     root = Path(root)
     memory = WorkingMemory()
     ledger = IndexedEvidenceLedger(memory, ["structural-only"])
-    report = dict(
-        cells={},
-        scope="Structural performance; synthetic packets, not semantic quality",
-        complexity="Snapshot/restore/SQLite payload scales with history; dependency invalidation scales with reachable fanout",
-        maximum_posterior_drift=0.0,
-        maximum_replay_drift=0.0,
+    report = (
+        json.loads((root / "performance.json").read_text())
+        if (root / "performance.json").exists()
+        else dict(
+            cells={},
+            scope="Structural performance; synthetic packets, not semantic quality",
+            complexity="Snapshot/restore/SQLite payload scales with history; dependency invalidation scales with reachable fanout",
+            maximum_posterior_drift=0.0,
+            maximum_replay_drift=0.0,
+        )
     )
     connection = sqlite3.connect(root / "performance.sqlite3")
     connection.execute(
@@ -49,8 +53,12 @@ def run(root):
         n = i + 1
         if n not in {64, 1024, 16384}:
             continue
+        if all(f"{n}/{fanout}" in report["cells"] for fanout in (1, 8, 64)):
+            continue
         state = dict(memory=memory.snapshot(), ledger=ledger.snapshot())
         for fanout in (1, 8, 64):
+            if f"{n}/{fanout}" in report["cells"]:
+                continue
             row, outputs = {}, []
             for name, cls in [
                 ("indexed", IndexedEvidenceLedger),

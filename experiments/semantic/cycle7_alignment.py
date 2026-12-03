@@ -47,20 +47,52 @@ def fit(root, phase):
     registry = json.loads(path.read_text()) if path.exists() else {}
     selected = (
         json.loads((root / "conditioning-development.json").read_text())
-        if phase == "selected"
+        if phase in {"selected", "expansion"}
         else {}
     )
     cases = (
         [(5000, 0)]
         if phase == "grid"
-        else list(itertools.product((5000, 10000), (0, 1, 2)))
+        else list(
+            itertools.product(
+                (50000,) if phase == "expansion" else (5000, 10000), (0, 1, 2)
+            )
+        )
     )
+    admitted = None
+    if phase == "expansion":
+        admitted = {
+            tuple(map(int, k.split("-")))
+            for k, v in json.loads((root / "expansion-admission.json").read_text())[
+                "directions"
+            ].items()
+            if v["status"] == "ADMITTED"
+        }
     for n, seed in cases:
         ids = data.order(seed)[:n].tolist()
         if len(ids) != n:
             raise ValueError("Exact training population unavailable")
-        vectors = {m: np.asarray(c.get(ids), float) for m, c in caches.items()}
+        used = (
+            set(range(3))
+            if admitted is None
+            else {m for pair in admitted for m in pair}
+        )
+        vectors = {m: np.asarray(caches[m].get(ids), float) for m in used}
+        if phase == "expansion":
+            for m, values in vectors.items():
+                path_spec = root / "spectra" / f"spectra-{m}-{n}-{seed}.npz"
+                if not path_spec.exists():
+                    spec = Spectrum.fit(values)
+                    np.savez(
+                        path_spec,
+                        mean=spec.mean,
+                        values=spec.values,
+                        basis=spec.basis,
+                        count=n,
+                    )
         for source, target in itertools.permutations(range(3), 2):
+            if admitted is not None and (source, target) not in admitted:
+                continue
             x, y = vectors[source], vectors[target]
             sx, sy = spectrum(root, source, n, seed), spectrum(root, target, n, seed)
             cross = (x - sx.mean).T @ (y - sy.mean)
@@ -74,7 +106,7 @@ def fit(root, phase):
                 if phase == "grid"
                 else []
             )
-            if phase == "selected":
+            if phase in {"selected", "expansion"}:
                 chosen = selected[f"{source}-{target}"]
                 a, e = chosen["alpha"], chosen["epsilon"]
                 conditions = [
@@ -181,7 +213,7 @@ def fit(root, phase):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=["grid", "selected"])
+    p.add_argument("stage", choices=["grid", "selected", "expansion"])
     p.add_argument("--root", default=".semantic/cycle-7")
     a = p.parse_args()
     fit(a.root, a.stage)

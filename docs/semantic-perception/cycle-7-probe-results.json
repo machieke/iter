@@ -1,0 +1,569 @@
+{
+  "scope": "Exploratory held-out Cycle 6 development probes, no Cycle 6 final labels; matched training labels and fixed ridge penalty; no causal importance claim",
+  "models": {
+    "0": {
+      "lexical": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 701,
+        "heldout": 0,
+        "classes": 168
+      },
+      "sense": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 230,
+        "heldout": 0,
+        "classes": 65
+      },
+      "position": {
+        "status": "COMPLETED",
+        "train": 2036,
+        "heldout": 1200,
+        "classes": 4,
+        "training_labels_hash": "fdd7794a2a5ce886ea16b75ce550dd8c019bce2ad113c225960559d3bf8c3d58",
+        "majority_micro": 0.23916666666666667,
+        "scores": {
+          "top128": {
+            "micro": 0.2525,
+            "macro": 0.2516579877729703,
+            "relative_to_majority": {
+              "estimate": 0.013333333333333334,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    -0.02230958945027266,
+                    0.049349097888075254
+                  ],
+                  "adjusted": [
+                    -0.030468658182109653,
+                    0.05961842426834488
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    -0.019987965211063607,
+                    0.04628626618137104
+                  ],
+                  "adjusted": [
+                    -0.026265765119021862,
+                    0.053205136205548086
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "tail128": {
+            "micro": 0.2783333333333333,
+            "macro": 0.27983663258924585,
+            "relative_to_majority": {
+              "estimate": 0.03916666666666667,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.006721985865475898,
+                    0.07066198811411974
+                  ],
+                  "adjusted": [
+                    -0.000873668660171207,
+                    0.07631661501567291
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.0056448206731892145,
+                    0.07249085112301652
+                  ],
+                  "adjusted": [
+                    -0.0041276550746507535,
+                    0.07832992132348533
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "random128": {
+            "micro": 0.27416666666666667,
+            "macro": 0.2721050146137254,
+            "relative_to_majority": {
+              "estimate": 0.035,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.000880769967439188,
+                    0.069532896849727
+                  ],
+                  "adjusted": [
+                    -0.005206905567992839,
+                    0.07700400840446897
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.0,
+                    0.06986826528352665
+                  ],
+                  "adjusted": [
+                    -0.007828636454372845,
+                    0.07954581567045178
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "full": {
+            "micro": 0.31,
+            "macro": 0.30977294482520956,
+            "relative_to_majority": {
+              "estimate": 0.07083333333333333,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.036060881392016034,
+                    0.1040922156178055
+                  ],
+                  "adjusted": [
+                    0.028183437152113276,
+                    0.1117392624362049
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.03574244028086518,
+                    0.10569340858697843
+                  ],
+                  "adjusted": [
+                    0.02668294311181276,
+                    0.11632819395366564
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "length-and-position-only": {
+            "micro": 0.5366666666666666,
+            "macro": 0.521445163431226
+          },
+          "shuffled-top128": {
+            "micro": 0.25166666666666665,
+            "macro": 0.253052035072941
+          }
+        }
+      }
+    },
+    "1": {
+      "lexical": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 701,
+        "heldout": 0,
+        "classes": 168
+      },
+      "sense": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 230,
+        "heldout": 0,
+        "classes": 65
+      },
+      "position": {
+        "status": "COMPLETED",
+        "train": 2036,
+        "heldout": 1200,
+        "classes": 4,
+        "training_labels_hash": "fdd7794a2a5ce886ea16b75ce550dd8c019bce2ad113c225960559d3bf8c3d58",
+        "majority_micro": 0.23916666666666667,
+        "scores": {
+          "top128": {
+            "micro": 0.5708333333333333,
+            "macro": 0.5649377799900447,
+            "relative_to_majority": {
+              "estimate": 0.33166666666666667,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.2880833962897675,
+                    0.37059381175423506
+                  ],
+                  "adjusted": [
+                    0.2787938427346941,
+                    0.3798086016072985
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.29265679262682825,
+                    0.36960320062963203
+                  ],
+                  "adjusted": [
+                    0.28473797296391323,
+                    0.3771982735863999
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "tail128": {
+            "micro": 0.24583333333333332,
+            "macro": 0.24550599226557412,
+            "relative_to_majority": {
+              "estimate": 0.006666666666666667,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    -0.028313764083073165,
+                    0.04021921629160232
+                  ],
+                  "adjusted": [
+                    -0.03511884598012647,
+                    0.04647546236952939
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    -0.0278074700898902,
+                    0.03861074561403501
+                  ],
+                  "adjusted": [
+                    -0.03955177179922511,
+                    0.04581723640418983
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "random128": {
+            "micro": 0.4716666666666667,
+            "macro": 0.46778981761560146,
+            "relative_to_majority": {
+              "estimate": 0.2325,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.19180439760558093,
+                    0.2708543968863126
+                  ],
+                  "adjusted": [
+                    0.18467523507767783,
+                    0.280741691962035
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.1945543528046124,
+                    0.2715157321394318
+                  ],
+                  "adjusted": [
+                    0.18451913868353415,
+                    0.2794026164647156
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "full": {
+            "micro": 0.5066666666666667,
+            "macro": 0.504305560873505,
+            "relative_to_majority": {
+              "estimate": 0.2675,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.22928630310231596,
+                    0.3030158009927134
+                  ],
+                  "adjusted": [
+                    0.21945991958364303,
+                    0.3110300918566748
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.2308361643437863,
+                    0.30597436886649143
+                  ],
+                  "adjusted": [
+                    0.2213641101825053,
+                    0.31378124211357217
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "length-and-position-only": {
+            "micro": 0.5366666666666666,
+            "macro": 0.521445163431226
+          },
+          "shuffled-top128": {
+            "micro": 0.2733333333333333,
+            "macro": 0.27567197610751615
+          }
+        }
+      }
+    },
+    "2": {
+      "lexical": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 701,
+        "heldout": 0,
+        "classes": 168
+      },
+      "sense": {
+        "status": "COVERAGE_BLOCKED",
+        "train": 230,
+        "heldout": 0,
+        "classes": 65
+      },
+      "position": {
+        "status": "COMPLETED",
+        "train": 2036,
+        "heldout": 1200,
+        "classes": 4,
+        "training_labels_hash": "fdd7794a2a5ce886ea16b75ce550dd8c019bce2ad113c225960559d3bf8c3d58",
+        "majority_micro": 0.23916666666666667,
+        "scores": {
+          "top128": {
+            "micro": 0.28833333333333333,
+            "macro": 0.28855075238350497,
+            "relative_to_majority": {
+              "estimate": 0.049166666666666664,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.015122547475829055,
+                    0.08298409658130444
+                  ],
+                  "adjusted": [
+                    0.007612367517301636,
+                    0.0888176187459767
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.015524956845643681,
+                    0.08195704013047345
+                  ],
+                  "adjusted": [
+                    0.006329671731547158,
+                    0.08913115182649005
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "tail128": {
+            "micro": 0.26,
+            "macro": 0.26021065461832016,
+            "relative_to_majority": {
+              "estimate": 0.020833333333333332,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    -0.015889282873807,
+                    0.054562438686594716
+                  ],
+                  "adjusted": [
+                    -0.022357280229628306,
+                    0.06063834404841287
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    -0.012573344509639563,
+                    0.0530564877650942
+                  ],
+                  "adjusted": [
+                    -0.01846920864881232,
+                    0.05845027707925865
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "random128": {
+            "micro": 0.325,
+            "macro": 0.3246131510765657,
+            "relative_to_majority": {
+              "estimate": 0.08583333333333333,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.04957934492741941,
+                    0.12100425171758593
+                  ],
+                  "adjusted": [
+                    0.04341433606206901,
+                    0.12878671517111293
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.050041000674682076,
+                    0.12175766119845065
+                  ],
+                  "adjusted": [
+                    0.04211857853251327,
+                    0.12883411056376573
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "full": {
+            "micro": 0.48333333333333334,
+            "macro": 0.48122046942604424,
+            "relative_to_majority": {
+              "estimate": 0.24416666666666667,
+              "observations": 1200,
+              "repetitions": 2000,
+              "seed": 7,
+              "family": 3,
+              "groups": {
+                "document": {
+                  "groups": 867,
+                  "nominal": [
+                    0.20661349620493358,
+                    0.2803412676647933
+                  ],
+                  "adjusted": [
+                    0.197366787993693,
+                    0.289464140446806
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                },
+                "expression": {
+                  "groups": 803,
+                  "nominal": [
+                    0.2047163674029251,
+                    0.2841191032552888
+                  ],
+                  "adjusted": [
+                    0.19693878054836106,
+                    0.29147388906496385
+                  ],
+                  "valid_replicates": 2000,
+                  "adequate": true
+                }
+              }
+            }
+          },
+          "length-and-position-only": {
+            "micro": 0.5366666666666666,
+            "macro": 0.521445163431226
+          },
+          "shuffled-top128": {
+            "micro": 0.23916666666666667,
+            "macro": 0.23939547676481474
+          }
+        }
+      }
+    }
+  }
+}

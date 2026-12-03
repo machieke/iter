@@ -1,33 +1,54 @@
 {
-  "status": "PASS",
-  "previous_cycle6_intersections": {
-    "source_group": 0,
-    "expression": 0,
-    "context_hash": 0
+  "stage": "Before final label release",
+  "uid": 1000,
+  "revision": "36c0947773afb1a1f51927efdf95ac85656030e8",
+  "final_label_modes": {
+    "sealed-final-labels.json": "0o0",
+    "sgd-sealed-labels.json": "0o0"
   },
-  "within_cycle_group_disjointness": {
-    "source_group": true,
-    "expression": true,
-    "context_hash": true
-  },
-  "unique_ids": true,
-  "final_gold_in_public_rows": false,
-  "final_label_mode": "0o0",
-  "dialogue_final_intersection": 0,
-  "dialogue_final_label_mode": "0o0",
-  "candidate_construction": "All definitions of the expression, with predeclared hash withholding; never filter by per-query gold",
-  "coverage_limits": {
-    "observations": 3871,
-    "expressions": 2437,
-    "documents": 3364,
-    "ambiguous_expressions": 272,
-    "multiword_mentions": 479,
-    "strata": {
-      "known": 2985,
-      "aliased": 668,
-      "empty_alias": 218
+  "fews": {
+    "observations": 5251,
+    "inventory": 13151,
+    "splits": {
+      "document": {
+        "groups": 4592,
+        "cross_split_collisions": []
+      },
+      "expression": {
+        "groups": 3461,
+        "cross_split_collisions": []
+      },
+      "context_hash": {
+        "groups": 4776,
+        "cross_split_collisions": []
+      }
     },
-    "unresolved_contexts": 0
+    "previous_and_inventory_context_matches": [],
+    "cycle6_group_overlap": {
+      "document": 0,
+      "expression": 0,
+      "context_hash": 0
+    }
   },
-  "near_duplicate_scope": "Five-token Jaccard >=.8 and exact normalized contexts excluded in corpus builder; approximate author/title grouping remains a limitation"
+  "corpus_checksums": {
+    "corpus-summary.json": "6d2e069d079c326e547ec94cd8cdc677188d86b759fdf7a192655502c9d6f41f",
+    "sgd-summary.json": "7ccc2ce4db4f0e9088c92de31b9ea6375b827c53c995f3a7f91eaefe90bc390f"
+  },
+  "previous_input_records": 381754,
+  "sgd": {
+    "dialogues": 5482,
+    "all_speaker_turns": 109536,
+    "whole_dialogue_matches": [],
+    "prior_final_dialogue_matches": [],
+    "duplicate_unit": "Whole dialogue, not shared short greetings"
+  },
+  "status": "PASS",
+  "label_coverage": "Exact final key coverage asserted at packaging and rechecked by each final loader after committed locks",
+  "near_duplicate_rule": "Normalized exact or five-token-shingle Jaccard >= .8",
+  "inventory_exposure": "Public definitions/aliases exposed before inference; final examples and annotations excluded from fitting",
+  "prior_evaluations": "Cycles 1-6 remain development/regression only",
+  "pretraining_overlap": "UNKNOWN",
+  "independent_human_review": false,
+  "unresolved_context_gold": "UNAVAILABLE",
+  "source_group_limitation": "Normalized FEWS author/title proxies cannot prove variant-title or edition independence"
 }

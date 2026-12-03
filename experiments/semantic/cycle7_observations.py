@@ -54,10 +54,10 @@ def inputs(root):
     return rows
 
 
-def run(root, kind, phase):
+def run(root, kind, phase, selected_ids=None, fresh=False):
     root = Path(root)
     rows = inputs(root)
-    directory = root / ("learned-" + kind)
+    directory = root / ("learned-" + kind + ("-live" if fresh else ""))
     directory.mkdir(exist_ok=True)
     model_name = "biu-nlp--f-coref" if kind == "coref" else "Qwen--Qwen3-0.6B"
     model_path = root / "observation-models" / model_name
@@ -85,8 +85,13 @@ def run(root, kind, phase):
         raise ValueError("Observation experiment identity changed")
     save(directory / "identity.json", identity)
     model_id = digest(identity)
+    if selected_ids is not None:
+        rows = [r for r in rows if r["id"] in selected_ids]
+        if {r["id"] for r in rows} != set(selected_ids):
+            raise ValueError("Missing live observation input")
     if phase == "pilot":
-        rows = [r for r in rows if r["split"] == "development"][:8]
+        if selected_ids is None:
+            rows = [r for r in rows if r["split"] == "development"][:8]
     else:
         pilot = json.loads((directory / "pilot.json").read_text())
         deadline, _ = check_lease(root)
