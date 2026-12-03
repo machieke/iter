@@ -294,7 +294,18 @@ def test_final_lock_rejects_mutated_artifact(tmp_path, monkeypatch):
         freeze(tmp_path)
     source = tmp_path / "selection.json"
     source.write_text("{}")
-    value = json.dumps(dict(sources={"selection.json": sha(source)})).encode()
+    payload = tmp_path / "observation.json"
+    payload.write_text('{"valid":true}')
+    evidence = tmp_path / "evidence-file-lock.json"
+    evidence.write_text(json.dumps(dict(files={"observation.json": sha(payload)})))
+    value = json.dumps(
+        dict(
+            sources={
+                "selection.json": sha(source),
+                "evidence-file-lock.json": sha(evidence),
+            }
+        )
+    ).encode()
     for name in ("selection-lock.json", "calibration-lock.json"):
         (tmp_path / name).write_bytes(value)
     monkeypatch.setattr(
@@ -304,6 +315,10 @@ def test_final_lock_rejects_mutated_artifact(tmp_path, monkeypatch):
     verify_final_locks(tmp_path)
     source.write_text('{"changed":true}')
     with pytest.raises(ValueError, match="Locked artifact changed"):
+        verify_final_locks(tmp_path)
+    source.write_text("{}")
+    payload.write_text('{"valid":false}')
+    with pytest.raises(ValueError, match="Locked evidence payload changed"):
         verify_final_locks(tmp_path)
 
 

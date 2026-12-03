@@ -125,14 +125,35 @@ def make_model(root, name):
     )
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModel.from_pretrained(
+    model, loading = AutoModel.from_pretrained(
         path,
         local_files_only=True,
         trust_remote_code=False,
         dtype=torch.bfloat16,
         attn_implementation="sdpa",
         low_cpu_mem_usage=True,
-    ).eval()
+        output_loading_info=True,
+    )
+    if (
+        loading.get("missing_keys")
+        or loading.get("mismatched_keys")
+        or loading.get("error_msgs")
+    ):
+        raise ValueError(
+            "Pinned high-width checkpoint has incomplete backbone weights: "
+            + str(loading)
+        )
+    unsupported = [
+        key
+        for key in loading.get("unexpected_keys", [])
+        if not key.endswith("lm_head.weight")
+    ]
+    if unsupported:
+        raise ValueError(
+            "Unaccounted checkpoint tensors outside the selected backbone: "
+            + str(unsupported)
+        )
+    model.eval()
     if bool(getattr(model.config, "is_causal", True)) != spec["causal"]:
         raise ValueError("Pinned model causal-attention configuration mismatch")
     identity = dict(
@@ -157,6 +178,7 @@ def make_model(root, name):
         threads=4,
         preload_aggregate_rss=memory,
         asset_lock_sha256=sha(path / "asset-lock.json"),
+        checkpoint_loading=loading,
         causal_suffix_access=(
             "complete-context final token, not bidirectional late chunking"
             if spec["causal"]

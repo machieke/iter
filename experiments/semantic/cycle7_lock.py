@@ -30,6 +30,7 @@ SELECTIONS = [
     "control-map-registry.json",
     "readout-registry.json",
     "joint-map-registry.json",
+    "evidence-file-lock.json",
 ]
 CALIBRATIONS = [
     "primary-calibration.json",
@@ -59,6 +60,36 @@ def freeze(root):
             raise ValueError(
                 "Selection must finish while final annotation files are inaccessible"
             )
+    if any(
+        (root / (name + ".json")).exists()
+        for name in ("selection-lock", "calibration-lock")
+    ):
+        raise ValueError(
+            "Global locks are immutable; audit any necessary repair explicitly"
+        )
+    paths = []
+    for directory in (
+        "spectra",
+        "sgd-conservative",
+        "sgd-parser",
+        "learned-coref",
+        "learned-generative",
+    ):
+        files = sorted(p for p in (root / directory).iterdir() if p.is_file())
+        if not files:
+            raise ValueError("Missing immutable evidence population: " + directory)
+        paths.extend(files)
+    paths.extend(root / name for name in ("sgd-corpus.json", "sgd-schemas.json"))
+    evidence = dict(
+        schema="cycle7-exact-evidence-files-v1",
+        scope="Training spectra and immutable automatic observation payloads, including sealed-final input outputs; no final annotations",
+        files={str(p.relative_to(root)): sha(p) for p in sorted(paths)},
+    )
+    evidence_path = root / "evidence-file-lock.json"
+    if evidence_path.exists() and json.loads(evidence_path.read_text()) != evidence:
+        raise ValueError("Previously recorded evidence files changed")
+    save(evidence_path, evidence)
+    save("docs/semantic-perception/cycle-7-evidence-file-lock.json", evidence)
     for name, sources in [
         ("selection-lock", SELECTIONS + DATA),
         ("calibration-lock", CALIBRATIONS),
@@ -85,6 +116,7 @@ def freeze(root):
 
 def verify_final_locks(root):
     root = Path(root)
+    evidence_bound = False
     for name in ("selection-lock", "calibration-lock"):
         path = root / (name + ".json")
         relative = "docs/semantic-perception/cycle-7-" + name + ".json"
@@ -94,9 +126,15 @@ def verify_final_locks(root):
         ):
             raise ValueError("Final evaluation requires exact committed global locks")
         value = json.loads(path.read_text())
+        evidence_bound |= "evidence-file-lock.json" in value["sources"]
         for source, checksum in value["sources"].items():
             if sha(root / source) != checksum:
                 raise ValueError("Locked artifact changed: " + source)
+    if evidence_bound:
+        evidence = json.loads((root / "evidence-file-lock.json").read_text())
+        for source, checksum in evidence["files"].items():
+            if sha(root / source) != checksum:
+                raise ValueError("Locked evidence payload changed: " + source)
 
 
 def release(root):

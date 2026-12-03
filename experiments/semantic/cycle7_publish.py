@@ -126,7 +126,7 @@ def reconcile(root):
     development = read("map-development-metrics")
     prefix = read("width-development-metrics")
     expansion = read("expansion-admission")
-    read("highwidth/admission-1000")
+    high_admission = read("highwidth/admission-1000")
     planned = json.loads(
         (public / "cycle-7-planned-cells-preregistered.json").read_text()
     )
@@ -221,7 +221,7 @@ def reconcile(root):
                     status = "EXECUTED"
                 else:
                     status = (
-                        "FAILED"
+                        "DEFERRED"
                         if any(
                             json.loads(
                                 (root / "highwidth" / m / "screen.json").read_text()
@@ -232,7 +232,9 @@ def reconcile(root):
                         )
                         else "RESOURCE_BLOCKED"
                     )
-                    reason = "Complete independent-family native 4096D pair not admitted/completed; see joint forecasts and preserved screen/pilot attempts"
+                    if high_admission["status"] == "ADMITTED":
+                        status = "FAILED" if n == 1000 else "DEFERRED"
+                    reason = "Complete independent-family native 4096D pair not admitted/completed; see joint forecasts and preserved screen/pilot attempts. A failed prerequisite screen defers the unexecuted fit; it is not itself a failed fit."
             elif width == 3072:
                 status = "UNAUTHORIZED"
                 reason = "Audited 3072D candidates require hosted calls; registered API budget is zero"

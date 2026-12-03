@@ -35,7 +35,8 @@ For new neural forwards add `--inference` before `--timeout`. The neural tier is
 ```bash
 .venv-semantic/bin/python -m experiments.semantic.cycle7_lock freeze
 git add docs/semantic-perception/cycle-7-selection-lock.json \
-  docs/semantic-perception/cycle-7-calibration-lock.json
+  docs/semantic-perception/cycle-7-calibration-lock.json \
+  docs/semantic-perception/cycle-7-evidence-file-lock.json
 git commit -m "Lock Cycle 7 selection and calibration before final evaluation"
 .venv-semantic/bin/python -m experiments.semantic.cycle7_lock verify
 .venv-semantic/bin/python -m experiments.semantic.cycle7_lock release
