@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import re
 import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -168,9 +169,42 @@ def validate(root):
         )
     live = read("student-live-cost", root)
     runtime = read("worker-results", root / "runtime-verification")
+    final_test_name = "fresh-tests-integrity"
+    final_tests = receipts(root)[final_test_name]
+    if final_tests["status"] != "COMPLETED":
+        raise ValueError("Final implementation suite did not complete")
+    test_match = re.search(
+        r"(\d+) passed in ([\d.]+)s",
+        (root / "jobs" / (final_test_name + ".log")).read_text(),
+    )
+    if test_match is None:
+        raise ValueError("Final implementation test count missing")
+    checkout = read(final_test_name + "-checkout", root)
+    if subprocess.check_output(
+        ["git", "-C", checkout["checkout"], "status", "--porcelain"], text=True
+    ).strip():
+        raise ValueError("Final test checkout changed")
+    refit_paths = [
+        "experiments/semantic/cycle8_" + name + ".py"
+        for name in ("reproduce", "metric", "student", "corpus", "aux_corpus", "data")
+    ]
+    refit_changes = subprocess.check_output(
+        ["git", "diff", "--name-only", fresh["revision"], "HEAD", "--", *refit_paths],
+        text=True,
+    ).splitlines()
+    if refit_changes:
+        raise ValueError("Verified fit/corpus implementation changed")
     result = dict(
         status="PASS",
         fresh_checkout=fresh,
+        final_source_tests=dict(
+            receipt=final_tests,
+            checkout=checkout,
+            source_tree_clean_after=True,
+            passed=int(test_match[1]),
+            seconds=float(test_match[2]),
+        ),
+        refit_corpus_code_changes_since_verification=refit_changes,
         cached_refits=read("fresh-refits", root),
         corpus_reconstruction=read("fresh-corpus", root),
         fresh_inference=live["fresh_inference"],

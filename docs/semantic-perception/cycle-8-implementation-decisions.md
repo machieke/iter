@@ -80,3 +80,11 @@ timing), 2,000 replicates and the declared families. Both the point estimate and
 interval therefore estimate total cost saving. An unweighted average of each
 query's relative saving is not substituted for this ratio. This refinement was
 made before any final labels or direct student latency outcomes were available.
+
+Pre-final review tightened checkpoint integrity: shard filenames bind the exact
+model, ordered pair IDs and vector checksum; remapping intact vectors to other
+pair IDs is rejected. Initialization requires exactly two model entries, copies
+caller-owned identity data, checks the persisted deadline arithmetic and rejects
+orphaned shards when the original identity is absent. Identity creation fsyncs
+the parent directory. Corruption/resume tests cover these cases. No high-width
+forward or fitted stage was added by this repair.

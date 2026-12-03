@@ -465,9 +465,7 @@ def final(root):
         names = selection["cells"]
         rr = average(names, "rr")
         native = load_result(root, "final", "native-" + model)
-        r20 = average(
-            names, "rank"
-        )  # Per-seed binary success must be averaged, not ranks.
+        # Per-seed binary success must be averaged, not ranks.
         r20 = np.mean(
             [load_result(root, "final", n)["rank"] <= 20 for n in names], axis=0
         )
@@ -523,17 +521,22 @@ def final(root):
             matched_supervised_native_comparison=matched_native,
             heldout_strata=strata,
             recall20=recall,
-            teacher_top20_overlap=float(np.mean(overlap)),
+            teacher_top20_overlap_seed0=float(np.mean(overlap)),
             complementary_rescue=dict(
                 teacher_rescues=int(
                     np.sum((teacher["rank"] <= 20) & (native["rank"] > 20) & known)
                 ),
-                student_recovers=int(
+                student_recovers_any_seed=int(
                     np.sum(
                         (r20 > 0)
                         & (teacher["rank"] <= 20)
                         & (native["rank"] > 20)
                         & known
+                    )
+                ),
+                student_recovers_mean_seed=float(
+                    np.sum(
+                        r20 * (teacher["rank"] <= 20) * (native["rank"] > 20) * known
                     )
                 ),
             ),

@@ -1,0 +1,748 @@
+{
+  "predicates": [
+    "P131",
+    "P17",
+    "P27",
+    "P800",
+    "P150",
+    "P527",
+    "P361",
+    "P175"
+  ],
+  "compatibility": [
+    [
+      0.010989121575595192,
+      0.0,
+      0.0,
+      0.0,
+      0.4700036292457355,
+      0.014625489218979049,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3307742155065752,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.012642393415176468,
+      0.0,
+      0.684231816901993,
+      0.0
+    ],
+    [
+      0.4700036292457355,
+      0.3307742155065752,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007923074837327333,
+      0.0,
+      0.0
+    ],
+    [
+      0.014625489218979049,
+      0.0,
+      0.0,
+      0.012642393415176468,
+      0.0,
+      0.0,
+      0.669980121278411,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007923074837327333,
+      0.669980121278411,
+      0.0,
+      0.012739025777429757,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.684231816901993,
+      0.0,
+      0.0,
+      0.012739025777429757,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "training_counts": [
+    [
+      6.0,
+      1.0,
+      0.0,
+      0.0,
+      528.0,
+      8.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      345.0,
+      2.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.0,
+      1.0,
+      332.0
+    ],
+    [
+      528.0,
+      345.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      7.0,
+      0.0
+    ],
+    [
+      8.0,
+      2.0,
+      0.0,
+      5.0,
+      0.0,
+      2.0,
+      375.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      7.0,
+      375.0,
+      2.0,
+      5.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      332.0,
+      0.0,
+      1.0,
+      5.0,
+      0.0
+    ]
+  ],
+  "arms": {
+    "automatic": {
+      "temperature": 10.0,
+      "calibration_nll": {
+        "0.3": 14.24609663395945,
+        "1.0": 5.249525331364557,
+        "3.0": 3.0621112434537197,
+        "10.0": 2.420194160004809
+      },
+      "weight": 0.0,
+      "development": {
+        "0": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 0.029296875,
+            "macro": 0.08012820512820512,
+            "per_class": {
+              "0": 0.08333333333333333,
+              "1": 0.15384615384615385,
+              "2": 0.0,
+              "4": 0.08333333333333333
+            },
+            "nll": 2.4156479152899717,
+            "brier": 0.9231161440462696,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 0,
+            "independently_informative_graphs": 0,
+            "nonneutral_factor_count": 0,
+            "maximum_exact_bp_marginal_error": 9.860770533443031e-11,
+            "maximum_bp_iterations": 30,
+            "seconds": 1.2047706246376038,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "0.1": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 0.025390625,
+            "macro": 0.08012820512820512,
+            "per_class": {
+              "0": 0.08333333333333333,
+              "1": 0.15384615384615385,
+              "2": 0.0,
+              "4": 0.08333333333333333
+            },
+            "nll": 2.4212429841942784,
+            "brier": 0.9241344541724663,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.0711956321962646e-10,
+            "maximum_bp_iterations": 30,
+            "seconds": 2.2396328318864107,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "0.3": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 0.017578125,
+            "macro": 0.05048076923076923,
+            "per_class": {
+              "0": 0.041666666666666664,
+              "1": 0.07692307692307693,
+              "2": 0.0,
+              "4": 0.08333333333333333
+            },
+            "nll": 2.433360325578766,
+            "brier": 0.9263302014297461,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.3581186175670723e-10,
+            "maximum_bp_iterations": 30,
+            "seconds": 2.6416694577783346,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "1.0": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 0.0078125,
+            "macro": 0.05048076923076923,
+            "per_class": {
+              "0": 0.041666666666666664,
+              "1": 0.07692307692307693,
+              "2": 0.0,
+              "4": 0.08333333333333333
+            },
+            "nll": 2.4872961861481793,
+            "brier": 0.9359452402624668,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.5374732043049733e-10,
+            "maximum_bp_iterations": 31,
+            "seconds": 2.7596290223300457,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        }
+      },
+      "pln_conversion": {
+        "neutral": {
+          "fit": {
+            "mean": [
+              0.13342222222222241,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.013157716258845849,
+              1e-08
+            ],
+            "weights": [
+              -3.1131413165622472,
+              -1.9429229636916836,
+              5.841115149008623e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 4.882516646757722,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.635890007019043,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.457385951653123,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.842988731339574,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        },
+        "shuffled": {
+          "fit": {
+            "mean": [
+              0.13342222222222241,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.013157716258845849,
+              1e-08
+            ],
+            "weights": [
+              -3.1131413165622472,
+              -1.9429229636916836,
+              5.841115149008623e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 5.743374003097415,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.250772526487708,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.48945770226419,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.290430484339595,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        },
+        "supported": {
+          "fit": {
+            "mean": [
+              0.13342222222222241,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.013157716258845849,
+              1e-08
+            ],
+            "weights": [
+              -3.1131413165622472,
+              -1.9429229636916836,
+              5.841115149008623e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 5.137560861185193,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.125846417620778,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.489918813109398,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.338990656659007,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        }
+      }
+    },
+    "gold": {
+      "temperature": 0.3,
+      "calibration_nll": {
+        "0.3": 0.134258709165528,
+        "1.0": 0.134258709165528,
+        "3.0": 0.134258709165528,
+        "10.0": 0.134258709165528
+      },
+      "weight": 0.0,
+      "development": {
+        "0": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 1.0,
+            "macro": 1.0,
+            "per_class": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0
+            },
+            "nll": 0.13446358871516728,
+            "brier": 0.01792653668716466,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 0,
+            "independently_informative_graphs": 0,
+            "nonneutral_factor_count": 0,
+            "maximum_exact_bp_marginal_error": 8.86034579039574e-11,
+            "maximum_bp_iterations": 33,
+            "seconds": 1.3407416306436062,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "0.1": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 1.0,
+            "macro": 1.0,
+            "per_class": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0
+            },
+            "nll": 0.13443906678692608,
+            "brier": 0.017925301956332344,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.0167289232754229e-10,
+            "maximum_bp_iterations": 33,
+            "seconds": 2.8344357945024967,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "0.3": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 1.0,
+            "macro": 1.0,
+            "per_class": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0
+            },
+            "nll": 0.13442572750345205,
+            "brier": 0.017935610386910907,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.2414613781430717e-10,
+            "maximum_bp_iterations": 33,
+            "seconds": 2.644473098218441,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        },
+        "1.0": {
+          "summary": {
+            "pairs": 512,
+            "known_pairs": 40,
+            "missing_supported_relation": 472,
+            "accuracy": 1.0,
+            "macro": 1.0,
+            "per_class": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "4": 1.0
+            },
+            "nll": 0.13479880438137143,
+            "brier": 0.01811321480585735,
+            "failed_inputs": 0
+          },
+          "diagnostic": {
+            "documents": 64,
+            "informative_graphs": 64,
+            "independently_informative_graphs": 9,
+            "nonneutral_factor_count": 255,
+            "maximum_exact_bp_marginal_error": 1.1940126665166417e-10,
+            "maximum_bp_iterations": 34,
+            "seconds": 2.9319822397083044,
+            "connectivity": "Disjoint inverse-pair components of size two; exact enumeration has 81 states per component; no forced edges or claim of broad natural graph connectivity",
+            "scope": "Relation-classification variables; not lexical WSD or independent scope grounding"
+          }
+        }
+      },
+      "pln_conversion": {
+        "neutral": {
+          "fit": {
+            "mean": [
+              0.13342222222228084,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.23015593989084732,
+              1e-08
+            ],
+            "weights": [
+              -5.166399104631917,
+              5.522009744838971,
+              9.693595358661854e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 5.747917149215937,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.066579001024365,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.6359727289527655,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.584216317161918,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        },
+        "shuffled": {
+          "fit": {
+            "mean": [
+              0.13342222222228084,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.23015593989084732,
+              1e-08
+            ],
+            "weights": [
+              -5.166399104631917,
+              5.522009744838971,
+              9.693595358661854e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 5.244605241343379,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.1491114646196365,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 4.953408733010292,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 4.8336132895201445,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        },
+        "supported": {
+          "fit": {
+            "mean": [
+              0.13342222222228084,
+              0.6480000000000189
+            ],
+            "scale": [
+              0.23015593989084732,
+              1e-08
+            ],
+            "weights": [
+              -5.166399104631917,
+              5.522009744838971,
+              9.693595358661854e-12
+            ],
+            "l2": 1.0
+          },
+          "receipts": [
+            {
+              "queries": 1152,
+              "seconds": 4.835211584344506,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 4.778972525149584,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 5.008834768086672,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            },
+            {
+              "queries": 1152,
+              "seconds": 4.81087445281446,
+              "maximum_truth_drift": 0.0,
+              "withdrawals": 1151
+            }
+          ],
+          "strength_confidence_separate": true,
+          "normalization": "Calibrated per-candidate compatibility divided by candidate sum; not raw PLN truth"
+        }
+      }
+    }
+  },
+  "scope_gate": "UNAVAILABLE_ANNOTATION",
+  "minimum_informative_graphs": 200,
+  "source_evidence": "One joint local composite factor per inverse-pair component, shared source provenance; independently training-supported positive compatibility, missing rule cells neutral",
+  "factor_weight_grid": [
+    0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "temperature_grid": [
+    0.3,
+    1.0,
+    3.0,
+    10.0
+  ]
+}

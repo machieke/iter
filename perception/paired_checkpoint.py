@@ -1,5 +1,6 @@
 """Atomic exact-pair checkpoints with immutable identities and cumulative deadlines."""
 
+import copy
 import fcntl
 import hashlib
 import json
@@ -20,10 +21,12 @@ def checksum(values):
 
 class PairedCheckpoint:
     def __init__(self, root, identity, *, now=None):
+        identity = copy.deepcopy(identity)
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         if (
             len(set(identity["pair_ids"])) != len(identity["pair_ids"])
+            or len(identity["models"]) != 2
             or len(set(identity["models"])) != 2
         ):
             raise ValueError(
@@ -33,6 +36,8 @@ class PairedCheckpoint:
             type(identity["width"]) is not int
             or identity["width"] < 1
             or identity["budget_seconds"] <= 0
+            or not np.isfinite(identity["budget_seconds"])
+            or np.dtype(identity["precision"]).kind != "f"
         ):
             raise ValueError(
                 "Positive exact native width and cumulative budget required"
@@ -44,7 +49,16 @@ class PairedCheckpoint:
                 raise ValueError(
                     "Resuming cannot change pairs, models, width, precision or budget"
                 )
+            if (
+                state["deadline_epoch"]
+                != state["start_epoch"] + identity["budget_seconds"]
+            ):
+                raise ValueError("Cumulative checkpoint deadline was altered")
         else:
+            if list(self.root.glob("shard-*")):
+                raise ValueError(
+                    "Missing original identity; orphaned shards cannot reset a budget"
+                )
             start = time.time() if now is None else now
             state = dict(
                 identity=identity,
@@ -55,6 +69,11 @@ class PairedCheckpoint:
                 json.dump(state, f, sort_keys=True, allow_nan=False)
                 f.flush()
                 os.fsync(f.fileno())
+            directory = os.open(self.root, os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
         self.state = state
         self.identity = identity
         self.verify()
@@ -64,6 +83,10 @@ class PairedCheckpoint:
         for path in sorted(self.root.glob("shard-*.json")):
             record = json.loads(path.read_text())
             model = record["model"]
+            if path.stem != "shard-" + digest(
+                [model, record["pair_ids"], record["checksum"]]
+            ):
+                raise ValueError("Checkpoint model/pair/checksum binding changed")
             if record["array"] != path.with_suffix(".npy").name:
                 raise ValueError("Invalid checkpoint array path")
             values = np.load(self.root / record["array"], allow_pickle=False)
@@ -79,6 +102,7 @@ class PairedCheckpoint:
                 raise ValueError("Checkpoint checksum or precision mismatch")
             if (
                 not np.isfinite(values).all()
+                or len(set(record["pair_ids"])) != len(record["pair_ids"])
                 or seen[model] & set(record["pair_ids"])
                 or not set(record["pair_ids"]) <= set(self.identity["pair_ids"])
             ):

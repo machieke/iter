@@ -360,6 +360,46 @@ def test_episodic_snapshot_reads_cannot_use_future_versions(tmp_path):
     db.close()
 
 
+def test_paired_checkpoint_binds_row_ids_and_preserves_original_budget(tmp_path):
+    from perception.paired_checkpoint import PairedCheckpoint
+
+    identity = dict(
+        pair_ids=["a", "b"],
+        models=["one", "two"],
+        width=2,
+        precision="float32",
+        budget_seconds=60,
+    )
+    with pytest.raises(ValueError):
+        PairedCheckpoint(
+            tmp_path / "duplicate-models",
+            dict(identity, models=["one", "two", "one"]),
+            now=100,
+        )
+    directory = tmp_path / "shards"
+    checkpoint = PairedCheckpoint(directory, identity, now=100)
+    identity["pair_ids"].append("unexpected")
+    assert checkpoint.identity["pair_ids"] == ["a", "b"]
+    checkpoint.put("one", ["a"], np.ones((1, 2), np.float32), now=110)
+    shard = next(directory.glob("shard-*.json"))
+    original = shard.read_text()
+    record = json.loads(original)
+    record["pair_ids"] = ["b"]
+    shard.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="binding changed"):
+        checkpoint.verify()
+    shard.write_text(original)
+    identity_path = directory / "identity.json"
+    state = json.loads(identity_path.read_text())
+    state["deadline_epoch"] += 1
+    identity_path.write_text(json.dumps(state))
+    with pytest.raises(ValueError, match="deadline was altered"):
+        PairedCheckpoint(directory, checkpoint.identity, now=120)
+    identity_path.unlink()
+    with pytest.raises(ValueError, match="cannot reset a budget"):
+        PairedCheckpoint(directory, checkpoint.identity, now=120)
+
+
 def test_relation_factors_are_neutral_when_absent_and_failures_are_errors():
     from experiments.semantic.cycle8_relations import infer, summary
 
