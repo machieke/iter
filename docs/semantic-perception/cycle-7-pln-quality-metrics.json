@@ -1,0 +1,281 @@
+{
+  "arms": {
+    "automatic": {
+      "cases": 421,
+      "dialogues": 62,
+      "unsupported_binding_cases_with_candidates": 329,
+      "known_cases": 92,
+      "known_retrieval_misses": 15,
+      "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+      "missing_candidate_cases": 0,
+      "methods": {
+        "none": {
+          "accuracy": 0.7624703087885986,
+          "known_accuracy": 0.0,
+          "set_valued_nll": 1.6348614349205142,
+          "correction_cases": 8,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.779126213592233,
+          "unsupported_binding_recall": 0.9756838905775076,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "relational": {
+          "accuracy": 0.7624703087885986,
+          "known_accuracy": 0.0,
+          "set_valued_nll": 1.635161755992871,
+          "correction_cases": 8,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.779126213592233,
+          "unsupported_binding_recall": 0.9756838905775076,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "pln": {
+          "accuracy": 0.7624703087885986,
+          "known_accuracy": 0.0,
+          "set_valued_nll": 1.6351651023265292,
+          "correction_cases": 8,
+          "correction_accuracy": 0.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": 0.779126213592233,
+          "unsupported_binding_recall": 0.9756838905775076,
+          "accepted": 0,
+          "accepted_unknowns": 0,
+          "selective_error": null,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        }
+      },
+      "actual_pln_seconds": 3.6227496284991503,
+      "queries": 872,
+      "maximum_retained_rebuild_truth_drift": 0.0,
+      "withdrawals": 871
+    },
+    "gold": {
+      "cases": 241,
+      "dialogues": 63,
+      "unsupported_binding_cases_with_candidates": 0,
+      "known_cases": 27,
+      "known_retrieval_misses": 3,
+      "unknown_definition": "No binding for the observed/canonical value is supported by current state in the full frozen inventory; retrieval misses remain known errors. This is unsupported-binding rejection, not FEWS missing-sense detection.",
+      "missing_candidate_cases": 217,
+      "methods": {
+        "none": {
+          "accuracy": 0.9875518672199171,
+          "known_accuracy": 0.8888888888888888,
+          "set_valued_nll": 0.3451560969236516,
+          "correction_cases": 16,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 24,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "relational": {
+          "accuracy": 0.9875518672199171,
+          "known_accuracy": 0.8888888888888888,
+          "set_valued_nll": 0.3451560969236516,
+          "correction_cases": 16,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 24,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        },
+        "pln": {
+          "accuracy": 0.9875518672199171,
+          "known_accuracy": 0.8888888888888888,
+          "set_valued_nll": 0.3451560969236516,
+          "correction_cases": 16,
+          "correction_accuracy": 1.0,
+          "negated_cases": 0,
+          "negated_accuracy": null,
+          "unsupported_binding_precision": null,
+          "unsupported_binding_recall": null,
+          "accepted": 24,
+          "accepted_unknowns": 0,
+          "selective_error": 0.0,
+          "selective_threshold": 0.95,
+          "threshold_scope": "Fixed conservative diagnostic, not a separately passed grounding gate"
+        }
+      },
+      "actual_pln_seconds": 0.2025552224367857,
+      "queries": 24,
+      "maximum_retained_rebuild_truth_drift": 0.0,
+      "withdrawals": 23
+    }
+  },
+  "comparisons": {
+    "automatic/none": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 4,
+      "dialogues": 62,
+      "events": 421,
+      "adequate": true,
+      "gate": "FAIL",
+      "scope": "Binding correctness including unsupported rejection; not lexical macro sense gate",
+      "known_binding_only": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 48,
+        "events": 92,
+        "adequate": true
+      },
+      "lexical_quality_gate": "BLOCKED: independent natural lexical relational gold unavailable"
+    },
+    "automatic/relational": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 4,
+      "dialogues": 62,
+      "events": 421,
+      "adequate": true,
+      "gate": "FAIL",
+      "scope": "Binding correctness including unsupported rejection; not lexical macro sense gate",
+      "known_binding_only": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 48,
+        "events": 92,
+        "adequate": true
+      },
+      "lexical_quality_gate": "BLOCKED: independent natural lexical relational gold unavailable"
+    },
+    "gold/none": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 4,
+      "dialogues": 63,
+      "events": 241,
+      "adequate": true,
+      "gate": "FAIL",
+      "scope": "Binding correctness including unsupported rejection; not lexical macro sense gate",
+      "known_binding_only": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 18,
+        "events": 27,
+        "adequate": true
+      },
+      "lexical_quality_gate": "BLOCKED: independent natural lexical relational gold unavailable"
+    },
+    "gold/relational": {
+      "estimate": 0.0,
+      "nominal": [
+        0.0,
+        0.0
+      ],
+      "adjusted": [
+        0.0,
+        0.0
+      ],
+      "repetitions": 2000,
+      "seed": 7,
+      "family": 4,
+      "dialogues": 63,
+      "events": 241,
+      "adequate": true,
+      "gate": "FAIL",
+      "scope": "Binding correctness including unsupported rejection; not lexical macro sense gate",
+      "known_binding_only": {
+        "estimate": 0.0,
+        "nominal": [
+          0.0,
+          0.0
+        ],
+        "adjusted": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 4,
+        "dialogues": 18,
+        "events": 27,
+        "adequate": true
+      },
+      "lexical_quality_gate": "BLOCKED: independent natural lexical relational gold unavailable"
+    }
+  },
+  "scope": "Slot-value binding compatibility with current annotated dialogue state, not lexical WSD"
+}

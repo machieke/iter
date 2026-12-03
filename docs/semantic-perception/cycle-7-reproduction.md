@@ -46,6 +46,8 @@ git commit -m "Lock Cycle 7 selection and calibration before final evaluation"
 
 The locks bind all fitted registries, selections, calibration parameters and feature/data identities. Every final loader verifies committed locks and exact annotation-key coverage. Final labels must not trigger reselection. Authored high-width screens, previous-cycle probes and task-slot annotations retain their explicitly limited evidential roles.
 
+For this run, the global-lock commit is `9bd50e106163277a86c746fa875977d5284f3dab` (09:07:57 UTC, 2026-12-03); final labels were released at 09:09:50 UTC. All ten final jobs completed from that source revision without retries or selection changes. The final source change after scoring only clarifies figure labels and strips generated SVG trailing whitespace; no metric or gate implementation changed.
+
 ## Clean-checkout verification
 
 Create a detached worktree at the tested revision. Create real `.semantic/` and `.venv-semantic/` directories there, then symlink their children to the verified cycle directories and existing environment files. The trailing-slash ignore rules do not ignore a symlink replacing the whole directory: the first setup attempt exposed this and was rejected before verification; its failed receipt is retained. Run from the clean worktree, with output paths under the ignored Cycle 7 artifact root. Each verification command gets a distinct guarded job name:
@@ -64,8 +66,33 @@ Create a detached worktree at the tested revision. Create real `.semantic/` and 
 
 These are child commands: wrap `fits`, `corpus` and tests with numerical guards, and `inference`/`runtime` with neural guards. They cannot run outside an active supervisor lease. Cached refits rebuild selected maps from stored training vectors; they are not new encodings. The inference check disables candidate result caching and performs new native and candidate forwards against the pinned weights. Corpus verification repackages the original FEWS archive deterministically. Actual worker/channel verification exercises persistence, withdrawal, repeated inputs, restart, deadline budgets and preservation of the original channel response. The final receipts identify the exact tested checkout; subsequent report-only commits do not imply that another source revision was tested.
 
+The completed verification receipts are:
+
+| Verification | Tested revision | Result |
+|---|---|---|
+| Frozen baseline | `fd586540db4ab8368505c69cf7ac09ecb18fe09d` | 188 tests; six cached refits with zero drift |
+| Deterministic corpus reconstruction | `6423463b2ccbf76d6995a24d12e6bbf07d44be7f` | Four identical FEWS file hashes |
+| Fresh selected/baseline cached refits | `6ca868cad6ea7e1c317eeaf84d46d49a7b4483fd` | 12 exact refits; 777 fitted-array hashes; complete native/candidate cache checks |
+| Fresh inference | `9bd50e106163277a86c746fa875977d5284f3dab` | 14 new forwards, 56 inputs; errors within 1e−4 |
+| Actual worker/channel | `9bd50e106163277a86c746fa875977d5284f3dab` | Original response preserved, zero replay drift, clean cancellation |
+| Complete suite | `9bd50e106163277a86c746fa875977d5284f3dab` | 200 passed in 93.99 seconds |
+
+Relevant corpus/fit code did not change between its verification revision and the global lock. Verification reused pinned local weights, source archives and the installed environment. A fresh checkout is not a fresh dependency download. The exact executed commands, revisions, deadlines and log/sample hashes for all 80 registered attempts are in [cycle-7-resource-report.json](cycle-7-resource-report.json); package versions are in [cycle-7-environment.json](cycle-7-environment.json).
+
 ## Reporting and publication
 
 After all registered jobs finish, run `cycle7_publish reconcile`, then `cycle7_figures`. Review the generated PNG/SVG/PDF, complete the results and package matrix, and run `cycle7_publish manifest` last. Check every manifest hash, `git diff --check`, the frozen prior-cycle paths and a clean source tree. Commit the final reports separately from the pre-final locks.
 
+```bash
+.venv-semantic/bin/python -m experiments.semantic.cycle7_publish reconcile
+.venv-semantic/bin/python -m experiments.semantic.cycle7_figures
+.venv-semantic/bin/python -m experiments.semantic.cycle7_lock verify
+.venv-semantic/bin/python -m experiments.semantic.cycle7_publish manifest
+git diff --check
+```
+
+Do not rerun fitting or calibration against these exposed final labels. A new research cycle requires a separately preregistered population and fresh locks. Re-running final scoring for mechanical reproduction must preserve existing outputs and record any runtime-dependent cost differences.
+
 Push without force to `fork`, branch `research/semantic-perception`. Compare `git rev-parse HEAD`, `git ls-remote fork refs/heads/research/semantic-perception` and the GitHub API branch SHA. API equality is checked after the commit and is not fabricated as a self-referential hash inside it.
+
+The [publication audit](cycle-7-publication-audit.json) independently compares all 446 baseline tracked files. Only README research links change; every prior-cycle and production file remains byte-identical. It also checks all preregistered IDs, unique final records, closed jobs, job log/sample hashes, strict JSON, lint/format and figure rendering. The complete suite and fresh inference remain attributed to the actual locked revision tested.

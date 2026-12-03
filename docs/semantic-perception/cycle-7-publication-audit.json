@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-03T09:30:14.948604+00:00",
+  "lock_revision": "9bd50e106163277a86c746fa875977d5284f3dab",
+  "baseline_revision": "fd586540db4ab8368505c69cf7ac09ecb18fe09d",
+  "baseline_tracked_files_checked": 446,
+  "changed_baseline_files": [
+    "README.md"
+  ],
+  "readme_change": "Adds links to Cycle 7 results and work packages only",
+  "prior_cycles_and_production_files_byte_identical": true,
+  "post_lock_code_change": "Figure labels and SVG whitespace normalization only; all experimental selections, data, metrics, thresholds, scoring and runtime code unchanged",
+  "final_locks_verified": true,
+  "unique_final_records": 1778,
+  "all_preregistered_ids_accounted": true,
+  "registered_jobs": 80,
+  "job_logs_and_sample_hashes_verified": true,
+  "strict_json_validation": true,
+  "figures_rendered_and_visually_reviewed": true,
+  "format_and_lint": "Black 24.10.0 and Ruff 0.8.4 E9,F,I pass on all 44 Cycle 7 Python files",
+  "source_test_revision": "9bd50e106163277a86c746fa875977d5284f3dab",
+  "full_tests": 200,
+  "full_test_seconds": 93.99,
+  "publication_check": "Local HEAD/Git remote/GitHub API equality must be verified after the publication commit; not included as a self-referential SHA",
+  "initial_staged_diff_check": "Generated matplotlib SVG contained trailing whitespace; publication stopped before commit, exporter normalized whitespace, final staged check rerun"
+}

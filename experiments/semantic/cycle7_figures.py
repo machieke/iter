@@ -51,9 +51,12 @@ def run(root):
     ax.errorbar(x, gains, yerr=[low, high], fmt="o", capsize=3)
     ax.axhline(0.03, color="darkred", ls="--", label="Gain threshold")
     ax.axhline(0, color="gray", lw=0.8)
-    ax.set_xticks(x, [d.replace("-", "→") for d in directions])
+    model_labels = {"0": "Q", "1": "B", "2": "M"}
+    ax.set_xticks(
+        x, ["→".join(model_labels[m] for m in d.split("-")) for d in directions]
+    )
     ax.set(
-        title="Transfer gain over best unconditioned map",
+        title="Transfer gain (Q = Qwen, B = BGE, M = Mixedbread)",
         ylabel="Global MRR difference",
     )
     ax.legend(fontsize=7)
@@ -89,7 +92,7 @@ def run(root):
     ax.bar(xx + 0.18, end, 0.36, label="Estimated total incl. encoder")
     ax.axhline(25, ls="--", color="darkred")
     ax.set_xticks(xx, labels, rotation=12)
-    ax.set(title="Conditional width savings", ylabel="Percent")
+    ax.set(title="Conditional savings; all quality–cost gates fail", ylabel="Percent")
     ax.legend(fontsize=7)
     ax = axes[1, 1]
     for method in ("indexed", "reference"):
@@ -127,7 +130,13 @@ def run(root):
         fontsize=13,
     )
     for suffix in ("svg", "png", "pdf"):
-        fig.savefig(public / ("cycle-7-comparisons." + suffix))
+        path = public / ("cycle-7-comparisons." + suffix)
+        fig.savefig(path)
+        if suffix == "svg":
+            path.write_text(
+                "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                + "\n"
+            )
     plt.close(fig)
 
 

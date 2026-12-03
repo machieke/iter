@@ -1,0 +1,474 @@
+{
+  "arms": {
+    "automatic": {
+      "cases": 421,
+      "known": 92,
+      "methods": {
+        "none": {
+          "accuracy": 0.7624703087885986,
+          "macro_known_retrieved": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "relational": {
+          "accuracy": 0.7624703087885986,
+          "macro_known_retrieved": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "pln": {
+          "accuracy": 0.7624703087885986,
+          "macro_known_retrieved": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "pairwise": {
+          "accuracy": 0.7624703087885986,
+          "macro_known_retrieved": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "factor": {
+          "accuracy": 0.7624703087885986,
+          "macro_known_retrieved": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        }
+      },
+      "comparisons": {
+        "factor/none": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 62,
+            "events": 421,
+            "adequate": true
+          }
+        },
+        "factor/pairwise": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 62,
+            "events": 421,
+            "adequate": true
+          }
+        },
+        "pln/relational": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 62,
+            "events": 421,
+            "adequate": true
+          }
+        },
+        "pln/factor": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 77,
+            "dialogues": 45,
+            "binding_classes": 53,
+            "known_retrieval_misses": 15,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 62,
+            "events": 421,
+            "adequate": true
+          }
+        }
+      }
+    },
+    "gold": {
+      "cases": 241,
+      "known": 27,
+      "methods": {
+        "none": {
+          "accuracy": 0.9875518672199171,
+          "macro_known_retrieved": {
+            "estimate": 1.0,
+            "adjusted": [
+              1.0,
+              1.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "relational": {
+          "accuracy": 0.9875518672199171,
+          "macro_known_retrieved": {
+            "estimate": 1.0,
+            "adjusted": [
+              1.0,
+              1.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "pln": {
+          "accuracy": 0.9875518672199171,
+          "macro_known_retrieved": {
+            "estimate": 1.0,
+            "adjusted": [
+              1.0,
+              1.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "pairwise": {
+          "accuracy": 0.9875518672199171,
+          "macro_known_retrieved": {
+            "estimate": 1.0,
+            "adjusted": [
+              1.0,
+              1.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        },
+        "factor": {
+          "accuracy": 0.9875518672199171,
+          "macro_known_retrieved": {
+            "estimate": 1.0,
+            "adjusted": [
+              1.0,
+              1.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          }
+        }
+      },
+      "comparisons": {
+        "factor/none": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 63,
+            "events": 241,
+            "adequate": true
+          }
+        },
+        "factor/pairwise": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 63,
+            "events": 241,
+            "adequate": true
+          }
+        },
+        "pln/relational": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 63,
+            "events": 241,
+            "adequate": true
+          }
+        },
+        "pln/factor": {
+          "macro": {
+            "estimate": 0.0,
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "observations": 24,
+            "dialogues": 17,
+            "binding_classes": 22,
+            "known_retrieval_misses": 3,
+            "adequate": true,
+            "repetitions": 2000,
+            "seed": 7,
+            "scope": "Equal-weight retrieved gold binding classes; known retrieval misses separately counted and retained in all-known micro endpoint"
+          },
+          "micro": {
+            "estimate": 0.0,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "repetitions": 2000,
+            "seed": 7,
+            "family": 4,
+            "dialogues": 63,
+            "events": 241,
+            "adequate": true
+          }
+        }
+      }
+    }
+  },
+  "lexical_semantic_gate": "BLOCKED: independent lexical relation gold unavailable",
+  "scope": "Identical candidates, observations and fixed calibration fits; PLN strength/confidence undergo separate fitted conversion, never equated to normalized posterior"
+}

@@ -1,0 +1,80 @@
+{
+  "reason": "Measured 10\u201314x encoder slowdown under overlapping OpenMP pools; serialize neural work, absolute deadline and resource monitor unchanged",
+  "events": [
+    {
+      "name": "native-bge",
+      "pid": 3616247,
+      "signal": "SIGSTOP",
+      "epoch": 1796280316.0069215
+    },
+    {
+      "name": "native-qwen",
+      "pid": 3634009,
+      "signal": "SIGSTOP",
+      "epoch": 1796280316.0069742
+    },
+    {
+      "name": "learned-generative-full",
+      "pid": 3616848,
+      "signal": "SIGSTOP",
+      "epoch": 1796280316.0070138
+    },
+    {
+      "name": "native-qwen",
+      "pid": 3634009,
+      "signal": "SIGCONT",
+      "epoch": 1796280385.0006568
+    },
+    {
+      "name": "native-bge",
+      "pid": 3616247,
+      "signal": "SIGCONT",
+      "epoch": 1796280385.0012243
+    },
+    {
+      "name": "learned-generative-full",
+      "pid": 3616848,
+      "signal": "SIGCONT",
+      "epoch": 1796280385.0065303
+    },
+    {
+      "name": "native-bge",
+      "pid": 3616247,
+      "signal": "SIGSTOP",
+      "epoch": 1796280386.015874,
+      "reason": "Prioritize bounded generative job before its shorter per-job timeout; absolute neural deadline unchanged"
+    },
+    {
+      "name": "native-qwen",
+      "pid": 3634009,
+      "signal": "SIGSTOP",
+      "epoch": 1796280386.0159757,
+      "reason": "Prioritize bounded generative job before its shorter per-job timeout; absolute neural deadline unchanged"
+    },
+    {
+      "name": "learned-generative-full",
+      "pid": 3616848,
+      "signal": "SIGSTOP",
+      "epoch": 1796280386.0160358,
+      "reason": "Prioritize bounded generative job before its shorter per-job timeout; absolute neural deadline unchanged"
+    },
+    {
+      "name": "learned-generative-full",
+      "pid": 3616848,
+      "signal": "SIGCONT",
+      "epoch": 1796280756.1471753
+    },
+    {
+      "name": "native-qwen",
+      "pid": 3634009,
+      "signal": "SIGCONT",
+      "epoch": 1796282486.2602978
+    },
+    {
+      "name": "native-bge",
+      "pid": 3616247,
+      "signal": "SIGCONT",
+      "epoch": 1796285821.4874012
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "jobs": [
+    {
+      "name": "actual-pln-worker-regression",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle5_bridge",
+        "verify",
+        "--root",
+        ".semantic/cycle-7/bridge-regression",
+        "--petta",
+        "/tmp/iter-cycle5-petta-clean-akvg6w11"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T07:38:29.182314+00:00",
+      "deadline_epoch": 1796284109.1819577,
+      "revision": "36c0947773afb1a1f51927efdf95ac85656030e8",
+      "status": "FAILED",
+      "pid": 3685945,
+      "start_stamp": "889497761",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-03T07:38:30.262488+00:00",
+      "seconds": 1.078395428135991,
+      "peak_sampled_rss_bytes": 9652764672,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.07739925384521484,
+      "samples_sha256": "5950c4e57a9b28f9962060afae5980ffe4525406dd18d9804ad3009906d7326a",
+      "log_sha256": "6d70b0534ede52e79bba1b9351347651f963c2f7c1f28dd64e23b51e8cea0cb7"
+    },
+    {
+      "name": "fresh-corpus-verification",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle7_reproduce",
+        "corpus",
+        "--output",
+        ".semantic/cycle-7/fresh-corpus.json"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T08:11:53.259825+00:00",
+      "deadline_epoch": 1796286713.2594771,
+      "revision": "6423463b2ccbf76d6995a24d12e6bbf07d44be7f",
+      "status": "FAILED",
+      "pid": 3711212,
+      "start_stamp": "889698169",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-03T08:11:54.358493+00:00",
+      "seconds": 1.0955609288066626,
+      "peak_sampled_rss_bytes": 6328102912,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.09445738792419434,
+      "samples_sha256": "d22bb8a510c8892ee1251e411c0193cefe46e920e95dd2d607309faaedab82b3",
+      "log_sha256": "351fc3e405a890bfa7d0af7ef53586ad1544ae0dcf34da9d46cb8643214869f0"
+    },
+    {
+      "name": "highwidth-screen-qwen",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle7_highwidth",
+        "screen",
+        "qwen"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-03T08:47:36.724310+00:00",
+      "deadline_epoch": 1796291256.7238605,
+      "revision": "5826f2bcaeadc34af028c229e367571a5350e0dc",
+      "status": "FAILED",
+      "pid": 3933617,
+      "start_stamp": "889912515",
+      "exit_code": -15,
+      "failure": null,
+      "completed_utc": "2026-12-03T08:48:39.416384+00:00",
+      "seconds": 62.68904331512749,
+      "peak_sampled_rss_bytes": 16266084352,
+      "samples": 58,
+      "max_sample_gap_seconds": 1.1051456928253174,
+      "samples_sha256": "520e6284009923211db2298cceb0f5b4d0cdc7702118969e2c731eb9cc94f3e9",
+      "log_sha256": "d7b330359597d38a8a0b6ed4cf48a45238498d16b59b992a5dc0cba9d722adb0"
+    },
+    {
+      "name": "memory-performance",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle7_performance"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T06:22:21.630557+00:00",
+      "deadline_epoch": 1796280741.6302729,
+      "revision": "4ea2d0e24fda160cd30dc748b85ae0cbc645c11d",
+      "status": "FAILED",
+      "pid": 3619284,
+      "start_stamp": "889041008",
+      "exit_code": -15,
+      "failure": "RuntimeError: Declared time, RSS, disk or sampling-gap limit reached",
+      "completed_utc": "2026-12-03T06:52:21.807779+00:00",
+      "seconds": 1800.1523425336927,
+      "peak_sampled_rss_bytes": 17801719808,
+      "samples": 1531,
+      "max_sample_gap_seconds": 1.366584062576294,
+      "samples_sha256": "7b4a686866e5abe5f40325bf7e623010046d0bc1923b7046a212ba3a3d440f5c",
+      "log_sha256": "e43ee99b5bacda3623a9cc394dc6904625c6df53ba4ba99a167c519446219907"
+    }
+  ],
+  "schema_failures": {
+    "coref": {
+      "rows": 256,
+      "valid": 256
+    },
+    "generative": {
+      "rows": 256,
+      "valid": 9
+    }
+  },
+  "input_completion": {
+    "native": {
+      "0": {
+        "expected": 18402,
+        "completed": 18402,
+        "missing": 0,
+        "space_id": "space:c3a914801748da9a888847a2355ad7ad95907a5b5e865a70c168f04d7bde9fff"
+      },
+      "1": {
+        "expected": 18402,
+        "completed": 18402,
+        "missing": 0,
+        "space_id": "space:481312e6a77f44ad3c9c64af7b45f331c5e433e7a96cd059341d74acde76c792"
+      },
+      "2": {
+        "expected": 18402,
+        "completed": 18402,
+        "missing": 0,
+        "space_id": "space:3242088ed9167d45dd193e56bbf840befa0bafb51ef14f77d8988167b99ab27c"
+      }
+    },
+    "candidates": {
+      "0/meaning": {
+        "expected_full": 19278,
+        "completed": 19278,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:bb7ecce377815df8158051d5867a4b87f127dd62da90e9721e7dc955ee0db40b"
+      },
+      "1/json": {
+        "expected_full": 19278,
+        "completed": 19278,
+        "failed": 0,
+        "scorer_id": "candidate-scorer:6006f55ee207a3bac0ebed748423dacece8c4237df49323decd67ba95b519807"
+      }
+    }
+  },
+  "coverage": {
+    "observations": 3871,
+    "expressions": 2437,
+    "documents": 3364,
+    "ambiguous_expressions": 272,
+    "multiword_mentions": 479,
+    "strata": {
+      "known": 2985,
+      "aliased": 668,
+      "empty_alias": 218
+    },
+    "unresolved_contexts": 0
+  },
+  "unresolved_gold": 0,
+  "independent_semantic_review": false,
+  "precision": {
+    "scope": "Fresh development FP32/64 arithmetic diagnostic; FP64 remains primary; encoder caches FP32 in both arms",
+    "cells": {
+      "native-0": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 4.958840216229277e-07,
+        "maximum_softmax_posterior_error": 2.8707859461157836e-08,
+        "near_adjacent_ties_1e_6": 306079,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "native-1": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 7.58807310208276e-07,
+        "maximum_softmax_posterior_error": 1.902177629471702e-08,
+        "near_adjacent_ties_1e_6": 490353,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "native-2": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 4.2471938543897636e-07,
+        "maximum_softmax_posterior_error": 2.1519023753018007e-08,
+        "near_adjacent_ties_1e_6": 401054,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "0-1/conditioned": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 1.8763139392197203e-07,
+        "maximum_softmax_posterior_error": 3.521537217214543e-09,
+        "near_adjacent_ties_1e_6": 444453,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "0-2/native": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 1,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 2.5387551516597995e-07,
+        "maximum_softmax_posterior_error": 3.5146367506882353e-09,
+        "near_adjacent_ties_1e_6": 374467,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "1-0/conditioned": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 1,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 2.701884468381266e-07,
+        "maximum_softmax_posterior_error": 5.838268738247998e-09,
+        "near_adjacent_ties_1e_6": 391159,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "1-2/conditioned": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 5,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 4.1695689001475245e-07,
+        "maximum_softmax_posterior_error": 1.2555927777352371e-07,
+        "near_adjacent_ties_1e_6": 220342,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "2-0/conditioned": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 3.066597417111794e-07,
+        "maximum_softmax_posterior_error": 7.509976547755148e-09,
+        "near_adjacent_ties_1e_6": 303050,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      },
+      "2-1/conditioned": {
+        "rows": 348,
+        "global_top20_rows_equal": 348,
+        "full_global_order_rows_equal": 0,
+        "best_candidate_agreement": 1.0,
+        "maximum_cosine_error": 1.9020388442037017e-07,
+        "maximum_softmax_posterior_error": 3.5363158824852636e-09,
+        "near_adjacent_ties_1e_6": 462527,
+        "strict_development_parity": "FAIL",
+        "final_primary_eligibility": "INELIGIBLE: only development parity audited; all primary transforms and scores use FP64"
+      }
+    },
+    "invariants": {
+      "0-0-pca": {
+        "maximum_full_score_error": 1.3877787807814457e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-0-random": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-0-native-mrl": {
+        "maximum_full_score_error": 0.0,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-0-adawidth-adaptation": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-0-psd-adaptation": {
+        "maximum_full_score_error": 1.2212453270876722e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-1-pca": {
+        "maximum_full_score_error": 1.4988010832439613e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-1-random": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-1-native-mrl": {
+        "maximum_full_score_error": 0.0,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-1-adawidth-adaptation": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-1-psd-adaptation": {
+        "maximum_full_score_error": 1.3322676295501878e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-2-pca": {
+        "maximum_full_score_error": 1.4988010832439613e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-2-random": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-2-native-mrl": {
+        "maximum_full_score_error": 0.0,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-2-adawidth-adaptation": {
+        "maximum_full_score_error": 8.881784197001252e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "0-2-psd-adaptation": {
+        "maximum_full_score_error": 1.4432899320127035e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-0-pca": {
+        "maximum_full_score_error": 3.1086244689504383e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-0-random": {
+        "maximum_full_score_error": 2.886579864025407e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-0-adawidth-adaptation": {
+        "maximum_full_score_error": 3.6637359812630166e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-0-psd-adaptation": {
+        "maximum_full_score_error": 3.1086244689504383e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-1-pca": {
+        "maximum_full_score_error": 2.6645352591003757e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-1-random": {
+        "maximum_full_score_error": 2.7755575615628914e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-1-adawidth-adaptation": {
+        "maximum_full_score_error": 3.4416913763379853e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-1-psd-adaptation": {
+        "maximum_full_score_error": 2.7755575615628914e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-2-pca": {
+        "maximum_full_score_error": 2.55351295663786e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-2-random": {
+        "maximum_full_score_error": 2.7755575615628914e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-2-adawidth-adaptation": {
+        "maximum_full_score_error": 3.6637359812630166e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "1-2-psd-adaptation": {
+        "maximum_full_score_error": 2.6645352591003757e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-0-pca": {
+        "maximum_full_score_error": 1.4432899320127035e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-0-random": {
+        "maximum_full_score_error": 1.1102230246251565e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-0-adawidth-adaptation": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-0-psd-adaptation": {
+        "maximum_full_score_error": 1.2212453270876722e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-1-pca": {
+        "maximum_full_score_error": 1.5543122344752192e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-1-random": {
+        "maximum_full_score_error": 9.992007221626409e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-1-adawidth-adaptation": {
+        "maximum_full_score_error": 1.1102230246251565e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-1-psd-adaptation": {
+        "maximum_full_score_error": 1.2212453270876722e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-2-pca": {
+        "maximum_full_score_error": 1.5543122344752192e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-2-random": {
+        "maximum_full_score_error": 1.1102230246251565e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-2-adawidth-adaptation": {
+        "maximum_full_score_error": 8.881784197001252e-16,
+        "threshold": 1e-10,
+        "status": "PASS"
+      },
+      "2-2-psd-adaptation": {
+        "maximum_full_score_error": 1.2212453270876722e-15,
+        "threshold": 1e-10,
+        "status": "PASS"
+      }
+    },
+    "conditioning": {
+      "0/0/1e-06": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0/0.0001": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0/0.01": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.25/1e-06": {
+        "finite": true,
+        "operator_condition_number": 6.3660073012478975,
+        "maximum_absolute_amplification": 3.0192528535368326,
+        "isotropic_input_noise_energy_multiplier": 1.4518187055170737,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.25/0.0001": {
+        "finite": true,
+        "operator_condition_number": 5.183546677635831,
+        "maximum_absolute_amplification": 2.4584381275733733,
+        "isotropic_input_noise_energy_multiplier": 1.4386218141870701,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.25/0.01": {
+        "finite": true,
+        "operator_condition_number": 2.9896686457290906,
+        "maximum_absolute_amplification": 1.4179043131262703,
+        "isotropic_input_noise_energy_multiplier": 1.2028983079520703,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.5/1e-06": {
+        "finite": true,
+        "operator_condition_number": 40.52604895954179,
+        "maximum_absolute_amplification": 9.115887793590295,
+        "isotropic_input_noise_energy_multiplier": 2.9125880457020457,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.5/0.0001": {
+        "finite": true,
+        "operator_condition_number": 26.869156159230112,
+        "maximum_absolute_amplification": 6.043918027106483,
+        "isotropic_input_noise_energy_multiplier": 2.7796654315001983,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.5/0.01": {
+        "finite": true,
+        "operator_condition_number": 8.938118611255364,
+        "maximum_absolute_amplification": 2.0104526411820802,
+        "isotropic_input_noise_energy_multiplier": 1.699269440841075,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.75/1e-06": {
+        "finite": true,
+        "operator_condition_number": 257.98912356715726,
+        "maximum_absolute_amplification": 27.52317023331904,
+        "isotropic_input_noise_energy_multiplier": 7.857744502468942,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.75/0.0001": {
+        "finite": true,
+        "operator_condition_number": 139.27752514004632,
+        "maximum_absolute_amplification": 14.858598517766616,
+        "isotropic_input_noise_energy_multiplier": 6.652003235285385,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/0.75/0.01": {
+        "finite": true,
+        "operator_condition_number": 26.722012963874416,
+        "maximum_absolute_amplification": 2.850629471268172,
+        "isotropic_input_noise_energy_multiplier": 2.6435952676232706,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/1/1e-06": {
+        "finite": true,
+        "operator_condition_number": 1642.36064427121,
+        "maximum_absolute_amplification": 83.09941026532861,
+        "isotropic_input_noise_energy_multiplier": 29.74772014644547,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/1/0.0001": {
+        "finite": true,
+        "operator_condition_number": 721.9515527090441,
+        "maximum_absolute_amplification": 36.52894511838268,
+        "isotropic_input_noise_energy_multiplier": 18.845416023341816,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "0/1/0.01": {
+        "finite": true,
+        "operator_condition_number": 79.88996430887559,
+        "maximum_absolute_amplification": 4.041919822435986,
+        "isotropic_input_noise_energy_multiplier": 4.3558945997738725,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0/1e-06": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0/0.0001": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0/0.01": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.25/1e-06": {
+        "finite": true,
+        "operator_condition_number": 8.757284137914642,
+        "maximum_absolute_amplification": 6.460391633204496,
+        "isotropic_input_noise_energy_multiplier": 1.8278688594336938,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.25/0.0001": {
+        "finite": true,
+        "operator_condition_number": 4.924584616488575,
+        "maximum_absolute_amplification": 3.6329452568131932,
+        "isotropic_input_noise_energy_multiplier": 1.799638276023741,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.25/0.01": {
+        "finite": true,
+        "operator_condition_number": 2.769396500944778,
+        "maximum_absolute_amplification": 2.042955250423308,
+        "isotropic_input_noise_energy_multiplier": 1.7584205005974538,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.5/1e-06": {
+        "finite": true,
+        "operator_condition_number": 76.69002547217065,
+        "maximum_absolute_amplification": 41.736660054378355,
+        "isotropic_input_noise_energy_multiplier": 5.246229717814983,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.5/0.0001": {
+        "finite": true,
+        "operator_condition_number": 24.25153364495618,
+        "maximum_absolute_amplification": 13.198291239001524,
+        "isotropic_input_noise_energy_multiplier": 3.7133290515071193,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.5/0.01": {
+        "finite": true,
+        "operator_condition_number": 7.6695569794451055,
+        "maximum_absolute_amplification": 4.173666155232168,
+        "isotropic_input_noise_energy_multiplier": 3.3975977534405124,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.75/1e-06": {
+        "finite": true,
+        "operator_condition_number": 671.596343603704,
+        "maximum_absolute_amplification": 269.6351694132066,
+        "isotropic_input_noise_energy_multiplier": 78.67376875457367,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.75/0.0001": {
+        "finite": true,
+        "operator_condition_number": 119.42872951420854,
+        "maximum_absolute_amplification": 47.94866955476975,
+        "isotropic_input_noise_energy_multiplier": 9.912004763152177,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/0.75/0.01": {
+        "finite": true,
+        "operator_condition_number": 21.240044262672217,
+        "maximum_absolute_amplification": 8.52661318534561,
+        "isotropic_input_noise_energy_multiplier": 7.099583926954596,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/1/1e-06": {
+        "finite": true,
+        "operator_condition_number": 5881.360006921914,
+        "maximum_absolute_amplification": 1741.9487924947525,
+        "isotropic_input_noise_energy_multiplier": 2981.143948180598,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/1/0.0001": {
+        "finite": true,
+        "operator_condition_number": 588.1368841324393,
+        "maximum_absolute_amplification": 174.19489162950427,
+        "isotropic_input_noise_energy_multiplier": 47.47939961444029,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "1/1/0.01": {
+        "finite": true,
+        "operator_condition_number": 58.82210426095724,
+        "maximum_absolute_amplification": 17.41948917533046,
+        "isotropic_input_noise_energy_multiplier": 15.830235781565655,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0/1e-06": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0/0.0001": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0/0.01": {
+        "finite": true,
+        "operator_condition_number": 1.0,
+        "maximum_absolute_amplification": 1.0,
+        "isotropic_input_noise_energy_multiplier": 1.0,
+        "alpha_zero_identity_max_error": 0.0,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.25/1e-06": {
+        "finite": true,
+        "operator_condition_number": 9.40786985879753,
+        "maximum_absolute_amplification": 7.056856413657988,
+        "isotropic_input_noise_energy_multiplier": 2.5322064239234434,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.25/0.0001": {
+        "finite": true,
+        "operator_condition_number": 5.290435155304804,
+        "maximum_absolute_amplification": 3.968362050968839,
+        "isotropic_input_noise_energy_multiplier": 2.4980288482731727,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.25/0.01": {
+        "finite": true,
+        "operator_condition_number": 2.9750903059819147,
+        "maximum_absolute_amplification": 2.2315739749347587,
+        "isotropic_input_noise_energy_multiplier": 2.407842421183033,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.5/1e-06": {
+        "finite": true,
+        "operator_condition_number": 88.50801528007013,
+        "maximum_absolute_amplification": 49.79922244298599,
+        "isotropic_input_noise_energy_multiplier": 9.367940085948739,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.5/0.0001": {
+        "finite": true,
+        "operator_condition_number": 27.988704132484916,
+        "maximum_absolute_amplification": 15.747897367569692,
+        "isotropic_input_noise_energy_multiplier": 7.181838283172208,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.5/0.01": {
+        "finite": true,
+        "operator_condition_number": 8.851162328747549,
+        "maximum_absolute_amplification": 4.979922405606102,
+        "isotropic_input_noise_energy_multiplier": 6.431204736261881,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.75/1e-06": {
+        "finite": true,
+        "operator_condition_number": 832.6718892152898,
+        "maximum_absolute_amplification": 351.4259622919666,
+        "isotropic_input_noise_energy_multiplier": 141.72859040578535,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.75/0.0001": {
+        "finite": true,
+        "operator_condition_number": 148.07242429392292,
+        "maximum_absolute_amplification": 62.49335829601566,
+        "isotropic_input_noise_energy_multiplier": 24.902172177451455,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/0.75/0.01": {
+        "finite": true,
+        "operator_condition_number": 26.33300724092947,
+        "maximum_absolute_amplification": 11.11306523754505,
+        "isotropic_input_noise_energy_multiplier": 18.47205767230413,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/1/1e-06": {
+        "finite": true,
+        "operator_condition_number": 7833.668768817124,
+        "maximum_absolute_amplification": 2479.9625559259975,
+        "isotropic_input_noise_energy_multiplier": 6074.263576078107,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/1/0.0001": {
+        "finite": true,
+        "operator_condition_number": 783.367559015737,
+        "maximum_absolute_amplification": 247.9962714995075,
+        "isotropic_input_noise_energy_multiplier": 128.0866535725869,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      },
+      "2/1/0.01": {
+        "finite": true,
+        "operator_condition_number": 78.34307456984126,
+        "maximum_absolute_amplification": 24.79962716585767,
+        "isotropic_input_noise_energy_multiplier": 55.87641234676455,
+        "alpha_zero_identity_max_error": null,
+        "scope": "Training covariance operator; algebraic noise amplification, not observed semantic error"
+      }
+    },
+    "fp32_primary_eligible": false
+  },
+  "cell_status_counts": {
+    "EXECUTED": 1430,
+    "UNAVAILABLE": 190,
+    "DEFERRED": 5,
+    "UNAUTHORIZED": 7,
+    "RESOURCE_BLOCKED": 15,
+    "PASSED": 69,
+    "FAILED": 62
+  },
+  "preserved_repairs": [
+    "cycle-7-readout-eligibility-repair.json",
+    "cycle-7-active-prefix-repair.json",
+    "cycle-7-highwidth-loading-metadata-repair.json"
+  ],
+  "all_prior_cycles_preserved": true
+}

@@ -1,0 +1,2369 @@
+{
+  "native": {
+    "0": {
+      "observations": 3871,
+      "known": 2985,
+      "global_mrr": 0.5983134810533179,
+      "global_r20": 0.8636515912897822,
+      "global_accuracy": 0.4609715242881072,
+      "lexical_mrr": 0.7767497568502594,
+      "lexical_macro": 0.5708085317460317,
+      "lexical_micro": 0.6224455611390285,
+      "macro_groups": {
+        "expressions": 272,
+        "senses": 591,
+        "observations": 917
+      },
+      "invalid_queries": 0,
+      "invalid_prototypes": 0,
+      "seconds": 2.366171434521675,
+      "hubness_maximum": 12,
+      "hubness_variance": 0.47856210347477346,
+      "inventory_size": 13151,
+      "arithmetic": "float64",
+      "tie_policy": "concept-ID order",
+      "target_query_encodings": 0,
+      "r20_interval": {
+        "value": 0.8636515912897822,
+        "family": 4,
+        "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+        "denominator": 2985,
+        "groups": {
+          "document": {
+            "interval": [
+              0.845638121649156,
+              0.8810354956583077
+            ],
+            "denominator_groups": 2602,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.8453718180277664,
+              0.8803088117156934
+            ],
+            "denominator_groups": 1931,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.8472033366005391,
+          0.8785829811111971
+        ],
+        "conservative_envelope": [
+          0.8453718180277664,
+          0.8810354956583077
+        ]
+      },
+      "r20_gate": "FAIL"
+    },
+    "1": {
+      "observations": 3871,
+      "known": 2985,
+      "global_mrr": 0.6308678468622749,
+      "global_r20": 0.9400335008375209,
+      "global_accuracy": 0.44355108877721944,
+      "lexical_mrr": 0.6873815468423804,
+      "lexical_macro": 0.40284389323911385,
+      "lexical_micro": 0.48676716917922946,
+      "macro_groups": {
+        "expressions": 272,
+        "senses": 591,
+        "observations": 917
+      },
+      "invalid_queries": 0,
+      "invalid_prototypes": 0,
+      "seconds": 2.363707037642598,
+      "hubness_maximum": 11,
+      "hubness_variance": 0.5307254370615728,
+      "inventory_size": 13151,
+      "arithmetic": "float64",
+      "tie_policy": "concept-ID order",
+      "target_query_encodings": 0,
+      "r20_interval": {
+        "value": 0.9400335008375209,
+        "family": 4,
+        "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+        "denominator": 2985,
+        "groups": {
+          "document": {
+            "interval": [
+              0.9275726304071247,
+              0.9510339195219399
+            ],
+            "denominator_groups": 2602,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.9253005971691539,
+              0.9529749009724442
+            ],
+            "denominator_groups": 1931,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.9282341902432959,
+          0.9499973420592059
+        ],
+        "conservative_envelope": [
+          0.9253005971691539,
+          0.9529749009724442
+        ]
+      },
+      "r20_gate": "FAIL"
+    },
+    "2": {
+      "observations": 3871,
+      "known": 2985,
+      "global_mrr": 0.6283196960659416,
+      "global_r20": 0.8458961474036851,
+      "global_accuracy": 0.5108877721943048,
+      "lexical_mrr": 0.8118048379275568,
+      "lexical_macro": 0.6419332505729565,
+      "lexical_micro": 0.6763819095477387,
+      "macro_groups": {
+        "expressions": 272,
+        "senses": 591,
+        "observations": 917
+      },
+      "invalid_queries": 0,
+      "invalid_prototypes": 0,
+      "seconds": 2.3707594871520996,
+      "hubness_maximum": 10,
+      "hubness_variance": 0.493161753691487,
+      "inventory_size": 13151,
+      "arithmetic": "float64",
+      "tie_policy": "concept-ID order",
+      "target_query_encodings": 0,
+      "r20_interval": {
+        "value": 0.8458961474036851,
+        "family": 4,
+        "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+        "denominator": 2985,
+        "groups": {
+          "document": {
+            "interval": [
+              0.8293492708145108,
+              0.862200269475184
+            ],
+            "denominator_groups": 2602,
+            "adequate": true
+          },
+          "expression": {
+            "interval": [
+              0.824771765091246,
+              0.865235063298002
+            ],
+            "denominator_groups": 1931,
+            "adequate": true
+          }
+        },
+        "wilson_iid_reference": [
+          0.8286704786121794,
+          0.8616790129008266
+        ],
+        "conservative_envelope": [
+          0.824771765091246,
+          0.865235063298002
+        ]
+      },
+      "r20_gate": "FAIL"
+    }
+  },
+  "directions": {
+    "0-1": {
+      "baseline": [
+        {
+          "cell": "0-1-10000-0-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2281631669779612,
+          "global_r20": 0.521608040201005,
+          "global_accuracy": 0.12562814070351758,
+          "lexical_mrr": 0.6822120580614194,
+          "lexical_macro": 0.40101978291316526,
+          "lexical_micro": 0.47671691792294807,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3968962132930756,
+          "hubness_maximum": 16,
+          "hubness_variance": 0.785458917405273,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-1-10000-1-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.250495644442818,
+          "global_r20": 0.5534338358458961,
+          "global_accuracy": 0.14304857621440537,
+          "lexical_mrr": 0.6865238734997214,
+          "lexical_macro": 0.4116129785247432,
+          "lexical_micro": 0.4884422110552764,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.35920799523592,
+          "hubness_maximum": 17,
+          "hubness_variance": 0.7558033779025736,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-1-10000-2-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.22720806989200423,
+          "global_r20": 0.5115577889447236,
+          "global_accuracy": 0.1269681742043551,
+          "lexical_mrr": 0.6927341272379449,
+          "lexical_macro": 0.4118172268907563,
+          "lexical_micro": 0.4934673366834171,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3556595779955387,
+          "hubness_maximum": 13,
+          "hubness_variance": 0.7653843983572919,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "0-1-10000-0-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.25428096151336493,
+          "global_r20": 0.5658291457286432,
+          "global_accuracy": 0.14137353433835845,
+          "lexical_mrr": 0.6873457124726164,
+          "lexical_macro": 0.41494952147525677,
+          "lexical_micro": 0.4820770519262982,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.380040992051363,
+          "hubness_maximum": 13,
+          "hubness_variance": 0.695883980138145,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-1-10000-1-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2715683905355406,
+          "global_r20": 0.5896147403685092,
+          "global_accuracy": 0.1574539363484087,
+          "lexical_mrr": 0.6854465962832601,
+          "lexical_macro": 0.41619033029878616,
+          "lexical_micro": 0.4864321608040201,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.435018092393875,
+          "hubness_maximum": 12,
+          "hubness_variance": 0.691321589445422,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-1-10000-2-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2500975564847727,
+          "global_r20": 0.5571189279731993,
+          "global_accuracy": 0.14338358458961473,
+          "lexical_mrr": 0.6921782619380761,
+          "lexical_macro": 0.41687820961718025,
+          "lexical_micro": 0.4934673366834171,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.408970456570387,
+          "hubness_maximum": 16,
+          "hubness_variance": 0.6823488877497336,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.023360009073631595,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.018942018397512674,
+              0.02801115755233406
+            ],
+            "adjusted": [
+              0.017539704612029812,
+              0.02960725292193136
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.018401044163719425,
+              0.027959713995562577
+            ],
+            "adjusted": [
+              0.017052964335513378,
+              0.02999294288594233
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.37221887735104886,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.3882939744959433,
+              -0.3565316664569715
+            ],
+            "adjusted": [
+              -0.39276118709747293,
+              -0.35140362474542935
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.3903562712533542,
+              -0.3538484610497894
+            ],
+            "adjusted": [
+              -0.3949158716702209,
+              -0.3488134720830192
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "FAIL",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": 0.023047726034858374,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.013936272680288277,
+              0.05582330747955749
+            ],
+            "adjusted": [
+              -0.02916688449560287,
+              0.0663832557931003
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.010208663437222553,
+              0.056612316801860005
+            ],
+            "adjusted": [
+              -0.023260115032713746,
+              0.0689874607889446
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "FAIL",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    },
+    "0-2": {
+      "baseline": [
+        {
+          "cell": "0-2-10000-0-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.36558161698622343,
+          "global_r20": 0.6388609715242881,
+          "global_accuracy": 0.2529313232830821,
+          "lexical_mrr": 0.7980271739679069,
+          "lexical_macro": 0.6020877100840336,
+          "lexical_micro": 0.654606365159129,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3361317086964846,
+          "hubness_maximum": 13,
+          "hubness_variance": 0.5571873030793661,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-2-10000-1-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.373019510687395,
+          "global_r20": 0.6452261306532663,
+          "global_accuracy": 0.2649916247906198,
+          "lexical_mrr": 0.8044309789410291,
+          "lexical_macro": 0.6233660130718954,
+          "lexical_micro": 0.6653266331658292,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.5590698421001434,
+          "hubness_maximum": 11,
+          "hubness_variance": 0.5807596549917683,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-2-10000-2-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.36065687642384037,
+          "global_r20": 0.6304857621440536,
+          "global_accuracy": 0.25326633165829143,
+          "lexical_mrr": 0.7972225269415506,
+          "lexical_macro": 0.6013115662931839,
+          "lexical_micro": 0.6539363484087102,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.4138001147657633,
+          "hubness_maximum": 14,
+          "hubness_variance": 0.6003779349704771,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "0-2-10000-0-selected-source/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.36558161698622343,
+          "global_r20": 0.6388609715242881,
+          "global_accuracy": 0.2529313232830821,
+          "lexical_mrr": 0.7980271739679069,
+          "lexical_macro": 0.6020877100840336,
+          "lexical_micro": 0.654606365159129,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.424192799255252,
+          "hubness_maximum": 13,
+          "hubness_variance": 0.5571873030793661,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-2-10000-1-selected-source/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.373019510687395,
+          "global_r20": 0.6452261306532663,
+          "global_accuracy": 0.2649916247906198,
+          "lexical_mrr": 0.8044309789410291,
+          "lexical_macro": 0.6233660130718954,
+          "lexical_micro": 0.6653266331658292,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.4049812871962786,
+          "hubness_maximum": 11,
+          "hubness_variance": 0.5807596549917683,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "0-2-10000-2-selected-source/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.36065687642384037,
+          "global_r20": 0.6304857621440536,
+          "global_accuracy": 0.25326633165829143,
+          "lexical_mrr": 0.7972225269415506,
+          "lexical_macro": 0.6013115662931839,
+          "lexical_micro": 0.6539363484087102,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3986078407615423,
+          "hubness_maximum": 14,
+          "hubness_variance": 0.6003779349704771,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.0,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.0,
+              0.0
+            ],
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.2619003613667887,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.2784312842678651,
+              -0.24669463686900475
+            ],
+            "adjusted": [
+              -0.2830703260112777,
+              -0.24195651078580308
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.2791689578110715,
+              -0.24352404859836335
+            ],
+            "adjusted": [
+              -0.28473470529288536,
+              -0.23785179601997622
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "FAIL",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": -0.033011487423252134,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.06309425870408993,
+              0.0022415945011121674
+            ],
+            "adjusted": [
+              -0.0746762217241891,
+              0.010620625187161689
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.06557348023034384,
+              -0.0001991479561581886
+            ],
+            "adjusted": [
+              -0.07680399776554392,
+              0.012682991522916654
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "FAIL",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    },
+    "1-0": {
+      "baseline": [
+        {
+          "cell": "1-0-10000-0-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2593785747454158,
+          "global_r20": 0.5484087102177554,
+          "global_accuracy": 0.15309882747068676,
+          "lexical_mrr": 0.6616369848433483,
+          "lexical_macro": 0.3610906862745098,
+          "lexical_micro": 0.43986599664991627,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.345311924815178,
+          "hubness_maximum": 32,
+          "hubness_variance": 1.2366793569155763,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-0-10000-1-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.25568006080514444,
+          "global_r20": 0.5490787269681742,
+          "global_accuracy": 0.15175879396984926,
+          "lexical_mrr": 0.6616319622199434,
+          "lexical_macro": 0.3448891488413547,
+          "lexical_micro": 0.4408710217755444,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.413082353770733,
+          "hubness_maximum": 23,
+          "hubness_variance": 1.179953632636054,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-0-10000-2-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2523867907228113,
+          "global_r20": 0.5457286432160804,
+          "global_accuracy": 0.1457286432160804,
+          "lexical_mrr": 0.6598582983697404,
+          "lexical_macro": 0.35157131981580514,
+          "lexical_micro": 0.43785594639866,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.367175120860338,
+          "hubness_maximum": 29,
+          "hubness_variance": 1.1317443709829478,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "1-0-10000-0-selected-source/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.34199782198228346,
+          "global_r20": 0.6988274706867672,
+          "global_accuracy": 0.20737018425460638,
+          "lexical_mrr": 0.6768995870826668,
+          "lexical_macro": 0.39399363912231555,
+          "lexical_micro": 0.46867671691792295,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3180994875729084,
+          "hubness_maximum": 14,
+          "hubness_variance": 0.686759198752699,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-0-10000-1-selected-source/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.3561523183245176,
+          "global_r20": 0.7132328308207705,
+          "global_accuracy": 0.21809045226130652,
+          "lexical_mrr": 0.6780001264369717,
+          "lexical_macro": 0.3791744917664035,
+          "lexical_micro": 0.46867671691792295,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2947288993746042,
+          "hubness_maximum": 15,
+          "hubness_variance": 0.7196084117403045,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-0-10000-2-selected-source/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.3357407495366985,
+          "global_r20": 0.7031825795644892,
+          "global_accuracy": 0.19497487437185929,
+          "lexical_mrr": 0.6730940786169327,
+          "lexical_macro": 0.3834121811603429,
+          "lexical_micro": 0.46030150753768845,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.5661272164434195,
+          "hubness_maximum": 14,
+          "hubness_variance": 0.6881279159605159,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.08881515452337606,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.08014179548067821,
+              0.09710262291696772
+            ],
+            "adjusted": [
+              0.07741183192285701,
+              0.10038264378940266
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.07810726022177374,
+              0.09856599803840056
+            ],
+            "adjusted": [
+              0.07457513143441585,
+              0.10217701896677768
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.25368318443881804,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.2731042683943296,
+              -0.23544679734392865
+            ],
+            "adjusted": [
+              -0.2781681012827431,
+              -0.22758738410688417
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.274915763306735,
+              -0.23140994192525985
+            ],
+            "adjusted": [
+              -0.28197759053722954,
+              -0.2266074003695788
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "PASS",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": -0.19123122418159183,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.2246917174023338,
+              -0.14895546937799897
+            ],
+            "adjusted": [
+              -0.2375106932263477,
+              -0.13983798994215665
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.2316303239424639,
+              -0.15265438905590867
+            ],
+            "adjusted": [
+              -0.24619292083799812,
+              -0.13670987153278819
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "FAIL",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    },
+    "1-2": {
+      "baseline": [
+        {
+          "cell": "1-2-50000-0-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2526127038740711,
+          "global_r20": 0.5742043551088777,
+          "global_accuracy": 0.13969849246231156,
+          "lexical_mrr": 0.6869357988620971,
+          "lexical_macro": 0.4177288244843392,
+          "lexical_micro": 0.4824120603015075,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.400780552998185,
+          "hubness_maximum": 25,
+          "hubness_variance": 0.8630195591815637,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-2-50000-1-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.25058595103183245,
+          "global_r20": 0.5668341708542713,
+          "global_accuracy": 0.13668341708542714,
+          "lexical_mrr": 0.6875898477688775,
+          "lexical_macro": 0.412397942131398,
+          "lexical_micro": 0.4814070351758794,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.520440636202693,
+          "hubness_maximum": 19,
+          "hubness_variance": 0.8622591607327766,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-2-50000-2-orthogonal/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.25399062899112784,
+          "global_r20": 0.5738693467336683,
+          "global_accuracy": 0.13869346733668342,
+          "lexical_mrr": 0.6916473424978671,
+          "lexical_macro": 0.41411084320091673,
+          "lexical_micro": 0.4884422110552764,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3178620114922523,
+          "hubness_maximum": 26,
+          "hubness_variance": 0.9299346226748342,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "1-2-50000-0-ridge/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.29466983756839016,
+          "global_r20": 0.6117252931323283,
+          "global_accuracy": 0.176214405360134,
+          "lexical_mrr": 0.741755103928074,
+          "lexical_macro": 0.4992239888379594,
+          "lexical_micro": 0.563819095477387,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.316193301230669,
+          "hubness_maximum": 19,
+          "hubness_variance": 0.739074612029256,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-2-50000-1-ridge/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.29311168932346193,
+          "global_r20": 0.595644891122278,
+          "global_accuracy": 0.17822445561139028,
+          "lexical_mrr": 0.7391214285435391,
+          "lexical_macro": 0.48449337121212116,
+          "lexical_micro": 0.5608040201005026,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2752808537334204,
+          "hubness_maximum": 14,
+          "hubness_variance": 0.7261478383998742,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "1-2-50000-2-ridge/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2948950260564517,
+          "global_r20": 0.6120603015075377,
+          "global_accuracy": 0.17520938023450586,
+          "lexical_mrr": 0.7414998112029321,
+          "lexical_macro": 0.48689256005432474,
+          "lexical_micro": 0.563819095477387,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3061090018600225,
+          "hubness_maximum": 15,
+          "hubness_variance": 0.7477431543454296,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.041829089683757474,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.030681719509477214,
+              0.053951111296469144
+            ],
+            "adjusted": [
+              0.0253301683603914,
+              0.058962980601159704
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.02794861253411491,
+              0.05609502119401613
+            ],
+            "adjusted": [
+              0.022602599620301117,
+              0.05984328226672134
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.334094178416507,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.3531301402842618,
+              -0.315158377438391
+            ],
+            "adjusted": [
+              -0.35863439182752715,
+              -0.30865619389135757
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.3560671116198414,
+              -0.3119613691124053
+            ],
+            "adjusted": [
+              -0.36160223670879377,
+              -0.3037901899425661
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "PASS",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": -0.151729943871488,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.18154592080505136,
+              -0.11159711742678298
+            ],
+            "adjusted": [
+              -0.19243769421348783,
+              -0.09963411399268264
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.18579425333424865,
+              -0.11920068576102553
+            ],
+            "adjusted": [
+              -0.19601646536211134,
+              -0.10482083226036347
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "FAIL",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    },
+    "2-0": {
+      "baseline": [
+        {
+          "cell": "2-0-10000-0-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.19200860035350262,
+          "global_r20": 0.4150753768844221,
+          "global_accuracy": 0.11825795644891123,
+          "lexical_mrr": 0.7685936750415492,
+          "lexical_macro": 0.5152867965367965,
+          "lexical_micro": 0.6073701842546063,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.306170241907239,
+          "hubness_maximum": 24,
+          "hubness_variance": 1.1334172475702795,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-0-10000-1-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.1887890986095728,
+          "global_r20": 0.4123953098827471,
+          "global_accuracy": 0.11390284757118928,
+          "lexical_mrr": 0.7641259913175438,
+          "lexical_macro": 0.5468553046218487,
+          "lexical_micro": 0.5986599664991625,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2949374318122864,
+          "hubness_maximum": 21,
+          "hubness_variance": 1.031067616363527,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-0-10000-2-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.18885185848257374,
+          "global_r20": 0.42479061976549415,
+          "global_accuracy": 0.111892797319933,
+          "lexical_mrr": 0.763610814063236,
+          "lexical_macro": 0.5237529576224429,
+          "lexical_micro": 0.5976549413735344,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2634287755936384,
+          "hubness_maximum": 23,
+          "hubness_variance": 0.9810333984333317,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "2-0-10000-0-orthogonal/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.29655403011470205,
+          "global_r20": 0.5544388609715243,
+          "global_accuracy": 0.20368509212730318,
+          "lexical_mrr": 0.7928825368257825,
+          "lexical_macro": 0.5861767623716154,
+          "lexical_micro": 0.650251256281407,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3043187856674194,
+          "hubness_maximum": 10,
+          "hubness_variance": 0.555666506181792,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-0-10000-1-orthogonal/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.29834884563770203,
+          "global_r20": 0.563819095477387,
+          "global_accuracy": 0.20234505862646565,
+          "lexical_mrr": 0.7841620790655859,
+          "lexical_macro": 0.5798474503437738,
+          "lexical_micro": 0.6338358458961474,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3185987304896116,
+          "hubness_maximum": 10,
+          "hubness_variance": 0.5418272544138656,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-0-10000-2-orthogonal/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.2876846294522154,
+          "global_r20": 0.5571189279731993,
+          "global_accuracy": 0.1896147403685092,
+          "lexical_mrr": 0.7929267277948182,
+          "lexical_macro": 0.5955448656735421,
+          "lexical_micro": 0.647571189279732,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.270276751369238,
+          "hubness_maximum": 11,
+          "hubness_variance": 0.557795621838396,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.10431264925299012,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.09407095266876797,
+              0.11467279325002594
+            ],
+            "adjusted": [
+              0.09046618486203009,
+              0.11782462057786935
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.09257815691109406,
+              0.11617097984744452
+            ],
+            "adjusted": [
+              0.08917813575236569,
+              0.1212313094850661
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.30411764598511143,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.32047804777465894,
+              -0.28679950611754007
+            ],
+            "adjusted": [
+              -0.3260884751666564,
+              -0.2830685812753201
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.32300734081828514,
+              -0.286547298107062
+            ],
+            "adjusted": [
+              -0.32873737449672513,
+              -0.28048001843033465
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "PASS",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": 0.010431697931697924,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.0222110267471843,
+              0.051489032320183224
+            ],
+            "adjusted": [
+              -0.033122604170692085,
+              0.06134261970454102
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.024018655024167612,
+              0.04526703185210789
+            ],
+            "adjusted": [
+              -0.03582388039390841,
+              0.055909794248643487
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "FAIL",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    },
+    "2-1": {
+      "baseline": [
+        {
+          "cell": "2-1-50000-0-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.06753082406219414,
+          "global_r20": 0.1748743718592965,
+          "global_accuracy": 0.033165829145728645,
+          "lexical_mrr": 0.689460386105226,
+          "lexical_macro": 0.43067226890756305,
+          "lexical_micro": 0.4901172529313233,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.319458005949855,
+          "hubness_maximum": 116,
+          "hubness_variance": 5.697937055949869,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-1-50000-1-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.06685238556891053,
+          "global_r20": 0.1678391959798995,
+          "global_accuracy": 0.0338358458961474,
+          "lexical_mrr": 0.6882256899113024,
+          "lexical_macro": 0.4140566643323996,
+          "lexical_micro": 0.4894472361809045,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2703462541103363,
+          "hubness_maximum": 124,
+          "hubness_variance": 6.260479828362613,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-1-50000-2-scaled/native",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.06545029259005773,
+          "global_r20": 0.16716917922948074,
+          "global_accuracy": 0.032160804020100506,
+          "lexical_mrr": 0.692316717160487,
+          "lexical_macro": 0.43465511204481794,
+          "lexical_micro": 0.49581239530988275,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.2823931984603405,
+          "hubness_maximum": 131,
+          "hubness_variance": 6.495290869348091,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "selected": [
+        {
+          "cell": "2-1-50000-0-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.15067698231616014,
+          "global_r20": 0.37420435510887773,
+          "global_accuracy": 0.07738693467336684,
+          "lexical_mrr": 0.7102581794225304,
+          "lexical_macro": 0.46515396878448345,
+          "lexical_micro": 0.521608040201005,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.32467332854867,
+          "hubness_maximum": 25,
+          "hubness_variance": 0.7646239999085047,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-1-50000-1-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.15108039731395934,
+          "global_r20": 0.37554438860971523,
+          "global_accuracy": 0.07772194304857621,
+          "lexical_mrr": 0.7098898013689074,
+          "lexical_macro": 0.4482372304982599,
+          "lexical_micro": 0.5232830820770519,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3368340376764536,
+          "hubness_maximum": 22,
+          "hubness_variance": 0.7617344858031134,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "cell": "2-1-50000-2-selected-symmetric/conditioned",
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.154206329159851,
+          "global_r20": 0.37386934673366834,
+          "global_accuracy": 0.08006700167504188,
+          "lexical_mrr": 0.705597461511857,
+          "lexical_macro": 0.4584219293778118,
+          "lexical_micro": 0.5135678391959799,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3384435791522264,
+          "hubness_maximum": 16,
+          "hubness_variance": 0.7372496557521667,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ],
+      "gain_comparison": {
+        "estimate": 0.08537673552293602,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.0766411763612751,
+              0.09457841264670765
+            ],
+            "adjusted": [
+              0.07380965468267714,
+              0.09899954647692855
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.07459300627682863,
+              0.09650090419658089
+            ],
+            "adjusted": [
+              0.07180432621322076,
+              0.10024379696981449
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "native_comparison": {
+        "estimate": -0.4788799439322849,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.4948843635695921,
+              -0.4622442786146865
+            ],
+            "adjusted": [
+              -0.5013007347550321,
+              -0.45671858287981776
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.4970522913456551,
+              -0.4600639613068094
+            ],
+            "adjusted": [
+              -0.5024845955959613,
+              -0.45289993345768137
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "gain_gate": "PASS",
+      "native_noninferiority_gate": "FAIL",
+      "sense_comparison": {
+        "estimate": 0.06431274845796903,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 6,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.02875889625142824,
+              0.10528893478895228
+            ],
+            "adjusted": [
+              0.015137263373991456,
+              0.11754006567300393
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.02930518613331113,
+              0.09953599730260412
+            ],
+            "adjusted": [
+              0.015405620731758966,
+              0.11113743045973576
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "sense_gain_gate": "PASS",
+      "sense_family_note": "Six direction comparisons, more conservative than the three-native-comparison adjustment in the protocol"
+    }
+  },
+  "matched_supervised_native": {
+    "0": {
+      "kind": "native-classifier",
+      "seeds": [
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.5416693857626707,
+          "global_r20": 0.7976549413735343,
+          "global_accuracy": 0.4201005025125628,
+          "lexical_mrr": 0.7732884179351812,
+          "lexical_macro": 0.5821034663865546,
+          "lexical_micro": 0.6180904522613065,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.331743398681283,
+          "hubness_maximum": 12,
+          "hubness_variance": 0.4930096740017295,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.5434366162112105,
+          "global_r20": 0.8020100502512563,
+          "global_accuracy": 0.4214405360134003,
+          "lexical_mrr": 0.769896757236416,
+          "lexical_macro": 0.5739014355742298,
+          "lexical_micro": 0.6110552763819096,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3540169298648834,
+          "hubness_maximum": 12,
+          "hubness_variance": 0.49377007245051674,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.5415267213092319,
+          "global_r20": 0.7969849246231155,
+          "global_accuracy": 0.421105527638191,
+          "lexical_mrr": 0.772805474644274,
+          "lexical_macro": 0.5742690826330532,
+          "lexical_micro": 0.6170854271356784,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.333925636485219,
+          "hubness_maximum": 12,
+          "hubness_variance": 0.5010698975588735,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ]
+    },
+    "1": {
+      "kind": "native-classifier-lr0.0003",
+      "seeds": [
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6272684171884884,
+          "global_r20": 0.9437185929648241,
+          "global_accuracy": 0.4355108877721943,
+          "lexical_mrr": 0.69100049293827,
+          "lexical_macro": 0.3980304621848739,
+          "lexical_micro": 0.48542713567839196,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3557445742189884,
+          "hubness_maximum": 19,
+          "hubness_variance": 0.5523207530071285,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6281069596892591,
+          "global_r20": 0.9417085427135679,
+          "global_accuracy": 0.43417085427135677,
+          "lexical_mrr": 0.6906662826192507,
+          "lexical_macro": 0.37564484126984127,
+          "lexical_micro": 0.4837520938023451,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3217970076948404,
+          "hubness_maximum": 11,
+          "hubness_variance": 0.5305733573718155,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6310923738234705,
+          "global_r20": 0.9417085427135679,
+          "global_accuracy": 0.44221105527638194,
+          "lexical_mrr": 0.6958024317584371,
+          "lexical_macro": 0.4051995798319328,
+          "lexical_micro": 0.49380234505862647,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.3477567434310913,
+          "hubness_maximum": 17,
+          "hubness_variance": 0.5488229201427075,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ]
+    },
+    "2": {
+      "kind": "adawidth-adaptation",
+      "seeds": [
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6283196960659416,
+          "global_r20": 0.8458961474036851,
+          "global_accuracy": 0.5108877721943048,
+          "lexical_mrr": 0.8118048379275568,
+          "lexical_macro": 0.6419332505729565,
+          "lexical_micro": 0.6763819095477387,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.4293798841536045,
+          "hubness_maximum": 10,
+          "hubness_variance": 0.493161753691487,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6283196960659416,
+          "global_r20": 0.8458961474036851,
+          "global_accuracy": 0.5108877721943048,
+          "lexical_mrr": 0.8118048379275568,
+          "lexical_macro": 0.6419332505729565,
+          "lexical_micro": 0.6763819095477387,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.35584014095366,
+          "hubness_maximum": 10,
+          "hubness_variance": 0.493161753691487,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        },
+        {
+          "observations": 3871,
+          "known": 2985,
+          "global_mrr": 0.6283196960659416,
+          "global_r20": 0.8458961474036851,
+          "global_accuracy": 0.5108877721943048,
+          "lexical_mrr": 0.8118048379275568,
+          "lexical_macro": 0.6419332505729565,
+          "lexical_micro": 0.6763819095477387,
+          "macro_groups": {
+            "expressions": 272,
+            "senses": 591,
+            "observations": 917
+          },
+          "invalid_queries": 0,
+          "invalid_prototypes": 0,
+          "seconds": 2.4291505124419928,
+          "hubness_maximum": 10,
+          "hubness_variance": 0.493161753691487,
+          "inventory_size": 13151,
+          "arithmetic": "float64",
+          "tie_policy": "concept-ID order",
+          "target_query_encodings": 0
+        }
+      ]
+    }
+  },
+  "scope": "Fresh FEWS; fixed-seed mean performance, individual seed metrics retained; source-only query encoding",
+  "coverage": {
+    "observations": 3871,
+    "expressions": 2437,
+    "documents": 3364,
+    "ambiguous_expressions": 272,
+    "multiword_mentions": 479,
+    "strata": {
+      "known": 2985,
+      "aliased": 668,
+      "empty_alias": 218
+    },
+    "unresolved_contexts": 0
+  },
+  "native_global_fusion": {
+    "observations": 3871,
+    "known": 2985,
+    "global_mrr": 0.7999054812034578,
+    "global_r20": 0.9922948073701843,
+    "global_accuracy": 0.6666666666666666,
+    "lexical_mrr": 0.812967544274077,
+    "lexical_macro": 0.6380106209150327,
+    "lexical_micro": 0.678391959798995,
+    "macro_groups": {
+      "expressions": 272,
+      "senses": 591,
+      "observations": 917
+    },
+    "invalid_queries": 0,
+    "invalid_prototypes": 0,
+    "seconds": 6.894942749291658,
+    "hubness_maximum": 11,
+    "hubness_variance": 0.4642666126375747,
+    "inventory_size": 13151,
+    "arithmetic": "float64",
+    "tie_policy": "concept-ID order",
+    "target_query_encodings": 0,
+    "query_encoder_calls": 3,
+    "scope": "Global ranking from the same training-standardized three-native fusion used in lexical evaluation; no transfer or encoder-cost-saving claim",
+    "r20_interval": {
+      "value": 0.9922948073701843,
+      "family": 4,
+      "confidence_scope": "Bonferroni-adjusted grouped bounds and Wilson reference",
+      "denominator": 2985,
+      "groups": {
+        "document": {
+          "interval": [
+            0.9882352941176471,
+            0.9956630785862755
+          ],
+          "denominator_groups": 2602,
+          "adequate": true
+        },
+        "expression": {
+          "interval": [
+            0.9872274423881933,
+            0.9964537381024255
+          ],
+          "denominator_groups": 1931,
+          "adequate": true
+        }
+      },
+      "wilson_iid_reference": [
+        0.9871449321740065,
+        0.9953912206379665
+      ],
+      "conservative_envelope": [
+        0.9871449321740065,
+        0.9964537381024255
+      ]
+    },
+    "r20_gate": "PASS"
+  },
+  "native_conditioning": {
+    "0": {
+      "selected": "tempering-0.25-1e-06",
+      "metrics": {
+        "observations": 3871,
+        "known": 2985,
+        "global_mrr": 0.6467276307591864,
+        "global_r20": 0.8981574539363484,
+        "global_accuracy": 0.5038525963149079,
+        "lexical_mrr": 0.7783825858243534,
+        "lexical_macro": 0.5689440359477125,
+        "lexical_micro": 0.6234505862646567,
+        "macro_groups": {
+          "expressions": 272,
+          "senses": 591,
+          "observations": 917
+        },
+        "invalid_queries": 0,
+        "invalid_prototypes": 0,
+        "seconds": 2.373714281246066,
+        "hubness_maximum": 14,
+        "hubness_variance": 0.4901201598963383,
+        "inventory_size": 13151,
+        "arithmetic": "float64",
+        "tie_policy": "concept-ID order",
+        "target_query_encodings": 0
+      },
+      "mrr_comparison": {
+        "estimate": 0.048414149705868506,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.03924061136864764,
+              0.05799309788935014
+            ],
+            "adjusted": [
+              0.03760163796605602,
+              0.05988315655158893
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.037663617736585255,
+              0.058391733879118425
+            ],
+            "adjusted": [
+              0.035000236961388397,
+              0.06086647123186044
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "macro_comparison": {
+        "estimate": -0.001864495798319328,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.02158437200383508,
+              0.030684110502399404
+            ],
+            "adjusted": [
+              -0.026650198640780838,
+              0.03706935613185613
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.02701990331787773,
+              0.02376044689082323
+            ],
+            "adjusted": [
+              -0.031808551555969546,
+              0.030069773302382
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "calibration_scope": "No grounding claim from this cosine-only conditioning diagnostic"
+    },
+    "1": {
+      "selected": "shrinkage-whitening",
+      "metrics": {
+        "observations": 3871,
+        "known": 2985,
+        "global_mrr": 0.6369743741893164,
+        "global_r20": 0.9420435510887772,
+        "global_accuracy": 0.45293132328308205,
+        "lexical_mrr": 0.6917129920722132,
+        "lexical_macro": 0.42755555820813174,
+        "lexical_micro": 0.49547738693467336,
+        "macro_groups": {
+          "expressions": 272,
+          "senses": 591,
+          "observations": 917
+        },
+        "invalid_queries": 0,
+        "invalid_prototypes": 0,
+        "seconds": 2.456795647740364,
+        "hubness_maximum": 9,
+        "hubness_variance": 0.5200798587785526,
+        "inventory_size": 13151,
+        "arithmetic": "float64",
+        "tie_policy": "concept-ID order",
+        "target_query_encodings": 0
+      },
+      "mrr_comparison": {
+        "estimate": 0.006106527327041435,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.00028259122856024273,
+              0.012724360113033616
+            ],
+            "adjusted": [
+              -0.002326286839199068,
+              0.014143097625107593
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.0007188392331070823,
+              0.013128027959655704
+            ],
+            "adjusted": [
+              -0.0019327220453757273,
+              0.014953228897302925
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "macro_comparison": {
+        "estimate": 0.024711664969017912,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.003487206514550264,
+              0.043846873197088715
+            ],
+            "adjusted": [
+              -0.008896375075066352,
+              0.04761510086753882
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.002554419723320306,
+              0.04793061215778234
+            ],
+            "adjusted": [
+              -0.0024841220703663734,
+              0.053627481700765166
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "calibration_scope": "No grounding claim from this cosine-only conditioning diagnostic"
+    },
+    "2": {
+      "selected": "tempering-0.5-0.0001",
+      "metrics": {
+        "observations": 3871,
+        "known": 2985,
+        "global_mrr": 0.638461390723759,
+        "global_r20": 0.8596314907872696,
+        "global_accuracy": 0.5175879396984925,
+        "lexical_mrr": 0.8007173174470186,
+        "lexical_macro": 0.635026074823869,
+        "lexical_micro": 0.6639865996649916,
+        "macro_groups": {
+          "expressions": 272,
+          "senses": 591,
+          "observations": 917
+        },
+        "invalid_queries": 0,
+        "invalid_prototypes": 0,
+        "seconds": 2.3814516980201006,
+        "hubness_maximum": 11,
+        "hubness_variance": 0.49939702097154176,
+        "inventory_size": 13151,
+        "arithmetic": "float64",
+        "tie_policy": "concept-ID order",
+        "target_query_encodings": 0
+      },
+      "mrr_comparison": {
+        "estimate": 0.01014169465781732,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              0.002450515686796813,
+              0.01786483381523547
+            ],
+            "adjusted": [
+              0.0010165194202677193,
+              0.019160735107031642
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              0.002152168817469739,
+              0.01812284320158796
+            ],
+            "adjusted": [
+              5.266757415198808e-05,
+              0.020271570084402214
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "macro_comparison": {
+        "estimate": -0.006907175749087514,
+        "observations": 2985,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "groups": {
+          "document": {
+            "groups": 2602,
+            "nominal": [
+              -0.025310990085183626,
+              0.021641245289195487
+            ],
+            "adjusted": [
+              -0.03190090860206755,
+              0.028704910142863044
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 1931,
+            "nominal": [
+              -0.031406875739740915,
+              0.017379348529477374
+            ],
+            "adjusted": [
+              -0.036969714622329744,
+              0.022120936472906395
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "calibration_scope": "No grounding claim from this cosine-only conditioning diagnostic"
+    }
+  }
+}

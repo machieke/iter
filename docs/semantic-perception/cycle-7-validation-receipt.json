@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "final_locks_verified": true,
+  "final_annotation_keys_verified_by_loaders": true,
+  "all_planned_cells_accounted": true,
+  "preregistered_cell_count": 1372,
+  "final_cell_count": 1778,
+  "tests": {
+    "status": "PASS",
+    "passed": 200,
+    "test_seconds": 93.99,
+    "checkout": "/tmp/iter-cycle7-verify-u__pkueo",
+    "source_tree_clean": true,
+    "tested_revision": "9bd50e106163277a86c746fa875977d5284f3dab",
+    "reused_environment": true,
+    "guard": {
+      "name": "fresh-final-tests-at-lock",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-03T09:10:46.691594+00:00",
+      "deadline_epoch": 1796290246.6913462,
+      "revision": "9bd50e106163277a86c746fa875977d5284f3dab",
+      "status": "COMPLETED",
+      "pid": 3948178,
+      "start_stamp": "890051512",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-03T09:12:22.856799+00:00",
+      "seconds": 96.16229755245149,
+      "peak_sampled_rss_bytes": 2236305408,
+      "samples": 89,
+      "max_sample_gap_seconds": 1.0938355922698975
+    }
+  },
+  "fresh_inference": "PASS",
+  "fresh_refits": "PASS",
+  "fresh_corpus": "PASS",
+  "runtime_channel": true,
+  "experimental_defaults_changed": false,
+  "ontology_discovery_enabled": false,
+  "publication_sha_scope": "Push/remote/API equality verified after the publication commit, not fabricated inside its own hash"
+}
