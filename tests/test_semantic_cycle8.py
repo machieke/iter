@@ -1,0 +1,228 @@
+import json
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from perception.concept_memory import (
+    ConceptMemory,
+    ConflictError,
+    MemoryBackend,
+    SQLiteBackend,
+    StaleViewError,
+    ViewContract,
+    checked_events,
+)
+from perception.contracts import UNKNOWN
+from perception.metric_learning import (
+    canonical_metric_factor,
+    metric_cosine,
+    psd_factor,
+)
+from perception.representations import unit
+
+
+@pytest.fixture(params=["memory", "sqlite"])
+def memory(request, tmp_path):
+    return ConceptMemory(
+        MemoryBackend()
+        if request.param == "memory"
+        else SQLiteBackend(tmp_path / "concepts.db")
+    )
+
+
+def contract(revision="v1", transform_id="original", width=3):
+    return ViewContract(
+        "model",
+        revision,
+        "12",
+        "first-target",
+        "context-target",
+        "unit",
+        width,
+        "float64",
+        transform_id,
+    )
+
+
+def register(memory):
+    memory.register_existing(
+        "sense:a",
+        ["bank", "shore"],
+        ["edge of a river"],
+        {"source": "dictionary", "external_id": "a"},
+    )
+    memory.register_existing(
+        "sense:b",
+        ["bank"],
+        ["financial institution"],
+        {"source": "dictionary", "external_id": "b"},
+    )
+
+
+def test_memory_symbolic_identity_aliases_versions_and_hypotheses(memory):
+    register(memory)
+    memory.put_view("sense:a", "native", contract(), [1, 0, 0], {"input": "a"})
+    memory.put_view("sense:b", "native", contract(), [1, 0, 0], {"input": "b"})
+    assert set(memory.snapshot()["concepts"]) == {"sense:a", "sense:b"}
+    memory.hypotheses(
+        "hypothesis:query", ["sense:a", UNKNOWN], "UNRESOLVED", {"source": "query"}
+    )
+    assert UNKNOWN not in memory.snapshot()["concepts"]
+    assert memory.get_view("sense:a", "missing") is None
+    with pytest.raises(ValueError):
+        memory.register_existing(
+            UNKNOWN, ["unknown"], [], {"source": "x", "external_id": "x"}
+        )
+    with pytest.raises(KeyError):
+        memory.put_view("new", "native", contract(), [0, 1, 0], {"input": "new"})
+    with pytest.raises(ConflictError):
+        memory.register_existing(
+            "sense:a", ["bank"], [], {"source": "dictionary", "external_id": "a"}
+        )
+    memory.register_existing(
+        "sense:a",
+        ["bank", "shore"],
+        ["updated definition"],
+        {"source": "dictionary", "external_id": "a"},
+        expected_version=1,
+    )
+    assert len(memory.snapshot()["concept_history"]["sense:a"]) == 2
+    assert memory.get_view("sense:a", "native")["vector"] == [1, 0, 0]
+
+
+def test_memory_derived_upgrade_retirement_and_rollback(memory):
+    register(memory)
+    source = contract()
+    original = memory.put_view("sense:a", "native", source, [1, 0, 0], {"input": "a"})
+    target = replace(source, transform_id="map:v1", width=2)
+    memory.register_transform("map:v1", source, target, "a" * 64)
+    derived = memory.put_view(
+        "sense:a", "transferred", target, [0.8, 0.2], {"map": "v1"}, parent=original
+    )
+    assert memory.get_view("sense:a", "transferred", target)["concept_id"] == "sense:a"
+    upgraded = memory.put_view(
+        "sense:a", "native", contract("v2"), [0, 1, 0], {"input": "a", "model": "v2"}
+    )
+    with pytest.raises(StaleViewError):
+        memory.get_view("sense:a", "native", source)
+    # Derived version remains bound to its retained immutable original.
+    assert memory.get_view("sense:a", "transferred")["parent"] == original
+    memory.rollback_view("sense:a", "native", original)
+    assert memory.get_view("sense:a", "native", source)["id"] == original
+    assert (
+        upgraded in memory.snapshot()["views"] and derived in memory.snapshot()["views"]
+    )
+    memory.retire_transform("map:v1")
+    with pytest.raises(StaleViewError):
+        memory.get_view("sense:a", "transferred")
+    with pytest.raises(StaleViewError):
+        memory.rollback_view("sense:a", "transferred", derived)
+    assert memory.get_view("sense:a", "native")["vector"] == [1, 0, 0]
+
+
+def test_memory_serialization_restart_and_corruption(memory, tmp_path):
+    register(memory)
+    memory.put_view("sense:a", "native", contract(), [0.1, 0.2, 0.3], {"input": "a"})
+    encoded = memory.export()
+    copy = ConceptMemory(SQLiteBackend(tmp_path / "restored.db"))
+    assert copy.restore(encoded) == memory.snapshot()["head"]
+    restarted = ConceptMemory(SQLiteBackend(tmp_path / "restored.db"))
+    assert restarted.export() == encoded
+    assert restarted.snapshot() == memory.snapshot()
+    events = json.loads(encoded)
+    events[0]["payload"]["value"]["aliases"] = ["tampered"]
+    empty = ConceptMemory(MemoryBackend())
+    with pytest.raises(ValueError):
+        empty.restore(json.dumps(events))
+    assert empty.backend.events() == []
+
+
+def test_memory_atomic_concurrent_writer_and_reads(memory):
+    register(memory)
+    head = memory.snapshot()["head"]
+    payload = dict(
+        kind="hypothesis",
+        value=dict(id="hypothesis:test", candidates=[UNKNOWN], decision="ABSTAIN"),
+    )
+
+    def update(_):
+        try:
+            return memory.backend.append(payload, head)
+        except ConflictError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        values = list(executor.map(update, range(8)))
+    assert sum(v is not None for v in values) == 1
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        snapshots = list(executor.map(lambda _: memory.snapshot(), range(20)))
+    assert all(v == snapshots[0] for v in snapshots)
+    assert checked_events(memory.backend.events()) == snapshots[0]["head"]
+
+
+def test_memory_rejects_nonfinite_wrong_width_and_stale_parent(memory):
+    register(memory)
+    for vector in ([1, 2], [1, 2, float("nan")], [1, 2, float("inf")]):
+        with pytest.raises(ValueError):
+            memory.put_view("sense:a", "native", contract(), vector, {"input": "a"})
+    original = memory.put_view(
+        "sense:b", "native", contract(), [1, 0, 0], {"input": "b"}
+    )
+    target = contract(transform_id="t")
+    memory.register_transform("t", contract(), target, "b" * 64)
+    with pytest.raises(StaleViewError):
+        memory.put_view(
+            "sense:a", "derived", target, [1, 0, 0], {"input": "a"}, parent=original
+        )
+
+
+@pytest.mark.parametrize("kind", ["diagonal", "lowrank", "full"])
+def test_metric_bounds_cosine_and_orthogonal_invariance(kind):
+    torch = pytest.importorskip("torch")
+    rng = np.random.default_rng(42)
+    width = 8
+    params = {
+        "diagonal": [torch.tensor(rng.normal(size=width) * 100)],
+        "lowrank": [
+            torch.tensor(rng.normal(size=width) * 100),
+            torch.tensor(rng.normal(size=(width, 3)) * 100),
+        ],
+        "full": [torch.tensor(rng.normal(size=(width, width)) * 100)],
+    }[kind]
+    raw = psd_factor(params, kind, width).numpy()
+    factor, diagnostic = canonical_metric_factor(raw)
+    metric = raw @ raw.T
+    assert np.allclose(factor @ factor.T, metric, atol=1e-10)
+    eigenvalues = np.linalg.eigvalsh(metric)
+    assert eigenvalues.min() >= 1e-4 and eigenvalues.max() / eigenvalues.min() <= 1e4
+    x, y = rng.normal(size=(10, width)), rng.normal(size=(6, width))
+    reference = (x @ metric @ y.T) / np.sqrt(
+        np.einsum("ij,jk,ik->i", x, metric, x)[:, None]
+        * np.einsum("ij,jk,ik->i", y, metric, y)[None, :]
+    )
+    assert np.allclose(metric_cosine(x, y, factor), reference, atol=1e-10)
+    rotation = np.linalg.qr(rng.normal(size=(width, width)))[0]
+    assert np.allclose(
+        unit(x) @ unit(y).T, unit(x @ rotation) @ unit(y @ rotation).T, atol=1e-12
+    )
+
+
+def test_teacher_fusion_matches_training_standardized_scores():
+    from experiments.semantic.cycle8_student import analytic, fuse
+
+    rng = np.random.default_rng(8)
+    q, p = [rng.normal(size=(20, 8)) for _ in range(3)], [
+        rng.normal(size=(11, 8)) for _ in range(3)
+    ]
+    scales, means = [0.2, 0.3, 0.4], [0.1, -0.1, 0.2]
+    fused = fuse(q, scales) @ fuse(p, scales).T - np.mean(np.array(means) / scales)
+    direct = np.mean(
+        [(unit(x) @ unit(y).T - m) / s for x, y, m, s in zip(q, p, means, scales)],
+        axis=0,
+    )
+    assert np.allclose(fused, direct, atol=1e-12)
+    w, b = analytic(unit(q[0]), fuse(q, scales), "orthogonal")
+    assert w.shape == (8, 24) and b.shape == (24,)
+    assert np.allclose(w @ w.T, np.eye(8), atol=1e-12)
