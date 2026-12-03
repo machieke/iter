@@ -325,7 +325,8 @@ def prepare_index(root, model, basis, prototypes):
     directory = Path(root) / "width-index" / str(model)
     directory.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
-    projected = unit(prototypes) @ basis
+    native = unit(prototypes)
+    projected = native @ basis
     paths = []
     start = 0
     for width in WIDTHS:
@@ -339,9 +340,9 @@ def prepare_index(root, model, basis, prototypes):
             value.astype("float64").tofile(str(base) + "-" + name + ".bin")
         paths.append(str(base))
         start = width
-    projected.astype("float64").tofile(directory / "full-prototype.bin")
-    basis.astype("float64").tofile(directory / "full-basis.bin")
-    np.sum(projected**2, axis=1).astype("float64").tofile(directory / "full-norm.bin")
+    # Full common orthogonal rotation preserves cosine, so the strongest full
+    # reference skips that unnecessary transform and reads native prototypes.
+    native.astype("float64").tofile(directory / "full-prototype.bin")
     np.ascontiguousarray(projected[:, :256]).tofile(
         directory / "direct-256-prototype.bin"
     )
@@ -350,6 +351,7 @@ def prepare_index(root, model, basis, prototypes):
         index_build_seconds=time.perf_counter() - started,
         index_bytes=sum(p.stat().st_size for p in directory.glob("*.bin")),
         prototype_count=len(prototypes),
+        full_reference="Unrotated native cosine; skips the unnecessary full-width common rotation",
     )
 
 
@@ -389,14 +391,9 @@ def benchmark(root, model, basis, evaluation, ids, rows, choices, policy, config
                 return np.frombuffer(raw, dtype="float64").reshape(shape)
 
             if method == "full":
-                transform = read_array(directory / "full-basis.bin", (width, width))
                 proto = read_array(directory / "full-prototype.bin", (count, width))
-                norm = read_array(directory / "full-norm.bin", (count,))
                 t = time.perf_counter()
-                q = query @ transform
-                transform_seconds += time.perf_counter() - t
-                t = time.perf_counter()
-                scores = (proto @ q) / (np.linalg.norm(q) * np.sqrt(norm))
+                scores = proto @ query
                 search_seconds += time.perf_counter() - t
             elif policy == "fixed-256":
                 transform = read_array(directory / "direct-256-basis.bin", (width, 256))
@@ -488,6 +485,8 @@ def benchmark(root, model, basis, evaluation, ids, rows, choices, policy, config
         reference_bytes.append(values["full"][1])
         if choices[i] == len(WIDTHS) - 1:
             errors.append(float(np.max(abs(values["adaptive"][2] - values["full"][2]))))
+    if errors and max(errors) > 1e-10:
+        raise ValueError("Full-width incremental scores differ from native reference")
     return dict(
         policy=policy,
         observations=len(selected),
