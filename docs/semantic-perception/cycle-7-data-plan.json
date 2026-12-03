@@ -1,0 +1,13 @@
+{
+  "salt": "cycle7-v1",
+  "source": "pinned FEWS archive and SGD",
+  "caps": {
+    "train": 2000,
+    "calibration": 1000,
+    "development": 1000,
+    "final": 5000
+  },
+  "freshness": "Exclude every Cycle 6 context, source group, expression; exclude earlier exact/near contexts",
+  "manifest": "Pending corpus construction; no new final labels read",
+  "unresolved_annotation": "Unavailable; no invented gold"
+}
