@@ -21,6 +21,7 @@ from .cycle4_corpus import save
 from .cycle5_calibrate import predict
 from .cycle6_corpus import sha
 from .cycle7_dialogue import Linker, load, observations
+from .cycle7_metrics import ratio_interval
 from .cycle7_observations import inputs
 from .cycle7_primary import fit_logistic
 
@@ -348,6 +349,13 @@ def interval(a, b, rows, family=4):
     )
 
 
+def risk_interval(errors, accepted, rows):
+    grouping = [dict(document=r["dialogue"], expression=r["dialogue"]) for r in rows]
+    result = ratio_interval(errors, accepted, grouping, family=4)
+    result["groups"] = {"dialogue": result["groups"]["document"]}
+    return result
+
+
 def final(root):
     root = Path(root)
     lock = json.loads((root / "active-selection.json").read_text())
@@ -391,6 +399,7 @@ def final(root):
         ),
         duplicate_packet_count=sum(r["duplicate_evidence"] for r in rows),
     )
+    measured = {}
     for name, chosen in choices.items():
         actual = np.array([r["costs"][a] for r, a in zip(rows, chosen)])
         declared = np.array([lock["costs"][a] for a in chosen])
@@ -402,6 +411,8 @@ def final(root):
             ]
         )
         accepted = confidence >= 0.95
+        errors = accepted & (correct == 0)
+        measured[name] = dict(cost=actual, accepted=accepted, errors=errors)
         oracle = np.array([max(r["f1"].values()) for r in rows])
         report["models"][name] = dict(
             mean_task_binding_f1=float(outcomes[name].mean()),
@@ -417,6 +428,7 @@ def final(root):
             selective_risk=(
                 float(np.mean(1 - correct[accepted])) if accepted.any() else None
             ),
+            selective_risk_interval=risk_interval(errors, accepted, rows),
         )
     for control in ("fixed", "global_policy", "random"):
         comparison = interval(outcomes["conditional"], outcomes[control], rows)
@@ -427,6 +439,52 @@ def final(root):
         comparison["actual_cost_ratio"] = a["actual_action_seconds"] / max(
             1e-12, b["actual_action_seconds"]
         )
+        names = sorted({r["dialogue"] for r in rows})
+        group = np.array([names.index(r["dialogue"]) for r in rows])
+        draws = np.random.default_rng(7).multinomial(
+            len(names), np.full(len(names), 1 / len(names)), size=2000
+        )
+        total = lambda values: draws @ np.bincount(
+            group, weights=values, minlength=len(names)
+        )
+        costs = [total(measured[n]["cost"]) for n in ("conditional", control)]
+        valid = costs[1] > 0
+        saving = 1 - costs[0][valid] / costs[1][valid]
+        comparison["actual_cost_saving"] = 1 - comparison["actual_cost_ratio"]
+        comparison["actual_cost_saving_adjusted"] = (
+            np.quantile(saving, [0.025 / 4, 1 - 0.025 / 4]).tolist()
+            if len(saving)
+            else None
+        )
+        accepted = [total(measured[n]["accepted"]) for n in ("conditional", control)]
+        errors = [total(measured[n]["errors"]) for n in ("conditional", control)]
+        valid = (accepted[0] > 0) & (accepted[1] > 0)
+        difference = (
+            errors[0][valid] / accepted[0][valid]
+            - errors[1][valid] / accepted[1][valid]
+        )
+        bounds = [
+            report["models"][n]["selective_risk_interval"]
+            for n in ("conditional", control)
+        ]
+        adequate = all(
+            v["groups"]["dialogue"]["adequate"] and v["conservative_envelope"]
+            for v in bounds
+        )
+        upper = (
+            max(
+                float(np.quantile(difference, 1 - 0.025 / 4)),
+                bounds[0]["conservative_envelope"][1]
+                - bounds[1]["conservative_envelope"][0],
+            )
+            if adequate and len(difference)
+            else None
+        )
+        comparison["selective_risk_increase_upper"] = upper
+        comparison["selective_risk_margin"] = 0.01
+        comparison["selective_risk_gate"] = (
+            "INCONCLUSIVE" if upper is None else "PASS" if upper <= 0.01 else "FAIL"
+        )
         comparison["semantic_gate"] = (
             "BLOCKED: task-binding endpoint and no independent semantic gold"
         )
@@ -435,7 +493,17 @@ def final(root):
             if comparison["estimate"] >= 0.05
             and comparison["adjusted"][0] > 0
             and abs(comparison["actual_cost_ratio"] - 1) <= 0.01
+            and comparison["selective_risk_gate"] == "PASS"
             else "FAIL_OR_COST_UNMATCHED"
+        )
+        comparison["task_binding_cost_diagnostic"] = (
+            "PASS"
+            if comparison["actual_cost_saving"] >= 0.25
+            and comparison["actual_cost_saving_adjusted"]
+            and comparison["actual_cost_saving_adjusted"][0] >= 0.25
+            and comparison["adjusted"][0] >= -0.01
+            and comparison["selective_risk_gate"] == "PASS"
+            else "FAIL_OR_INCONCLUSIVE"
         )
         report.setdefault("comparisons", {})[control] = comparison
     for kind in ("coref", "generative"):

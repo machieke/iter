@@ -16,6 +16,20 @@ from perception.spectral import (
 from perception.structured_observations import validate_observations
 
 
+def test_rare_event_bounds_widen_with_multiplicity_and_zero_coverage_is_unavailable():
+    from experiments.semantic.cycle7_metrics import ratio_interval
+
+    rows = [dict(document=str(i // 10), expression=str(i // 5)) for i in range(100)]
+    ordinary = ratio_interval(np.zeros(100), np.ones(100), rows)
+    adjusted = ratio_interval(np.zeros(100), np.ones(100), rows, family=12)
+    assert (
+        0 < ordinary["conservative_envelope"][1] < adjusted["conservative_envelope"][1]
+    )
+    absent = ratio_interval(np.zeros(100), np.zeros(100), rows, family=12)
+    assert absent["value"] is None and absent["conservative_envelope"] is None
+    assert not any(v["adequate"] for v in absent["groups"].values())
+
+
 def test_spectral_identity_rotation_and_native_reconstruction():
     rng = np.random.default_rng(7)
     x = rng.normal(size=(300, 16)) * np.geomspace(0.01, 5, 16) + 2

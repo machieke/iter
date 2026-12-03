@@ -491,6 +491,11 @@ def final(root):
     known = np.array([bool(r["targets"]) for r in rows])
     available = np.array([bool(r["candidates"]) for r in rows])
     ranks, report = {}, dict(population=len(rows), methods={}, comparisons={})
+    family = max(3, len(calibration["models"]))
+    report["grounding_multiplicity_family"] = family
+    report["grounding_multiplicity_note"] = (
+        "Conservative pre-final amendment: adjust across every reported method, exceeding the three-family protocol minimum"
+    )
     for name, cal in calibration["models"].items():
         rank = scores.rank(name, ids)
         ranks[name] = rank
@@ -505,10 +510,15 @@ def final(root):
             & complete
         )
         correct = np.array([c in r["targets"] for c, r in zip(rank["best"], rows)])
-        unknown_precision = ratio_interval(reject & ~known, reject, rows)
-        unknown_recall = ratio_interval(reject & ~known, ~known & available, rows)
-        coverage = ratio_interval(accept & known, known, rows)
-        risk = ratio_interval(accept & ~correct, accept, rows)
+        unknown_precision = ratio_interval(reject & ~known, reject, rows, family=family)
+        unknown_recall = ratio_interval(
+            reject & ~known, ~known & available, rows, family=family
+        )
+        coverage = ratio_interval(accept & known, known, rows, family=family)
+        risk = ratio_interval(accept & ~correct, accept, rows, family=family)
+        lexical_recall = ratio_interval(
+            (rank["rank"] <= 10) & known, known, rows, family=family
+        )
         unknown_gate = ratio_gate(unknown_precision, 0.8, True) and ratio_gate(
             unknown_recall, 0.7, True
         )
@@ -541,6 +551,10 @@ def final(root):
             )
         report["methods"][name] = dict(
             discrimination=summary(rank, rows),
+            lexical_candidate_recall_at_10=lexical_recall,
+            lexical_recall_gate=(
+                "PASS" if ratio_gate(lexical_recall, 0.95, True) else "FAIL"
+            ),
             proper=p["metrics"],
             aliased_unknown_precision=unknown_precision,
             aliased_unknown_recall=unknown_recall,
@@ -570,7 +584,7 @@ def final(root):
                 ranks[baseline]["correct"],
                 rows,
                 "macro",
-                family=2,
+                family=4,
             )
             result = gate(comparison)
             if comparison["estimate"] is None or comparison["estimate"] < 0.05:

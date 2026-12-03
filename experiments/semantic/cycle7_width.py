@@ -588,9 +588,12 @@ def final(root):
                 width_counts={
                     str(w): int(np.sum(chosen == i)) for i, w in enumerate(WIDTHS)
                 },
-                risk=ratio_interval(error & accepted, accepted, rows),
+                risk=ratio_interval(error & accepted, accepted, rows, family=4),
                 known_coverage=ratio_interval(
-                    accepted & results[-1]["known"], results[-1]["known"], rows
+                    accepted & results[-1]["known"],
+                    results[-1]["known"],
+                    rows,
+                    family=4,
                 ),
                 mrr_comparison=paired(rr, results[-1]["rr"], rows, family=4),
                 macro_comparison=paired(

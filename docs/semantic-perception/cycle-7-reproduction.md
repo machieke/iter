@@ -47,7 +47,7 @@ The locks bind all fitted registries, selections, calibration parameters and fea
 
 ## Clean-checkout verification
 
-Create a detached worktree at the tested revision and symlink the verified `.semantic` cycle directories plus the existing `.venv-semantic` environment. Run from that clean worktree, with output paths under the ignored Cycle 7 artifact root. Each verification command gets a distinct guarded job name:
+Create a detached worktree at the tested revision. Create real `.semantic/` and `.venv-semantic/` directories there, then symlink their children to the verified cycle directories and existing environment files. The trailing-slash ignore rules do not ignore a symlink replacing the whole directory: the first setup attempt exposed this and was rejected before verification; its failed receipt is retained. Run from the clean worktree, with output paths under the ignored Cycle 7 artifact root. Each verification command gets a distinct guarded job name:
 
 ```bash
 .venv-semantic/bin/python -m experiments.semantic.cycle7_reproduce fits \

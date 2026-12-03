@@ -467,6 +467,31 @@ def final(root):
             "final"
         ],
     )
+    primary = json.loads((root / "primary-selection.json").read_text())
+    scales = [primary["normalization"][f"native-{m}"]["scale"] for m in range(3)]
+    # Unit-normalized concatenation is a positive affine rescaling of the
+    # existing training-standardized fusion scores, so global ranks agree.
+    # Training means subtract a candidate-independent constant and do not rank.
+    fusion = score(
+        np.concatenate(
+            [unit(evaluation.vectors[m][final_ids]) / scales[m] for m in range(3)],
+            axis=1,
+        ),
+        np.concatenate(
+            [unit(evaluation.vectors[m][evaluation.n :]) for m in range(3)], axis=1
+        ),
+        rows,
+        evaluation.data.inventory,
+        np.logical_and.reduce([evaluation.complete[m][final_ids] for m in range(3)]),
+        np.logical_and.reduce(
+            [evaluation.complete[m][evaluation.n :] for m in range(3)]
+        ),
+    )
+    report["native_global_fusion"] = dict(
+        **fusion["summary"],
+        query_encoder_calls=3,
+        scope="Global ranking from the same training-standardized three-native fusion used in lexical evaluation; no transfer or encoder-cost-saving claim",
+    )
     native_conditioning = json.loads(
         (root / "native-conditioning-selection.json").read_text()
     )
@@ -574,12 +599,17 @@ def final(root):
         )
         report["directions"][direction] = entry
         save(root / "alignment-results.json", report)
-    for m, value in natives.items():
+    for m, value in list(natives.items()) + [("fusion", fusion)]:
         interval = ratio_interval(
-            (value["rank"] <= 20) & value["known"], value["known"], rows
+            (value["rank"] <= 20) & value["known"], value["known"], rows, family=4
         )
-        report["native"][str(m)]["r20_interval"] = interval
-        report["native"][str(m)]["r20_gate"] = (
+        record = (
+            report["native_global_fusion"]
+            if m == "fusion"
+            else report["native"][str(m)]
+        )
+        record["r20_interval"] = interval
+        record["r20_gate"] = (
             "PASS"
             if interval["conservative_envelope"]
             and interval["conservative_envelope"][0] >= 0.95

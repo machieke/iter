@@ -319,6 +319,36 @@ def reconcile(root):
                     artifact="cycle-7-readout-registry.json",
                 )
             )
+    for model, record in read("probe-results")["models"].items():
+        for task, result in record.items():
+            cells.append(
+                dict(
+                    id=f"additional-probe-{model}-{task}",
+                    package="WP03",
+                    status=(
+                        "EXECUTED" if result["status"] == "COMPLETED" else "UNAVAILABLE"
+                    ),
+                    reason=(
+                        None
+                        if result["status"] == "COMPLETED"
+                        else "No adequately supported shared labels in the source/expression-disjoint held-out population"
+                    ),
+                    artifact="cycle-7-probe-results.json",
+                    training_rows=result["train"],
+                    heldout_rows=result["heldout"],
+                )
+            )
+    for model, record in read("native-conditioning-selection").items():
+        for name in record["attempts"]:
+            cells.append(
+                dict(
+                    id=f"additional-native-conditioning-{model}-{name}",
+                    package="WP04",
+                    status="EXECUTED",
+                    artifact="cycle-7-native-conditioning-selection.json",
+                    evaluation_role="Complete development selection; selected native treatment evaluated separately on final",
+                )
+            )
     for direction, result in evidence["alignment-results"]["directions"].items():
         for gate in ("gain_gate", "native_noninferiority_gate", "sense_gain_gate"):
             cells.append(
@@ -327,6 +357,41 @@ def reconcile(root):
                     package="WP11",
                     status="PASSED" if result[gate] == "PASS" else "FAILED",
                     artifact="cycle-7-alignment-results.json",
+                )
+            )
+    for method, result in evidence["primary-results"]["methods"].items():
+        for gate in ("lexical_recall_gate", "unknown_gate", "grounding_gate"):
+            cells.append(
+                dict(
+                    id=f"gate-primary-{method}-{gate}",
+                    package="WP11/16",
+                    status="PASSED" if result[gate] == "PASS" else "FAILED",
+                    artifact="cycle-7-primary-metrics.json",
+                )
+            )
+    global_methods = dict(evidence["alignment-results"]["native"])
+    global_methods["fusion"] = evidence["alignment-results"]["native_global_fusion"]
+    for method, result in global_methods.items():
+        cells.append(
+            dict(
+                id=f"gate-global-recall-{method}",
+                package="WP11",
+                status="PASSED" if result["r20_gate"] == "PASS" else "FAILED",
+                artifact="cycle-7-alignment-results.json",
+            )
+        )
+    for model, result in evidence["width-results"]["models"].items():
+        for method in ("fixed-256", "conditional", "global", "random"):
+            cells.append(
+                dict(
+                    id=f"gate-width-{model}-{method}",
+                    package="WP10",
+                    status=(
+                        "PASSED"
+                        if result["methods"][method]["gate"] == "PASS"
+                        else "FAILED"
+                    ),
+                    artifact="cycle-7-width-results.json",
                 )
             )
     additions = [

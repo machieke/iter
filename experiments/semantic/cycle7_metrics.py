@@ -1,6 +1,7 @@
 """Multi-gold endpoints and paired document/expression bootstrap, seed 7."""
 
 from collections import defaultdict
+from statistics import NormalDist
 
 import numpy as np
 
@@ -144,7 +145,9 @@ def gate(comparison, margin=0):
     return "PASS" if all(g["adjusted"][0] > margin for g in groups.values()) else "FAIL"
 
 
-def ratio_interval(numerator, denominator, rows, repetitions=2000):
+def ratio_interval(numerator, denominator, rows, repetitions=2000, family=1):
+    if family < 1:
+        raise ValueError("Positive multiplicity family required")
     numerator = np.asarray(numerator, float)
     denominator = np.asarray(denominator, float)
     value = float(numerator.sum() / denominator.sum()) if denominator.sum() else None
@@ -163,7 +166,9 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
         support = len({rows[i][grouping] for i in np.flatnonzero(denominator)})
         groups[grouping] = dict(
             interval=(
-                np.quantile(samples, [0.025, 0.975]).tolist() if len(samples) else None
+                np.quantile(samples, [0.025 / family, 1 - 0.025 / family]).tolist()
+                if len(samples)
+                else None
             ),
             denominator_groups=support,
             adequate=bool(denominator.sum() >= 20 and support >= 5),
@@ -171,7 +176,7 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
     n = float(denominator.sum())
     wilson = None
     if n:
-        z = 1.959963984540054
+        z = NormalDist().inv_cdf(1 - 0.025 / family)
         center = (value + z * z / (2 * n)) / (1 + z * z / n)
         half = (
             z * np.sqrt(value * (1 - value) / n + z * z / (4 * n * n)) / (1 + z * z / n)
@@ -182,6 +187,8 @@ def ratio_interval(numerator, denominator, rows, repetitions=2000):
     )
     return dict(
         value=value,
+        family=family,
+        confidence_scope="Bonferroni-adjusted grouped bounds and Wilson reference",
         denominator=int(n),
         groups=groups,
         wilson_iid_reference=wilson,
