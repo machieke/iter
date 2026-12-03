@@ -40,18 +40,38 @@ def pack(raw):
         for mention in cluster:
             a, b = mention["pos"]
             positions = token_offsets[mention["sent_id"]]
-            mentions.append(dict(start=positions[a][0], end=positions[b-1][1],
-                                 sentence=mention["sent_id"], type=mention["type"]))
+            mentions.append(
+                dict(
+                    start=positions[a][0],
+                    end=positions[b - 1][1],
+                    sentence=mention["sent_id"],
+                    type=mention["type"],
+                )
+            )
         clusters.append(dict(id=identifier + ":entity:" + str(i), mentions=mentions))
-    gold = dict(clusters=clusters, relations=[dict(subject=r["h"], object=r["t"],
-                predicate=r["r"], evidence_sentences=r["evidence"]) for r in raw["labels"]])
-    return dict(id=identifier, source=source, text=text, sentence_offsets=sentences), gold
+    gold = dict(
+        clusters=clusters,
+        relations=[
+            dict(
+                subject=r["h"],
+                object=r["t"],
+                predicate=r["r"],
+                evidence_sentences=r["evidence"],
+            )
+            for r in raw["labels"]
+        ],
+    )
+    return dict(
+        id=identifier, source=source, text=text, sentence_offsets=sentences
+    ), gold
 
 
 def build(root):
     root = Path(root)
     if (root / "component-corpus.json").exists():
-        raise FileExistsError("Immutable cohort exists; use a new reproduction directory")
+        raise FileExistsError(
+            "Immutable cohort exists; use a new reproduction directory"
+        )
     old = json.loads(Path(".semantic/cycle-8/redocred-corpus.json").read_text())
     index, sources = NearIndex(), set()
     for text in previous_contexts():
@@ -65,7 +85,9 @@ def build(root):
         index.add(json.loads(line)["text"])
     groups = defaultdict(list)
     for part in ("train", "dev", "test"):
-        path = Path(".semantic/cycle-8/new-sources/re-docred") / (part + "_revised.json")
+        path = Path(".semantic/cycle-8/new-sources/re-docred") / (
+            part + "_revised.json"
+        )
         raws = source_rows(path)
         path.chmod(0o600)
         try:
@@ -74,14 +96,25 @@ def build(root):
         finally:
             path.chmod(0)
         for raw in raws:
-            split = "train" if part == "train" else "final" if part == "test" else (
-                "calibration" if int(digest(["cycle9-component", raw["title"]]), 16) % 2 == 0 else "development")
+            split = (
+                "train"
+                if part == "train"
+                else "final"
+                if part == "test"
+                else (
+                    "calibration"
+                    if int(digest(["cycle9-component", raw["title"]]), 16) % 2 == 0
+                    else "development"
+                )
+            )
             groups[split].append(raw)
     corpus, labels, manifest, excluded = {}, {}, [], Counter()
     seen = NearIndex()
     for split, cap in CAPS.items():
         corpus[split] = []
-        for raw in sorted(groups[split], key=lambda r: digest(["cycle9-component", r["title"]])):
+        for raw in sorted(
+            groups[split], key=lambda r: digest(["cycle9-component", r["title"]])
+        ):
             row, gold = pack(raw)
             if row["source"] in sources:
                 excluded[split + "_exposed_source"] += 1
@@ -101,22 +134,50 @@ def build(root):
             else:
                 row["labels"] = gold
             corpus[split].append(row)
-            manifest.append(dict(id=row["id"], split=split, source_hash=digest(row["source"]),
-                                 context_hash=digest(normalized(row["text"]))))
+            manifest.append(
+                dict(
+                    id=row["id"],
+                    split=split,
+                    source_hash=digest(row["source"]),
+                    context_hash=digest(normalized(row["text"])),
+                )
+            )
     save(root / "component-corpus.json", corpus)
     save(root / "component-final-labels.json", labels)
     save(root / "component-manifest.json", manifest)
-    lock = dict(source="https://github.com/tonytan48/Re-DocRED", revision="ccfb54f5ddf5836027c87badda10f6dfc56efaac",
-                source_sha256=SOURCE_HASHES, prior_cohort_sha256=sha(".semantic/cycle-8/redocred-corpus.json"),
-                counts={s:len(rows) for s,rows in corpus.items()}, exclusions=dict(excluded),
-                artifacts={p.name:sha(p) for p in (root / "component-corpus.json",root / "component-final-labels.json",root / "component-manifest.json")},
-                manifest=manifest, annotation_scope="Existing human entity clusters and relations only; no full contextual semantic or independently reviewed query gold",
-                full_semantic_gate="BLOCKED_ANNOTATION", independent_reviewed_messages=0, independent_reviewed_sequences=0,
-                deduplication="Source title, normalized full text, five-token Jaccard >= .8 against earlier contexts and across this cohort",
-                license="MIT repository; Wikipedia/Wikidata text and provenance remain outside Git")
+    lock = dict(
+        source="https://github.com/tonytan48/Re-DocRED",
+        revision="ccfb54f5ddf5836027c87badda10f6dfc56efaac",
+        source_sha256=SOURCE_HASHES,
+        prior_cohort_sha256=sha(".semantic/cycle-8/redocred-corpus.json"),
+        counts={s: len(rows) for s, rows in corpus.items()},
+        exclusions=dict(excluded),
+        artifacts={
+            p.name: sha(p)
+            for p in (
+                root / "component-corpus.json",
+                root / "component-final-labels.json",
+                root / "component-manifest.json",
+            )
+        },
+        manifest=manifest,
+        annotation_scope="Existing human entity clusters and relations only; no full contextual semantic or independently reviewed query gold",
+        full_semantic_gate="BLOCKED_ANNOTATION",
+        independent_reviewed_messages=0,
+        independent_reviewed_sequences=0,
+        deduplication="Source title, normalized full text, five-token Jaccard >= .8 against earlier contexts and across this cohort",
+        license="MIT repository; Wikipedia/Wikidata text and provenance remain outside Git",
+    )
     save(root / "component-data-lock.json", lock)
     (root / "component-final-labels.json").chmod(0)
-    print(json.dumps({k:lock[k] for k in ("counts","exclusions","artifacts","full_semantic_gate")}))
+    print(
+        json.dumps(
+            {
+                k: lock[k]
+                for k in ("counts", "exclusions", "artifacts", "full_semantic_gate")
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

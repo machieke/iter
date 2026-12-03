@@ -136,6 +136,10 @@ async def run_worker(config_file, once=False):
     import fcntl
 
     config = load_config(config_file)
+    if config.get("atomspace"):
+        from .atom_worker import run_atom_worker
+
+        return await run_atom_worker(config, once)
     database = config_path(config, "database", ".semantic/state.sqlite3")
     database.parent.mkdir(parents=True, exist_ok=True)
     # SQLite serializes ingress; this lock additionally serializes memory revisions across workers.
