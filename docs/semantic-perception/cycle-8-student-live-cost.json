@@ -1,0 +1,529 @@
+{
+  "rows": 32,
+  "query_ids": [
+    "fews-observation:dbbee8fe2295746c1f1a620b0d96f09484e10d2ea26fefe7b8ca83789f8fc730",
+    "fews-observation:ace6044937587f572bfa5e1b8b8da2474365aa9d4a248af4cab7db832b7c4d51",
+    "fews-observation:b99d91ff7ce9cb5229f5dafd16ac77fe8f2cc0ccf3e6225bbac297ca06514fff",
+    "fews-observation:9adb3e2d040ce4dcc2c6c5ad0af025eb42fd3bc09cb4547ff2dc3931cdf0a395",
+    "fews-observation:af662884b6e058adeb8ef547865aa80e5812d760fb3a8b9b3524c22debe404d6",
+    "fews-observation:057d9a7e4b7ff8228267b6b40e026dc8d03d1ccfd30b99f247a2648d212427fc",
+    "fews-observation:38543f0ea3d1e6114f2926310a624845a9048a230558f03e37805b9559e74677",
+    "fews-observation:25b36d9ea2fe3c5c04a5d14e1ca0442abab15db387a97a9193ed968947e7cb37",
+    "fews-observation:c3df7e3a16e956d07d12873f6713cc315f25b7019fcba42540522e72c948412f",
+    "fews-observation:bb46fe134c79db7e35eb717594e34eff187ada840b623a3bc4cf0c99d8ad8316",
+    "fews-observation:bb46cdf7bb3d930c4a764667d7d5c92c5ec363b83b29730968fba2e7e31fa4a2",
+    "fews-observation:fbdd2e5677a38488a324904ebc3fcbe2ec4ce975f9e1a277e4b182fc1c3630ff",
+    "fews-observation:d5af8723feb76089972a14beb526be7e313edec933af53db7d83adb65d040e64",
+    "fews-observation:0a05a04fa6e73f0ea04fce55ac746436c0a108c878101c843071255961d941a8",
+    "fews-observation:4c913517357bea863eb673de4dcda8f5f5e7a5620a0dd2fb8a334a0063c7f5f3",
+    "fews-observation:befa859bb3266fee35e97ae2ce19aad6465a15daa9a3fc17a0cbf00e12f1f389",
+    "fews-observation:082f6071c3874d529e6e348f02b7585a3301b238cd4643232d0f12a711702912",
+    "fews-observation:75ca7dc40c300f1b669df429fdab79dadd908e3e3ad504ef9bceae49f52fed11",
+    "fews-observation:ff0871e1994469291476c52931dbf099d655d5e36b3ba3d2215d8d17978d5189",
+    "fews-observation:adf7e40edf171b9d8e76250d89fccc41c71df2d208ee0fddc581646b361a5102",
+    "fews-observation:f09ae2cddc11505ca0e2b502d5964672c2f9965602901046f25b9329131824c7",
+    "fews-observation:7c6c675da7f5bff68315bccb85bd28619401c9cfda07c764fced87544bb708c3",
+    "fews-observation:a4872fe729450df53682ee7e8187b1da4a2f202af2c5fe3a91892e51099eb2f8",
+    "fews-observation:e3002b8386a8900140c8edd6f146b9050d6cbfaa80960ab9d487121a5a428ba6",
+    "fews-observation:2ec83549e93a1a85eabac51931f99220f90f1cd0ddc4bedfd0956aab47204170",
+    "fews-observation:99eba98d00d4021367294a22c9e5880f312f545beb13b1f1b92b7fe573bd7f2d",
+    "fews-observation:1c84bbda1e105bb6c2faba5e2df2a353623404989080ef646a952818ec993244",
+    "fews-observation:bcf86d54985aacc54d39bbf8d06de39517a3f01dbc49ae3888fee4d0d7166900",
+    "fews-observation:3d973e75969c7060cba975ec85b74a9174401d65c986e0bc73491512e59ff56c",
+    "fews-observation:832ac51ec54102432b5e1a216842063b899744e4bc200a331809883ea4b4acd3",
+    "fews-observation:55d7b1a541dab55e322c1ccf9d32cdd4652ad9a8aa4e64687b41356f245a77cc",
+    "fews-observation:dc36e80123818ac53053bafaed4a5e1c80879bd1e474ef7d1ad95ce4a76dee9f"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "methods": {
+    "teacher": {
+      "method": "fusion-0-1-2",
+      "mean_seconds": 0.7948323975045544,
+      "latency_quantiles": [
+        0.7348037473857403,
+        1.3484871475957334,
+        1.4045927229337394
+      ],
+      "saving": 0.0,
+      "paired_cost_saving": null,
+      "component_mean": {
+        "encode": 0.7836892069705451,
+        "transform": 8.47290890912215e-05,
+        "retrieval": 0.011058461444918066
+      },
+      "query_encoder_passes": 3,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "REFERENCE"
+    },
+    "student-0": {
+      "method": "student-0-0-residual-fullkl",
+      "mean_seconds": 0.4543510651759182,
+      "latency_quantiles": [
+        0.43142253439873457,
+        0.7549168756231666,
+        0.7872311264276505
+      ],
+      "saving": 0.42836871445805047,
+      "paired_cost_saving": {
+        "estimate": 0.42836871445805047,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.41866208930449034,
+              0.4359210169404787
+            ],
+            "adjusted": [
+              0.41641757499484483,
+              0.4375895287595158
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.41866654593011726,
+              0.43670717640496964
+            ],
+            "adjusted": [
+              0.41684807584015043,
+              0.43857702956136063
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.44146916223689914,
+        "transform": 0.0019161063828505576,
+        "retrieval": 0.010965796556168547
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "PASS"
+    },
+    "student-1": {
+      "method": "student-1-0-residual-supervised",
+      "mean_seconds": 0.13215872794777775,
+      "latency_quantiles": [
+        0.12234505824744701,
+        0.22364987339824438,
+        0.23242743825539944
+      ],
+      "saving": 0.8337275526731149,
+      "paired_cost_saving": {
+        "estimate": 0.8337275526731149,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.8312343382112712,
+              0.8360157389947688
+            ],
+            "adjusted": [
+              0.8304679777499249,
+              0.8365773965876886
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.8310480682948546,
+              0.8359298650846477
+            ],
+            "adjusted": [
+              0.8304600803668287,
+              0.8362881637310593
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.11913931629775713,
+        "transform": 0.0019175711010272305,
+        "retrieval": 0.0111018405489934
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "PASS"
+    },
+    "student-2": {
+      "method": "student-2-0-ridge",
+      "mean_seconds": 0.23733662470476702,
+      "latency_quantiles": [
+        0.21908897999674082,
+        0.4011218952946365,
+        0.41681070020422323
+      ],
+      "saving": 0.7014004141629027,
+      "paired_cost_saving": {
+        "estimate": 0.7014004141629027,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.6986852795752038,
+              0.7045130490287065
+            ],
+            "adjusted": [
+              0.6982755385493106,
+              0.7050588360599679
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.6987405972528694,
+              0.7043985180307334
+            ],
+            "adjusted": [
+              0.6981556301981716,
+              0.7051921925269866
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.22435823071282357,
+        "transform": 0.0019263330420168738,
+        "retrieval": 0.011052060949926576
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "PASS"
+    },
+    "native-0": {
+      "method": "native-0",
+      "mean_seconds": 0.45120014252218726,
+      "latency_quantiles": [
+        0.4191001122817397,
+        0.7515326444990933,
+        0.7569734477438033
+      ],
+      "saving": 0.4323329749280861,
+      "paired_cost_saving": {
+        "estimate": 0.4323329749280861,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.42212205496734595,
+              0.4406757170595711
+            ],
+            "adjusted": [
+              0.4198353280050795,
+              0.44219487435516397
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.42170981258524753,
+              0.4407151787138065
+            ],
+            "adjusted": [
+              0.41953271900332034,
+              0.4423819552139312
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.4477764913463034,
+        "transform": 3.7913753961523376e-05,
+        "retrieval": 0.0033857374219223857
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "REFERENCE"
+    },
+    "native-1": {
+      "method": "native-1",
+      "mean_seconds": 0.12272003554971889,
+      "latency_quantiles": [
+        0.11214794497936964,
+        0.21174494735896587,
+        0.21839660145342346
+      ],
+      "saving": 0.8456026252389697,
+      "paired_cost_saving": {
+        "estimate": 0.8456026252389697,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.8429829280438592,
+              0.8483360420735163
+            ],
+            "adjusted": [
+              0.8424748424831854,
+              0.8490393144931025
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.8431283278370969,
+              0.8482845001041228
+            ],
+            "adjusted": [
+              0.8425715453625205,
+              0.8490186561282065
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.11917618999723345,
+        "transform": 3.785453736782074e-05,
+        "retrieval": 0.0035059910151176155
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "REFERENCE"
+    },
+    "native-2": {
+      "method": "native-2",
+      "mean_seconds": 0.2273916325260264,
+      "latency_quantiles": [
+        0.2066699992865324,
+        0.3943701507523656,
+        0.39694346031174066
+      ],
+      "saving": 0.7139124760893715,
+      "paired_cost_saving": {
+        "estimate": 0.7139124760893715,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.710305484254672,
+              0.7177942376242615
+            ],
+            "adjusted": [
+              0.7097582356603155,
+              0.7185634956600134
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.7103390343685652,
+              0.717744989882958
+            ],
+            "adjusted": [
+              0.7095647123721448,
+              0.7185527285130703
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.22385432010438913,
+        "transform": 3.705437605579694e-05,
+        "retrieval": 0.00350025804558148
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "REFERENCE"
+    },
+    "encoder-router": {
+      "method": "pre-encoder-native-router",
+      "mean_seconds": 0.18151925707934424,
+      "latency_quantiles": [
+        0.18601489067077637,
+        0.22300434531643987,
+        0.23569887029007075
+      ],
+      "saving": 0.7716257444346257,
+      "paired_cost_saving": {
+        "estimate": 0.7716257444346257,
+        "observations": 32,
+        "repetitions": 2000,
+        "seed": 7,
+        "family": 3,
+        "estimand": "One minus ratio of total treatment/reference costs; same point and bootstrap estimand",
+        "groups": {
+          "document": {
+            "groups": 30,
+            "nominal": [
+              0.7410202188577547,
+              0.7956222728973467
+            ],
+            "adjusted": [
+              0.7364283428082217,
+              0.8002814920505681
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          },
+          "expression": {
+            "groups": 30,
+            "nominal": [
+              0.740217204736278,
+              0.7975998962378087
+            ],
+            "adjusted": [
+              0.7326874861628644,
+              0.8020710414065582
+            ],
+            "valid_replicates": 2000,
+            "adequate": true
+          }
+        }
+      },
+      "component_mean": {
+        "encode": 0.17797027726192027,
+        "transform": 3.739696694537997e-05,
+        "retrieval": 0.0035115828504785895
+      },
+      "query_encoder_passes": 1,
+      "cached_top20_parity_rows": 96,
+      "comparisons": 96,
+      "cost_gate": "REFERENCE",
+      "actual_relative_cost_to_strongest_native": 1.4791330222993897,
+      "actual_cost_parity_within_one_percent": false,
+      "actual_cost_within_reference_budget": false
+    }
+  },
+  "startup_seconds": {
+    "0": 6.346156544983387,
+    "1": 5.557228475809097,
+    "2": 1.815236259251833
+  },
+  "index": {
+    "teacher": {
+      "seconds": 0.2098736446350813,
+      "bytes": 144973824,
+      "prototype_encoders": 3
+    },
+    "student-0": {
+      "seconds": 0.24617825262248516,
+      "bytes": 144973824,
+      "prototype_encoders": 3
+    },
+    "student-1": {
+      "seconds": 0.24443835765123367,
+      "bytes": 144973824,
+      "prototype_encoders": 3
+    },
+    "student-2": {
+      "seconds": 0.24374495074152946,
+      "bytes": 144973824,
+      "prototype_encoders": 3
+    },
+    "native-0": {
+      "seconds": 0.027177587151527405,
+      "bytes": 48324608,
+      "prototype_encoders": 1
+    },
+    "native-1": {
+      "seconds": 0.026946403086185455,
+      "bytes": 48324608,
+      "prototype_encoders": 1
+    },
+    "native-2": {
+      "seconds": 0.026992499828338623,
+      "bytes": 48324608,
+      "prototype_encoders": 1
+    }
+  },
+  "fresh_inference": {
+    "0": {
+      "query_maximum_absolute_error": 3.814697265625e-05,
+      "prototype_maximum_absolute_error": 3.2901763916015625e-05,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 293,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    },
+    "1": {
+      "query_maximum_absolute_error": 1.71661376953125e-05,
+      "prototype_maximum_absolute_error": 7.62939453125e-06,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 326,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    },
+    "2": {
+      "query_maximum_absolute_error": 2.810731530189514e-06,
+      "prototype_maximum_absolute_error": 2.8312206268310547e-06,
+      "tolerance": 0.0001,
+      "status": "PASS",
+      "forward_calls": 356,
+      "result_cache_entries": 0,
+      "prototype_ids_hash": "152bab2255c81a35b86d1da3093b364a75ffa6ebc1ec82cab13c3f5973e3aa92"
+    }
+  },
+  "scope": "Direct serial encoding + adapter + exact search, randomized method order per query; all three models resident to avoid repeated load bias; startup and offline indexes separate; warm steady-state latency only",
+  "precision": "FP32 native inference / FP64 adapter and exact retrieval",
+  "threads": 2,
+  "dependencies_and_weights_reused": true,
+  "result_cache_reused": false,
+  "teacher_at_student_inference": false
+}
