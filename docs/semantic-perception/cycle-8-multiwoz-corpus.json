@@ -1,0 +1,56 @@
+{
+  "source": "https://github.com/budzianowski/multiwoz/tree/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2",
+  "revision": "fe0c8e65cfcd8462bd33c86e35f21addc84ca82b",
+  "license": "MIT repository; underlying dataset attribution preserved in private source README",
+  "counts": {
+    "train": {
+      "dialogues": 512,
+      "user_turns": 3401,
+      "correction_events": 206,
+      "annotated_spans": 861,
+      "deleted_slots": 69
+    },
+    "calibration": {
+      "dialogues": 128,
+      "user_turns": 926,
+      "correction_events": 65,
+      "annotated_spans": 260,
+      "deleted_slots": 6
+    },
+    "development": {
+      "dialogues": 128,
+      "user_turns": 941,
+      "correction_events": 52,
+      "annotated_spans": 252,
+      "deleted_slots": 16
+    },
+    "final": {
+      "dialogues": 500,
+      "user_turns": 3701,
+      "correction_events": 254,
+      "annotated_spans": 1008,
+      "deleted_slots": 47
+    }
+  },
+  "exclusions": {
+    "train_hash_cap": 7925,
+    "calibration_hash_cap": 389,
+    "development_hash_cap": 355,
+    "final_whole_context_near": 1,
+    "final_hash_cap": 499
+  },
+  "unlocated_copy_annotations": {
+    "train": 85,
+    "calibration": 22,
+    "development": 25,
+    "final": 120
+  },
+  "schemas_sha256": "9df989dc23e0c85844c22f89440819eae98e0ae7e479b7962b62af561c22554d",
+  "population": "Human task-oriented dialogue; task state changes, not lexical WSD or scope gold",
+  "independent_human_review": false,
+  "inference_inputs": "Text and published schemas plus training vocabulary; no gold service IDs",
+  "duplicate_unit": "Source dialogue IDs and whole-context normalized five-token Jaccard >= .8 including prior dialogue corpora",
+  "corpus_sha256": "7b13518c82fa85987d6036f8589c0857aa77cd574718bd1f8efbc75944f1f7d1",
+  "labels_sha256": "5b0385cb5841e19a666ae6de1c6a3ddd35cef72e9b0c2bd91660d550d49a7332",
+  "manifest_sha256": "06e4a5079f17c4db9cb100bf2cdc1fdf7a7ee0ed14728aa9d543fef0fbe93285"
+}

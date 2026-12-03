@@ -226,3 +226,32 @@ def test_teacher_fusion_matches_training_standardized_scores():
     w, b = analytic(unit(q[0]), fuse(q, scales), "orthogonal")
     assert w.shape == (8, 24) and b.shape == (24,)
     assert np.allclose(w @ w.T, np.eye(8), atol=1e-12)
+
+
+def test_finite_observations_cannot_invent_ids_predicates_or_scope():
+    from perception.constrained_observations import classify, inventory, validate
+
+    occurrences = inventory("source:one", "A is part of B", [(0, 1), (13, 14)])
+    a, b = [o["id"] for o in occurrences]
+    result = classify(occurrences, [(a, b)], ["P361"], [[3.0, 1.0]], "model:v1")
+    assert result[0]["predicate"] == "P361"
+    assert result[0]["source_id"] == "source:one"
+    assert result[0]["evidence_span"] == [0, 14]
+    assert result[0]["constraint"] == "finite-candidate-classification"
+    assert result[0]["polarity"] == "UNKNOWN" and not result[0]["asserted_world_fact"]
+    assert (
+        classify(occurrences, [(a, b)], ["P361"], [[1.0, 3.0]], "model:v1")[0][
+            "predicate"
+        ]
+        == "NONE"
+    )
+    for relation in (
+        dict(subject="invented", object=b, predicate="P361"),
+        dict(subject=a, object=b, predicate="invented"),
+        dict(subject=a, object=b, predicate="P361", polarity="positive"),
+    ):
+        with pytest.raises(ValueError):
+            validate(dict(relations=[relation]), occurrences, ["P361"], "model:v1")
+    with pytest.raises(ValueError):
+        classify(occurrences, [(a, b)], ["P361"], [[1.0, float("nan")]], "model:v1")
+    assert occurrences != inventory("source:two", "A is part of B", [(0, 1), (13, 14)])

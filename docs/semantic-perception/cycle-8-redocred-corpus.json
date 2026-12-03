@@ -1,0 +1,45 @@
+{
+  "source": "https://github.com/tonytan48/Re-DocRED",
+  "revision": "ccfb54f5ddf5836027c87badda10f6dfc56efaac",
+  "license": "MIT repository; underlying Wikipedia/Wikidata text and provenance retained outside Git",
+  "counts": {
+    "train": {
+      "documents": 512,
+      "mentions": 13378,
+      "relations": 14749,
+      "annotated_informative_graphs": 511
+    },
+    "calibration": {
+      "documents": 64,
+      "mentions": 1713,
+      "relations": 2042,
+      "annotated_informative_graphs": 64
+    },
+    "development": {
+      "documents": 64,
+      "mentions": 1699,
+      "relations": 2207,
+      "annotated_informative_graphs": 64
+    },
+    "final": {
+      "documents": 256,
+      "mentions": 6613,
+      "relations": 8724,
+      "annotated_informative_graphs": 256
+    }
+  },
+  "exclusions": {
+    "train_hash_cap": 2541,
+    "calibration_hash_cap": 198,
+    "development_hash_cap": 174,
+    "final_hash_cap": 244
+  },
+  "vocabulary_hash": "e76fe680f070f4859b63e0e65e81f76ec5de54ff60e3c082843b44f1869ef3d6",
+  "annotation_scope": "Human revised entity coreference, relations and evidence sentence annotations; no independently annotated lexical sense, polarity, modality, attribution, temporal scope or unresolved ambiguity",
+  "independent_human_review": false,
+  "scope_gates": "UNAVAILABLE_ANNOTATION",
+  "automatic_input": "Source text and sentence offsets only; gold mention clusters are sealed in final and reserved for oracle/evaluation",
+  "corpus_sha256": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+  "labels_sha256": "230f6225749d29e94fb579c3cc7e35a92549f610bb395068153953d6a7aa5bf0",
+  "manifest_sha256": "eb14d0fccd2d4f6d4201ccc9ee107af3a8211c1109da34e099e62038c1c071cc"
+}
