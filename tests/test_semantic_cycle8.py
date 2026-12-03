@@ -255,3 +255,48 @@ def test_finite_observations_cannot_invent_ids_predicates_or_scope():
     with pytest.raises(ValueError):
         classify(occurrences, [(a, b)], ["P361"], [[1.0, float("nan")]], "model:v1")
     assert occurrences != inventory("source:two", "A is part of B", [(0, 1), (13, 14)])
+
+
+def test_blocked_search_stable_ties_and_adaptive_budget_control():
+    from experiments.semantic.cycle8_benchmark import exact_top
+    from experiments.semantic.cycle8_width import WIDTHS, route
+
+    rng = np.random.default_rng(23)
+    scores = np.round(rng.normal(size=(8, 100)), 1)
+    scores[0] = 0
+    assert np.array_equal(
+        exact_top(scores), np.argsort(-scores, axis=1, kind="stable")[:, :20]
+    )
+    features = [np.zeros((100, 6)) for _ in WIDTHS]
+    choices = route(features, [], 0.1, "global", 7, [0.5, 0.5, 0.5, 0.5], [0] * 4)
+    # Quantile allocation is within one query per stage of its frozen target.
+    expected = np.array([0.5, 0.25, 0.125, 0.0625, 0.0625]) * 100
+    assert np.max(abs(np.bincount(choices, minlength=5) - expected)) <= 1
+
+
+def test_calibration_padding_preserves_multigold_and_failed_input_mass():
+    from experiments.semantic.cycle8_calibration import conditional
+
+    result = dict(
+        candidate_scores=np.array([[0.4, 0.4, -np.inf], [-np.inf, -np.inf, -np.inf]])
+    )
+    p = conditional(result, 0.1)
+    assert np.array_equal(p[0], [0.5, 0.5, 0])
+    assert np.array_equal(p[1], [0, 0, 0])
+
+
+def test_metric_factorial_keeps_declared_fixed_parts():
+    pytest.importorskip("torch")
+    from experiments.semantic.cycle8_metric import train
+
+    rng = np.random.default_rng(1)
+    q = rng.normal(size=(24, 6))
+    p = q.copy()
+    n = -q
+    linear = np.eye(6)
+    bias = np.zeros(6)
+    fixed_map, diagnostic = train(q, p, n, q, q, linear, bias, "diagonal", 0, steps=4)
+    assert np.array_equal(fixed_map["linear"], linear)
+    assert np.isfinite(diagnostic["losses"]).all()
+    fixed_metric, _ = train(q, p, n, q, q, linear, bias, "map", 0, steps=4)
+    assert np.array_equal(fixed_metric["factor"], np.eye(6))

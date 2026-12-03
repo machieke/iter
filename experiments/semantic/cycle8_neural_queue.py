@@ -37,9 +37,8 @@ def main():
             if receipt["status"] != "COMPLETED":
                 raise RuntimeError("Immutable failed attempt: " + name)
             return receipt
-        result = run(
-            root, name, [".venv-semantic/bin/python", "-m", module, *args], True, 18000
-        )
+        run(root, name, [".venv-semantic/bin/python", "-m", module, *args], True, 18000)
+        result = json.loads(existing.read_text())
         if result["status"] != "COMPLETED":
             raise RuntimeError("Failed neural stage: " + name)
         return result
