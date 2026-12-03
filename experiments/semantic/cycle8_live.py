@@ -12,12 +12,12 @@ from perception.representations import unit
 from .cycle4_corpus import save
 from .cycle5_visibility import make_encoder
 from .cycle7_extract import MODES
-from .cycle7_metrics import paired
 from .cycle8_benchmark import exact_top
 from .cycle8_data import Evaluation, gate, read
 from .cycle8_evaluate import vectors
 from .cycle8_resources import check_lease
 from .cycle8_router import route
+from .cycle8_statistics import cost_saving
 from .cycle8_student import fuse
 
 
@@ -216,9 +216,7 @@ def run(root=".semantic/cycle-8"):
     mean = {name: t.mean(0) for name, t in timings.items()}
     for name in methods:
         saving = (
-            paired(
-                1 - mean[name] / mean["teacher"], np.zeros(len(rows)), rows, family=3
-            )
+            cost_saving(mean[name], mean["teacher"], rows, family=3)
             if name != "teacher"
             else None
         )
@@ -228,7 +226,7 @@ def run(root=".semantic/cycle-8"):
             mean_seconds=float(mean[name].mean()),
             latency_quantiles=np.quantile(timings[name], [0.5, 0.95, 0.99]).tolist(),
             saving=point,
-            paired_relative_saving=saving,
+            paired_cost_saving=saving,
             component_mean={
                 k: float(np.mean([v[k] for v in components[name]]))
                 for k in ("encode", "transform", "retrieval")

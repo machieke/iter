@@ -393,3 +393,22 @@ def test_relation_factors_are_neutral_when_absent_and_failures_are_errors():
         and metrics["nll"] > 20
         and metrics["brier"] == 2
     )
+
+
+def test_cost_uncertainty_uses_total_cost_and_preserves_constant_saving():
+    from experiments.semantic.cycle8_statistics import cost_saving
+
+    rows = [dict(document=str(i // 2), expression=str(i // 4)) for i in range(24)]
+    reference = np.arange(1, 25, dtype=float)
+    treatment = reference / 2
+    result = cost_saving(treatment, reference, rows, family=3)
+    assert result["estimate"] == pytest.approx(0.5)
+    assert all(
+        v["adjusted"] == [0.5, 0.5] and v["adequate"] for v in result["groups"].values()
+    )
+    treatment[-1] = 100
+    result = cost_saving(treatment, reference, rows, family=3)
+    assert result["estimate"] == pytest.approx(1 - treatment.sum() / reference.sum())
+    assert result["estimate"] != pytest.approx(np.mean(1 - treatment / reference))
+    with pytest.raises(ValueError):
+        cost_saving(treatment, np.zeros(24), rows)

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "concepts": 32,
+  "native_views": 96,
+  "derived_views": 32,
+  "identity_is_vector_hash": false,
+  "deterministic_restart": true,
+  "source_query": "fews-observation:cd8b05f5da7ec67ef1309310f965d412e3e1d57da7f5f646254107a784a5c68a",
+  "retrieval": {
+    "native": [
+      "fews:abruption.noun.0",
+      "fews:ablaze.adjective.0",
+      "fews:ablaze.adverb.0",
+      "fews:abruption.noun.1",
+      "fews:ablaze.adjective.2"
+    ],
+    "transferred": [
+      "fews:abruption.noun.0",
+      "fews:ablaze.adjective.0",
+      "fews:ablaze.adverb.0",
+      "fews:abruption.noun.1",
+      "fews:abase.verb.0"
+    ]
+  },
+  "same_symbolic_ids": true,
+  "geometric_equivalence_claimed": false,
+  "snapshot_head": "2c6758c4f759848e846e6788ed1c681d0f5c9c79eb3bef6b669ae75ad6f6b7e6",
+  "originals_immutable": true,
+  "automatic_concepts_created": 0,
+  "explicit_existing_dictionary_imports": 32,
+  "enabled_by_default": false,
+  "contract_tests": "tests/test_semantic_cycle8.py",
+  "persistent_database_sha256": "797fa1a2a0b30327df73b5df9625c0a3ad80ca289bb5b30246f9f9eb81a6b12c"
+}

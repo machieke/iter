@@ -73,3 +73,10 @@ this is disclosed and is not a held-out-inventory claim. Direct student timing
 uses fresh query forwards without result caching, with startup and offline
 prototype work separate. The three native controls and router are also timed.
 Existing weights and dependencies are reused; this is not independent replication.
+
+Cost-gate uncertainty bootstraps the ratio of summed treatment/reference costs,
+with separate document/expression clusters (dialogue clusters for episodic
+timing), 2,000 replicates and the declared families. Both the point estimate and
+interval therefore estimate total cost saving. An unweighted average of each
+query's relative saving is not substituted for this ratio. This refinement was
+made before any final labels or direct student latency outcomes were available.

@@ -1,0 +1,448 @@
+{
+  "cells": {
+    "frozen-0-1-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.4902997941340997,
+        "singular_max": 1.2075350440707098,
+        "condition": 2.4628503999339686
+      },
+      "rows": 123,
+      "maximum_score_error": 1.4307100160149133e-07,
+      "maximum_posterior_error": 3.147599193873557e-09,
+      "full_order_equal": 33,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "frozen-0-2-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.9999999999999981,
+        "singular_max": 1.000000000000001,
+        "condition": 1.000000000000003
+      },
+      "rows": 123,
+      "maximum_score_error": 2.603269945722353e-07,
+      "maximum_posterior_error": 1.8607708804352363e-08,
+      "full_order_equal": 12,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "frozen-1-0-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.738699045443861,
+        "singular_max": 3.6382759339213635,
+        "condition": 4.925247915726272
+      },
+      "rows": 123,
+      "maximum_score_error": 2.012098383463723e-07,
+      "maximum_posterior_error": 5.673732282607258e-09,
+      "full_order_equal": 28,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "frozen-1-2-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1023,
+        "singular_min": 1.3626860768880812e-10,
+        "singular_max": 3.26319038018454,
+        "condition": 23946750726.59856
+      },
+      "rows": 123,
+      "maximum_score_error": 2.9279943303262e-07,
+      "maximum_posterior_error": 4.7577316975022654e-08,
+      "full_order_equal": 44,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "frozen-2-0-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.9999999999999992,
+        "singular_max": 1.0000000000000016,
+        "condition": 1.0000000000000024
+      },
+      "rows": 123,
+      "maximum_score_error": 1.9714164489759156e-07,
+      "maximum_posterior_error": 1.87492499980485e-08,
+      "full_order_equal": 30,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "frozen-2-1-0-selected": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.7514750667026471,
+        "singular_max": 1.7684687745386174,
+        "condition": 2.353329941202676
+      },
+      "rows": 123,
+      "maximum_score_error": 1.4503194478709958e-07,
+      "maximum_posterior_error": 7.67424935058103e-09,
+      "full_order_equal": 18,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "fusion-0-1-2": {
+      "map_diagnostic": null,
+      "rows": 123,
+      "maximum_score_error": 5.774086547782886e-07,
+      "maximum_posterior_error": 2.5558685659218816e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-0-1-0-lowrank": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.9999999999999981,
+        "singular_max": 1.000000000000001,
+        "condition": 1.000000000000003
+      },
+      "rows": 123,
+      "maximum_score_error": 2.7083564896335233e-07,
+      "maximum_posterior_error": 1.8141793447275928e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-0-2-0-diagonal": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.9999999999999986,
+        "singular_max": 1.000000000000001,
+        "condition": 1.0000000000000027
+      },
+      "rows": 123,
+      "maximum_score_error": 2.47691468002742e-07,
+      "maximum_posterior_error": 7.828896491160475e-09,
+      "full_order_equal": 11,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-1-0-0-map": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 2.5286760407145183,
+        "singular_max": 7.023773506577997,
+        "condition": 2.7776486167019305
+      },
+      "rows": 123,
+      "maximum_score_error": 3.4322939074238334e-07,
+      "maximum_posterior_error": 4.573666622948586e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-1-2-0-map": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.07932106715214714,
+        "singular_max": 2.279982990933546,
+        "condition": 28.743725630421363
+      },
+      "rows": 123,
+      "maximum_score_error": 2.958912702633043e-07,
+      "maximum_posterior_error": 2.9128317778626123e-09,
+      "full_order_equal": 4,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-2-0-0-map": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 4.235398322490267,
+        "singular_max": 8.6460969977143,
+        "condition": 2.041389342722008
+      },
+      "rows": 123,
+      "maximum_score_error": 3.1355571500357726e-07,
+      "maximum_posterior_error": 5.547645085934166e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "metric-2-1-0-map": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.31761881005386805,
+        "singular_max": 4.428798308689823,
+        "condition": 13.943753230291051
+      },
+      "rows": 123,
+      "maximum_score_error": 4.035522319645324e-07,
+      "maximum_posterior_error": 1.8822262045411348e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-0": {
+      "map_diagnostic": null,
+      "rows": 123,
+      "maximum_score_error": 4.291724455818269e-07,
+      "maximum_posterior_error": 3.4280242254200455e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-1": {
+      "map_diagnostic": null,
+      "rows": 123,
+      "maximum_score_error": 6.870340496512028e-07,
+      "maximum_posterior_error": 3.073253295078626e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-2": {
+      "map_diagnostic": null,
+      "rows": 123,
+      "maximum_score_error": 4.573101197724583e-07,
+      "maximum_posterior_error": 3.4572761308318545e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-metric-0-0-diagonal": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 1.0,
+        "singular_max": 1.0,
+        "condition": 1.0
+      },
+      "rows": 123,
+      "maximum_score_error": 4.336699914730957e-07,
+      "maximum_posterior_error": 3.215571168536935e-08,
+      "full_order_equal": 1,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-metric-1-0-diagonal": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 1.0,
+        "singular_max": 1.0,
+        "condition": 1.0
+      },
+      "rows": 123,
+      "maximum_score_error": 6.319240023477946e-07,
+      "maximum_posterior_error": 3.715735220725935e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "native-metric-2-0-map": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.07532839805016994,
+        "singular_max": 2.164593326194594,
+        "condition": 28.73542226071155
+      },
+      "rows": 123,
+      "maximum_score_error": 2.698070652451534e-07,
+      "maximum_posterior_error": 5.015089453094812e-08,
+      "full_order_equal": 1,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-0-0-native-supervised": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.269191583875254,
+        "singular_max": 3.7960836358621286,
+        "condition": 14.101791672733984
+      },
+      "rows": 123,
+      "maximum_score_error": 2.3992878617207225e-07,
+      "maximum_posterior_error": 1.9283695972503734e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-0-0-residual-fullkl": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          3072
+        ],
+        "rank": 1024,
+        "singular_min": 1.56895992264803,
+        "singular_max": 34.03431110239816,
+        "condition": 21.692275635031116
+      },
+      "rows": 123,
+      "maximum_score_error": 5.099462747071293e-07,
+      "maximum_posterior_error": 4.261021956932995e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-1-0-native-supervised": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.12837908800682438,
+        "singular_max": 2.835211337227503,
+        "condition": 22.08468202451157
+      },
+      "rows": 123,
+      "maximum_score_error": 5.850110902372307e-07,
+      "maximum_posterior_error": 1.5777083342896625e-08,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-1-0-residual-supervised": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          3072
+        ],
+        "rank": 1024,
+        "singular_min": 1.5593131779840015,
+        "singular_max": 26.980418085660272,
+        "condition": 17.30275769268019
+      },
+      "rows": 123,
+      "maximum_score_error": 5.355366965442698e-07,
+      "maximum_posterior_error": 3.6635619832942057e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-2-0-native-supervised": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "rank": 1024,
+        "singular_min": 0.38431507985135555,
+        "singular_max": 3.4201063565799488,
+        "condition": 8.899224974213267
+      },
+      "rows": 123,
+      "maximum_score_error": 3.687342770009039e-07,
+      "maximum_posterior_error": 2.4593992855714147e-09,
+      "full_order_equal": 0,
+      "top20_equal": 122,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    },
+    "student-2-0-ridge": {
+      "map_diagnostic": {
+        "shape": [
+          1024,
+          3072
+        ],
+        "rank": 1024,
+        "singular_min": 0.9581477028160116,
+        "singular_max": 23.743727899508333,
+        "condition": 24.780863983418353
+      },
+      "rows": 123,
+      "maximum_score_error": 5.749207091509945e-07,
+      "maximum_posterior_error": 4.053728809875687e-09,
+      "full_order_equal": 0,
+      "top20_equal": 123,
+      "decision_agreement": 1.0,
+      "strict_gate": "FAIL"
+    }
+  },
+  "primary_precision": "float64",
+  "encoder_precision": "Frozen FP32 contracts",
+  "scope": "Fresh development only; no tolerance relaxation",
+  "full_order_required": true,
+  "posterior_tolerance": 1e-06
+}

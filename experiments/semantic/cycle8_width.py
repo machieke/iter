@@ -19,6 +19,7 @@ from .cycle7_evaluate import score
 from .cycle7_metrics import paired, ratio_interval
 from .cycle7_primary import fit_logistic
 from .cycle8_data import Evaluation
+from .cycle8_statistics import cost_saving
 
 WIDTHS = (64, 128, 256, 512, 1024)
 
@@ -559,14 +560,8 @@ def final(root):
                     root, model, basis, evaluation, ids, rows, chosen, method, config
                 )
                 cost_rows = cost.pop("rows")
-                normalized_saving = 1 - np.asarray(cost["seconds"]) / np.asarray(
-                    cost["full_seconds"]
-                )
-                cost["paired_saving_interval"] = paired(
-                    normalized_saving,
-                    np.zeros(len(normalized_saving)),
-                    cost_rows,
-                    family=4,
+                cost["paired_saving_interval"] = cost_saving(
+                    cost["seconds"], cost["full_seconds"], cost_rows, family=4
                 )
 
                 def lower(comparison, margin):

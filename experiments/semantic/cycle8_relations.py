@@ -498,14 +498,26 @@ def extraction(root, final=False):
                 )
                 if arm == "gold":
                     predicted = set(actual)
+                    valid = True
                     counts["valid"] += 1
                     seconds.append(0.0)
                 else:
                     path = root / ("relations-" + arm) / (digest(row["id"]) + ".json")
                     if not path.exists():
                         counts["missing_outputs"] += 1
+                        per_document.append(
+                            dict(
+                                id=row["id"],
+                                true_positive=0,
+                                predicted=0,
+                                gold=len(actual),
+                                f1=0.0,
+                                valid=False,
+                            )
+                        )
                         continue
                     record = json.loads(path.read_text())
+                    valid = record["status"] == "VALID"
                     counts["valid"] += record["status"] == "VALID"
                     counts["invalid_abstain"] += record["status"] != "VALID"
                     counts["decoded_references"] += len(record["relations"]) * 2
@@ -539,8 +551,20 @@ def extraction(root, final=False):
                         predicted=len(predicted),
                         gold=len(actual),
                         f1=2 * tp / max(1, len(predicted) + len(actual)),
+                        valid=valid,
                     )
                 )
+            draws = np.random.default_rng(7).multinomial(
+                len(per_document),
+                np.full(len(per_document), 1 / len(per_document)),
+                2000,
+            )
+            tp_values = np.array([d["true_positive"] for d in per_document])
+            denominators = np.array([d["predicted"] + d["gold"] for d in per_document])
+            f1_samples = 2 * (draws @ tp_values) / np.maximum(draws @ denominators, 1)
+            validity_samples = (
+                draws @ np.array([d["valid"] for d in per_document], float)
+            ) / len(per_document)
             report["cells"][arm + "/" + split] = dict(
                 status=(
                     "COMPLETED" if not counts["missing_outputs"] else "RESOURCE_BLOCKED"
@@ -559,6 +583,20 @@ def extraction(root, final=False):
                     1,
                     counts["predicted_relations"]
                     + counts["gold_relations_all_predicates"],
+                ),
+                document_bootstrap=dict(
+                    repetitions=2000,
+                    seed=7,
+                    family=6,
+                    relation_f1_nominal=np.quantile(
+                        f1_samples, [0.025, 0.975]
+                    ).tolist(),
+                    relation_f1_adjusted=np.quantile(
+                        f1_samples, [0.025 / 6, 1 - 0.025 / 6]
+                    ).tolist(),
+                    schema_validity_adjusted=np.quantile(
+                        validity_samples, [0.025 / 6, 1 - 0.025 / 6]
+                    ).tolist(),
                 ),
                 semantic_false_positive_fraction=(
                     1

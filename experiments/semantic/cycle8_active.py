@@ -18,6 +18,7 @@ from .cycle7_dialogue import grouped_interval
 from .cycle7_metrics import ratio_interval
 from .cycle8_data import read
 from .cycle8_dialogue import load, observations
+from .cycle8_statistics import cost_saving
 
 
 def bindings(values):
@@ -414,11 +415,16 @@ def final(root):
         state_error = grouped_interval(
             1 - exact["conditional"], 1 - exact[baseline], groups, family=3
         )
-        saving = grouped_interval(
-            1 - cost["conditional"] / np.maximum(cost[baseline], 1e-12),
-            np.zeros(len(rows)),
-            groups,
+        cost_statistics = cost_saving(
+            cost["conditional"], cost[baseline], grouped_rows, family=3
+        )
+        saving = dict(
+            estimate=cost_statistics["estimate"],
+            **cost_statistics["groups"]["document"],
+            repetitions=2000,
             family=3,
+            seed=7,
+            estimand=cost_statistics["estimand"]
         )
         ratio = float(cost["conditional"].sum() / max(cost[baseline].sum(), 1e-12))
         a, b = (risks[n]["conservative_envelope"] for n in ("conditional", baseline))
