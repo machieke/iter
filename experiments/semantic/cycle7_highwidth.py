@@ -266,6 +266,12 @@ def screening(root, name):
         tokens += t
     queries = np.array(queries)
     proto = np.array(proto)
+    np.savez(
+        directory / "screen-vectors.npz",
+        queries=queries,
+        prototypes=proto,
+        labels=labels,
+    )
     correct = []
     suffix_delta = []
     for i in range(len(rows)):

@@ -1,0 +1,12 @@
+{
+  "stage": "Before final annotation release",
+  "reason": "Match learned-observation linkers to the conservative baseline prefix, and preserve the exact baseline on invalid generation. The original pilot could confound an empty extraction with shortening the linker context to three turns.",
+  "preserved": [
+    "active-selection-attempt-1.json",
+    "active-development-attempt-1.json",
+    "active-selection-attempt-2.json",
+    "active-development-attempt-2.json"
+  ],
+  "final_labels_released": false,
+  "additional_cost_repair": "Charge episodic archive read, validation and chronological reconstruction, not just recomputation from already-loaded packets."
+}

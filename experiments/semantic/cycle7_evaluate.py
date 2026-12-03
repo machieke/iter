@@ -182,7 +182,7 @@ class Evaluation:
             self.complete[model][self.n :],
         )
 
-    def mapping(self, entry, split, view="native"):
+    def mapping_vectors(self, entry, split, view="native"):
         identity = entry["identity"]
         source, target = identity["source"], identity["target"]
         for m, key in ((source, "source_space"), (target, "target_space")):
@@ -212,6 +212,11 @@ class Evaluation:
                 operator = sy.operator(chosen["alpha"], chosen["epsilon"])
                 q = (q - sy.mean) @ operator
                 p = (p - sy.mean) @ operator
+        return q, p, ids
+
+    def mapping(self, entry, split, view="native"):
+        q, p, ids = self.mapping_vectors(entry, split, view)
+        source, target = entry["identity"]["source"], entry["identity"]["target"]
         return score(
             q,
             p,

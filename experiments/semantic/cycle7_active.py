@@ -73,11 +73,13 @@ def cohort(root, split, final=False):
         parsed = cached[d["id"]]
         base = parsed["conservative"][row["id"]]
         history = []
+        prefix = ""
         for turn in d["turns"]:
             if turn["id"] == row["id"]:
                 break
             if turn["speaker"] == "USER":
                 history.extend(parsed["conservative"][turn["id"]])
+            prefix += "\n" + turn["text"]
         state = {}
         for o in history + base:
             if not o.get("negated") and not o.get("modality"):
@@ -107,8 +109,10 @@ def cohort(root, split, final=False):
                 if s["start"] >= row["current_start"]
             ]
             text = row["text"][row["current_start"] :]
-            linked = linker.link(
-                text, row["text"][: row["current_start"]], linker.spans(text), current
+            linked = (
+                linker.link(text, prefix, linker.spans(text), current)
+                if record["status"] == "VALID"
+                else base
             )
             # Keep scope from validated generative spans. Coreference has unknown
             # polarity; it is a proposal, never an assertion of world truth.
@@ -137,10 +141,14 @@ def cohort(root, split, final=False):
                 ),
             )
         start = time.perf_counter()
+        retrieved = observations(root, d, "conservative")
         replay = {}
-        for o in history + base:
-            if not o.get("negated") and not o.get("modality"):
-                replay[o["slot"]] = [o["value"]]
+        for turn in d["turns"]:
+            for o in retrieved.get(turn["id"], []):
+                if not o.get("negated") and not o.get("modality"):
+                    replay[o["slot"]] = [o["value"]]
+            if turn["id"] == row["id"]:
+                break
         if canonical_state(replay) != values["episodic"]:
             raise ValueError("Episodic replay drift")
         costs["episodic"] = time.perf_counter() - start
@@ -377,7 +385,7 @@ def final(root):
         models={},
         components={},
         independent_semantic_gate=lock["semantic_gate"],
-        live_execution="The 256 local extractor input rows were actually executed under neural leases; final policy evaluation replays their cached outcomes. Episodic packets are recomputed live. No claim of online extractor dispatch.",
+        live_execution="The 256 local extractor input rows were executed under neural leases; final policy evaluation replays cached neural outcomes. Episodic retrieval includes archive read, validation and chronological reconstruction. Separate eight-row development receipt measures actual local action dispatch; no claim of online final extractor dispatch.",
         gold_observation_task_f1=float(
             np.mean([r["gold_span_binding_f1"] for r in rows])
         ),

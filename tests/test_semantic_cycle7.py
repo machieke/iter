@@ -291,3 +291,94 @@ def test_final_lock_rejects_mutated_artifact(tmp_path, monkeypatch):
     source.write_text('{"changed":true}')
     with pytest.raises(ValueError, match="Locked artifact changed"):
         verify_final_locks(tmp_path)
+
+
+def test_invalid_learned_observation_preserves_exact_baseline(tmp_path, monkeypatch):
+    import gzip
+    import json
+
+    from experiments.semantic import cycle7_active as active
+    from perception.contracts import digest
+
+    base = dict(
+        observation_id="turn",
+        start=0,
+        end=1,
+        slot="slot",
+        value="v",
+        negated=False,
+        modality=False,
+        margin=1,
+        alternatives=[],
+    )
+    dialogue = dict(
+        id="dialogue",
+        turns=[
+            dict(id="previous", speaker="SYSTEM", text="earlier context"),
+            dict(id="turn", speaker="USER", text="v"),
+        ],
+        labels={"turn": dict(state={"slot": ["v"]}, slots=[])},
+    )
+    monkeypatch.setattr(
+        active,
+        "load",
+        lambda *a, **k: (
+            {"train": [], "calibration": [], "development": [dialogue], "final": []},
+            {},
+        ),
+    )
+    monkeypatch.setattr(
+        active,
+        "inputs",
+        lambda *a: [
+            dict(
+                id="turn",
+                dialogue="dialogue",
+                split="development",
+                text="v",
+                current_start=0,
+            )
+        ],
+    )
+    monkeypatch.setattr(active, "observations", lambda *a, **k: {"turn": [base.copy()]})
+
+    class MustNotRelink:
+        def __init__(self, *args):
+            pass
+
+        def link(self, *args):
+            raise AssertionError("Invalid extraction changed baseline linking")
+
+        def spans(self, *args):
+            raise AssertionError("Invalid extraction changed baseline spans")
+
+    monkeypatch.setattr(active, "Linker", MustNotRelink)
+    for kind in ("coref", "generative"):
+        folder = tmp_path / ("learned-" + kind)
+        folder.mkdir()
+        (folder / (digest("turn") + ".json")).write_text(
+            json.dumps(
+                dict(
+                    id="turn",
+                    status="INVALID_ABSTAIN",
+                    error="malformed",
+                    seconds=0.1,
+                    observations=dict(spans=[], relations=[]),
+                )
+            )
+        )
+    folder = tmp_path / "sgd-parser"
+    folder.mkdir()
+    (folder / (digest("dialogue") + ".json.gz")).write_bytes(
+        gzip.compress(json.dumps(dict(seconds=0.01, user_turns=1)).encode())
+    )
+    result = active.cohort(tmp_path, "development")[0]
+    assert (
+        result["f1"]["base"] == result["f1"]["coref"] == result["f1"]["generative"] == 1
+    )
+    assert (
+        result["exact"]["base"]
+        == result["exact"]["coref"]
+        == result["exact"]["generative"]
+        == 1
+    )

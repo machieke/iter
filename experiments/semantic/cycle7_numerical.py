@@ -8,7 +8,7 @@ import numpy as np
 from perception.representations import unit
 
 from .cycle4_corpus import save
-from .cycle7_alignment import matrices
+from .cycle7_alignment import spectrum
 from .cycle7_evaluate import Evaluation
 
 
@@ -22,15 +22,33 @@ def run(root):
         scope="Fresh development FP32/64 arithmetic diagnostic; FP64 remains primary; encoder caches FP32 in both arms",
         cells={},
         invariants={},
+        conditioning={},
         fp32_primary_eligible=False,
     )
     cells = {f"native-{m}": (e.vectors[m][ids], e.vectors[m][e.n :]) for m in range(3)}
     for direction, choice in lock["directions"].items():
         cell = development[choice["selected"]["cells"][0]]
         entry = lock["maps"][cell["map"]]
-        a, b, _, _ = matrices(root, entry)
-        source, target = map(int, direction.split("-"))
-        cells[direction] = (e.vectors[source][ids] @ a + b, e.vectors[target][e.n :])
+        q, p, _ = e.mapping_vectors(entry, "development", cell["view"])
+        cells[direction + "/" + cell["view"]] = (q, p)
+    for model in range(3):
+        spec = spectrum(root, model, 5000, 0)
+        for alpha in (0, 0.25, 0.5, 0.75, 1):
+            for epsilon in (1e-6, 1e-4, 1e-2):
+                operator = spec.operator(alpha, epsilon)
+                gains = np.linalg.eigvalsh(operator)
+                report["conditioning"][f"{model}/{alpha}/{epsilon}"] = dict(
+                    finite=bool(np.isfinite(operator).all()),
+                    operator_condition_number=float(gains[-1] / gains[0]),
+                    maximum_absolute_amplification=float(gains[-1]),
+                    isotropic_input_noise_energy_multiplier=float(np.mean(gains**2)),
+                    alpha_zero_identity_max_error=(
+                        float(np.max(abs(operator - np.eye(len(gains)))))
+                        if alpha == 0
+                        else None
+                    ),
+                    scope="Training covariance operator; algebraic noise amplification, not observed semantic error",
+                )
     for name, (q, p) in cells.items():
         s64 = unit(q) @ unit(p).T
         q32, p32 = q.astype("float32"), p.astype("float32")
