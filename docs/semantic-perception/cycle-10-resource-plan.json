@@ -1,0 +1,49 @@
+{
+  "baseline": "81598b89d975c64c38388329be2b1b2b94855dbf",
+  "branch": "research/semantic-perception",
+  "remote": "ssh://git@github.com/machieke/iter",
+  "started_utc": "2026-12-10T13:45:27.616906+00:00",
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 6442450944,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "windows": {
+    "primary": {
+      "start_utc": "2026-12-10T13:45:27.616906+00:00",
+      "start_epoch": 1796910327.6169052,
+      "deadline_epoch": 1796924727.6169052,
+      "hours": 4,
+      "includes": "Cycle 10 absolute window including retries and verification; no reset"
+    },
+    "numerical": {
+      "start_utc": "2026-12-10T13:45:27.616906+00:00",
+      "start_epoch": 1796910327.6169052,
+      "deadline_epoch": 1796939127.6169052,
+      "hours": 8,
+      "includes": "Cycle 10 absolute window including retries and verification; no reset"
+    }
+  },
+  "host": {
+    "cpu": 8,
+    "available_disk_bytes": 42908876800
+  },
+  "scope": "Integrated native cognition first, bounded CPU component and matched-contract transfer pilots; no high-dimensional expansion",
+  "supervisor": "Unchanged cycle8_resources with separate .semantic/cycle-10 root",
+  "neural_verification_reserve_seconds": 600,
+  "admission_forecast": {
+    "baseline_tests_seconds": 180,
+    "agent_mechanics_seconds": 300,
+    "component_seconds": 1800,
+    "neural_pilot_seconds": 1800,
+    "alignment_pilot_seconds": 1200,
+    "fresh_validation_seconds": 900
+  },
+  "reuse": "Pinned existing runtime, environments, source archives and local model assets; no paid services"
+}
