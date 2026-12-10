@@ -1,5 +1,17 @@
 # Specification coverage
 
+Cycle 10 connects actual contextual atoms to ordinary Iter cognition and executes
+the real main loop with a deterministic local model transport. A fresh checkout
+passes 271 tests; main-loop restart reloads saved experience and the native
+journal. On 48 held-out component sources, coreference macro F1 improves by
+7.14 percentage points, but precision remains low. Automatic relation F1 is
+1.34%; selected cross-model maps fail target-native noninferiority. Full contextual
+graph/query gates remain blocked by missing independent annotations, calibration
+is unavailable, and attention shows no operation saving in its authored cohort.
+See [Cycle 10 results](cycle-10-results.md), [audit](cycle-10-architecture-audit.md)
+and [work-package matrix](cycle-10-package-matrix.md). Experimental defaults and
+permanent ontology promotion remain off. Earlier findings below are retained.
+
 Cycle 9 now provides an opt-in actual PeTTa AtomSpace loop shared by the worker
 and existing Iter agent tools, with scoped claims, native queries/PLN, selective
 correction, durable resume and contextual vector views. The final fresh suite

@@ -14,10 +14,13 @@ encoders, retrieves competing concepts, and checkpoints revisable hypotheses.
 It also provides alignment training, a transformation registry and evaluation
 utilities. The full specification's research acceptance criteria remain open.
 
-Perception is **disabled unless `ITER_SEMANTIC_CONFIG` is set**. It does not
-change the existing model, prompt, channel return values or MeTTa loop. A
-separate worker handles expensive computation, and a transformation makes
-available results visible to Iter on subsequent cycles.
+Perception is **disabled unless `ITER_SEMANTIC_CONFIG` is set**. Existing channel
+return values and the default persistent loop are preserved. A separate worker
+handles expensive computation, and a transformation makes available results
+visible to Iter on subsequent cycles. Cycle 10's additional `atomspace.cycle10`
+opt-in connects native contextual atoms to ordinary cognition; its real main-loop
+checks use a local scripted model transport. Full semantic quality and calibration
+remain unresolved.
 
 - [Setup, configuration, interfaces and demo](docs/semantic-perception/usage.md)
 - [Architecture and repository integration decisions](docs/semantic-perception/architecture.md)
@@ -31,6 +34,8 @@ available results visible to Iter on subsequent cycles.
 - [Cycle 7 work packages and gates](docs/semantic-perception/cycle-7-package-matrix.md) · [Protocol](docs/semantic-perception/cycle-7-protocol.md) · [Reproduction](docs/semantic-perception/cycle-7-reproduction.md)
 - [Cycle 9: actual contextual AtomSpace, Late Chunking and semantic-quality limits](docs/semantic-perception/cycle-9-results.md)
 - [Cycle 9 atom contract](docs/semantic-perception/cycle-9-atom-contract.md) · [Work packages](docs/semantic-perception/cycle-9-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-9-reproduction.md)
+- [Cycle 10: integrated contextual cognition, relationship grounding and transfer quality](docs/semantic-perception/cycle-10-results.md)
+- [Cycle 10 contracts and audit](docs/semantic-perception/cycle-10-architecture-audit.md) · [Work packages and environment](docs/semantic-perception/cycle-10-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-10-reproduction.md)
 
 Run the optional tests in a separate environment:
 

@@ -41,6 +41,7 @@ def export():
         ("reasoning/results.json", "reasoning-results"),
         ("validation/validation.json", "validation"),
         ("fresh-numeric-verification.json", "numeric-verification"),
+        ("main-restart/restart-receipt.json", "main-restart-receipt"),
     ]:
         save(DOCS / ("cycle-10-" + dest + ".json"), read(source))
     for n, value in alignment.items():
@@ -151,7 +152,26 @@ def export():
     )
     save(DOCS / "cycle-10-cell-registry.json", result)
     lines = [
-        "# Cycle 10 package matrix",
+        "# Cycle 10 work packages and environment",
+        "",
+        "| WP | Completion and remaining limit |",
+        "|---|---|",
+        "| 01 baseline/preregistration | 245 baseline tests and channel/worker receipt reproduced; protocol and exact locks committed before final labels |",
+        "| 02 ordinary cognition | Native contextual transformation, tools and bounded refinement exercised by actual main loop |",
+        "| 03 chunks | Syntax, hierarchy, ranking, redundancy and fixed windows at 32/64/96; exact offsets and nesting; full semantic coverage gold unavailable |",
+        "| 04 recognition/reuse | Native aliases/views/graph candidates, UNKNOWN, source-aware links; lexical/native/graph/fused antecedent retrieval diagnostics; no scalable native index claim |",
+        "| 05 provisional discovery | Scoped concepts/predicates, no/always/alias/contextual controls, occurrence lifecycle and withdrawal; independent concept false-merge/split gate blocked |",
+        "| 06 relation representations | Shared-context 398-feature ordered pairs, prototypes/linear positive-only supervision, native proposals, gold/automatic endpoints; end-to-end relation gate fails |",
+        "| 07 coreference | Contextual component gain passes; low precision; gold mention/referent/candidate oracles and no-link controls; pretrained local resolver unavailable |",
+        "| 08 predicate grounding | Explicit narrow P127/P3373 direction/role mapping, scoped native expressions and inert input; mapping coverage remains narrow |",
+        "| 09 rotations | Exact independent BGE/mxbai contracts, separate atom/relation maps at 1k/5k, native/identity/Procrustes/ridge/spectral/shuffled/random; selected maps fail noninferiority |",
+        "| 10 attention | Native bounded activation, existing worker integration and persistent fairness cursor; no operation saving over FIFO in authored workload |",
+        "| 11 PLN | Actual pinned PLN versus lookup/rules, nonneutral authored truth, withdrawal/rebuild; independent inference utility blocked |",
+        "| 12 main loop | Real 18-cycle loop plus 2-cycle process restart, local mock transport, original text, sender isolation, exact native recovery; no live generative-quality claim |",
+        "| 13 evaluation | 48 final sources, all failed/missed denominators, adjusted source bootstrap; full graph/query labels 0/200 messages and 0/100 sequences; calibration unavailable |",
+        "| 14 reproducibility/publication | Fresh 271-test suite, corpus hashes, selected refits, cache-disabled inference, native traces and artifact/resource census; final fork SHA verification follows report commit |",
+        "",
+        "## Reused environment",
         "",
         f"Worker/research interpreter: `{validation['python']}`.",
         "",
