@@ -1,0 +1,128 @@
+{
+  "unexpected_failed_jobs": {
+    "contextual-tests-1": {
+      "receipt": {
+        "name": "contextual-tests-1",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_semantic_cycle10.py"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-10T13:56:20.143531+00:00",
+        "deadline_epoch": 1796911280.1432266,
+        "revision": "98b02043c8ab11de1867abd008367f3888c8182d",
+        "status": "FAILED",
+        "pid": 3400638,
+        "start_stamp": "952244857",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-10T13:56:26.409854+00:00",
+        "seconds": 6.264605849981308,
+        "peak_sampled_rss_bytes": 376098816,
+        "samples": 6,
+        "max_sample_gap_seconds": 1.0497806072235107
+      },
+      "resolution": "Parser assigned different governor lemmas to identical hummed surfaces (NUM/VERB), causing a provisional false split. Frozen compatibility now uses observed governor surface; regression passes."
+    },
+    "integrated-main-1": {
+      "receipt": {
+        "name": "integrated-main-1",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle10_agent",
+          "--root",
+          ".semantic/cycle-10/main-1"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-10T13:51:32.632360+00:00",
+        "deadline_epoch": 1796910992.6321683,
+        "revision": "004ba78e221b825af882c5eb1fd09068343c24e0",
+        "status": "FAILED",
+        "pid": 3396258,
+        "start_stamp": "952216106",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-10T13:51:34.715455+00:00",
+        "seconds": 2.0815567690879107,
+        "peak_sampled_rss_bytes": 60502016,
+        "samples": 2,
+        "max_sample_gap_seconds": 1.0396294593811035
+      },
+      "resolution": "Harness omitted the normal PeTTa working_dir setup; imports were unavailable. Fixed before final labels."
+    },
+    "integrated-main-2": {
+      "receipt": {
+        "name": "integrated-main-2",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle10_agent",
+          "--root",
+          ".semantic/cycle-10/main-2"
+        ],
+        "inference": false,
+        "started_utc": "2026-12-10T13:52:21.709674+00:00",
+        "deadline_epoch": 1796911041.7094784,
+        "revision": "004ba78e221b825af882c5eb1fd09068343c24e0",
+        "status": "FAILED",
+        "pid": 3396967,
+        "start_stamp": "952221013",
+        "exit_code": 1,
+        "failure": null,
+        "completed_utc": "2026-12-10T13:52:23.788150+00:00",
+        "seconds": 2.077227372676134,
+        "peak_sampled_rss_bytes": 60522496,
+        "samples": 2,
+        "max_sample_gap_seconds": 1.0481011867523193
+      },
+      "resolution": "Harness resolved bridge libraries against the source checkout rather than isolated runtime directory. Fixed before final labels."
+    }
+  },
+  "successful_job_anomalies": {
+    "integrated-main-3": "Interaction/restart assertions passed but forced SIGTERM produced SWI/Janus exit 139. Not accepted as clean main shutdown; replaced by normal opt-in bounded main return in main-4 and fresh-main."
+  },
+  "superseded_diagnostics": {
+    "relations-development": "Initial diagnostic omitted unmatched endpoint predictions from its precision denominator. Corrected before final lock; development-2 and final preserve them. Selection used annotated-positive F1, unchanged by denominator repair.",
+    "graph-development": "Earlier development lacks supplementary baseline96 and latest quote/dispatch mechanics; selection uses unchanged chunk-development criterion. Final and fresh scenarios use fully frozen source."
+  },
+  "expected_faults": "Native rollback, interrupted durable intent, immutable identity conflicts, corrupt journal, query bounds, cancellation, incompatible scorer contract, unsafe root rejection and absent sender correction are regression checks",
+  "cells": {
+    "native_graph_cells": 576,
+    "native_graph_failed_inputs": 0,
+    "graph_sources": 48,
+    "relation_cells": 192,
+    "coreference_oracle_cells": 192,
+    "chunk_cells": 720,
+    "transfer_treatment_cells": 30,
+    "neural_cost_documents": 16
+  },
+  "gates": {
+    "native_engineering": "PASS",
+    "ordinary_main_loop": "PASS",
+    "correction_restart_rebuild": "PASS",
+    "contextual_graph_f1": "BLOCKED_ANNOTATION",
+    "independent_downstream_query_accuracy": "BLOCKED_ANNOTATION",
+    "coreference_component": "PASS",
+    "automatic_relation_component": "FAIL",
+    "provisional_reuse_independent": "BLOCKED_ANNOTATION",
+    "exact_replay": "PASS_FIXTURES",
+    "late_chunking_cost": "PASS_FEWER_FORWARDS",
+    "late_chunking_quality": "INCONCLUSIVE_SMALL_COMPONENT_COHORT",
+    "atom_transfer": "FAIL_COMPONENT",
+    "relation_transfer": "FAIL_COMPONENT",
+    "attention": "FAIL_OPERATION_SAVING_IN_AUTHORED_COHORT",
+    "pln_independent_utility": "BLOCKED_ANNOTATION",
+    "calibration": "UNAVAILABLE",
+    "persistent_concept_transfer": "UNAVAILABLE",
+    "local_pretrained_coreference": "UNAVAILABLE",
+    "high_dimensional_expansion": "NOT_ADMITTED"
+  },
+  "no_post_final_model_or_threshold_tuning": true,
+  "tokenizer_notice": "Intentional full-text tokenization can report >512 tokens; actual encoder forwards use explicit <=512 windows, no silent truncation",
+  "annotation_integrity": "Post-final audit found 23 repeated occurrence/entity annotation entries and one source assigning an exact span to multiple entities. Primary metrics remain frozen; unique-occurrence recognition/transfer and valid-partition cluster sensitivity results are published separately.",
+  "reasoning_coverage": "One of six authored texts (Did the engine overheat?) produced no event; the six actual event queries come from five texts, including two events in the contradiction fixture. Only two queries are informative; independent utility remains blocked."
+}

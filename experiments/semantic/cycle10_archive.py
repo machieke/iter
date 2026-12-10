@@ -76,6 +76,8 @@ def run():
             gates=cells["gates"],
             no_post_final_model_or_threshold_tuning=True,
             tokenizer_notice="Intentional full-text tokenization can report >512 tokens; actual encoder forwards use explicit <=512 windows, no silent truncation",
+            annotation_integrity="Post-final audit found 23 repeated occurrence/entity annotation entries and one source assigning an exact span to multiple entities. Primary metrics remain frozen; unique-occurrence recognition/transfer and valid-partition cluster sensitivity results are published separately.",
+            reasoning_coverage="One of six authored texts (Did the engine overheat?) produced no event; the six actual event queries come from five texts, including two events in the contradiction fixture. Only two queries are informative; independent utility remains blocked.",
         ),
     )
     artifacts = []

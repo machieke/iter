@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "git_revision": "ce99981c8098a391125580eaea37f8b24abbe9ac",
+  "frozen_implementation": "6efa4545b62381f232ac6f638c94c01ae8b79d01",
+  "frozen_source_hashes_verified": 67,
+  "compatibility_amendment": null,
+  "concurrent_distinct_deltas": 16,
+  "concurrent_threads": 4,
+  "observed_native_atom_counts": [
+    0,
+    0,
+    0,
+    4,
+    12,
+    24,
+    40,
+    60,
+    64
+  ],
+  "native_atomic_visibility": true,
+  "restart_exact": true,
+  "journal_sha256": "8bae8ecd476100643a86a465ed095b30fc852ceb0856b7596301f9d8931edf0c",
+  "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+  "python": "3.11.14 (main, Feb 12 2026, 00:42:50) [Clang 21.1.4 ]",
+  "interpreter": "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pytest": "8.4.2",
+    "spacy": "3.8.7",
+    "en_core_web_sm": "3.8.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.3",
+    "safetensors": "0.8.0",
+    "psutil": "NOT_INSTALLED",
+    "scikit-learn": "NOT_INSTALLED",
+    "matplotlib": "3.11.2"
+  },
+  "system_agent": {
+    "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+    "openai": "2.2.0"
+  },
+  "swipl": "SWI-Prolog version 10.0.1 for x86_64-linux",
+  "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+  "runtime_clean": true,
+  "validation_script_sha256": "b54c5faf171d9db60ed728cf44a5753d9566256799643707552ccea053f2f8b2"
+}

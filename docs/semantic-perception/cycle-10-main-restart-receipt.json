@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "main_exit_code": 0,
+  "real_main_cycles": 2,
+  "loaded_experience_messages": 28,
+  "new_tool_messages": [
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-0",
+      "content": "Step 2026-12-10 14:27:06: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [[\"referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\", \"event:bb9ecdd631c5e1dff70963125732145cc1bb379bb4ac8007df18da447dcf9328\", \"event:4ab7ed8a46d90ae5cf46b6808ef147b1f096fce0496f007bad577a46fc9eed65\", \"referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b\"]]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-1",
+      "content": "Step 2026-12-10 14:27:10: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [{\"expression\": [\"Relation\", \"predicate:overheat\", [\"Arg\", \"event\", \"event:bb9ecdd631c5e1dff70963125732145cc1bb379bb4ac8007df18da447dcf9328\"], [\"Arg\", \"participant\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\"]], \"assertion\": [\"Assertion\", \"assertion:93fbf53da0040cd2027095b0c110d6dbf3fe70238df807cccf4b6269b90de617\", \"main-1\", \"proposition:9bbe7b9f114791ed64c2f19ad0a1faf298c9b043255f8b64ae2bb51c63c45849\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"yesterday\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:a7b56210fc361224112319102e13b76c6b31c896a77a9a0c73aa216ab525b2c7\"}, {\"expression\": [\"Relation\", \"predicate:visit\", [\"Arg\", \"event\", \"event:4ab7ed8a46d90ae5cf46b6808ef147b1f096fce0496f007bad577a46fc9eed65\"], [\"Arg\", \"agent\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\"], [\"Arg\", \"participant\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\"], [\"Arg\", \"destination\", \"referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b\"]], \"assertion\": [\"Assertion\", \"assertion:07de4b213a082a90c128aa22c478e66e32a2cbb147fc5d681ea45fe482947659\", \"main-1\", \"proposition:f4113309103251b1351adb5899bfdca5820cb9271776d48d92adf8c8a244d507\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"yesterday\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:7c2a3594d425d91205a888b55e3d564cc880b6fa210c80113ff9a0b6186dd7db\"}, {\"expression\": [\"Relation\", \"predicate:owns\", [\"Arg\", \"owner\", \"referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c\"], [\"Arg\", \"possessed\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\"]], \"assertion\": [\"Assertion\", \"assertion:1f1da9ee87429a459ecdf62af4ab4daf17f1bf21b3abc5948aa3d7b1dc07a89f\", \"main-2\", \"proposition:16644c2c13f52c1ad0b6483dad719eb04aa5b109a9a72826c2d3d19668ce9aa9\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:fbf76f7b1dc491e8b396198c7c03d46a6bd40d1d69bca0390e95b25efdce91fe\"}, {\"expression\": [\"Relation\", \"predicate:kinship\", [\"Arg\", \"person\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\"], [\"Arg\", \"relative\", \"referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c\"], [\"Arg\", \"kind\", \"brother\"]], \"assertion\": [\"Assertion\", \"assertion:6b216276cb72b9efccd4277366041104be4544549fdfdb4bff320d3486ff5ce9\", \"main-2\", \"proposition:5ac561fbae038ad159373574450d65e08df297a7ff627029a8b6002383db2220\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:d1f8a3cba70be3d4dde88de3c11b35326d6c9a7a1a259347f14fd8838e504b36\"}, {\"expression\": [\"Relation\", \"predicate:kinship\", [\"Arg\", \"person\", \"speaker:b272573e6179f369e5a00405606dbaa2e4161479aaa3d12ffae009e6d8e782d1\"], [\"Arg\", \"relative\", \"referent:9d726cf813f8d961aefd6e5c8376a615bc1de4012811bfe200d3aea1b2c7b997\"], [\"Arg\", \"kind\", \"brother\"]], \"assertion\": [\"Assertion\", \"assertion:1723b57df7aa0dadc23925b92316428286a74487bf66ea9b4b46f1a8d3adfb1f\", \"main-3\", \"proposition:1263894541892a45b15babe14f952abecc86775012c9a2715ad8ed244fee5e9a\", \"speaker:b272573e6179f369e5a00405606dbaa2e4161479aaa3d12ffae009e6d8e782d1\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:dabd9cb2e065dc2bc86f3298a4d376519d84c8dd46be47a569c178dcc19ac299\"}, {\"expression\": [\"Relation\", \"predicate:owns\", [\"Arg\", \"owner\", \"referent:9d726cf813f8d961aefd6e5c8376a615bc1de4012811bfe200d3aea1b2c7b997\"], [\"Arg\", \"possessed\", \"referent:51a78b21120fd5ae9a6653ff919b8a2205ebf3d763dfd326807346422f61a496\"]], \"assertion\": [\"Assertion\", \"assertion:4a00d815e46a5b269f3b85c8ce7d2c99d6792c882010c57d05f6afafb2ef2753\", \"main-3\", \"proposition:39ad8971494dfa46ac0ad995bc23afb857d1b19b7bde4e945b1f4e415700a6e3\", \"speaker:b272573e6179f369e5a00405606dbaa2e4161479aaa3d12ffae009e6d8e782d1\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:5c4c256e79fbc0a19c00cf4348c7084b91bd1e88044ca593a22355ebb4688df2\"}]}"
+    }
+  ],
+  "native_paths": [
+    [
+      "referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c",
+      "referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6",
+      "event:bb9ecdd631c5e1dff70963125732145cc1bb379bb4ac8007df18da447dcf9328",
+      "event:4ab7ed8a46d90ae5cf46b6808ef147b1f096fce0496f007bad577a46fc9eed65",
+      "referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b"
+    ]
+  ],
+  "native_state_unchanged": true,
+  "source_main_receipt_sha256": "056df8dfc350da376c48232c55e7b2ca31d0010055eff98cd369285b6630df8d",
+  "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+  "model_transport": "Deterministic loopback, no live model quality or paid calls"
+}

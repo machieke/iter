@@ -42,6 +42,7 @@ def export():
         ("validation/validation.json", "validation"),
         ("fresh-numeric-verification.json", "numeric-verification"),
         ("main-restart/restart-receipt.json", "main-restart-receipt"),
+        ("annotation-audit/results.json", "annotation-audit"),
     ]:
         save(DOCS / ("cycle-10-" + dest + ".json"), read(source))
     for n, value in alignment.items():
@@ -149,6 +150,7 @@ def export():
             interpretation="Illustrative one-case bound conditional on IID; authored fixtures are not a population sample or independent annotation",
         ),
         calibration="No normalized posterior was fitted; exact state/score drift replaces posterior claims",
+        annotation_integrity="Frozen primary results retained; post-final audit found 23 repeated annotation entries and one source with overlapping entity membership. Unique-occurrence sensitivity results are separate.",
     )
     save(DOCS / "cycle-10-cell-registry.json", result)
     lines = [
@@ -175,7 +177,7 @@ def export():
         "",
         f"Worker/research interpreter: `{validation['python']}`.",
         "",
-        f"Actual system agent: `{validation['system_agent']['python']}`, OpenAI client `{validation['system_agent']['openai']}` (loopback fixture only).",
+        f"Actual system agent: `{' '.join(validation['system_agent']['python'].split())}`, OpenAI client `{validation['system_agent']['openai']}` (loopback fixture only).",
         "",
         f"Native runtime: `{validation['swipl']}`; PeTTa `{validation['runtime_revision']}`, clean checkout `{validation['runtime_clean']}`.",
         "",

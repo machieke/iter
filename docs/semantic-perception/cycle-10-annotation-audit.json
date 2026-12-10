@@ -1,0 +1,1559 @@
+{
+  "status": "POST_FINAL_AUDIT_ONLY",
+  "criteria": "Deduplicate identical occurrence/entity annotation entries; exclude sources assigning an identical exact span to multiple gold entities from partition metrics and this transfer sensitivity audit",
+  "primary_results_replaced": false,
+  "models_or_thresholds_changed": false,
+  "records": [
+    {
+      "id": "redocred:bf27b5f7be2b45e91b0f344a844563535ee5e8e177ff78d0cc458213bf6a8e89",
+      "annotation_entries": 14,
+      "unique_occurrence_entity_pairs": 14,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 3,
+        "candidate_hits": 3,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:312da85b29d7ea321283ced74f0d1a9b543301331dbda3299f1ef62f21ccd097",
+      "annotation_entries": 20,
+      "unique_occurrence_entity_pairs": 20,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 1,
+        "candidate_hits": 1,
+        "methods": {
+          "lexical": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 1,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:6da681ddbf2d85849fec4418aff167a9b807b75f04b975e09b0dcdf80d981453",
+      "annotation_entries": 39,
+      "unique_occurrence_entity_pairs": 39,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 17,
+        "candidate_hits": 16,
+        "methods": {
+          "lexical": {
+            "correct": 14,
+            "mrr": 0.8490196078431372
+          },
+          "native": {
+            "correct": 16,
+            "mrr": 0.9411764705882353
+          },
+          "graph": {
+            "correct": 14,
+            "mrr": 0.8578431372549019
+          },
+          "fused": {
+            "correct": 16,
+            "mrr": 0.9411764705882353
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:3a70c604233c1e398b9ce7020ba127fe303593f41a448f8420beedc6f8aa1d41",
+      "annotation_entries": 14,
+      "unique_occurrence_entity_pairs": 14,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:cc965a59ba1c72c5a750455ef5d0e0a0c86f5cf102d83cadccfde86542f7ef6c",
+      "annotation_entries": 17,
+      "unique_occurrence_entity_pairs": 17,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 0.8333333333333333
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 0.875
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 0.8333333333333333
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 0.8333333333333333
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:1527c21e89e91ff3863ba59c44a9063199bb4f1810b238741d970612e99b681f",
+      "annotation_entries": 29,
+      "unique_occurrence_entity_pairs": 29,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:3f46e63c991a357843c59adc8e7d351f89c2b4b6e5ecc886bdea6724488ad413",
+      "annotation_entries": 19,
+      "unique_occurrence_entity_pairs": 19,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 3,
+        "candidate_hits": 3,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:9e0b83a14bf1d8b17bc5f625b9fee7b2f6b48cdf265266139cc4f4cff368d6fc",
+      "annotation_entries": 12,
+      "unique_occurrence_entity_pairs": 12,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:77d6a03eef8ee45abb029cb9630e8642cf473e4c0ebf1ad81e1a68e0b4aa2ce2",
+      "annotation_entries": 36,
+      "unique_occurrence_entity_pairs": 36,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 3,
+        "candidate_hits": 3,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:59c1d02a223f4d4f2d9d31c76eb7249194ad83c8d5725e4f3353be9b62405cb0",
+      "annotation_entries": 26,
+      "unique_occurrence_entity_pairs": 26,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 0.7692307692307693
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 0.7692307692307693
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:42427b1359e9a7d210fa5acae0401e549fa6af794faec8caa91ff1618f5aa11e",
+      "annotation_entries": 35,
+      "unique_occurrence_entity_pairs": 35,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:a65a7a157efd59ed042a5b42e1a5c3a06d8fa8e589269634683588106ca5f4f5",
+      "annotation_entries": 40,
+      "unique_occurrence_entity_pairs": 40,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 13,
+        "candidate_hits": 13,
+        "methods": {
+          "lexical": {
+            "correct": 13,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 6,
+            "mrr": 0.5981102231102231
+          },
+          "graph": {
+            "correct": 13,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 13,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:7e6a1665a6510961186f80fb874ebcf5cdc3994583de792577cc11ca403bdace",
+      "annotation_entries": 21,
+      "unique_occurrence_entity_pairs": 21,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 0,
+        "candidate_hits": 0,
+        "methods": {
+          "lexical": {
+            "correct": 0,
+            "mrr": 0
+          },
+          "native": {
+            "correct": 0,
+            "mrr": 0
+          },
+          "graph": {
+            "correct": 0,
+            "mrr": 0
+          },
+          "fused": {
+            "correct": 0,
+            "mrr": 0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:7cdc5b42393aba4ef3fd15a6fce911ba0ba2987a6f99462a072055f7aedb0651",
+      "annotation_entries": 17,
+      "unique_occurrence_entity_pairs": 17,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 0.8
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 0.6333333333333333
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 0.8333333333333333
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:0e5f62b165e92f62b2322c1e05ecc64383ae2c9da582be004ff2e38e74b8be06",
+      "annotation_entries": 35,
+      "unique_occurrence_entity_pairs": 34,
+      "duplicate_entries": 1,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 6,
+        "candidate_hits": 6,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 0.5666666666666668
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 0.875
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 0.7416666666666667
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 0.875
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:e961b42a098e4492fc7574ed13b0d1b59d6b3d2bbb3ac98c33376b6d074c003a",
+      "annotation_entries": 28,
+      "unique_occurrence_entity_pairs": 28,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 0.825
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 0.8333333333333333
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 0.825
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 0.825
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:59c337cf02719e8eecab7972feb4d737ed7820a457a8efcf8f97a01ff6d9dee6",
+      "annotation_entries": 23,
+      "unique_occurrence_entity_pairs": 22,
+      "duplicate_entries": 1,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 7,
+        "candidate_hits": 7,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 0.6875
+          },
+          "native": {
+            "correct": 6,
+            "mrr": 0.8928571428571429
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 0.7517857142857143
+          },
+          "fused": {
+            "correct": 6,
+            "mrr": 0.9285714285714286
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:73a7c060b87aafc27c9eead4b70bed08ee59259d6f0a4921462880f3372a4f32",
+      "annotation_entries": 38,
+      "unique_occurrence_entity_pairs": 38,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 11,
+        "candidate_hits": 11,
+        "methods": {
+          "lexical": {
+            "correct": 9,
+            "mrr": 0.859090909090909
+          },
+          "native": {
+            "correct": 9,
+            "mrr": 0.8554778554778555
+          },
+          "graph": {
+            "correct": 10,
+            "mrr": 0.9393939393939393
+          },
+          "fused": {
+            "correct": 10,
+            "mrr": 0.9545454545454546
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:3886edb37d9b10bc7ead9b81ad95b06f51f7f723201784efbdcf438a9a89b7cb",
+      "annotation_entries": 11,
+      "unique_occurrence_entity_pairs": 11,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:7335c4e81c6415e73e4a7873e633f9e242f45e3604dfaf059e3afadc88967275",
+      "annotation_entries": 31,
+      "unique_occurrence_entity_pairs": 31,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 11,
+        "candidate_hits": 11,
+        "methods": {
+          "lexical": {
+            "correct": 9,
+            "mrr": 0.8696969696969696
+          },
+          "native": {
+            "correct": 10,
+            "mrr": 0.9181818181818181
+          },
+          "graph": {
+            "correct": 9,
+            "mrr": 0.8696969696969696
+          },
+          "fused": {
+            "correct": 10,
+            "mrr": 0.9173553719008264
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:637a6281a1b4100e416f5a694f6450eaf74282d15f3390934c216eb807b2acf9",
+      "annotation_entries": 23,
+      "unique_occurrence_entity_pairs": 23,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:6358df5dde7345037488647311f286065631b229c4ec5bafab3074ad07d35d56",
+      "annotation_entries": 22,
+      "unique_occurrence_entity_pairs": 22,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 0.5428571428571429
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 0.7083333333333334
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:c5fd876cb764aa231dff0409b7d453dabd57688a3efe5e2249ff81c0465db819",
+      "annotation_entries": 30,
+      "unique_occurrence_entity_pairs": 30,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 9,
+        "candidate_hits": 9,
+        "methods": {
+          "lexical": {
+            "correct": 5,
+            "mrr": 0.6388888888888888
+          },
+          "native": {
+            "correct": 6,
+            "mrr": 0.7359259259259259
+          },
+          "graph": {
+            "correct": 6,
+            "mrr": 0.7407407407407408
+          },
+          "fused": {
+            "correct": 8,
+            "mrr": 0.9074074074074076
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:cfc28fe11dcf7bfa8425e1155fcdcea8948283538b175a846afff6c272cdf3ef",
+      "annotation_entries": 24,
+      "unique_occurrence_entity_pairs": 24,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:c5c8231b9cf4d7ca17831a412967987002e349f5bf9b1ebdda55eebb3e710eec",
+      "annotation_entries": 16,
+      "unique_occurrence_entity_pairs": 16,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 3,
+        "candidate_hits": 3,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:588896195b114a1157c9d9251b8896ad69b0e26610abbaaf4a587450f10e0893",
+      "annotation_entries": 31,
+      "unique_occurrence_entity_pairs": 31,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 9,
+        "candidate_hits": 9,
+        "methods": {
+          "lexical": {
+            "correct": 7,
+            "mrr": 0.8391812865497076
+          },
+          "native": {
+            "correct": 9,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 8,
+            "mrr": 0.9444444444444444
+          },
+          "fused": {
+            "correct": 9,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:b1bcf465f7d219328de177870cf3d0687d162cfaa65b0872a92c2477f6624c69",
+      "annotation_entries": 21,
+      "unique_occurrence_entity_pairs": 21,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 0.4876190476190477
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 3,
+            "mrr": 0.6476190476190478
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 0.7666666666666667
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:79a7f218a1d73aa3e802caf012d812cd6f6b66acc7f6c1e4279431d9fcdd28db",
+      "annotation_entries": 31,
+      "unique_occurrence_entity_pairs": 31,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 8,
+        "candidate_hits": 8,
+        "methods": {
+          "lexical": {
+            "correct": 8,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 8,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 8,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 8,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:c04f2ad761aaebeec16a09728d5e07faa7674a916568676ed90291ea8271fffe",
+      "annotation_entries": 41,
+      "unique_occurrence_entity_pairs": 41,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 21,
+        "candidate_hits": 21,
+        "methods": {
+          "lexical": {
+            "correct": 16,
+            "mrr": 0.8313492063492063
+          },
+          "native": {
+            "correct": 20,
+            "mrr": 0.9548872180451129
+          },
+          "graph": {
+            "correct": 16,
+            "mrr": 0.8194444444444444
+          },
+          "fused": {
+            "correct": 19,
+            "mrr": 0.9306418219461698
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:fb11e37397d4fa8701b9ccd912ade1e34a53dda997abbf226677756a18729cc4",
+      "annotation_entries": 31,
+      "unique_occurrence_entity_pairs": 31,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 0.611111111111111
+          },
+          "native": {
+            "correct": 3,
+            "mrr": 0.8
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 0.6333333333333333
+          },
+          "fused": {
+            "correct": 3,
+            "mrr": 0.8
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:c742aecec5dc66c23ce3599f93c2805196c5226e5703ed3efa171fcd99c58e18",
+      "annotation_entries": 25,
+      "unique_occurrence_entity_pairs": 24,
+      "duplicate_entries": 1,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 11,
+        "candidate_hits": 11,
+        "methods": {
+          "lexical": {
+            "correct": 7,
+            "mrr": 0.7166666666666667
+          },
+          "native": {
+            "correct": 10,
+            "mrr": 0.9545454545454546
+          },
+          "graph": {
+            "correct": 8,
+            "mrr": 0.8264462809917354
+          },
+          "fused": {
+            "correct": 9,
+            "mrr": 0.8863636363636364
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:a6717ee793128815d14808e81a79ca057c14722bcb131bcdd49563b66bb94186",
+      "annotation_entries": 26,
+      "unique_occurrence_entity_pairs": 26,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 6,
+        "candidate_hits": 6,
+        "methods": {
+          "lexical": {
+            "correct": 6,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 0.9166666666666666
+          },
+          "graph": {
+            "correct": 6,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 6,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:47d4b0aa67f59843dce79652913539669aaf9218e2e8aeda221a69e9f54882c8",
+      "annotation_entries": 47,
+      "unique_occurrence_entity_pairs": 28,
+      "duplicate_entries": 19,
+      "ambiguous_occurrence_ids": 1,
+      "cluster_partition_eligible": false
+    },
+    {
+      "id": "redocred:94dc010bc2e7240aa5830fcb93549367bc92de0d18085d19634057f591754eb0",
+      "annotation_entries": 26,
+      "unique_occurrence_entity_pairs": 26,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 9,
+        "candidate_hits": 9,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 0.5833333333333334
+          },
+          "native": {
+            "correct": 8,
+            "mrr": 0.9259259259259258
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 0.6462962962962963
+          },
+          "fused": {
+            "correct": 8,
+            "mrr": 0.9259259259259258
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:36c350702b4ff0a02de9658227d29b2aea80dd3ad14a9ce7a7837f378557061f",
+      "annotation_entries": 19,
+      "unique_occurrence_entity_pairs": 19,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 7,
+        "candidate_hits": 7,
+        "methods": {
+          "lexical": {
+            "correct": 6,
+            "mrr": 0.869047619047619
+          },
+          "native": {
+            "correct": 6,
+            "mrr": 0.9047619047619048
+          },
+          "graph": {
+            "correct": 6,
+            "mrr": 0.880952380952381
+          },
+          "fused": {
+            "correct": 7,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:c0f853fa56c34797de9637bd242c8bb25eeeb6c9e370bc99b46c2adce95feda6",
+      "annotation_entries": 33,
+      "unique_occurrence_entity_pairs": 32,
+      "duplicate_entries": 1,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 10,
+        "candidate_hits": 10,
+        "methods": {
+          "lexical": {
+            "correct": 8,
+            "mrr": 0.8642857142857142
+          },
+          "native": {
+            "correct": 9,
+            "mrr": 0.9166666666666667
+          },
+          "graph": {
+            "correct": 9,
+            "mrr": 0.9099999999999999
+          },
+          "fused": {
+            "correct": 9,
+            "mrr": 0.9111111111111111
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:365c57eb20215296b71f9d02f06e7d58987391b317291803fa434a0c3f783b4a",
+      "annotation_entries": 29,
+      "unique_occurrence_entity_pairs": 29,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 15,
+        "candidate_hits": 15,
+        "methods": {
+          "lexical": {
+            "correct": 14,
+            "mrr": 0.9466666666666667
+          },
+          "native": {
+            "correct": 14,
+            "mrr": 0.9555555555555556
+          },
+          "graph": {
+            "correct": 14,
+            "mrr": 0.9466666666666667
+          },
+          "fused": {
+            "correct": 15,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:e023c887c0a342119d291ee3933c51932233f5c2785c206fee959362c358e1f4",
+      "annotation_entries": 23,
+      "unique_occurrence_entity_pairs": 23,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 6,
+        "candidate_hits": 6,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 0.7151515151515152
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 0.8333333333333334
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 0.9166666666666666
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 0.8333333333333334
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:b72e657d6a81f3a7d566da69c7590f73b212936828ea7ae15360e3434a732e48",
+      "annotation_entries": 15,
+      "unique_occurrence_entity_pairs": 15,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:f94f915bdca582b4a10e81e1724150b68267d9a303e601a0139881027bd51d2b",
+      "annotation_entries": 21,
+      "unique_occurrence_entity_pairs": 21,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 1,
+            "mrr": 0.75
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 1,
+            "mrr": 0.75
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:bc6cb0631c01447c880f98d79191a6b7ff78e6e0cc364640d224d87f39f8f74c",
+      "annotation_entries": 19,
+      "unique_occurrence_entity_pairs": 19,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:0fe013a0c10cddccd74cdadcb9c9a4c405b65927d255796be72f3558c787a48c",
+      "annotation_entries": 20,
+      "unique_occurrence_entity_pairs": 20,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 3,
+            "mrr": 0.6472222222222223
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 0.8222222222222222
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:877f979b378fb6aeb0032cd7648cf0227df01ae9d7db2f1cf83ff71d1491cba7",
+      "annotation_entries": 26,
+      "unique_occurrence_entity_pairs": 26,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:cd88319bf4c6e2a0df7bfb9e36cd45386c6f23d102fbc4622f6a915ea51fcfb3",
+      "annotation_entries": 36,
+      "unique_occurrence_entity_pairs": 36,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 13,
+        "candidate_hits": 13,
+        "methods": {
+          "lexical": {
+            "correct": 12,
+            "mrr": 0.9276018099547512
+          },
+          "native": {
+            "correct": 10,
+            "mrr": 0.8653846153846154
+          },
+          "graph": {
+            "correct": 12,
+            "mrr": 0.9487179487179487
+          },
+          "fused": {
+            "correct": 12,
+            "mrr": 0.9615384615384616
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:235c571a01bb55f8eb2e1143fcab4a066f8514716f975ea0cc47852bbde36d4c",
+      "annotation_entries": 10,
+      "unique_occurrence_entity_pairs": 10,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 1,
+        "candidate_hits": 1,
+        "methods": {
+          "lexical": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 1,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 1,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:cbd1a5cef9035d6e5d725b5653b1675f0ea3c7cfd4d4f8794a274fd481535264",
+      "annotation_entries": 25,
+      "unique_occurrence_entity_pairs": 25,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 4,
+        "candidate_hits": 4,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 4,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:18f199ba8027d4caf529353693964c8cc4c548873d5006677228343229d27f42",
+      "annotation_entries": 17,
+      "unique_occurrence_entity_pairs": 17,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 2,
+        "candidate_hits": 2,
+        "methods": {
+          "lexical": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "native": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 2,
+            "mrr": 1.0
+          },
+          "fused": {
+            "correct": 2,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    },
+    {
+      "id": "redocred:4c5298bdac586688ca5431440c28f4ae148983f5f3fc2f5f77c40fcc774db837",
+      "annotation_entries": 31,
+      "unique_occurrence_entity_pairs": 31,
+      "duplicate_entries": 0,
+      "ambiguous_occurrence_ids": 0,
+      "cluster_partition_eligible": true,
+      "unique_antecedent_retrieval": {
+        "eligible": 5,
+        "candidate_hits": 5,
+        "methods": {
+          "lexical": {
+            "correct": 4,
+            "mrr": 0.8285714285714285
+          },
+          "native": {
+            "correct": 5,
+            "mrr": 1.0
+          },
+          "graph": {
+            "correct": 4,
+            "mrr": 0.9
+          },
+          "fused": {
+            "correct": 5,
+            "mrr": 1.0
+          }
+        },
+        "scope": "Gold mention antecedent candidate retrieval; scores do not merge referents"
+      }
+    }
+  ],
+  "duplicate_annotation_entries": 23,
+  "ambiguous_sources": 1,
+  "valid_partition_sources": 47,
+  "cluster_macro_f1_on_valid_partitions": {
+    "baseline": {
+      "muc": 0.0,
+      "b_cubed": 0.8620432749863441,
+      "ceaf_e": 0.797364757668829
+    },
+    "baseline96": {
+      "muc": 0.0030395136778115506,
+      "b_cubed": 0.8621684058741218,
+      "ceaf_e": 0.7977654468542278
+    },
+    "chunking": {
+      "muc": 0.0,
+      "b_cubed": 0.8620432749863441,
+      "ceaf_e": 0.797364757668829
+    },
+    "recognition": {
+      "muc": 0.0,
+      "b_cubed": 0.8620432749863441,
+      "ceaf_e": 0.797364757668829
+    },
+    "discovery": {
+      "muc": 0.0,
+      "b_cubed": 0.8620432749863441,
+      "ceaf_e": 0.797364757668829
+    },
+    "coreference": {
+      "muc": 0.3153527200353825,
+      "b_cubed": 0.8897610071728412,
+      "ceaf_e": 0.8440032679921441
+    },
+    "feedback": {
+      "muc": 0.3153527200353825,
+      "b_cubed": 0.8897610071728412,
+      "ceaf_e": 0.8440032679921441
+    },
+    "attention-pln": {
+      "muc": 0.3153527200353825,
+      "b_cubed": 0.8897610071728412,
+      "ceaf_e": 0.8440032679921441
+    },
+    "gold-span": {
+      "muc": 0.4249766145556937,
+      "b_cubed": 0.8973351183435542,
+      "ceaf_e": 0.8530498603226048
+    },
+    "gold-referent": {
+      "muc": 0.8626224360617681,
+      "b_cubed": 0.9771510405738877,
+      "ceaf_e": 0.9643141937963133
+    },
+    "gold-relation": {
+      "muc": 0.3153527200353825,
+      "b_cubed": 0.8897610071728412,
+      "ceaf_e": 0.8440032679921441
+    },
+    "gold-atom": {
+      "muc": 0.9787234042553191,
+      "b_cubed": 1.0,
+      "ceaf_e": 1.0
+    }
+  },
+  "unique_mention_transfer": {
+    "queries": 287,
+    "gallery": 885,
+    "groups": 46,
+    "target_native_mrr": 0.9072994238345745,
+    "source_only_5000_procrustes_mrr": 0.7265139259518583,
+    "target_recall_at_8": 0.9860627177700348,
+    "transferred_recall_at_8": 0.8745644599303136,
+    "difference": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 46,
+      "mean": -0.17025634512084925,
+      "lower": -0.2772709232852022,
+      "upper": -0.06200928848251417,
+      "family": 24,
+      "seed": 10,
+      "replicates": 2000
+    }
+  },
+  "neural_forwards": 0,
+  "limitation": "Supplementary integrity sensitivity analysis after final labels; primary acceptance uses frozen metrics and the failed transfer conclusion is retained"
+}

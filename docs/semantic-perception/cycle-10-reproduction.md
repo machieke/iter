@@ -64,6 +64,11 @@ reproduces the exact native state. Model decisions and response text are scripte
 the receipt is not a live generative-quality evaluation. `ITER_MAX_CYCLES=18`
 allows normal completion; zero/unset preserves the persistent main loop.
 
+`cycle10_restart` separately restarts the actual main process from a copy of the
+saved main-loop experience and native journal. The published restart receipt
+loads 28 saved experience messages, runs two main cycles with native queries and
+exits normally with unchanged semantic state. It preserves the original run.
+
 For a local opt-in runtime, start `python -m perception.atom_service` as described
 in the Cycle 9 guide. Use a configuration such as:
 
@@ -159,6 +164,13 @@ reported precision is annotation-relative. Cluster metrics explicitly use the
 gold mention universe with missing mentions as singletons; end-to-end pair
 metrics preserve missed endpoints. Generated gold-atom path queries are not
 independently reviewed downstream question-answer gold.
+
+The post-final `cycle10_annotation_audit` is a separately labeled sensitivity
+analysis: repeated occurrence/entity annotation entries are deduplicated and one
+source with overlapping exact-span entity membership is excluded from partition
+metrics and unique-mention transfer. It never replaces frozen primary metrics
+or changes fits/thresholds. See `cycle-10-annotation-audit.json` for its criteria
+and denominators; raw annotation entries are not all independent mentions.
 
 ## Fresh validation and publication
 
