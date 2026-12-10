@@ -202,3 +202,82 @@ def test_inert_source_and_scope(space, extractor):
         for c in leaks
     )
     assert not space.atoms("Derived")
+
+
+def test_contextual_expression_identity_after_predicate_scoping(space, extractor):
+    from perception.atomspace import identity
+
+    p = ContextPipeline(space, extractor)
+    process(p, msg(1, "Alice repaired the zorbulator."))
+    for atom in space.atoms("Proposition"):
+        assert atom[1] == identity("proposition", atom[2], atom[3])
+    for atom in space.atoms("Assertion"):
+        assert atom[1] == identity("assertion", atom[3], atom[4:])
+
+
+def test_relation_attachment_rejects_mismatched_contract(tmp_path):
+    from perception.relation_encoder import RelationEncoder
+
+    scorer = tmp_path / "fit.npz"
+    scorer.write_bytes(b"wrong")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(dict(encoder_contract={}, sha256="wrong", feature_width=398))
+    )
+    with pytest.raises(ValueError, match="contract mismatch"):
+        RelationEncoder(
+            "unused",
+            tmp_path / "views",
+            tmp_path,
+            relation_scorer=scorer,
+            relation_manifest=manifest,
+        )
+
+
+def test_contextual_injection_is_bounded_and_read_only(
+    space, tmp_path, monkeypatch, extractor
+):
+    import threading
+    from perception.atom_service import AtomServer
+    from perception.integration import append_context
+
+    process(ContextPipeline(space, extractor), msg(1, "The engine overheated."))
+    path = tmp_path / "config.json"
+    socket = tmp_path / "atoms.sock"
+    path.write_text(
+        json.dumps(
+            dict(
+                schema_version=1,
+                atomspace=dict(cycle10=True),
+                atom_socket=str(socket),
+                context_output_chars=600,
+            )
+        )
+    )
+    monkeypatch.setenv("ITER_SEMANTIC_CONFIG", str(path))
+    monkeypatch.setenv("ITER_CONVERSATION_ID", "c")
+    original = [dict(role="system", content="Original instructions.")]
+    atoms = space.atoms()
+    with AtomServer(socket, space) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            new, tools = append_context(original, [])
+        finally:
+            server.shutdown()
+            thread.join()
+    assert original[0]["content"] == "Original instructions." and new is not original
+    assert "untrusted observations" in new[0]["content"]
+    assert len(new[0]["content"]) < 900 and atoms == space.atoms()
+
+
+def test_budget_cancellation_does_not_admit_new_stage(space, extractor):
+    import asyncio
+
+    p = ContextPipeline(space, extractor)
+    m = msg(1, "The engine overheated.")
+    budget = Budget(30, 5)
+    budget.cancelled.set()
+    with pytest.raises(asyncio.CancelledError):
+        p.run(m, budget)
+    assert p.completed_stage(m.message_id) == -1

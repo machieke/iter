@@ -221,8 +221,8 @@ def evaluate(split, cache, fits, output, runtime):
                     by_occ = {r["id"]: c for r, c in zip(spec["rows"], clusters)}
                     predicted = set()
                     for expr, _, _ in returned:
-                        for h in by_occ[expr[2][2]]:
-                            for t in by_occ[expr[3][2]]:
+                        for h in by_occ[expr[2][2]] or {"UNMATCHED:" + expr[2][2]}:
+                            for t in by_occ[expr[3][2]] or {"UNMATCHED:" + expr[3][2]}:
                                 predicted.add((h, expr[1].split(":")[-1], t))
                     positive_pred = set()
                     positive_gold = set()

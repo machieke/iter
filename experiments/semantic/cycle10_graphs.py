@@ -46,7 +46,10 @@ def cluster_scores(space, gold):
     assigned = {}
     for a in space.atoms("Reference"):
         if a[1] in occurrences and occurrences[a[1]] in spans:
-            assigned.setdefault(occurrences[a[1]], a[2])
+            if a[3] == "GOLD_ORACLE":
+                assigned[occurrences[a[1]]] = a[2]
+            else:
+                assigned.setdefault(occurrences[a[1]], a[2])
     # Missing gold mentions retain singleton predictions in oracle-mention metrics.
     predicted = defaultdict(set)
     for span in spans:
