@@ -58,6 +58,7 @@ def scheduler(root, runtime, extractor):
             space.apply("seed", seed_atoms())
             pipeline = AtomPipeline(space, extractor)
             config = dict(
+                cycle10=True,
                 policy="graph"
                 if policy == "graph"
                 else "priority"

@@ -29,6 +29,7 @@ from .cycle10_common import cohort, message, interval
 
 ARMS = [
     "baseline",
+    "baseline96",
     "chunking",
     "recognition",
     "discovery",
@@ -196,12 +197,14 @@ def run(split, output, runtime, selection):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     base = LatticeExtractor(max_spans=64)
+    original = LatticeExtractor(max_spans=96)
     ranked = RankedLattice(selection, 64)
     records = []
     for index, row in enumerate(cohort(split)):
         msg = message(row)
         gold = row["labels"]
         base.parse(msg)
+        original.nlp = base.nlp
         ranked.nlp = base.nlp
         for arm in [*ARMS, "gold-span", "gold-referent", "gold-relation", "gold-atom"]:
             began = time.perf_counter()
@@ -211,10 +214,16 @@ def run(split, output, runtime, selection):
                 output / "stores" / (str(index) + "-" + arm), runtime
             ) as space:
                 space.apply("seed", seed_atoms())
-                ex = base if arm == "baseline" else ranked
+                ex = (
+                    base
+                    if arm == "baseline"
+                    else original
+                    if arm == "baseline96"
+                    else ranked
+                )
                 if arm == "gold-span":
                     ex = GoldSpanExtractor(ranked, gold)
-                if arm in {"baseline", "chunking"}:
+                if arm in {"baseline", "baseline96", "chunking"}:
                     pipeline = AtomPipeline(space, ex, feedback=False)
                 else:
                     pipeline = ContextPipeline(

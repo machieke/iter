@@ -46,9 +46,14 @@ def run(output, split, cache, runtime, verification=False):
     independent_control = controls(independent, independent_output, runtime)
     independent_control["alignment"] = "See Cycle 10 exact-contract cells"
     save(independent_output / "controls.json", independent_control)
-    selection = json.loads(
-        Path("docs/semantic-perception/cycle-10-selection.json").read_text()
+    selection_path = Path("docs/semantic-perception/cycle-10-selection.json")
+    selection = (
+        json.loads(selection_path.read_text())
+        if selection_path.exists()
+        else {"relation_model": "linear"}
     )
+    if not selection_path.exists() and split != "development":
+        raise ValueError("Final neural checks require committed selection")
     model = RelationScorer.load(
         ROOT / "relation-fits" / (selection["relation_model"] + ".npz")
     )

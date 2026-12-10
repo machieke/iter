@@ -138,6 +138,9 @@ def test_attention_bounds_no_evidence_and_withdraw(space, extractor):
     p.withdraw("1")
     add, _ = spread(space, "c", "1")
     assert not add
+    from perception.context_attention import context_priority
+
+    assert context_priority(space, "c") == 0
     with pytest.raises(ValueError):
         spread(space, "other", "1")
     with pytest.raises(ValueError):
@@ -281,3 +284,57 @@ def test_budget_cancellation_does_not_admit_new_stage(space, extractor):
     with pytest.raises(asyncio.CancelledError):
         p.run(m, budget)
     assert p.completed_stage(m.message_id) == -1
+
+
+def test_short_worker_dispatches_preserve_priority_cursor(space, tmp_path, extractor):
+    from perception.atom_worker import claim_priority
+    from perception.storage import SQLiteStore
+
+    store = SQLiteStore(tmp_path / "queue.db")
+    p = ContextPipeline(space, extractor)
+    try:
+        for i in range(3):
+            store.enqueue(msg(i, "The engine overheated.", context="c" + str(i)))
+        config = dict(cycle10=True, policy="graph", relevance={"c2": 10})
+        first, token = claim_priority(store, p, config, 0, 30)
+        assert first.message_id == "0"
+        store.finish(first.message_id, token)
+        second, token = claim_priority(store, p, config, 0, 30)
+        assert second.message_id == "2"
+        store.finish(second.message_id, token)
+        assert (
+            store.connection.execute(
+                "SELECT value FROM metadata WHERE key='atom_dispatches'"
+            ).fetchone()[0]
+            == "2"
+        )
+    finally:
+        store.close()
+
+
+def test_conditional_without_modal_cannot_correct(space, extractor):
+    p = ContextPipeline(space, extractor)
+    process(
+        p, msg(1, "My Jaguar was overheating yesterday, so I took it to the garage.")
+    )
+    original = p.contextual_paths("c")
+    process(p, msg(2, "Actually, if it belonged to my brother, he owned it."))
+    assert p.contextual_paths("c") == original
+    assert not space.atoms("Supersedes")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alice said ‘the engine overheated’.",
+        "Alice said \"Bob claimed 'the engine overheated'.\"",
+    ],
+)
+def test_nested_and_unicode_quotations_stay_scoped(space, extractor, text):
+    p = ContextPipeline(space, extractor)
+    process(p, msg(1, text))
+    claims = [
+        c for c in p.current_claims("c") if c["expression"][1] == "predicate:overheat"
+    ]
+    assert claims and all(c["assertion"][9] == "QUOTED" for c in claims)
+    assert not space.atoms("Derived")

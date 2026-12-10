@@ -17,10 +17,15 @@ from .storage import SQLiteStore
 
 def claim_priority(store, pipeline, config, turn, lease_seconds):
     """Fair bounded priority across contexts; FIFO within each conversation."""
-    fifo = config.get("policy", "fifo") == "fifo" or turn % 4 == 0
     connection = store.connection
     connection.execute("BEGIN IMMEDIATE")
     try:
+        if config.get("cycle10"):
+            cursor = connection.execute(
+                "SELECT value FROM metadata WHERE key='atom_dispatches'"
+            ).fetchone()
+            turn = int(cursor[0]) if cursor else 0
+        fifo = config.get("policy", "fifo") == "fifo" or turn % 4 == 0
         connection.execute(
             "UPDATE jobs SET status='failed',error='retry limit after worker interruption' "
             "WHERE status='running' AND lease_until<? AND attempts>=3",
@@ -83,6 +88,11 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
             "UPDATE jobs SET status='running',attempts=attempts+1,lease_until=?,lease_token=? WHERE message_id=?",
             (time.time() + lease_seconds, token, message.message_id),
         )
+        if config.get("cycle10"):
+            connection.execute(
+                "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
+                (str(turn + 1),),
+            )
         connection.commit()
         return message, token
     except BaseException:

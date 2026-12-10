@@ -92,9 +92,14 @@ def context_priority(space, context):
     if not messages:
         return 0.0
     latest = max(messages.values(), key=lambda a: a[6])[1]
+    claims = AtomPipeline(space).current_claims(context)
+    active = {c["assertion"][1] for c in claims}
+    active.update(
+        a[2] for c in claims for a in c["expression"][2:] if a[2] != "UNKNOWN"
+    )
     values = [
         a[4][1]
         for a in space.atoms("Proposal")
-        if a[2] == "ATTENTION" and a[3] == latest
+        if a[2] == "ATTENTION" and a[3] == latest and a[4][0] in active
     ]
     return sum(sorted(values, reverse=True)[:8])

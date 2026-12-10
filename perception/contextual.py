@@ -360,6 +360,37 @@ class ContextPipeline(AtomPipeline):
             adds = [a for a in adds if a[0] != "Supersedes"]
         return adds, removes
 
+    def _scope(self, message, token, references, speaker):
+        scoped = list(super()._scope(message, token, references, speaker))
+        # A conditional with no modal auxiliary still cannot revise an assertion.
+        if any(t.lower_ in {"if", "unless"} for t in token.sent):
+            scoped[2] = "POSSIBLE"
+        stack, at_target = [], []
+        pairs = {"“": "”", "‘": "’"}
+        for i, char in enumerate(message.content):
+            if i == token.idx:
+                at_target = list(stack)
+            if char in {'"', "'", "‘", "’", "“", "”"}:
+                if (
+                    char in {"'", "’"}
+                    and i > 0
+                    and i + 1 < len(message.content)
+                    and message.content[i - 1].isalnum()
+                    and message.content[i + 1].isalnum()
+                ):
+                    continue
+                if stack and char == stack[-1]:
+                    stack.pop()
+                elif char in pairs:
+                    stack.append(pairs[char])
+                elif char in {'"', "'"}:
+                    stack.append(char)
+                else:
+                    # Malformed closing quote is explicitly unknown.
+                    stack.append("UNMATCHED")
+        scoped[5] = "UNKNOWN" if stack else "QUOTED" if at_target else "UNQUOTED"
+        return tuple(scoped)
+
     def withdraw(self, message_id):
         receipt = super().withdraw(message_id)
         concepts = {

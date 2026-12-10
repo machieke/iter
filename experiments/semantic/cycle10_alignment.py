@@ -270,7 +270,7 @@ def evaluate(split, cache, fits, output):
         baseline = per_group[key.split("-")[0] + "-target-native"]
         if key.endswith("native"):
             continue
-        ci = interval([v - baseline[g] for g, v in values.items()])
+        ci = interval([v - baseline[g] for g, v in values.items()], family=24)
         ci["noninferiority_margin"] = 0.05
         ci["gate"] = (
             "PASS_COMPONENT"
