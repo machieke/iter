@@ -169,7 +169,7 @@ def test_direction_sensitive_relation_features_and_unknown(space):
         r["id"]: np.random.default_rng(i).normal(size=1024) for i, r in enumerate(rows)
     }
     x = features(rows, pairs, [[None, None]] * 2, vectors)
-    assert x.shape == (2, 394) and not np.allclose(x[0], x[1])
+    assert x.shape == (2, 398) and not np.allclose(x[0], x[1])
     atoms = proposal_atoms(
         m, rows, pairs, [("P127", 0.4), ("UNKNOWN", 0)], "fixture-contract"
     )

@@ -106,6 +106,9 @@ def features(rows, pairs, lookup, vectors, *, projection=None):
             return [
                 float(k in row["kinds"])
                 for k in ("ENTITY", "NOUN_PHRASE", "PROPN", "PRON")
+            ] + [
+                float(row.get("dependency") in {"nsubj", "nsubjpass"}),
+                float(row.get("dependency") in {"dobj", "obj", "pobj"}),
             ]
 
         out.append(
@@ -123,7 +126,7 @@ def features(rows, pairs, lookup, vectors, *, projection=None):
                 ]
             )
         )
-    return np.asarray(out, dtype=np.float64).reshape(len(pairs), 394)
+    return np.asarray(out, dtype=np.float64).reshape(len(pairs), 398)
 
 
 class RelationScorer:

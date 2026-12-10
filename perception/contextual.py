@@ -118,6 +118,7 @@ class ContextPipeline(AtomPipeline):
         coreference=True,
         selection="ranked",
         span_budget=64,
+        attention=True,
         **kwargs,
     ):
         super().__init__(
@@ -130,6 +131,7 @@ class ContextPipeline(AtomPipeline):
             discovery,
             coreference,
         )
+        self.attention = attention
 
     def _prior_focus(self, message):
         # A channel without a declared sender must not authorize cross-turn links.
@@ -273,13 +275,31 @@ class ContextPipeline(AtomPipeline):
         return revised + links, refs, uncertain, speaker
 
     def _commit(self, message, stage, adds, removes=()):
-        if stage == 3 and self.feedback:
+        if stage == 3 and self.feedback and self.attention:
             from .context_attention import spread
 
             activation, _ = spread(
                 self.space, message.conversation_id, message.message_id
             )
             adds = [*adds, *activation]
+        if stage == 2:
+            concepts = {
+                a[3] for a in adds if a[0] == "Hypothesis" and a[3] != "UNKNOWN"
+            }
+            adds = [
+                *adds,
+                *[
+                    [
+                        "Proposal",
+                        identity("concept-active", message.message_id, c),
+                        "CONCEPT_OCCURRENCE",
+                        c,
+                        message.message_id,
+                        "ACTIVE_OBSERVATION",
+                    ]
+                    for c in sorted(concepts)
+                ],
+            ]
         return super()._commit(message, stage, adds, removes)
 
     def _assertions(self, message, doc, refs, uncertain, speaker):
@@ -298,8 +318,43 @@ class ContextPipeline(AtomPipeline):
             return predicates.get(value, value) if isinstance(value, str) else value
 
         adds = [replace(a) for a in adds]
-        # IDs already bind message/source expression, so scoped predicate replacement
-        # is stable for that message; all inserts occur in the same transaction.
+        # Recompute dependent identities after scoping provisional predicates.
+        # Nested content edges form a bounded parser tree; resolve children first.
+        propositions = {a[1]: a for a in adds if a[0] == "Proposition"}
+        resolved = {}
+
+        def rekey(value, stack=()):
+            if isinstance(value, list):
+                return [rekey(x, stack) for x in value]
+            if isinstance(value, str) and value in propositions:
+                if value in stack:
+                    raise ValueError("Cyclic proposition content")
+                if value not in resolved:
+                    expr = rekey(propositions[value][3], (*stack, value))
+                    resolved[value] = identity("proposition", message.message_id, expr)
+                return resolved[value]
+            return value
+
+        for key in propositions:
+            rekey(key)
+        assertions = {}
+        evidence = {}
+        for atom in adds:
+            if atom[0] == "Assertion":
+                prop = resolved.get(atom[3], atom[3])
+                assertions[atom[1]] = identity("assertion", prop, atom[4:])
+                old = identity("evidence", message.message_id, atom[3], tuple(atom[4:]))
+                evidence[old] = identity(
+                    "evidence", message.message_id, prop, tuple(atom[4:])
+                )
+        mapping = {**resolved, **assertions, **evidence}
+
+        def apply_ids(value):
+            if isinstance(value, list):
+                return [apply_ids(x) for x in value]
+            return mapping.get(value, value) if isinstance(value, str) else value
+
+        adds = [apply_ids(a) for a in adds]
         if message.source_id.endswith(":unspecified"):
             removes = []
             adds = [a for a in adds if a[0] != "Supersedes"]
