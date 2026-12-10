@@ -35,6 +35,7 @@ def cohort(split, root=ROOT):
                 "--",
                 "perception",
                 "utils.py",
+                "iter.metta",
                 "tools/semantic_atoms.py",
                 "experiments/semantic/cycle10*",
                 str(selection),

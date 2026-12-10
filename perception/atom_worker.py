@@ -139,7 +139,12 @@ async def run_atom_worker(config, once=False):
         if encoder_config:
             from .late_chunking import ContextEncoder
 
-            pipeline.encoder = ContextEncoder(**encoder_config)
+            encoder_class = ContextEncoder
+            if encoder_config.get("relation_scorer"):
+                from .relation_encoder import RelationEncoder
+
+                encoder_class = RelationEncoder
+            pipeline.encoder = encoder_class(**encoder_config)
         seconds = float(config.get("budget_seconds", 30))
         operations = int(config.get("max_operations", 5))
         if operations < 1:
