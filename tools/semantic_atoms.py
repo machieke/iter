@@ -1,6 +1,6 @@
 """Read actual contextual atoms from the opt-in local PeTTa service."""
 
-DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, paths, history, query, or pln; payload: JSON object. Claims are attributed, revisable observations, never verified world facts."
+DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, paths, history, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
 
 
 def run(action, payload):
@@ -45,6 +45,73 @@ def run(action, payload):
         )
     elif action == "pln":
         result = space.pln(context, options["event_id"])
+    elif action == "evidence":
+        result = space.query(
+            [
+                ",",
+                [
+                    "Message",
+                    variable("m"),
+                    context,
+                    variable("s"),
+                    variable("t"),
+                    variable("x"),
+                    variable("q"),
+                ],
+                [
+                    "Support",
+                    variable("e"),
+                    options["assertion_id"],
+                    variable("m"),
+                    variable("corr"),
+                    variable("kind"),
+                ],
+            ],
+            [
+                variable("e"),
+                variable("m"),
+                variable("s"),
+                variable("corr"),
+                variable("kind"),
+            ],
+            100,
+        )
+    elif action == "attention":
+        messages = {a[1] for a in space.atoms("Message") if a[2] == context}
+        result = [
+            a
+            for a in space.atoms("Proposal")
+            if a[2] == "ATTENTION" and a[3] in messages
+        ][-64:]
+    elif action == "refine":
+        import subprocess
+
+        interpreter = config_path(config, "worker_python")
+        if not config.get("atomspace", {}).get("cycle10") or interpreter is None:
+            raise ValueError(
+                "Refinement requires opt-in Cycle 10 and configured worker_python"
+            )
+        completed = subprocess.run(
+            [
+                str(interpreter),
+                "-m",
+                "perception",
+                "worker",
+                "--config",
+                os.environ["ITER_SEMANTIC_CONFIG"],
+                "--once",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if completed.returncode:
+            raise RuntimeError(completed.stderr[-2000:])
+        result = dict(
+            status="BOUNDED_WORKER_DISPATCH",
+            trace=completed.stdout[-2000:],
+            atoms=space.stats(),
+        )
     else:
         raise ValueError("Unknown action")
     return json.dumps(

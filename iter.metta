@@ -35,6 +35,7 @@
 (= (RETURN_VALUE_PRESERVE_MESSAGES) 10)
 (= (DEFAULT_DELAY) 0) ;default delay added irregard of whether in slow mode
 (= (INIT_WAIT) 10)
+(= (MAX_CYCLES) (parse (getenv-default "ITER_MAX_CYCLES" "0"))) ;0 preserves the persistent loop
 
 ;; --------------------------------------------------------------------
 ;; Small helpers
@@ -121,6 +122,7 @@
           (change-state! &new_burst true)
           (change-state! &pending_event_append "")
           (change-state! &cleanup_bucket -1)
+          (change-state! &completed_cycles 0)
           (Loop)))
 
 ;; while True:
@@ -185,7 +187,10 @@
                        (sleep (ERROR_RECOVERY_TIME))))))
      (cut)
      (gc)
-     (Loop)))
+     (change-state! &completed_cycles (+ (get-state &completed_cycles) 1))
+     (if (or (<= (MAX_CYCLES) 0) (< (get-state &completed_cycles) (MAX_CYCLES)))
+         (Loop)
+         true)))
 
 ;; The inner "while True:" which calls the LLM until the response contains a tool call
 (= (LLMLoop $retry_message)

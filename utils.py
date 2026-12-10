@@ -32,7 +32,17 @@ def dynamic_worker():
             result = getattr(module, function)(*payload.get("args", []), **payload.get("kwargs", {}))
             if function == "receive" and path.parent.name == "channels" and result:
                 from perception.integration import capture
-                capture(path.stem, result)
+                # Optional trusted channel adapter metadata, never parsed from source text.
+                metadata = {}
+                if os.getenv("ITER_SEMANTIC_CONFIG") and hasattr(module, "perception_metadata"):
+                    try:
+                        metadata = module.perception_metadata()
+                        if not isinstance(metadata, dict) or set(metadata) - {"source_id", "message_id", "timestamp", "conversation_id", "provenance"}:
+                            raise ValueError("Invalid channel provenance metadata")
+                    except Exception as error:
+                        print("Semantic channel metadata unavailable: " + str(error), file=sys.stderr)
+                        metadata = {}
+                capture(path.stem, result, **metadata)
             if function != "transform" and result is not None:
                 result = str(result)
         output = {"ok": True, "result": result}

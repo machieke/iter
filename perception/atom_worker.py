@@ -69,6 +69,10 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
                     max(1, len(message.content) / 100) + min(8, len(dependencies)) / 8,
                 )
             )
+            if not fifo and config.get("policy") == "graph":
+                from .context_attention import context_priority
+
+                score += context_priority(pipeline.space, message.conversation_id)
             candidates.append((-score, row["seq"], message))
         if not candidates:
             connection.commit()
@@ -99,7 +103,7 @@ def defer(store, message_id, token):
 
 async def run_atom_worker(config, once=False):
     options = config["atomspace"]
-    if options.get("policy", "fifo") not in {"fifo", "priority"}:
+    if options.get("policy", "fifo") not in {"fifo", "priority", "graph"}:
         raise ValueError("Unknown atom worker policy")
     database = config_path(config, "database", ".semantic/state.sqlite3")
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -108,10 +112,28 @@ async def run_atom_worker(config, once=False):
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         client = AtomClient(config_path(config, "atom_socket"))
         client.apply("contextual-seeds-v1", seed_atoms())
-        pipeline = AtomPipeline(
+        pipeline_class = AtomPipeline
+        extra = {}
+        if options.get("cycle10", False):
+            from .contextual import ContextPipeline
+
+            pipeline_class = ContextPipeline
+            extra = {
+                k: options[k]
+                for k in (
+                    "selection",
+                    "span_budget",
+                    "recognition",
+                    "discovery",
+                    "coreference",
+                )
+                if k in options
+            }
+        pipeline = pipeline_class(
             client,
             mode=options.get("mode", "hierarchical"),
             feedback=options.get("feedback", True),
+            **extra,
         )
         encoder_config = options.get("encoder")
         if encoder_config:
