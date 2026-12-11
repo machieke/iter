@@ -11,7 +11,6 @@ from perception.atomspace import AtomSpace, canonical, variable as V
 from perception.composition import (
     CompositionalPipeline,
     RoleLattice,
-    event_frames,
     native_frames,
     normalized_graph,
 )
@@ -308,3 +307,23 @@ def test_delayed_disambiguation_keeps_alternatives(space, extractor):
         a[4] for a in hypotheses if a[3] == "concept:vehicle"
     )
     assert not any(a[3] == "EXISTING" and a[4] == "c" for a in space.atoms("Concept"))
+
+
+def test_revision_replay_payload_and_nary_attention(space, extractor):
+    from perception.context_attention import argument_nodes, context_priority
+
+    p = CompositionalPipeline(space, extractor)
+    process(p, msg(1, "Alice and Bob repaired the engine."))
+    frames = native_frames(space, "c")
+    repair = next(r for r in frames if r["frame"][2] == "repair")
+    assert argument_nodes(repair["expression"])
+    assert context_priority(space, "c") >= 0
+    correction = msg(2, "Correction to the repair time.")
+    p.revise(correction, repair["assertion"][1], scope={"temporal": "tomorrow"})
+    before = sorted(space.atoms(), key=canonical)
+    assert p.revise(correction, repair["assertion"][1], scope={"temporal": "tomorrow"})[
+        "replayed"
+    ]
+    assert sorted(space.atoms(), key=canonical) == before
+    with pytest.raises(ValueError):
+        p.revise(correction, repair["assertion"][1], scope={"temporal": "yesterday"})

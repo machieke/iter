@@ -61,6 +61,7 @@ def training_arrays(cache):
     positive_x = []
     positive_y = []
     positive_labels = []
+    atom_keys, relation_keys = set(), set()
     for i, row in enumerate(cohort("train")):
         if json.loads((Path(cache) / (str(i) + ".json")).read_text()).get("failure"):
             continue
@@ -68,9 +69,18 @@ def training_arrays(cache):
         with np.load(Path(cache) / (str(i) + ".npz"), allow_pickle=False) as arrays:
             y = {r["id"]: v for r, v in zip(record["rows"], arrays["mxbai"])}
         for r in record["specs"]["ranked"]["rows"]:
+            key = (row["id"], r["id"])
+            if key in atom_keys:
+                raise ValueError("Duplicated atom observation")
+            atom_keys.add(key)
             atom_x.append(x[r["id"]])
             atom_y.append(y[r["id"]])
         spec = record["specs"]["gold"]
+        for left, right in spec["pairs"]:
+            key = (row["id"], spec["rows"][left]["id"], spec["rows"][right]["id"])
+            if key in relation_keys:
+                raise ValueError("Duplicated ordered relation observation")
+            relation_keys.add(key)
         fx = features(spec["rows"], spec["pairs"], spec["lookup"], x)
         fy = features(spec["rows"], spec["pairs"], spec["lookup"], y)
         relation_x.extend(fx)
@@ -87,11 +97,14 @@ def training_arrays(cache):
     ), (positive_x, positive_y, positive_labels)
 
 
-def fit(cache, output, n):
+def fit(cache, output, n, direction="bge-to-mxbai"):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     began = time.perf_counter()
     pairs, positive = training_arrays(cache)
+    if direction == "mxbai-to-bge":
+        pairs = {k: (y, x) for k, (x, y) in pairs.items()}
+        positive = (positive[1], positive[0], positive[2])
     records = {}
     for space, (x, y) in pairs.items():
         if len(x) < n:
@@ -101,6 +114,11 @@ def fit(cache, output, n):
             continue
         start = time.perf_counter()
         maps = fit_maps(x[:n], y[:n])
+        a = np.asarray(x[:n], dtype=np.float64)
+        a -= a.mean(0)
+        singular = np.linalg.svd(a, compute_uv=False)
+        tolerance = singular[0] * max(a.shape) * np.finfo(float).eps
+        rank = int(np.sum(singular > tolerance))
         paths = {}
         for name, (mx, my, w) in maps.items():
             path = output / (space + "-" + name + ".npz")
@@ -114,6 +132,18 @@ def fit(cache, output, n):
             width=x.shape[1],
             seconds=time.perf_counter() - start,
             maps=paths,
+            centered_source_rank=rank,
+            centered_source_condition=float(singular[0] / singular[rank - 1])
+            if rank
+            else None,
+            rank_tolerance=float(tolerance),
+            affine_offsets={
+                k: dict(
+                    source_l2=float(np.linalg.norm(v[0])),
+                    target_l2=float(np.linalg.norm(v[1])),
+                )
+                for k, v in maps.items()
+            },
         )
     for name, x in [("source", positive[0]), ("target", positive[1])]:
         RelationScorer("prototype").fit(np.asarray(x), positive[2]).save(
@@ -121,6 +151,8 @@ def fit(cache, output, n):
         )
     summary = dict(
         pairs=n,
+        direction=direction,
+        seed=11,
         spaces=records,
         seconds=time.perf_counter() - began,
         contracts=json.loads((Path(cache) / "summary.json").read_text())["contracts"],
@@ -174,9 +206,16 @@ def evaluate(split, cache, fits, output):
     relation_labels = []
     relation_groups = []
     for i, row in enumerate(cohort(split)):
+        header = json.loads((Path(cache) / (str(i) + ".json")).read_text())
+        if header.get("failure"):
+            raise ValueError(
+                "BLOCKED_MISSING_INPUT: " + row["id"] + ": " + header["failure"]
+            )
         record, x, _ = load(i, row, cache, extractor)
         with np.load(Path(cache) / (str(i) + ".npz"), allow_pickle=False) as a:
             y = {r["id"]: v for r, v in zip(record["rows"], a["mxbai"])}
+        if lock.get("direction") == "mxbai-to-bge":
+            x, y = y, x
         # One gold representative per entity, query later independently annotated mentions.
         seen = set()
         for m in sorted(record["mentions"], key=lambda m: m["components"]):
@@ -209,7 +248,7 @@ def evaluate(split, cache, fits, output):
     target = RelationScorer.load(fits / "relation-target-prototype.npz")
     source = RelationScorer.load(fits / "relation-source-prototype.npz")
     relation_positive = [
-        {target.classes.index(l) for l in labs if l in target.classes}
+        {target.classes.index(label) for label in labs if label in target.classes}
         for labs in relation_labels
     ]
 
@@ -293,6 +332,7 @@ def evaluate(split, cache, fits, output):
             contrasts=contrasts,
             per_source_mrr=per_group,
             fit_pairs=lock["pairs"],
+            direction=lock.get("direction", "bge-to-mxbai"),
             new_neural_forwards=0,
             query_policy="Source-only transferred queries; target-native control separately encoded and cached",
             concepts="UNAVAILABLE",
@@ -305,12 +345,17 @@ def evaluate(split, cache, fits, output):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fit", action="store_true")
-    p.add_argument("--pairs", type=int, choices=[1000, 5000], default=1000)
+    p.add_argument(
+        "--pairs", type=int, choices=[1000, 5000, 10000, 25000, 50000], default=1000
+    )
+    p.add_argument(
+        "--direction", choices=["bge-to-mxbai", "mxbai-to-bge"], default="bge-to-mxbai"
+    )
     p.add_argument("--cache", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--fits", default=".semantic/cycle-11/alignment-1000")
     p.add_argument("--split", choices=["development", "final"], default="development")
     a = p.parse_args()
-    fit(a.cache, a.output, a.pairs) if a.fit else evaluate(
+    fit(a.cache, a.output, a.pairs, a.direction) if a.fit else evaluate(
         a.split, a.cache, a.fits, a.output
     )

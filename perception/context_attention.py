@@ -8,6 +8,19 @@ from .atom_pipeline import AtomPipeline
 from .atomspace import identity
 
 
+def argument_nodes(expression):
+    """Follow scalar IDs inside n-ary role values; expression heads are not nodes."""
+
+    def leaves(value):
+        if isinstance(value, list):
+            for child in value[1:]:
+                yield from leaves(child)
+        elif value != "UNKNOWN":
+            yield value
+
+    return {node for arg in expression[2:] for node in leaves(arg[2])}
+
+
 def spread(space, context, message_id, policy="graph", max_hops=2, fanout=8, limit=64):
     if (
         policy not in {"graph", "local"}
@@ -24,7 +37,7 @@ def spread(space, context, message_id, policy="graph", max_hops=2, fanout=8, lim
     graph, seeds = defaultdict(set), set()
     for claim in claims:
         aid = claim["assertion"][1]
-        refs = {a[2] for a in claim["expression"][2:] if a[2] != "UNKNOWN"}
+        refs = argument_nodes(claim["expression"])
         for ref in refs:
             graph[ref].add(aid)
             graph[aid].add(ref)
@@ -94,9 +107,7 @@ def context_priority(space, context):
     latest = max(messages.values(), key=lambda a: a[6])[1]
     claims = AtomPipeline(space).current_claims(context)
     active = {c["assertion"][1] for c in claims}
-    active.update(
-        a[2] for c in claims for a in c["expression"][2:] if a[2] != "UNKNOWN"
-    )
+    active.update(node for c in claims for node in argument_nodes(c["expression"]))
     values = [
         a[4][1]
         for a in space.atoms("Proposal")

@@ -171,6 +171,10 @@ async def run_atom_worker(config, once=False):
                 from .relation_encoder import RelationEncoder
 
                 encoder_class = RelationEncoder
+                if options.get("cycle11"):
+                    from .event_relation_encoder import EventRelationEncoder
+
+                    encoder_class = EventRelationEncoder
             pipeline.encoder = encoder_class(**encoder_config)
         seconds = float(config.get("budget_seconds", 30))
         operations = int(config.get("max_operations", 5))
