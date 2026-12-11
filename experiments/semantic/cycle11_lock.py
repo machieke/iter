@@ -19,7 +19,7 @@ def run():
     chunks = json.loads((ROOT / "chunk-development/results.json").read_text())
     graph = json.loads((ROOT / "graph-development-2/results.json").read_text())
     relations = json.loads((ROOT / "relations-development/results.json").read_text())
-    order = ["role", "hierarchical", "ranked", "syntax"]
+    order = ["role", "hierarchical", "ranked", "syntactic"]
     span = max(
         order,
         key=lambda policy: (
@@ -56,8 +56,11 @@ def run():
         alignment[direction] = {}
         controls[direction] = {}
         for space, n in [("atom", 25000), ("relation", 50000)]:
+            attempt = "-2" if n == 50000 and suffix == "reverse" else ""
             d = json.loads(
-                (ROOT / f"alignment-development-{n}-{suffix}/results.json").read_text()
+                (
+                    ROOT / f"alignment-development-{n}-{suffix}{attempt}/results.json"
+                ).read_text()
             )
             best = max(
                 ["procrustes", "ridge", "spectral"],
