@@ -1,5 +1,19 @@
 # Specification coverage
 
+Cycle 11 adds opt-in native event/role composition and source-scoped revision.
+The fresh checkout passes 304 tests, actual main/restart checks and exact cached
+refits. Argument-head and event-grouping extraction improve on independent
+component gold. Late Chunking passes its 24-source component gate with 24 forwards
+versus 3,247 isolated and 416 batched. Selective coreference, event relation
+coverage, all four selected cross-model maps and authored event scheduling fail
+their gates. Independent full contextual graph/query labels remain unavailable;
+calibration and permanent identity commitment remain unsupported. The next work
+is mention coverage, selective linking and independent contextual annotations,
+before further ontology discovery. See [Cycle 11 results](cycle-11-results.md),
+[audit](cycle-11-architecture-audit.md) and [work packages](cycle-11-package-matrix.md).
+Experimental defaults and permanent promotion remain off. Earlier findings are
+preserved below.
+
 Cycle 10 connects actual contextual atoms to ordinary Iter cognition and executes
 the real main loop with a deterministic local model transport. A fresh checkout
 passes 271 tests; main-loop restart reloads saved experience and the native

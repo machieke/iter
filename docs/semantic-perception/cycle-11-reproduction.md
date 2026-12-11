@@ -96,6 +96,10 @@ inputs remain visible. Exact Unicode, padding, prefix/suffix influence, target
 switching, long windows, orthogonal invariance and native relation attachment are
 included. The 600-second neural verification reserve remains intact.
 
+The published run executes the complete 24-source cost comparison from the fresh
+detached checkout with caches disabled, so it also supplies fresh inference
+verification; it does not report an additional `--verification` run.
+
 ## Opt-in configuration and fresh verification
 
 Start the existing single AtomSpace owner and ingress worker as in Cycle 9.
@@ -118,3 +122,10 @@ corpus reconstruction, selected cached refits and cache-disabled inference.
 environment. Publish only after all jobs terminate and artifact/resource audits
 finish. Push to `fork/research/semantic-perception` without force, then verify the
 full local HEAD, remote Git ref and GitHub API SHA agree and the tree is clean.
+
+Post-lock publication uses `experiments.semantic.publish_cycle11` for fixed
+metrics/figures and then `--resources` after all jobs terminate. The separately
+labeled `audit_cycle11_predicates` and `audit_cycle11_recognition` drivers are
+post-final diagnostics. They preserve frozen selections and primary measurements;
+their results are not retroactive confirmatory gates. Reporting and these two
+diagnostic drivers are outside the frozen primary source-hash list.

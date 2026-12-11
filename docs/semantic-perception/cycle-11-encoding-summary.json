@@ -1,0 +1,202 @@
+{
+  "neural-pilot": {
+    "split": "train",
+    "documents": 2,
+    "seconds": 16.517826803028584,
+    "cache_reused": false,
+    "reused_documents": 0,
+    "corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "counts": {
+      "bge": {
+        "forwards": 2,
+        "sequences": 2,
+        "tokens": 646
+      },
+      "mxbai": {
+        "forwards": 2,
+        "sequences": 2,
+        "tokens": 559
+      }
+    },
+    "artifact_pairs": 68
+  },
+  "neural-train-complete": {
+    "split": "train",
+    "documents": 512,
+    "successful_documents": 509,
+    "failed_documents": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "seconds": 900.5219118501991,
+    "cache_reused": true,
+    "reused_documents": 166,
+    "corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "counts": {
+      "bge": {
+        "forwards": 350,
+        "sequences": 350,
+        "tokens": 92959
+      },
+      "mxbai": {
+        "forwards": 345,
+        "sequences": 345,
+        "tokens": 77119
+      }
+    },
+    "artifact_pairs": 13076
+  },
+  "neural-development": {
+    "split": "development",
+    "documents": 24,
+    "seconds": 111.71488679014146,
+    "cache_reused": false,
+    "reused_documents": 0,
+    "corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "counts": {
+      "bge": {
+        "forwards": 26,
+        "sequences": 26,
+        "tokens": 7180
+      },
+      "mxbai": {
+        "forwards": 24,
+        "sequences": 24,
+        "tokens": 5805
+      }
+    },
+    "artifact_pairs": 648
+  },
+  "neural-final": {
+    "split": "final",
+    "documents": 48,
+    "successful_documents": 48,
+    "failed_documents": [],
+    "seconds": 235.02316946722567,
+    "cache_reused": false,
+    "reused_documents": 0,
+    "corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "counts": {
+      "bge": {
+        "forwards": 48,
+        "sequences": 48,
+        "tokens": 12090
+      },
+      "mxbai": {
+        "forwards": 48,
+        "sequences": 48,
+        "tokens": 10103
+      }
+    },
+    "artifact_pairs": 1294
+  }
+}

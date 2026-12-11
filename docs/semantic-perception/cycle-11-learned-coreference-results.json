@@ -1,0 +1,3497 @@
+{
+  "split": "final",
+  "summary": {
+    "learned64": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "span": {
+          "tp": 237,
+          "predicted": 735,
+          "gold": 1294,
+          "macro_f1": 0.215980756475189,
+          "micro_precision": 0.3224489795918367,
+          "micro_recall": 0.1831530139103555,
+          "micro_f1": 0.23361261705273534
+        },
+        "coreference": {
+          "tp": 183,
+          "predicted": 1706,
+          "gold": 567,
+          "macro_f1": 0.13310800201117143,
+          "micro_precision": 0.10726846424384526,
+          "micro_recall": 0.32275132275132273,
+          "micro_f1": 0.16102067751869775
+        },
+        "relation": {
+          "tp": 0,
+          "predicted": 0,
+          "gold": 1829,
+          "macro_f1": 0.0,
+          "micro_precision": 0.0,
+          "micro_recall": 0.0,
+          "micro_f1": 0.0
+        }
+      }
+    }
+  },
+  "seconds": 58.128608241677284,
+  "forward_calls": 48,
+  "assets": {
+    "model": "biu-nlp/f-coref",
+    "revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "2d96a29d2ebd497d34580594f40ded241440411bcd83885b89d8fbb86189bc3b",
+        "bytes": 819
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862",
+        "bytes": 456356
+      },
+      {
+        "name": "pytorch_model.bin",
+        "sha256": "30ea6efe2bce49a857fe8aba41dcfe28b4147f77e3dec9f14100950bf4de1aa5",
+        "bytes": 362162101
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "bytes": 239
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "4b0608f76bb14eda47a3492aa22b0bdf167922aada04249816950b0993364c2a",
+        "bytes": 1355880
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "bb1975e5fd1f387d961e64ea6b674df48316f1de69169047eca851817e917ae1",
+        "bytes": 393
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e",
+        "bytes": 798293
+      }
+    ],
+    "remote_code": false
+  },
+  "span_budget": 64,
+  "selection": "Earliest distinct model mentions in source order; no gold-assisted pruning",
+  "precision": "float32",
+  "threads": 2,
+  "scope": "Learned within-document coreference candidates, native readback; not SRL or permanent identity commitment",
+  "records": [
+    {
+      "id": "redocred:a003cf7576bcc323d9d45ee8b7ccadaff5cbd3de31738655a167fa9009d9b002",
+      "arm": "learned64",
+      "span": {
+        "tp": 13,
+        "predicted": 29,
+        "gold": 40,
+        "precision": 0.4482758620689655,
+        "recall": 0.325,
+        "f1": 0.3768115942028986
+      },
+      "coreference": {
+        "tp": 10,
+        "predicted": 82,
+        "gold": 25,
+        "precision": 0.12195121951219512,
+        "recall": 0.4,
+        "f1": 0.18691588785046728
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 44,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 19,
+      "relation_endpoint_coverage": 6,
+      "predicted_span_characters_with_overlap": 280,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 72,
+      "missed_coreference_pairs": 15,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 387,
+        "unique_atoms": 387
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.46153846153846156,
+          "f1": 0.631578947368421
+        },
+        "ceaf_e": {
+          "precision": 0.7441176470588234,
+          "recall": 0.9370370370370369,
+          "f1": 0.8295081967213115
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 29,
+      "emitted_mentions": 29,
+      "omitted_mentions": 0,
+      "seconds": 1.5907842554152012,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 297
+        }
+      ]
+    },
+    {
+      "id": "redocred:966560256f56c51e328007c7d25ee72ddab82e8e238a0969793a7d73502cf406",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 17,
+        "gold": 32,
+        "precision": 0.29411764705882354,
+        "recall": 0.15625,
+        "f1": 0.20408163265306123
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 70,
+        "gold": 12,
+        "precision": 0.02857142857142857,
+        "recall": 0.16666666666666666,
+        "f1": 0.048780487804878044
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 37,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 7,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 93,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 68,
+      "missed_coreference_pairs": 10,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 315,
+        "unique_atoms": 315
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8749999999999999,
+          "f1": 0.9333333333333332
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "ceaf_e": {
+          "precision": 0.8444444444444444,
+          "recall": 0.9743589743589743,
+          "f1": 0.9047619047619048
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 17,
+      "emitted_mentions": 17,
+      "omitted_mentions": 0,
+      "seconds": 1.632778000086546,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 250
+        }
+      ]
+    },
+    {
+      "id": "redocred:e705bac617dd00c436e1b1ee6229ff7be19cb4bd277838fa882e583f6d212584",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 13,
+        "gold": 15,
+        "precision": 0.15384615384615385,
+        "recall": 0.13333333333333333,
+        "f1": 0.14285714285714288
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 18,
+        "gold": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 185,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 18,
+      "missed_coreference_pairs": 4,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 290,
+        "unique_atoms": 290
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7333333333333333,
+          "f1": 0.846153846153846
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.6444444444444444,
+          "recall": 0.8787878787878788,
+          "f1": 0.7435897435897435
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 13,
+      "emitted_mentions": 13,
+      "omitted_mentions": 0,
+      "seconds": 0.9143969230353832,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 181
+        }
+      ]
+    },
+    {
+      "id": "redocred:83bd8072b5d6ee213eb50f34a55724e4a91494bd4852ffbf97277c5d50ae3c98",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 16,
+        "gold": 21,
+        "precision": 0.25,
+        "recall": 0.19047619047619047,
+        "f1": 0.2162162162162162
+      },
+      "coreference": {
+        "tp": 3,
+        "predicted": 19,
+        "gold": 9,
+        "precision": 0.15789473684210525,
+        "recall": 0.3333333333333333,
+        "f1": 0.21428571428571427
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 10,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 209,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 16,
+      "missed_coreference_pairs": 6,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 310,
+        "unique_atoms": 310
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8095238095238095,
+          "f1": 0.8947368421052632
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "ceaf_e": {
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 16,
+      "emitted_mentions": 16,
+      "omitted_mentions": 0,
+      "seconds": 1.1908101700246334,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 163
+        }
+      ]
+    },
+    {
+      "id": "redocred:f1af4e3c5a588291d136e8663f8c20b267d83a29a3538900e4b2744b80ed6adb",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 10,
+        "gold": 20,
+        "precision": 0.2,
+        "recall": 0.1,
+        "f1": 0.13333333333333333
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 17,
+        "gold": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 47,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 6,
+      "relation_endpoint_coverage": 2,
+      "predicted_span_characters_with_overlap": 130,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 17,
+      "missed_coreference_pairs": 2,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 274,
+        "unique_atoms": 274
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526316
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.8666666666666666,
+          "recall": 0.9629629629629629,
+          "f1": 0.9122807017543859
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 10,
+      "emitted_mentions": 10,
+      "omitted_mentions": 0,
+      "seconds": 1.2982619814574718,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 172
+        }
+      ]
+    },
+    {
+      "id": "redocred:ca691202421bb3a964737d0c749fac1548010847032c6c6fcfb3976bacb88dfd",
+      "arm": "learned64",
+      "span": {
+        "tp": 6,
+        "predicted": 16,
+        "gold": 19,
+        "precision": 0.375,
+        "recall": 0.3157894736842105,
+        "f1": 0.34285714285714286
+      },
+      "coreference": {
+        "tp": 4,
+        "predicted": 29,
+        "gold": 8,
+        "precision": 0.13793103448275862,
+        "recall": 0.5,
+        "f1": 0.2162162162162162
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 30,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 10,
+      "relation_endpoint_coverage": 6,
+      "predicted_span_characters_with_overlap": 321,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 25,
+      "missed_coreference_pairs": 4,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 308,
+        "unique_atoms": 308
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.868421052631579,
+          "f1": 0.9295774647887324
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "ceaf_e": {
+          "precision": 0.8452380952380952,
+          "recall": 0.9659863945578231,
+          "f1": 0.9015873015873016
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 16,
+      "emitted_mentions": 16,
+      "omitted_mentions": 0,
+      "seconds": 0.9799747467041016,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 238
+        }
+      ]
+    },
+    {
+      "id": "redocred:f4fde0aef186a45bd76dc0453ef4caff58418ccf6ddf4143a412a79095f0e53d",
+      "arm": "learned64",
+      "span": {
+        "tp": 0,
+        "predicted": 9,
+        "gold": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 22,
+        "gold": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 41,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 149,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 22,
+      "missed_coreference_pairs": 7,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 267,
+        "unique_atoms": 267
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7894736842105263,
+          "f1": 0.8823529411764706
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.7403508771929824,
+          "recall": 0.9377777777777777,
+          "f1": 0.8274509803921568
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 9,
+      "emitted_mentions": 9,
+      "omitted_mentions": 0,
+      "seconds": 0.8664958737790585,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 244
+        }
+      ]
+    },
+    {
+      "id": "redocred:58bdfd142a96b8154eb3558664d2c1e086c1b0959ee96953967a4687f49b1f7d",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 13,
+        "gold": 20,
+        "precision": 0.3076923076923077,
+        "recall": 0.2,
+        "f1": 0.24242424242424246
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 18,
+        "gold": 12,
+        "precision": 0.05555555555555555,
+        "recall": 0.08333333333333333,
+        "f1": 0.06666666666666667
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 35,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 5,
+      "relation_endpoint_coverage": 3,
+      "predicted_span_characters_with_overlap": 152,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 17,
+      "missed_coreference_pairs": 11,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 294,
+        "unique_atoms": 294
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.72,
+          "f1": 0.8372093023255813
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857
+        },
+        "ceaf_e": {
+          "precision": 0.6791979949874686,
+          "recall": 0.9217687074829931,
+          "f1": 0.7821067821067821
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 13,
+      "emitted_mentions": 13,
+      "omitted_mentions": 0,
+      "seconds": 0.7209884002804756,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 164
+        }
+      ]
+    },
+    {
+      "id": "redocred:3fb637a1cba8eabdb0076d782b280e246666b477e68bf95366afbe9e3f07e682",
+      "arm": "learned64",
+      "span": {
+        "tp": 9,
+        "predicted": 24,
+        "gold": 38,
+        "precision": 0.375,
+        "recall": 0.23684210526315788,
+        "f1": 0.2903225806451613
+      },
+      "coreference": {
+        "tp": 8,
+        "predicted": 60,
+        "gold": 33,
+        "precision": 0.13333333333333333,
+        "recall": 0.24242424242424243,
+        "f1": 0.17204301075268819
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 45,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 18,
+      "relation_endpoint_coverage": 12,
+      "predicted_span_characters_with_overlap": 352,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 52,
+      "missed_coreference_pairs": 25,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 360,
+        "unique_atoms": 360
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.6842105263157894,
+          "f1": 0.8124999999999999
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        },
+        "ceaf_e": {
+          "precision": 0.5969696969696969,
+          "recall": 0.8954545454545454,
+          "f1": 0.7163636363636364
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 24,
+      "emitted_mentions": 24,
+      "omitted_mentions": 0,
+      "seconds": 1.2782745733857155,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 326
+        }
+      ]
+    },
+    {
+      "id": "redocred:f2bf85d8fcfe033eaa91f8c18507ab211c4582697f323611728a51e45caa4075",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 7,
+        "gold": 21,
+        "precision": 0.2857142857142857,
+        "recall": 0.09523809523809523,
+        "f1": 0.14285714285714285
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 21,
+        "gold": 7,
+        "precision": 0.047619047619047616,
+        "recall": 0.14285714285714285,
+        "f1": 0.07142857142857142
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 35,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 3,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 66,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 20,
+      "missed_coreference_pairs": 6,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 253,
+        "unique_atoms": 253
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "ceaf_e": {
+          "precision": 0.8166666666666667,
+          "recall": 0.9607843137254901,
+          "f1": 0.8828828828828827
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 7,
+      "emitted_mentions": 7,
+      "omitted_mentions": 0,
+      "seconds": 1.667559565976262,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 209
+        }
+      ]
+    },
+    {
+      "id": "redocred:fdad14644c2e162a204b720afcd2ce021f3ab5ebb64bb100b30acb15f89cf2b1",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 20,
+        "gold": 23,
+        "precision": 0.1,
+        "recall": 0.08695652173913043,
+        "f1": 0.09302325581395349
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 49,
+        "gold": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 11,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 266,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 49,
+      "missed_coreference_pairs": 4,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 334,
+        "unique_atoms": 334
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8260869565217391,
+          "f1": 0.9047619047619047
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.7681159420289854,
+          "recall": 0.9298245614035087,
+          "f1": 0.8412698412698412
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 20,
+      "emitted_mentions": 20,
+      "omitted_mentions": 0,
+      "seconds": 1.368258811533451,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 285
+        }
+      ]
+    },
+    {
+      "id": "redocred:344595bb9427b0ae54e11a4ccc0babbbbdfec47f301b3c52239df6fad51c2783",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 13,
+        "gold": 36,
+        "precision": 0.38461538461538464,
+        "recall": 0.1388888888888889,
+        "f1": 0.20408163265306123
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 14,
+        "gold": 2,
+        "precision": 0.14285714285714285,
+        "recall": 1.0,
+        "f1": 0.25
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 37,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 156,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 12,
+      "missed_coreference_pairs": 0,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 292,
+        "unique_atoms": 292
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ceaf_e": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 13,
+      "emitted_mentions": 13,
+      "omitted_mentions": 0,
+      "seconds": 1.4703729152679443,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 226
+        }
+      ]
+    },
+    {
+      "id": "redocred:5ce20318ea921138654d5041643577818f7687e8aea96e4cfbe9795bcab3cfd2",
+      "arm": "learned64",
+      "span": {
+        "tp": 0,
+        "predicted": 9,
+        "gold": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 22,
+        "gold": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 4,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 117,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 22,
+      "missed_coreference_pairs": 6,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 270,
+        "unique_atoms": 270
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913044
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.7230769230769231,
+          "recall": 0.9400000000000001,
+          "f1": 0.817391304347826
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 9,
+      "emitted_mentions": 9,
+      "omitted_mentions": 0,
+      "seconds": 1.0821422599256039,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 254
+        }
+      ]
+    },
+    {
+      "id": "redocred:8cb7b1ec60e0acada9496439d3f7ea8290b6acbb3151a5b8c0e086cd82ca58b3",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 18,
+        "gold": 22,
+        "precision": 0.2777777777777778,
+        "recall": 0.22727272727272727,
+        "f1": 0.25
+      },
+      "coreference": {
+        "tp": 3,
+        "predicted": 28,
+        "gold": 6,
+        "precision": 0.10714285714285714,
+        "recall": 0.5,
+        "f1": 0.17647058823529413
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 48,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 15,
+      "relation_endpoint_coverage": 4,
+      "predicted_span_characters_with_overlap": 314,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 25,
+      "missed_coreference_pairs": 3,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 322,
+        "unique_atoms": 322
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8636363636363636,
+          "f1": 0.9268292682926829
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715
+        },
+        "ceaf_e": {
+          "precision": 0.8,
+          "recall": 0.9411764705882353,
+          "f1": 0.8648648648648648
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 18,
+      "emitted_mentions": 18,
+      "omitted_mentions": 0,
+      "seconds": 1.1442199163138866,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 200
+        }
+      ]
+    },
+    {
+      "id": "redocred:d2dace57aac1f7e735830f6544f175c9840b38b0d72bb6a659e7ad040eba088d",
+      "arm": "learned64",
+      "span": {
+        "tp": 3,
+        "predicted": 19,
+        "gold": 32,
+        "precision": 0.15789473684210525,
+        "recall": 0.09375,
+        "f1": 0.11764705882352941
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 27,
+        "gold": 1,
+        "precision": 0.037037037037037035,
+        "recall": 1.0,
+        "f1": 0.07142857142857142
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 2,
+      "predicted_span_characters_with_overlap": 459,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 26,
+      "missed_coreference_pairs": 0,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 333,
+        "unique_atoms": 333
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ceaf_e": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 19,
+      "emitted_mentions": 19,
+      "omitted_mentions": 0,
+      "seconds": 1.1914810128509998,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 320
+        }
+      ]
+    },
+    {
+      "id": "redocred:362c2ebb8b79746546e5ec128dbc9cf8701f586bde09a04eea8b525682b9a3f3",
+      "arm": "learned64",
+      "span": {
+        "tp": 10,
+        "predicted": 25,
+        "gold": 36,
+        "precision": 0.4,
+        "recall": 0.2777777777777778,
+        "f1": 0.3278688524590164
+      },
+      "coreference": {
+        "tp": 17,
+        "predicted": 98,
+        "gold": 39,
+        "precision": 0.17346938775510204,
+        "recall": 0.4358974358974359,
+        "f1": 0.24817518248175185
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 55,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 16,
+      "relation_endpoint_coverage": 5,
+      "predicted_span_characters_with_overlap": 288,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 81,
+      "missed_coreference_pairs": 22,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 364,
+        "unique_atoms": 364
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7615740740740741,
+          "f1": 0.8646517739816032
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "ceaf_e": {
+          "precision": 0.7146141215106732,
+          "recall": 0.9419913419913418,
+          "f1": 0.8126984126984127
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 25,
+      "emitted_mentions": 25,
+      "omitted_mentions": 0,
+      "seconds": 1.3566653113812208,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 330
+        }
+      ]
+    },
+    {
+      "id": "redocred:96285c2f709fe856f8cd39092a420a0feba57c41f0f5fa5757ecb9512ab6f631",
+      "arm": "learned64",
+      "span": {
+        "tp": 8,
+        "predicted": 32,
+        "gold": 38,
+        "precision": 0.25,
+        "recall": 0.21052631578947367,
+        "f1": 0.22857142857142856
+      },
+      "coreference": {
+        "tp": 3,
+        "predicted": 98,
+        "gold": 26,
+        "precision": 0.030612244897959183,
+        "recall": 0.11538461538461539,
+        "f1": 0.04838709677419355
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 50,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 22,
+      "relation_endpoint_coverage": 14,
+      "predicted_span_characters_with_overlap": 437,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 95,
+      "missed_coreference_pairs": 23,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 407,
+        "unique_atoms": 407
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 0.9736842105263158,
+          "recall": 0.736842105263158,
+          "f1": 0.8388663967611336
+        },
+        "muc": {
+          "precision": 0.6666666666666666,
+          "recall": 0.16666666666666666,
+          "f1": 0.26666666666666666
+        },
+        "ceaf_e": {
+          "precision": 0.6767346938775509,
+          "recall": 0.9109890109890109,
+          "f1": 0.7765807962529272
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 32,
+      "emitted_mentions": 32,
+      "omitted_mentions": 0,
+      "seconds": 1.5495050251483917,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 311
+        }
+      ]
+    },
+    {
+      "id": "redocred:fde156d710ac26f5976d98bd46bd79a061d56b3062f2a163a21d27327ff30c72",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 12,
+        "gold": 30,
+        "precision": 0.3333333333333333,
+        "recall": 0.13333333333333333,
+        "f1": 0.19047619047619044
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 9,
+        "gold": 9,
+        "precision": 0.1111111111111111,
+        "recall": 0.1111111111111111,
+        "f1": 0.1111111111111111
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 28,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 221,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 8,
+      "missed_coreference_pairs": 8,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 287,
+        "unique_atoms": 287
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857
+        },
+        "ceaf_e": {
+          "precision": 0.7839080459770116,
+          "recall": 0.9472222222222223,
+          "f1": 0.8578616352201259
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 12,
+      "emitted_mentions": 12,
+      "omitted_mentions": 0,
+      "seconds": 0.869812861084938,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 178
+        }
+      ]
+    },
+    {
+      "id": "redocred:aff8f7c7d678ad7d11f1b2a902c670b841f904cbd8038dad32744a5a3d7fbd02",
+      "arm": "learned64",
+      "span": {
+        "tp": 8,
+        "predicted": 14,
+        "gold": 30,
+        "precision": 0.5714285714285714,
+        "recall": 0.26666666666666666,
+        "f1": 0.36363636363636365
+      },
+      "coreference": {
+        "tp": 16,
+        "predicted": 67,
+        "gold": 16,
+        "precision": 0.23880597014925373,
+        "recall": 1.0,
+        "f1": 0.38554216867469876
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 37,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 94,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 51,
+      "missed_coreference_pairs": 0,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 291,
+        "unique_atoms": 291
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ceaf_e": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 14,
+      "emitted_mentions": 14,
+      "omitted_mentions": 0,
+      "seconds": 1.3742355108261108,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 215
+        }
+      ]
+    },
+    {
+      "id": "redocred:eb866c23aea8b781f1a2f6c7141f380b68217506e4df1ca493fadaa7ab8b73ab",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 12,
+        "gold": 17,
+        "precision": 0.16666666666666666,
+        "recall": 0.11764705882352941,
+        "f1": 0.13793103448275862
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 30,
+        "gold": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 7,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 110,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 30,
+      "missed_coreference_pairs": 5,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 283,
+        "unique_atoms": 283
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7647058823529411,
+          "f1": 0.8666666666666666
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.696078431372549,
+          "recall": 0.9102564102564101,
+          "f1": 0.7888888888888888
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 12,
+      "emitted_mentions": 12,
+      "omitted_mentions": 0,
+      "seconds": 1.4261146243661642,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 154
+        }
+      ]
+    },
+    {
+      "id": "redocred:c2d90f5303f532b29177969aeb27d2bb5862c8ff4b863ac86132a6b2c2777b21",
+      "arm": "learned64",
+      "span": {
+        "tp": 6,
+        "predicted": 12,
+        "gold": 35,
+        "precision": 0.5,
+        "recall": 0.17142857142857143,
+        "f1": 0.2553191489361702
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 10,
+        "gold": 22,
+        "precision": 0.2,
+        "recall": 0.09090909090909091,
+        "f1": 0.12500000000000003
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 28,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 10,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 112,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 8,
+      "missed_coreference_pairs": 20,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 286,
+        "unique_atoms": 286
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.6285714285714284,
+          "f1": 0.7719298245614034
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.13333333333333333,
+          "f1": 0.23529411764705882
+        },
+        "ceaf_e": {
+          "precision": 0.5040404040404041,
+          "recall": 0.8316666666666667,
+          "f1": 0.6276729559748428
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 12,
+      "emitted_mentions": 12,
+      "omitted_mentions": 0,
+      "seconds": 0.614863870665431,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 195
+        }
+      ]
+    },
+    {
+      "id": "redocred:606cfee585eab74b8624a241709cf77ae03ed525f6adb8a61c08d5760198ba0c",
+      "arm": "learned64",
+      "span": {
+        "tp": 3,
+        "predicted": 20,
+        "gold": 24,
+        "precision": 0.15,
+        "recall": 0.125,
+        "f1": 0.13636363636363635
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 43,
+        "gold": 3,
+        "precision": 0.023255813953488372,
+        "recall": 0.3333333333333333,
+        "f1": 0.04347826086956522
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 29,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 251,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 42,
+      "missed_coreference_pairs": 2,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 334,
+        "unique_atoms": 334
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "ceaf_e": {
+          "precision": 0.8840579710144927,
+          "recall": 0.9682539682539681,
+          "f1": 0.9242424242424242
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 20,
+      "emitted_mentions": 20,
+      "omitted_mentions": 0,
+      "seconds": 0.9183939918875694,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 188
+        }
+      ]
+    },
+    {
+      "id": "redocred:8df42c79e5ea02336dde37ea2410fc156d61e8a0d77819a9730bc492eff01dcd",
+      "arm": "learned64",
+      "span": {
+        "tp": 2,
+        "predicted": 12,
+        "gold": 19,
+        "precision": 0.16666666666666666,
+        "recall": 0.10526315789473684,
+        "f1": 0.12903225806451615
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 30,
+        "gold": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 33,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 200,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 30,
+      "missed_coreference_pairs": 1,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 285,
+        "unique_atoms": 285
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.9473684210526315,
+          "f1": 0.972972972972973
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.9298245614035087,
+          "recall": 0.9814814814814814,
+          "f1": 0.9549549549549549
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 12,
+      "emitted_mentions": 12,
+      "omitted_mentions": 0,
+      "seconds": 0.909292796626687,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 173
+        }
+      ]
+    },
+    {
+      "id": "redocred:de46c30dfbe98a62b9a3a7acf0f872388419ac04fd50b060c9bed7aaa6a0969f",
+      "arm": "learned64",
+      "span": {
+        "tp": 7,
+        "predicted": 18,
+        "gold": 26,
+        "precision": 0.3888888888888889,
+        "recall": 0.2692307692307692,
+        "f1": 0.3181818181818182
+      },
+      "coreference": {
+        "tp": 6,
+        "predicted": 52,
+        "gold": 7,
+        "precision": 0.11538461538461539,
+        "recall": 0.8571428571428571,
+        "f1": 0.20338983050847456
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 77,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 6,
+      "predicted_span_characters_with_overlap": 193,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 46,
+      "missed_coreference_pairs": 1,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 320,
+        "unique_atoms": 320
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.9615384615384616,
+          "f1": 0.9803921568627451
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "ceaf_e": {
+          "precision": 0.9393939393939393,
+          "recall": 0.984126984126984,
+          "f1": 0.9612403100775193
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 18,
+      "emitted_mentions": 18,
+      "omitted_mentions": 0,
+      "seconds": 0.9895580839365721,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 167
+        }
+      ]
+    },
+    {
+      "id": "redocred:a848242e63b48de17f15dedf28befb5e6f9609b46f8aa9f67e3bd648e8a25d61",
+      "arm": "learned64",
+      "span": {
+        "tp": 9,
+        "predicted": 24,
+        "gold": 22,
+        "precision": 0.375,
+        "recall": 0.4090909090909091,
+        "f1": 0.3913043478260869
+      },
+      "coreference": {
+        "tp": 5,
+        "predicted": 55,
+        "gold": 5,
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666669
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 11,
+      "relation_endpoint_coverage": 2,
+      "predicted_span_characters_with_overlap": 244,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 50,
+      "missed_coreference_pairs": 0,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 353,
+        "unique_atoms": 353
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ceaf_e": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 24,
+      "emitted_mentions": 24,
+      "omitted_mentions": 0,
+      "seconds": 1.120005326345563,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 196
+        }
+      ]
+    },
+    {
+      "id": "redocred:1e932ae1e83c3c063de8fc3ef7d5d83db9fe88ec574303ec35b23cf5d31aff89",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 15,
+        "gold": 27,
+        "precision": 0.26666666666666666,
+        "recall": 0.14814814814814814,
+        "f1": 0.19047619047619047
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 19,
+        "gold": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 26,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 13,
+      "relation_endpoint_coverage": 3,
+      "predicted_span_characters_with_overlap": 277,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 19,
+      "missed_coreference_pairs": 10,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 305,
+        "unique_atoms": 305
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 0.9629629629629629,
+          "recall": 0.7407407407407407,
+          "f1": 0.8373590982286634
+        },
+        "muc": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.6820512820512821,
+          "recall": 0.8866666666666667,
+          "f1": 0.7710144927536232
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 15,
+      "emitted_mentions": 15,
+      "omitted_mentions": 0,
+      "seconds": 1.2780044563114643,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 219
+        }
+      ]
+    },
+    {
+      "id": "redocred:e0dcede2e8711618ad0901e1f803b9b77e06a469f989c61e661839b3d42b2458",
+      "arm": "learned64",
+      "span": {
+        "tp": 7,
+        "predicted": 12,
+        "gold": 38,
+        "precision": 0.5833333333333334,
+        "recall": 0.18421052631578946,
+        "f1": 0.27999999999999997
+      },
+      "coreference": {
+        "tp": 10,
+        "predicted": 25,
+        "gold": 21,
+        "precision": 0.4,
+        "recall": 0.47619047619047616,
+        "f1": 0.43478260869565216
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 5,
+      "predicted_span_characters_with_overlap": 140,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 15,
+      "missed_coreference_pairs": 11,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 284,
+        "unique_atoms": 284
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 0.9736842105263158,
+          "recall": 0.9172932330827068,
+          "f1": 0.9446479020613162
+        },
+        "muc": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272
+        },
+        "ceaf_e": {
+          "precision": 0.9242424242424242,
+          "recall": 0.953125,
+          "f1": 0.9384615384615383
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 12,
+      "emitted_mentions": 12,
+      "omitted_mentions": 0,
+      "seconds": 1.0322556532919407,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 301
+        }
+      ]
+    },
+    {
+      "id": "redocred:23b6e19123edc6184448f56294006ec4b9177c3c45495621e2dc5fa238fb732d",
+      "arm": "learned64",
+      "span": {
+        "tp": 13,
+        "predicted": 25,
+        "gold": 29,
+        "precision": 0.52,
+        "recall": 0.4482758620689655,
+        "f1": 0.48148148148148145
+      },
+      "coreference": {
+        "tp": 9,
+        "predicted": 21,
+        "gold": 19,
+        "precision": 0.42857142857142855,
+        "recall": 0.47368421052631576,
+        "f1": 0.45
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 46,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 18,
+      "relation_endpoint_coverage": 5,
+      "predicted_span_characters_with_overlap": 499,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 12,
+      "missed_coreference_pairs": 10,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 370,
+        "unique_atoms": 370
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7643678160919538,
+          "f1": 0.8664495114006513
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.5384615384615384,
+          "f1": 0.7000000000000001
+        },
+        "ceaf_e": {
+          "precision": 0.6586580086580086,
+          "recall": 0.9056547619047619,
+          "f1": 0.76265664160401
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 25,
+      "emitted_mentions": 25,
+      "omitted_mentions": 0,
+      "seconds": 0.9654580764472485,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 239
+        }
+      ]
+    },
+    {
+      "id": "redocred:0e534d64504bb2df1fbb720c48649d14fb3fb5f9f2cbbe1b0e815aabbd207542",
+      "arm": "learned64",
+      "span": {
+        "tp": 1,
+        "predicted": 11,
+        "gold": 21,
+        "precision": 0.09090909090909091,
+        "recall": 0.047619047619047616,
+        "f1": 0.0625
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 27,
+        "gold": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 127,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 27,
+      "missed_coreference_pairs": 12,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 280,
+        "unique_atoms": 280
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.6571428571428571,
+          "recall": 0.92,
+          "f1": 0.7666666666666667
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 11,
+      "emitted_mentions": 11,
+      "omitted_mentions": 0,
+      "seconds": 0.842212338000536,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 171
+        }
+      ]
+    },
+    {
+      "id": "redocred:10e4fa9a865fcfeecc3df29e42c0562aad7506d4299c440574602c27e67e05f5",
+      "arm": "learned64",
+      "span": {
+        "tp": 8,
+        "predicted": 19,
+        "gold": 20,
+        "precision": 0.42105263157894735,
+        "recall": 0.4,
+        "f1": 0.41025641025641024
+      },
+      "coreference": {
+        "tp": 9,
+        "predicted": 31,
+        "gold": 19,
+        "precision": 0.2903225806451613,
+        "recall": 0.47368421052631576,
+        "f1": 0.36
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 35,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 14,
+      "relation_endpoint_coverage": 6,
+      "predicted_span_characters_with_overlap": 242,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 22,
+      "missed_coreference_pairs": 10,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 326,
+        "unique_atoms": 326
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        },
+        "ceaf_e": {
+          "precision": 0.7644444444444445,
+          "recall": 0.9555555555555556,
+          "f1": 0.8493827160493826
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 19,
+      "emitted_mentions": 19,
+      "omitted_mentions": 0,
+      "seconds": 0.8361997064203024,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 199
+        }
+      ]
+    },
+    {
+      "id": "redocred:13b44fe48265d7c1df77b905f558555ba6e8af32c158f11a49d3abe380410ef1",
+      "arm": "learned64",
+      "span": {
+        "tp": 0,
+        "predicted": 14,
+        "gold": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 26,
+        "gold": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 31,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 5,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 168,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 26,
+      "missed_coreference_pairs": 11,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 299,
+        "unique_atoms": 299
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7999999999999998,
+          "f1": 0.8888888888888887
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.76,
+          "recall": 0.95,
+          "f1": 0.8444444444444444
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 14,
+      "emitted_mentions": 14,
+      "omitted_mentions": 0,
+      "seconds": 1.5654539670795202,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 233
+        }
+      ]
+    },
+    {
+      "id": "redocred:0a3acb71142cef58738a571da01115e6309eb16be19a75b7e87ef604f8d50f10",
+      "arm": "learned64",
+      "span": {
+        "tp": 6,
+        "predicted": 13,
+        "gold": 22,
+        "precision": 0.46153846153846156,
+        "recall": 0.2727272727272727,
+        "f1": 0.3428571428571428
+      },
+      "coreference": {
+        "tp": 4,
+        "predicted": 20,
+        "gold": 10,
+        "precision": 0.2,
+        "recall": 0.4,
+        "f1": 0.26666666666666666
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 154,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 16,
+      "missed_coreference_pairs": 6,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 290,
+        "unique_atoms": 290
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8409090909090909,
+          "f1": 0.9135802469135803
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "ceaf_e": {
+          "precision": 0.8070175438596491,
+          "recall": 0.9583333333333333,
+          "f1": 0.8761904761904761
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 13,
+      "emitted_mentions": 13,
+      "omitted_mentions": 0,
+      "seconds": 1.7341827470809221,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 184
+        }
+      ]
+    },
+    {
+      "id": "redocred:1aa218ee0700404cf53ca816b86a67c0ba1f4c5e370c4ca4f398bc73ade24340",
+      "arm": "learned64",
+      "span": {
+        "tp": 6,
+        "predicted": 10,
+        "gold": 21,
+        "precision": 0.6,
+        "recall": 0.2857142857142857,
+        "f1": 0.3870967741935483
+      },
+      "coreference": {
+        "tp": 3,
+        "predicted": 13,
+        "gold": 6,
+        "precision": 0.23076923076923078,
+        "recall": 0.5,
+        "f1": 0.3157894736842105
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 8,
+      "relation_endpoint_coverage": 3,
+      "predicted_span_characters_with_overlap": 93,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 10,
+      "missed_coreference_pairs": 3,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 274,
+        "unique_atoms": 274
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8888888888888887,
+          "f1": 0.9411764705882352
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "ceaf_e": {
+          "precision": 0.8592592592592592,
+          "recall": 0.9666666666666666,
+          "f1": 0.9098039215686273
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 10,
+      "emitted_mentions": 10,
+      "omitted_mentions": 0,
+      "seconds": 1.2708568144589663,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 188
+        }
+      ]
+    },
+    {
+      "id": "redocred:d82f773e20b7706be75688b0c16ab2b501c81c902043b4a137a1658e4e26a50b",
+      "arm": "learned64",
+      "span": {
+        "tp": 3,
+        "predicted": 10,
+        "gold": 17,
+        "precision": 0.3,
+        "recall": 0.17647058823529413,
+        "f1": 0.22222222222222224
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 17,
+        "gold": 3,
+        "precision": 0.058823529411764705,
+        "recall": 0.3333333333333333,
+        "f1": 0.1
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 64,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 6,
+      "relation_endpoint_coverage": 4,
+      "predicted_span_characters_with_overlap": 128,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 16,
+      "missed_coreference_pairs": 2,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 272,
+        "unique_atoms": 272
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8823529411764706,
+          "f1": 0.9375
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "ceaf_e": {
+          "precision": 0.8333333333333333,
+          "recall": 0.9523809523809523,
+          "f1": 0.8888888888888887
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 10,
+      "emitted_mentions": 10,
+      "omitted_mentions": 0,
+      "seconds": 0.9871927201747894,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 210
+        }
+      ]
+    },
+    {
+      "id": "redocred:28e6b13c25f40e22cf86f2e4353adc619201a9bd5c5963324ee1b713e88e266e",
+      "arm": "learned64",
+      "span": {
+        "tp": 3,
+        "predicted": 13,
+        "gold": 19,
+        "precision": 0.23076923076923078,
+        "recall": 0.15789473684210525,
+        "f1": 0.18749999999999997
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 48,
+        "gold": 4,
+        "precision": 0.020833333333333332,
+        "recall": 0.25,
+        "f1": 0.038461538461538464
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 6,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 141,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 47,
+      "missed_coreference_pairs": 3,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 287,
+        "unique_atoms": 287
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 0.9298245614035089,
+          "recall": 0.8947368421052632,
+          "f1": 0.9119433198380568
+        },
+        "muc": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4
+        },
+        "ceaf_e": {
+          "precision": 0.8411764705882353,
+          "recall": 0.89375,
+          "f1": 0.8666666666666667
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 13,
+      "emitted_mentions": 13,
+      "omitted_mentions": 0,
+      "seconds": 1.1437740344554186,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 203
+        }
+      ]
+    },
+    {
+      "id": "redocred:3cc0056c16a70e3b8b74a20a0c90d15138f885f42a988829d2422e1bd9d8d930",
+      "arm": "learned64",
+      "span": {
+        "tp": 0,
+        "predicted": 9,
+        "gold": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 6,
+        "gold": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 10,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 319,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 6,
+      "missed_coreference_pairs": 14,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 270,
+        "unique_atoms": 270
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.5833333333333334,
+          "recall": 0.875,
+          "f1": 0.7000000000000001
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 9,
+      "emitted_mentions": 9,
+      "omitted_mentions": 0,
+      "seconds": 1.3125374615192413,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 219
+        }
+      ]
+    },
+    {
+      "id": "redocred:5930b4da3fdd1a4e7aa65c36ee0b450631b61e8f8f5bf233b729056d9a852531",
+      "arm": "learned64",
+      "span": {
+        "tp": 1,
+        "predicted": 2,
+        "gold": 33,
+        "precision": 0.5,
+        "recall": 0.030303030303030304,
+        "f1": 0.05714285714285715
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 1,
+        "gold": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 28,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 1,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 20,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 1,
+      "missed_coreference_pairs": 5,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 226,
+        "unique_atoms": 226
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8787878787878787,
+          "f1": 0.9354838709677419
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.8434343434343434,
+          "recall": 0.9597701149425287,
+          "f1": 0.8978494623655915
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 2,
+      "emitted_mentions": 2,
+      "omitted_mentions": 0,
+      "seconds": 1.5081198289990425,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 224
+        }
+      ]
+    },
+    {
+      "id": "redocred:159519cc8af1bed3973396ad742bc70351854657fae6e84ecb1e5ff5a8ce8364",
+      "arm": "learned64",
+      "span": {
+        "tp": 3,
+        "predicted": 6,
+        "gold": 32,
+        "precision": 0.5,
+        "recall": 0.09375,
+        "f1": 0.15789473684210525
+      },
+      "coreference": {
+        "tp": 1,
+        "predicted": 7,
+        "gold": 9,
+        "precision": 0.14285714285714285,
+        "recall": 0.1111111111111111,
+        "f1": 0.125
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 53,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 11,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 215,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 6,
+      "missed_coreference_pairs": 8,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 251,
+        "unique_atoms": 251
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8020833333333334,
+          "f1": 0.8901734104046243
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        },
+        "ceaf_e": {
+          "precision": 0.7516129032258063,
+          "recall": 0.9319999999999999,
+          "f1": 0.832142857142857
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 6,
+      "emitted_mentions": 6,
+      "omitted_mentions": 0,
+      "seconds": 0.8336394373327494,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 212
+        }
+      ]
+    },
+    {
+      "id": "redocred:d895d875ce02e80ac115fe5168a05f2633f0e19a615ef150a32670e20cf1639b",
+      "arm": "learned64",
+      "span": {
+        "tp": 0,
+        "predicted": 10,
+        "gold": 35,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 17,
+        "gold": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 29,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 7,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 111,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 17,
+      "missed_coreference_pairs": 12,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 275,
+        "unique_atoms": 275
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8285714285714285,
+          "f1": 0.90625
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.7904761904761904,
+          "recall": 0.9540229885057471,
+          "f1": 0.8645833333333333
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 10,
+      "emitted_mentions": 10,
+      "omitted_mentions": 0,
+      "seconds": 1.539822030812502,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 288
+        }
+      ]
+    },
+    {
+      "id": "redocred:99b5161cca857072bd9490a3f614f1dc493907e0d50be0351a66611a14e144c8",
+      "arm": "learned64",
+      "span": {
+        "tp": 10,
+        "predicted": 23,
+        "gold": 23,
+        "precision": 0.43478260869565216,
+        "recall": 0.43478260869565216,
+        "f1": 0.43478260869565216
+      },
+      "coreference": {
+        "tp": 8,
+        "predicted": 69,
+        "gold": 10,
+        "precision": 0.11594202898550725,
+        "recall": 0.8,
+        "f1": 0.20253164556962025
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 58,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 12,
+      "relation_endpoint_coverage": 20,
+      "predicted_span_characters_with_overlap": 178,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 61,
+      "missed_coreference_pairs": 2,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 348,
+        "unique_atoms": 348
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.9130434782608695,
+          "f1": 0.9545454545454545
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333
+        },
+        "ceaf_e": {
+          "precision": 0.8518518518518517,
+          "recall": 0.9583333333333333,
+          "f1": 0.9019607843137254
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 23,
+      "emitted_mentions": 23,
+      "omitted_mentions": 0,
+      "seconds": 1.4260615687817335,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 201
+        }
+      ]
+    },
+    {
+      "id": "redocred:cdc6d28faff4d2cbfa5a51380b133118b818e7cbf530ad7b5cd003847d9f20e4",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 11,
+        "gold": 32,
+        "precision": 0.36363636363636365,
+        "recall": 0.125,
+        "f1": 0.18604651162790697
+      },
+      "coreference": {
+        "tp": 3,
+        "predicted": 31,
+        "gold": 16,
+        "precision": 0.0967741935483871,
+        "recall": 0.1875,
+        "f1": 0.12765957446808507
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 74,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 2,
+      "predicted_span_characters_with_overlap": 223,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 28,
+      "missed_coreference_pairs": 13,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 281,
+        "unique_atoms": 281
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.84375,
+          "f1": 0.9152542372881356
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "ceaf_e": {
+          "precision": 0.8444444444444444,
+          "recall": 0.9743589743589743,
+          "f1": 0.9047619047619048
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 11,
+      "emitted_mentions": 11,
+      "omitted_mentions": 0,
+      "seconds": 0.9166058879345655,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 248
+        }
+      ]
+    },
+    {
+      "id": "redocred:4c9e537461cee1d74ed0ac93ac694be4bfc550d06ddc149da0bbd3452e04334a",
+      "arm": "learned64",
+      "span": {
+        "tp": 1,
+        "predicted": 7,
+        "gold": 30,
+        "precision": 0.14285714285714285,
+        "recall": 0.03333333333333333,
+        "f1": 0.05405405405405406
+      },
+      "coreference": {
+        "tp": 0,
+        "predicted": 21,
+        "gold": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 48,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 3,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 98,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 21,
+      "missed_coreference_pairs": 6,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 255,
+        "unique_atoms": 255
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "muc": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0
+        },
+        "ceaf_e": {
+          "precision": 0.7333333333333333,
+          "recall": 0.9166666666666666,
+          "f1": 0.8148148148148148
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 7,
+      "emitted_mentions": 7,
+      "omitted_mentions": 0,
+      "seconds": 1.203757543116808,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 245
+        }
+      ]
+    },
+    {
+      "id": "redocred:5d80f701120b26122fd28f04000ef14acd186705f9a287ccceefe516ee2f14d6",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 18,
+        "gold": 31,
+        "precision": 0.2777777777777778,
+        "recall": 0.16129032258064516,
+        "f1": 0.20408163265306123
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 42,
+        "gold": 10,
+        "precision": 0.047619047619047616,
+        "recall": 0.2,
+        "f1": 0.07692307692307693
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 14,
+      "relation_endpoint_coverage": 0,
+      "predicted_span_characters_with_overlap": 179,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 40,
+      "missed_coreference_pairs": 8,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 325,
+        "unique_atoms": 325
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7956989247311829,
+          "f1": 0.8862275449101796
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "ceaf_e": {
+          "precision": 0.7344827586206897,
+          "recall": 0.9260869565217391,
+          "f1": 0.8192307692307692
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 18,
+      "emitted_mentions": 18,
+      "omitted_mentions": 0,
+      "seconds": 0.6655209716409445,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 306
+        }
+      ]
+    },
+    {
+      "id": "redocred:75a224b01669f573db8c222749f063be0bb4de1b81c98177be2b0563b4261d32",
+      "arm": "learned64",
+      "span": {
+        "tp": 12,
+        "predicted": 26,
+        "gold": 42,
+        "precision": 0.46153846153846156,
+        "recall": 0.2857142857142857,
+        "f1": 0.35294117647058826
+      },
+      "coreference": {
+        "tp": 25,
+        "predicted": 104,
+        "gold": 42,
+        "precision": 0.2403846153846154,
+        "recall": 0.5952380952380952,
+        "f1": 0.3424657534246575
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 41,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 21,
+      "relation_endpoint_coverage": 2,
+      "predicted_span_characters_with_overlap": 349,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 79,
+      "missed_coreference_pairs": 17,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 371,
+        "unique_atoms": 371
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.7797619047619048,
+          "f1": 0.8762541806020068
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.5294117647058824,
+          "f1": 0.6923076923076924
+        },
+        "ceaf_e": {
+          "precision": 0.6949494949494949,
+          "recall": 0.9173333333333332,
+          "f1": 0.7908045977011493
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 26,
+      "emitted_mentions": 26,
+      "omitted_mentions": 0,
+      "seconds": 1.1757108699530363,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 339
+        }
+      ]
+    },
+    {
+      "id": "redocred:973b9803623c752cdc5743603f06d3e9c5cecce49afa1601640cb8a432b7cc75",
+      "arm": "learned64",
+      "span": {
+        "tp": 4,
+        "predicted": 10,
+        "gold": 27,
+        "precision": 0.4,
+        "recall": 0.14814814814814814,
+        "f1": 0.21621621621621623
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 9,
+        "gold": 6,
+        "precision": 0.2222222222222222,
+        "recall": 0.3333333333333333,
+        "f1": 0.26666666666666666
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 67,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 232,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 7,
+      "missed_coreference_pairs": 4,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 272,
+        "unique_atoms": 272
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715
+        },
+        "ceaf_e": {
+          "precision": 0.8466666666666666,
+          "recall": 0.962121212121212,
+          "f1": 0.9007092198581559
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 10,
+      "emitted_mentions": 10,
+      "omitted_mentions": 0,
+      "seconds": 1.048553492873907,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 190
+        }
+      ]
+    },
+    {
+      "id": "redocred:3ccc667308285d073b762f3e6bf461a1f9843ce113b60bdab34531e79dced1fb",
+      "arm": "learned64",
+      "span": {
+        "tp": 15,
+        "predicted": 29,
+        "gold": 43,
+        "precision": 0.5172413793103449,
+        "recall": 0.3488372093023256,
+        "f1": 0.41666666666666663
+      },
+      "coreference": {
+        "tp": 13,
+        "predicted": 93,
+        "gold": 38,
+        "precision": 0.13978494623655913,
+        "recall": 0.34210526315789475,
+        "f1": 0.19847328244274806
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 36,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 23,
+      "relation_endpoint_coverage": 7,
+      "predicted_span_characters_with_overlap": 293,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 80,
+      "missed_coreference_pairs": 25,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 387,
+        "unique_atoms": 387
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.727906976744186,
+          "f1": 0.8425302826379543
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.47368421052631576,
+          "f1": 0.6428571428571429
+        },
+        "ceaf_e": {
+          "precision": 0.6527544351073764,
+          "recall": 0.9247354497354499,
+          "f1": 0.7652983032293379
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 29,
+      "emitted_mentions": 29,
+      "omitted_mentions": 0,
+      "seconds": 1.2553810328245163,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 311
+        }
+      ]
+    },
+    {
+      "id": "redocred:3e7056f6e6790fe3b231bfa2d418080d51c7a5c5465209467706fa2bc546d517",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 11,
+        "gold": 35,
+        "precision": 0.45454545454545453,
+        "recall": 0.14285714285714285,
+        "f1": 0.21739130434782608
+      },
+      "coreference": {
+        "tp": 4,
+        "predicted": 37,
+        "gold": 11,
+        "precision": 0.10810810810810811,
+        "recall": 0.36363636363636365,
+        "f1": 0.16666666666666669
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 1,
+      "predicted_span_characters_with_overlap": 154,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 33,
+      "missed_coreference_pairs": 7,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 277,
+        "unique_atoms": 277
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 0.92,
+          "f1": 0.9583333333333334
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "ceaf_e": {
+          "precision": 0.9296875,
+          "recall": 0.9916666666666667,
+          "f1": 0.9596774193548387
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 11,
+      "emitted_mentions": 11,
+      "omitted_mentions": 0,
+      "seconds": 1.7267716638743877,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 240
+        }
+      ]
+    },
+    {
+      "id": "redocred:6d660df25acbf8b5b399a33ba049c82e472fb030cdfb1824a31810e49d6037e8",
+      "arm": "learned64",
+      "span": {
+        "tp": 5,
+        "predicted": 17,
+        "gold": 20,
+        "precision": 0.29411764705882354,
+        "recall": 0.25,
+        "f1": 0.27027027027027023
+      },
+      "coreference": {
+        "tp": 2,
+        "predicted": 34,
+        "gold": 2,
+        "precision": 0.058823529411764705,
+        "recall": 1.0,
+        "f1": 0.1111111111111111
+      },
+      "relation": {
+        "tp": 0,
+        "predicted": 0,
+        "gold": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gold_mentions_with_any_overlap": 9,
+      "relation_endpoint_coverage": 3,
+      "predicted_span_characters_with_overlap": 285,
+      "unknown_referents": 0,
+      "false_coreference_pairs": 32,
+      "missed_coreference_pairs": 0,
+      "nesting_edges": 0,
+      "actual_assertions": 0,
+      "actual_atoms": {
+        "atoms": 313,
+        "unique_atoms": 313
+      },
+      "independent_full_graph_gold": false,
+      "wikidata_automatic_relation_support": "UNSUPPORTED",
+      "clusters": {
+        "b_cubed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "muc": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ceaf_e": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "scope": "Gold mention universe, missing mentions are singletons; pair end-to-end remains separately scored"
+      },
+      "failure": null,
+      "selected_mentions": 17,
+      "emitted_mentions": 17,
+      "omitted_mentions": 0,
+      "seconds": 0.9212995264679193,
+      "forwards": [
+        {
+          "sequences": 1,
+          "padded_tokens": 208
+        }
+      ]
+    }
+  ]
+}

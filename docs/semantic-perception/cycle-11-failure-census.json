@@ -1,0 +1,236 @@
+{
+  "failed_jobs": [
+    {
+      "name": "alignment-development-50000-reverse",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle11_alignment",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-11/neural-development",
+        "--fits",
+        ".semantic/cycle-11/alignment-50000-reverse",
+        "--output",
+        ".semantic/cycle-11/alignment-development-50000-reverse"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T13:11:57.607309+00:00",
+      "deadline_epoch": 1796995017.6071036,
+      "revision": "78046433029900219db92a9bf44ea635429af3b9",
+      "status": "FAILED",
+      "pid": 239891,
+      "start_stamp": "960618603",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T13:11:58.666062+00:00",
+      "seconds": 1.0572458803653717,
+      "peak_sampled_rss_bytes": 2886033408,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.055973052978515625
+    },
+    {
+      "name": "composition-tests-1",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle11.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T12:35:48.205625+00:00",
+      "deadline_epoch": 1796992948.2054265,
+      "revision": "08cfced0a10e9386e91f85b78385bfa9ee36d2b6",
+      "status": "FAILED",
+      "pid": 193108,
+      "start_stamp": "960401663",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T12:35:57.588532+00:00",
+      "seconds": 9.381674211472273,
+      "peak_sampled_rss_bytes": 376340480,
+      "samples": 9,
+      "max_sample_gap_seconds": 1.0482168197631836
+    },
+    {
+      "name": "fresh-main",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle11_agent",
+        "--root",
+        ".semantic/cycle-11/fresh-main"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T13:14:47.613433+00:00",
+      "deadline_epoch": 1796995187.6131113,
+      "revision": "d52db5c32cb6cc6b816c3fa8e26e1aaf2799ac02",
+      "status": "FAILED",
+      "pid": 243381,
+      "start_stamp": "960635604",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T13:16:01.449612+00:00",
+      "seconds": 73.83406041003764,
+      "peak_sampled_rss_bytes": 6069686272,
+      "samples": 63,
+      "max_sample_gap_seconds": 1.3503446578979492
+    },
+    {
+      "name": "main-native-role-restart",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle11_restart",
+        "--source",
+        ".semantic/cycle-11/compositional-main-1",
+        "--output",
+        ".semantic/cycle-11/compositional-main-restart"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T13:08:20.279750+00:00",
+      "deadline_epoch": 1796994680.2794516,
+      "revision": "b95ff66d585939e80b60ae269a400499941470bd",
+      "status": "FAILED",
+      "pid": 235715,
+      "start_stamp": "960596871",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T13:08:45.250592+00:00",
+      "seconds": 24.969161519780755,
+      "peak_sampled_rss_bytes": 9605459968,
+      "samples": 23,
+      "max_sample_gap_seconds": 1.1811034679412842
+    },
+    {
+      "name": "neural-training",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle11_encode",
+        "--split",
+        "train",
+        "--reuse",
+        ".semantic/cycle-11/neural-pilot",
+        "--output",
+        ".semantic/cycle-11/neural-train"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-11T12:36:35.037372+00:00",
+      "deadline_epoch": 1796999795.037182,
+      "revision": "f39fec18a8554f7b4440ecd5d1ebeff6ba8e6c9c",
+      "status": "FAILED",
+      "pid": 193972,
+      "start_stamp": "960406346",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T12:43:49.652292+00:00",
+      "seconds": 434.612196335569,
+      "peak_sampled_rss_bytes": 8342786048,
+      "samples": 411,
+      "max_sample_gap_seconds": 1.1587324142456055
+    }
+  ],
+  "training_failed_inputs": [
+    {
+      "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+      "index": 166,
+      "failure": "TOKENIZER_OFFSET_COVERAGE"
+    },
+    {
+      "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+      "index": 200,
+      "failure": "TOKENIZER_OFFSET_COVERAGE"
+    },
+    {
+      "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+      "index": 444,
+      "failure": "TOKENIZER_OFFSET_COVERAGE"
+    }
+  ],
+  "development_cell_failures": [
+    {
+      "arm": "full",
+      "id": "redocred:b9f3bc1dce08a6592fab09166feee6bf5a09b7992f6cf5beedb344940808a782",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:3eb09dbe7e68e1d5ff7ffd2a7ec62c58bfb14ea2d72d8f42d36813ef6a90d424",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:95004d657774698b8dc7abe9e73ff2a96fc4e4eae9d75ce200142086eb61e7d3",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:6d0bfad8be2fa78a30beed59fa1c580ad5c30dfab6c67aa15d7a358bb81f3ead",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:45d079e10cd13a980aeda302654305e3b334d1272c8e0b541f15cceb32acea22",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:db5048dcbd62dbfc4751e4c9e30bebcc48cfea22b65cc03700a1bd8463e98ac3",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:b68da3e07d13afcc567d95bdbc931edd17427830cd240b60e2a1ea35462fda33",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:7524f9f24f40b3b760052dd6590ca7258bac58cbc2707d3dd0cedc23da41729b",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:40363510d373528fe34214910b64b08200703b13c64f32a2536de8d97f1594dd",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:f128804064ae8a785a0f45dccc3eaf59a7fafdc464236972f5262acf24e75d65",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:705f09d928adad564772cb7b5212cb1082a07beaf6ef7bda688793b27722eed7",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:22b30241078498480e8493f015485356dcb77051da6d39557760d8f629bed009",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:e01d3a346a25d768fc030d10680c07f16c11c99c5a13f7401a7baeffa3e499ae",
+      "failure": "TypeError: unhashable type: 'list'"
+    },
+    {
+      "arm": "full",
+      "id": "redocred:db090a25a44ea935fae8568c0e368694c373121789ba948e9f9e1d31928ced16",
+      "failure": "TypeError: unhashable type: 'list'"
+    }
+  ],
+  "corrections": [
+    "Ownership probe: temporal NER excluded as pronoun antecedent; visit/content roles corrected before lock",
+    "Native attention traverses nested role values; 14 development full-arm failures retained",
+    "Role oracle head-kind merge and no-role readback metadata fixed before lock; original development output retained",
+    "Original training aborted on tokenizer-dropped Kannada U+0CC6; 166 caches retained and checksum-reused; three rejected training inputs retained",
+    "First role restart output exceeded existing 5,000-character tool cap; bounded valid JSON pages added before lock",
+    "Reverse 50k development evaluation started before its fit receipt existed; failed output retained, rerun with new job/directory",
+    "Selection metadata first used syntax instead of syntactic receipt key; no lock was written, fixed before final access",
+    "Fresh main under concurrent load exceeded unchanged five-second tool deadline; original timeout/crash retained, identical code rerun after heavy work"
+  ],
+  "warning_scope": "Tokenizer long-sequence warning precedes explicit verified windowing; deprecations retained in private logs; not silently counted as successful failed cells"
+}

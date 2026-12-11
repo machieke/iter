@@ -1,0 +1,1676 @@
+{
+  "1000-forward": {
+    "pairs": 1000,
+    "direction": "bge-to-mxbai",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 1000,
+        "used": 1000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 4.434579242020845,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "1c320ca276ad08be42c7fe8e2c995d4359f80ffd4bb7c4c5d70b680eb1cb1d39"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "8b3fd9f2da065b9ecdb069a8d67e673d3a290e9c7fd5611bbf26191ca13c9219"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "074e5da4d9c3f9bcc016f3657c5db1e5b439514d04e5be5d33210c7286e7069e"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "995dc3e5329d5726d34b69c5ec278e55c7576d066479055ae8c1377e58f86b2f"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 999,
+        "centered_source_condition": 3898406569.429881,
+        "rank_tolerance": 1.3065404300530634e-12,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.7738873433191726,
+            "target_l2": 0.6564733986200431
+          },
+          "ridge": {
+            "source_l2": 0.7738873433191726,
+            "target_l2": 0.6564733986200431
+          },
+          "spectral": {
+            "source_l2": 0.7738873433191726,
+            "target_l2": 0.6564733986200431
+          },
+          "shuffled": {
+            "source_l2": 0.7738873433191726,
+            "target_l2": 0.6564733986200431
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 1000,
+        "used": 1000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 0.5124315526336432,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "cf7c87111e79a22ccda1f49fb635b3309d04237ad22ff2951a19eb812f617cbb"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "8bb539d9a31bb9f6520fc66c40a2c742d65ec33984ef3bbf5b227f39c4656c50"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "1bb633b22538178811b66c7eef6d08e3deb0515f2e4852758672c689c22dd122"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "4fad1a2ff1f54d4aa85890cf6b6038d92c57323138c32a5c5b2e6a6578285dfc"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 311,
+        "centered_source_condition": 19538.44258454564,
+        "rank_tolerance": 4.193647626244e-12,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.457061522672663,
+            "target_l2": 2.311418173517856
+          },
+          "ridge": {
+            "source_l2": 2.457061522672663,
+            "target_l2": 2.311418173517856
+          },
+          "spectral": {
+            "source_l2": 2.457061522672663,
+            "target_l2": 2.311418173517856
+          },
+          "shuffled": {
+            "source_l2": 2.457061522672663,
+            "target_l2": 2.311418173517856
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 70.06195737421513,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "1000-reverse": {
+    "pairs": 1000,
+    "direction": "mxbai-to-bge",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 1000,
+        "used": 1000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 6.159965272992849,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "a15db1fd2609a553f158b3f05a0fcc0edef55f1f106c0d3f5d2fe5934d114b67"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "6e8bb42ead59dbf521f257ba243cff50d2198eeeada958fd17883a7308c80242"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "fd3650bd41c1799a1dd32c16e1c3439b405450f18738fe6a32661db8fa7de394"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "8ea5cc9ccba3a4f9f22dd1fa9e1ebcf49fbe8281a7c78b71e020e847ee638dcc"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 999,
+        "centered_source_condition": 4477349420.087461,
+        "rank_tolerance": 1.6220812565010297e-12,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.6564733986200431,
+            "target_l2": 0.7738873433191726
+          },
+          "ridge": {
+            "source_l2": 0.6564733986200431,
+            "target_l2": 0.7738873433191726
+          },
+          "spectral": {
+            "source_l2": 0.6564733986200431,
+            "target_l2": 0.7738873433191726
+          },
+          "shuffled": {
+            "source_l2": 0.6564733986200431,
+            "target_l2": 0.7738873433191726
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 1000,
+        "used": 1000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 0.7566670216619968,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "72dec3c1fd06d8294ae05fc6f366bd23e54507ac74a9131f7e11e3ef90a450ac"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "c42c545a09531544d61ef5e011d1c431769dfa411021d23872b59588843474fd"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "212ff55a869ef268efbfb0b76a46d7e47ce1edebfd75eb5bbf406c55b5b7d0ee"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "7a3d1133642798cf186dc175682e9f0efcb62536252e7785c539050eb47bf8a9"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 311,
+        "centered_source_condition": 1527.9333066008016,
+        "rank_tolerance": 5.814580341858228e-12,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.311418173517856,
+            "target_l2": 2.457061522672663
+          },
+          "ridge": {
+            "source_l2": 2.311418173517856,
+            "target_l2": 2.457061522672663
+          },
+          "spectral": {
+            "source_l2": 2.311418173517856,
+            "target_l2": 2.457061522672663
+          },
+          "shuffled": {
+            "source_l2": 2.311418173517856,
+            "target_l2": 2.457061522672663
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 79.77156709507108,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "5000-forward": {
+    "pairs": 5000,
+    "direction": "bge-to-mxbai",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 5000,
+        "used": 5000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 8.987604144960642,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "450988c7927ad4846a7e3682c79788b72c0414ae3c2d6e7a5bcf53b88795d96c"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "d151771261aa679e83742956f3f3af20e0ab09efc238f9134206dad87b98fef3"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "b3a770ef67cc7c0d76006e00dd0a8792b3329cee77a15eae8c79e63055188731"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "baa7f93138c46c6526be1e6585f2753f63185c9fe28cd42b18614b5dccfcd141"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 825.9599146164531,
+        "rank_tolerance": 1.3623090428550948e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.7649352599897967,
+            "target_l2": 0.6393269159295559
+          },
+          "ridge": {
+            "source_l2": 0.7649352599897967,
+            "target_l2": 0.6393269159295559
+          },
+          "spectral": {
+            "source_l2": 0.7649352599897967,
+            "target_l2": 0.6393269159295559
+          },
+          "shuffled": {
+            "source_l2": 0.7649352599897967,
+            "target_l2": 0.6393269159295559
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 5000,
+        "used": 5000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 0.633667666465044,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "d483eba2fcc180d3f01213e52b2817192ee141d70f872cb6322d6aadada17a9b"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "ffa1daf542d2d1a4b54698148c7c25201c47a609bd9103255d97471a5c8a424c"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "2552e992a5b4d9a6a81c6635b113528286383ebfb671b5cbd81a69a708e08305"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "a51e192d406be9ee956c770f6aa141d033464da8618525ba30ba7b4e3a1a6f99"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 277.2834123634776,
+        "rank_tolerance": 4.687834004821151e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.4016102337096488,
+            "target_l2": 2.2305846445985513
+          },
+          "ridge": {
+            "source_l2": 2.4016102337096488,
+            "target_l2": 2.2305846445985513
+          },
+          "spectral": {
+            "source_l2": 2.4016102337096488,
+            "target_l2": 2.2305846445985513
+          },
+          "shuffled": {
+            "source_l2": 2.4016102337096488,
+            "target_l2": 2.2305846445985513
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 81.79652949608862,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "5000-reverse": {
+    "pairs": 5000,
+    "direction": "mxbai-to-bge",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 5000,
+        "used": 5000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 6.698198178783059,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "c5e61f71be03eb59c3edfc4e183e98ba4f7754fabda86f32b87d364d546dc6a3"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "602ca04188bfd5f2cff67b86588095a67fcd76f4045b6aba51ccff719578185e"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "99ddc74c1ecc48f50a017c835ca4301b3e64ae95d5c3dd69480fc97f801a1ea0"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "c9e6072419956805b5c15f1478335fec8389a14cd6af5b2f893baec5c41aa1a2"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 2496.7690072590276,
+        "rank_tolerance": 1.1506314316319588e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.6393269159295559,
+            "target_l2": 0.7649352599897967
+          },
+          "ridge": {
+            "source_l2": 0.6393269159295559,
+            "target_l2": 0.7649352599897967
+          },
+          "spectral": {
+            "source_l2": 0.6393269159295559,
+            "target_l2": 0.7649352599897967
+          },
+          "shuffled": {
+            "source_l2": 0.6393269159295559,
+            "target_l2": 0.7649352599897967
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 5000,
+        "used": 5000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 0.6932105831801891,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "9a562a2d594b457759bbef570ca8d1e13ebd137d1595f29ec2b25015c5da1071"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "5d57d5b7e2f3348f0566f03a99932089428ee15f213003a4ecb2f517e4a0f5d9"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "750ecbb64573b84384afc57928fa752a410d8c6472c81a3ef5917bc445578dbd"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "02f6e7f42f9781cd445d0d38df7b7f7939abfeea141425e635f5e5a7212ca8eb"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 265.5299598593565,
+        "rank_tolerance": 4.679995588612185e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.2305846445985513,
+            "target_l2": 2.4016102337096488
+          },
+          "ridge": {
+            "source_l2": 2.2305846445985513,
+            "target_l2": 2.4016102337096488
+          },
+          "spectral": {
+            "source_l2": 2.2305846445985513,
+            "target_l2": 2.4016102337096488
+          },
+          "shuffled": {
+            "source_l2": 2.2305846445985513,
+            "target_l2": 2.4016102337096488
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 68.20698485895991,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "10000-forward": {
+    "pairs": 10000,
+    "direction": "bge-to-mxbai",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 10000,
+        "used": 10000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 8.268235623836517,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "bb29ebb29716a9c1dc7d8a017cd02ff1330c47c2d00d9aba61e874c62bfd159f"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "dae9c81297ca9b609178d3188483e444e54d268e016ecef69ecfeb31e6c26f90"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "0fa7c20d4c787d34aac07612a927da19b6f1f63dc6a34a32b7b295d98b23b6a9"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "a1e14fa2d0410b6d8e3a043750ee96b5a68d75f79891e7a327c09efd3679f5b8"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 673.6053429309843,
+        "rank_tolerance": 3.8752340156032044e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.7635422352323883,
+            "target_l2": 0.637910563367388
+          },
+          "ridge": {
+            "source_l2": 0.7635422352323883,
+            "target_l2": 0.637910563367388
+          },
+          "spectral": {
+            "source_l2": 0.7635422352323883,
+            "target_l2": 0.637910563367388
+          },
+          "shuffled": {
+            "source_l2": 0.7635422352323883,
+            "target_l2": 0.637910563367388
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 10000,
+        "used": 10000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 1.0889174807816744,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "6f905cf642738e87635737ee5055a8ed035c911b2cbdf65b9b90b96b01b79793"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "82a8deb70b7dbe370b83b181003cfea08f3841da89eb487d8fea00a67c53b576"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "b77248bd47fceb3127e5e2b6cf26d9ebc9f9cb4c3050c1ccf2b0154d633946b6"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "2e693bb26a446d2855d7315b70100b8d1bbc29bf6d8a761bd0e214e4f1e4a22b"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 225.6718525144318,
+        "rank_tolerance": 1.4124072995860273e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.401243681425475,
+            "target_l2": 2.1993004780790106
+          },
+          "ridge": {
+            "source_l2": 2.401243681425475,
+            "target_l2": 2.1993004780790106
+          },
+          "spectral": {
+            "source_l2": 2.401243681425475,
+            "target_l2": 2.1993004780790106
+          },
+          "shuffled": {
+            "source_l2": 2.401243681425475,
+            "target_l2": 2.1993004780790106
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 69.99169318005443,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "10000-reverse": {
+    "pairs": 10000,
+    "direction": "mxbai-to-bge",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 10000,
+        "used": 10000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 8.349522164091468,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "4fbdff408651ffba0dcfbe2d04d0d4211d7157a662b3a36787bb3a30f418111c"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "6d8620aa6c5599e18b9d3012e1c5804f4bd561a9c7f931e0f2ebdf6d674f709b"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "eb592e0e6f91ee858b51abe4c080b79d6fb7af868dde28904f2cb2a93f270b72"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "e017aa59240c362b26b33e7649e1d478d70592941a21d878350f35bf36f0dc22"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 1955.4699349333941,
+        "rank_tolerance": 3.138323077082978e-11,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.637910563367388,
+            "target_l2": 0.7635422352323883
+          },
+          "ridge": {
+            "source_l2": 0.637910563367388,
+            "target_l2": 0.7635422352323883
+          },
+          "spectral": {
+            "source_l2": 0.637910563367388,
+            "target_l2": 0.7635422352323883
+          },
+          "shuffled": {
+            "source_l2": 0.637910563367388,
+            "target_l2": 0.7635422352323883
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 10000,
+        "used": 10000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 1.1002393513917923,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "0842db387205caf841f3afbd11682bec43d6fba39f4a034b50f6cd7d3e63d512"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "e68365e1e103d66cc7f4056e1484ad89572a5be47ad9c830085f08e755d51dfd"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "d2418f1e2f5abcac1baa4985de0e382ded0525f40633d6b8377846181a24be36"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "00d7df2e56bf373f451cee70319f01c2c46e72b72b21b64e701e86d9cf6050a5"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 206.07066871459094,
+        "rank_tolerance": 1.408540651293301e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.1993004780790106,
+            "target_l2": 2.401243681425475
+          },
+          "ridge": {
+            "source_l2": 2.1993004780790106,
+            "target_l2": 2.401243681425475
+          },
+          "spectral": {
+            "source_l2": 2.1993004780790106,
+            "target_l2": 2.401243681425475
+          },
+          "shuffled": {
+            "source_l2": 2.1993004780790106,
+            "target_l2": 2.401243681425475
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 72.56328110769391,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "25000-forward": {
+    "pairs": 25000,
+    "direction": "bge-to-mxbai",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 25000,
+        "used": 25000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 13.84002417512238,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "e945d3e588535636273aaefe2e153200d29caf6c83ac70a0f5de9f99410f95b1"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "e7955dacc0d356063551a7e3bbcb224c4a77e9695e7a31dd69a1f6c37d3918a9"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "cb0786982c1d222a725a69f57704c4f699abe28086a85239d10ac683d6bda9f4"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "68bbd8b12af8b43fe49c01b6b921e67a08b261e1bb3d42dff4cb881e26f63016"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 552.4967648785131,
+        "rank_tolerance": 1.536847093050269e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.7622748739994493,
+            "target_l2": 0.6343289971391696
+          },
+          "ridge": {
+            "source_l2": 0.7622748739994493,
+            "target_l2": 0.6343289971391696
+          },
+          "spectral": {
+            "source_l2": 0.7622748739994493,
+            "target_l2": 0.6343289971391696
+          },
+          "shuffled": {
+            "source_l2": 0.7622748739994493,
+            "target_l2": 0.6343289971391696
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 25000,
+        "used": 25000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 2.6318050399422646,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "65ddb8a9a85d1e2ed9528774aeedc1d5971f436eac9cb54840f4161cecae6ee5"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "b9464a24374844ccfc86017e00873567718625e864eefcef0046eab173a7e2c9"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "dccc7cf5827f0b9a673c236cb809ba447ff82541f0a8d8fac1eda788f884fd9b"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "d03d36f0f2c7369151baa00e8c0ef17aa912c26668f48c23ce9a2464864038ab"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 182.36353623345093,
+        "rank_tolerance": 5.737718103023439e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.406094286692971,
+            "target_l2": 2.217594246323467
+          },
+          "ridge": {
+            "source_l2": 2.406094286692971,
+            "target_l2": 2.217594246323467
+          },
+          "spectral": {
+            "source_l2": 2.406094286692971,
+            "target_l2": 2.217594246323467
+          },
+          "shuffled": {
+            "source_l2": 2.406094286692971,
+            "target_l2": 2.217594246323467
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 76.45517757348716,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "25000-reverse": {
+    "pairs": 25000,
+    "direction": "mxbai-to-bge",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "COMPLETED",
+        "requested": 25000,
+        "used": 25000,
+        "available": 31229,
+        "width": 1024,
+        "seconds": 12.668663129210472,
+        "maps": {
+          "identity": {
+            "path": "atom-identity.npz",
+            "sha256": "10c34a6734180cd597ef3627663e55e4244542ce19206946af16016728350521"
+          },
+          "procrustes": {
+            "path": "atom-procrustes.npz",
+            "sha256": "ac3b5bc682f5d8c57e304af6655ccba8ce8b7303d86969b27358c7e8b4079830"
+          },
+          "ridge": {
+            "path": "atom-ridge.npz",
+            "sha256": "dff977b731d6f17380cdcc8074e01b3492ece19d81a3f1897b6fb2e980344a19"
+          },
+          "spectral": {
+            "path": "atom-spectral.npz",
+            "sha256": "ebfcc775b1da4b1a470f2915b847cd43c98313fdf82c935560b747425bce75a5"
+          },
+          "shuffled": {
+            "path": "atom-shuffled.npz",
+            "sha256": "0b34b361cfba3fc1c0ee9251f64dd89d65392a7c8ea365005e92e2af94bad7a2"
+          },
+          "random": {
+            "path": "atom-random.npz",
+            "sha256": "a402f2ebb3d365eeb7fb3b3aa0bd7335bba30658cfaca7d75cb21001aa35bfb1"
+          }
+        },
+        "centered_source_rank": 1024,
+        "centered_source_condition": 1476.0863114225554,
+        "rank_tolerance": 1.208889477011812e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 0.6343289971391696,
+            "target_l2": 0.7622748739994493
+          },
+          "ridge": {
+            "source_l2": 0.6343289971391696,
+            "target_l2": 0.7622748739994493
+          },
+          "spectral": {
+            "source_l2": 0.6343289971391696,
+            "target_l2": 0.7622748739994493
+          },
+          "shuffled": {
+            "source_l2": 0.6343289971391696,
+            "target_l2": 0.7622748739994493
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 25000,
+        "used": 25000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 2.0932223107665777,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "eb1e017766caaa1317c6fa822c44760e122ba4be361da10e1143ae5dc0dd6560"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "43f295bff21e50516d11121eb6c70cab48ce45acac62fe01ed8ca0adce188e57"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "02aad65b83b5aef74112edc2db4ca1bb48de2b1d1fa03f7ff2af86fb84b0c53b"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "960b65df0ca5accc4d81173db391a92bf988f4a401584d404cbe72fb2158c7e0"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 158.60102438245576,
+        "rank_tolerance": 5.720314421034976e-10,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.217594246323467,
+            "target_l2": 2.406094286692971
+          },
+          "ridge": {
+            "source_l2": 2.217594246323467,
+            "target_l2": 2.406094286692971
+          },
+          "spectral": {
+            "source_l2": 2.217594246323467,
+            "target_l2": 2.406094286692971
+          },
+          "shuffled": {
+            "source_l2": 2.217594246323467,
+            "target_l2": 2.406094286692971
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 74.95904725790024,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "50000-forward": {
+    "pairs": 50000,
+    "direction": "bge-to-mxbai",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "BLOCKED_INSUFFICIENT_PAIRS",
+        "requested": 50000,
+        "available": 31229
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 50000,
+        "used": 50000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 4.27947224676609,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "d19bec5fd6fb0a8fe42f65f5a56735164d36c31dfc2df36a5fdd02f65d73a397"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "ca95457082de2d8d7bc67a547c2f3cc84d98b2015c6236b42b2cc9cae0ef5f00"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "60386c9a0e59a2d321493466dd0e80184142676da15e776d379d7c57a8152f9c"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "22000ba1b6c8bbda3ca980926125800eb0d5360a909f13c4cb1f75f907f90df1"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 150.03783146752608,
+        "rank_tolerance": 1.6058731578869425e-09,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.408993651159307,
+            "target_l2": 2.2166967005979563
+          },
+          "ridge": {
+            "source_l2": 2.408993651159307,
+            "target_l2": 2.2166967005979563
+          },
+          "spectral": {
+            "source_l2": 2.408993651159307,
+            "target_l2": 2.2166967005979563
+          },
+          "shuffled": {
+            "source_l2": 2.408993651159307,
+            "target_l2": 2.2166967005979563
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 66.46535277366638,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  },
+  "50000-reverse": {
+    "pairs": 50000,
+    "direction": "mxbai-to-bge",
+    "seed": 11,
+    "spaces": {
+      "atom": {
+        "status": "BLOCKED_INSUFFICIENT_PAIRS",
+        "requested": 50000,
+        "available": 31229
+      },
+      "relation": {
+        "status": "COMPLETED",
+        "requested": 50000,
+        "used": 50000,
+        "available": 104726,
+        "width": 398,
+        "seconds": 3.943985555320978,
+        "maps": {
+          "identity": {
+            "path": "relation-identity.npz",
+            "sha256": "51f69d0bba9089d76605fe3e73ee06ffc662d785c1c1af0b624e101fd5d3af72"
+          },
+          "procrustes": {
+            "path": "relation-procrustes.npz",
+            "sha256": "529f3b32f868ac4cc0b85229d9b085401049b63e2c9cd3b12627e13ac8bb2231"
+          },
+          "ridge": {
+            "path": "relation-ridge.npz",
+            "sha256": "c9841e4c8a0e22db6de796ec2b0f1befad7e6c4e1e50fe57610d874ad51d69f4"
+          },
+          "spectral": {
+            "path": "relation-spectral.npz",
+            "sha256": "916c1c80018cb1e2d1d534a56b9af82f1d134e744fb2486f2e844272f698ba33"
+          },
+          "shuffled": {
+            "path": "relation-shuffled.npz",
+            "sha256": "1bb5de293b799df97b23a6cbb21846b832d36c549c23d608b9a8feb917a7dde7"
+          },
+          "random": {
+            "path": "relation-random.npz",
+            "sha256": "a35ffe1f1f9f82ddde6fce511c1529fd681afc1816cac004eeed2175d62eeec1"
+          }
+        },
+        "centered_source_rank": 326,
+        "centered_source_condition": 118.76915789682076,
+        "rank_tolerance": 1.6011051641920633e-09,
+        "affine_offsets": {
+          "identity": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          },
+          "procrustes": {
+            "source_l2": 2.2166967005979563,
+            "target_l2": 2.408993651159307
+          },
+          "ridge": {
+            "source_l2": 2.2166967005979563,
+            "target_l2": 2.408993651159307
+          },
+          "spectral": {
+            "source_l2": 2.2166967005979563,
+            "target_l2": 2.408993651159307
+          },
+          "shuffled": {
+            "source_l2": 2.2166967005979563,
+            "target_l2": 2.408993651159307
+          },
+          "random": {
+            "source_l2": 0.0,
+            "target_l2": 0.0
+          }
+        }
+      }
+    },
+    "seconds": 58.88289096020162,
+    "contracts": {
+      "bge": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "normalization": "l2-after-pooling",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      },
+      "mxbai": {
+        "model": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "layer": "24",
+        "pooling": "mean-prefix",
+        "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+        "normalization": "l2",
+        "width": 1024,
+        "precision": "float32",
+        "transform_id": "original"
+      }
+    },
+    "concept_space": "UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
+    "training_corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "training_failures": [
+      {
+        "id": "redocred:77166f1d1c5d11aecf61fd08024b080299455f9f338ff2c45a5213bd11543078",
+        "index": 166,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:78d0a36972427677730ab70a2a524264fb4b8a7e997fa8daee44cec369431da1",
+        "index": 200,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      },
+      {
+        "id": "redocred:5cbd474d16c46589a1491a12b038ef0d6a6dfb5fcd743c4050c3023803b27259",
+        "index": 444,
+        "failure": "TOKENIZER_OFFSET_COVERAGE"
+      }
+    ],
+    "neural_forwards": 0,
+    "score_precision": "float64"
+  }
+}

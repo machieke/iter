@@ -1,0 +1,123 @@
+{
+  "methods": {
+    "lexical": {
+      "occurrences": 1294,
+      "antecedent_queries": 313,
+      "retrieval_misses": 181,
+      "correct": 91,
+      "rr_sum": 119.71410256410256,
+      "nil_gold": 981,
+      "nil_correct": 425,
+      "missing_mentions": 709,
+      "antecedent_mrr": 0.38247317113131807,
+      "top1_accuracy": 0.29073482428115016,
+      "nil_accuracy": 0.4332313965341488
+    },
+    "native": {
+      "occurrences": 1294,
+      "antecedent_queries": 313,
+      "retrieval_misses": 181,
+      "correct": 130,
+      "rr_sum": 131.0,
+      "nil_gold": 981,
+      "nil_correct": 46,
+      "missing_mentions": 709,
+      "antecedent_mrr": 0.4185303514376997,
+      "top1_accuracy": 0.41533546325878595,
+      "nil_accuracy": 0.046890927624872576
+    },
+    "graph": {
+      "occurrences": 1294,
+      "antecedent_queries": 313,
+      "retrieval_misses": 181,
+      "correct": 56,
+      "rr_sum": 97.07854645354645,
+      "nil_gold": 981,
+      "nil_correct": 204,
+      "missing_mentions": 709,
+      "antecedent_mrr": 0.3101551004905637,
+      "top1_accuracy": 0.17891373801916932,
+      "nil_accuracy": 0.20795107033639143
+    },
+    "fused": {
+      "occurrences": 1294,
+      "antecedent_queries": 313,
+      "retrieval_misses": 181,
+      "correct": 123,
+      "rr_sum": 126.66666666666664,
+      "nil_gold": 981,
+      "nil_correct": 46,
+      "missing_mentions": 709,
+      "antecedent_mrr": 0.4046858359957401,
+      "top1_accuracy": 0.3929712460063898,
+      "nil_accuracy": 0.046890927624872576
+    }
+  },
+  "coverage_risk": [
+    {
+      "threshold": 0.0,
+      "occurrences": 1294,
+      "accepted": 537,
+      "correct": 123,
+      "gold_link": 313,
+      "coverage": 0.41499227202472955,
+      "risk": 0.770949720670391
+    },
+    {
+      "threshold": 0.25,
+      "occurrences": 1294,
+      "accepted": 537,
+      "correct": 123,
+      "gold_link": 313,
+      "coverage": 0.41499227202472955,
+      "risk": 0.770949720670391
+    },
+    {
+      "threshold": 0.5,
+      "occurrences": 1294,
+      "accepted": 537,
+      "correct": 123,
+      "gold_link": 313,
+      "coverage": 0.41499227202472955,
+      "risk": 0.770949720670391
+    },
+    {
+      "threshold": 0.75,
+      "occurrences": 1294,
+      "accepted": 536,
+      "correct": 123,
+      "gold_link": 313,
+      "coverage": 0.4142194744976816,
+      "risk": 0.7705223880597015
+    },
+    {
+      "threshold": 1.0,
+      "occurrences": 1294,
+      "accepted": 350,
+      "correct": 102,
+      "gold_link": 313,
+      "coverage": 0.2704791344667697,
+      "risk": 0.7085714285714286
+    },
+    {
+      "threshold": 1.5,
+      "occurrences": 1294,
+      "accepted": 96,
+      "correct": 90,
+      "gold_link": 313,
+      "coverage": 0.07418856259659969,
+      "risk": 0.0625
+    },
+    {
+      "threshold": 2.0,
+      "occurrences": 1294,
+      "accepted": 52,
+      "correct": 49,
+      "gold_link": 313,
+      "coverage": 0.0401854714064915,
+      "risk": 0.05769230769230771
+    }
+  ],
+  "status": "COMPLETE_POPULATION",
+  "scope": "All unique occurrences, including missing spans and NIL; fixed uncalibrated thresholds. Top-8 ranking is reported separately for cross-model gold-mention retrieval."
+}

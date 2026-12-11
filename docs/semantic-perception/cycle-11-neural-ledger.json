@@ -1,0 +1,120 @@
+{
+  "encoded_jobs": [
+    {
+      "job": "neural-pilot",
+      "measured_new_counts": {
+        "bge": {
+          "forwards": 2,
+          "sequences": 2,
+          "tokens": 646
+        },
+        "mxbai": {
+          "forwards": 2,
+          "sequences": 2,
+          "tokens": 559
+        }
+      },
+      "reused_documents": 0
+    },
+    {
+      "job": "neural-train-complete",
+      "measured_new_counts": {
+        "bge": {
+          "forwards": 350,
+          "sequences": 350,
+          "tokens": 92959
+        },
+        "mxbai": {
+          "forwards": 345,
+          "sequences": 345,
+          "tokens": 77119
+        }
+      },
+      "reused_documents": 166
+    },
+    {
+      "job": "neural-development",
+      "measured_new_counts": {
+        "bge": {
+          "forwards": 26,
+          "sequences": 26,
+          "tokens": 7180
+        },
+        "mxbai": {
+          "forwards": 24,
+          "sequences": 24,
+          "tokens": 5805
+        }
+      },
+      "reused_documents": 0
+    },
+    {
+      "job": "neural-final",
+      "measured_new_counts": {
+        "bge": {
+          "forwards": 48,
+          "sequences": 48,
+          "tokens": 12090
+        },
+        "mxbai": {
+          "forwards": 48,
+          "sequences": 48,
+          "tokens": 10103
+        }
+      },
+      "reused_documents": 0
+    },
+    {
+      "job": "neural-training interrupted successful records",
+      "measured_new_counts": {
+        "bge": {
+          "forwards": 169,
+          "tokens": 43736
+        },
+        "mxbai": {
+          "forwards": 165,
+          "tokens": 36042
+        }
+      }
+    }
+  ],
+  "checks": {
+    "neural-development-controls": {
+      "total_forwards": 136,
+      "total_tokens": 9087
+    },
+    "neural-cost-final": {
+      "total_forwards": 3714,
+      "total_tokens": 245155
+    }
+  },
+  "learned": {
+    "learned-coreference-pilot": {
+      "forwards": 2,
+      "padded_tokens": 520
+    },
+    "learned-coreference-development": {
+      "forwards": 24,
+      "padded_tokens": 6282
+    },
+    "learned-coreference-final": {
+      "forwards": 48,
+      "padded_tokens": 11014
+    }
+  },
+  "interrupted_failure_reconstruction": {
+    "reconstructed_aborted_forward_counts": {
+      "bge": 1,
+      "mxbai": 1
+    },
+    "reconstructed_aborted_tokens": {
+      "bge": 203,
+      "mxbai": 177
+    },
+    "count_scope": "Aborted-document counts reconstructed from pinned tokenization/window lengths, not a retained per-forward receipt"
+  },
+  "measured_bidirectional_forward_calls": 5029,
+  "count_note": "Reused caches counted once; interrupted failed-source calls are reconstructed separately, not called directly logged measurements. FastCoref padded-token counts remain separate.",
+  "paid_api_usd": 0,
+  "paid_gpu_usd": 0
+}

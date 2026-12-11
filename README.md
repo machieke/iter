@@ -22,6 +22,11 @@ opt-in connects native contextual atoms to ordinary cognition; its real main-loo
 checks use a local scripted model transport. Full semantic quality and calibration
 remain unresolved.
 
+Cycle 11's `atomspace.cycle11` opt-in adds native events, named roles and scoped
+revision. Its fresh suite passes 304 tests. Argument extraction and contextual
+encoding show component gains; identity, relation coverage and cross-model
+alignment remain below the locked research gates.
+
 - [Setup, configuration, interfaces and demo](docs/semantic-perception/usage.md)
 - [Architecture and repository integration decisions](docs/semantic-perception/architecture.md)
 - [Work-package status and remaining acceptance criteria](docs/semantic-perception/status.md)
@@ -36,6 +41,8 @@ remain unresolved.
 - [Cycle 9 atom contract](docs/semantic-perception/cycle-9-atom-contract.md) · [Work packages](docs/semantic-perception/cycle-9-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-9-reproduction.md)
 - [Cycle 10: integrated contextual cognition, relationship grounding and transfer quality](docs/semantic-perception/cycle-10-results.md)
 - [Cycle 10 contracts and audit](docs/semantic-perception/cycle-10-architecture-audit.md) · [Work packages and environment](docs/semantic-perception/cycle-10-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-10-reproduction.md)
+- [Cycle 11: compositional atoms, contextual identity and component quality](docs/semantic-perception/cycle-11-results.md)
+- [Cycle 11 native contract](docs/semantic-perception/cycle-11-atom-contract.md) · [Work packages and limits](docs/semantic-perception/cycle-11-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-11-reproduction.md)
 
 Run the optional tests in a separate environment:
 

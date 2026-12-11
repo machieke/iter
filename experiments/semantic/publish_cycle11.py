@@ -390,7 +390,13 @@ def figures(graph, roles, relations, maps, cost, schedules):
 
     def finish(fig, name):
         for suffix in ["png", "svg", "pdf"]:
-            fig.savefig(DOCS / f"cycle-11-{name}.{suffix}", bbox_inches="tight")
+            path = DOCS / f"cycle-11-{name}.{suffix}"
+            fig.savefig(path, bbox_inches="tight")
+            if suffix == "svg":
+                path.write_text(
+                    "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                    + "\n"
+                )
         plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))

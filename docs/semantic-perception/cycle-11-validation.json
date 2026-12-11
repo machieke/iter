@@ -1,0 +1,1029 @@
+{
+  "frozen_implementation": "d52db5c32cb6cc6b816c3fa8e26e1aaf2799ac02",
+  "fresh_suite": {
+    "status": "COMPLETED",
+    "passed": 304,
+    "seconds": 226.4652205556631,
+    "log_sha256": "3a4f305e01615ae93be85f02388a2c051d7c02ad1ca401a7485d51df4729a17a"
+  },
+  "baseline_suite": {
+    "passed": 271,
+    "job": {
+      "name": "baseline-suite",
+      "command": [
+        "/bin/bash",
+        "-c",
+        "cd /tmp/iter-cycle11-baseline && .venv-semantic/bin/python -m pytest -q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T12:24:50.417477+00:00",
+      "deadline_epoch": 1796992490.4172928,
+      "revision": "27907a45e687b3370bb7f59c5d9454116fcd245b",
+      "status": "COMPLETED",
+      "pid": 184008,
+      "start_stamp": "960335884",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-11T12:26:40.107273+00:00",
+      "seconds": 109.68703273870051,
+      "peak_sampled_rss_bytes": 607195136,
+      "samples": 105,
+      "max_sample_gap_seconds": 1.059218406677246
+    }
+  },
+  "main": {
+    "status": "PASS",
+    "cycles": 18,
+    "normal_exit_code": 0
+  },
+  "restart": {
+    "status": "PASS",
+    "cycles": 3,
+    "native_unchanged": true
+  },
+  "corpus": {
+    "status": "PASS",
+    "kind": "corpus",
+    "original": ".semantic/cycle-11",
+    "fresh": ".semantic/cycle-11/fresh-corpus",
+    "records": [
+      {
+        "file": "component-corpus.json",
+        "sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+        "equal": true
+      },
+      {
+        "file": "component-final-labels.json",
+        "sha256": "1673c399b449fcae0561ef26e1e7c760d2bcceb5cf1b278f0fdac168218efec7",
+        "equal": true
+      },
+      {
+        "file": "component-manifest.json",
+        "sha256": "ba7fa17f45a95ce0b91c96aab94e77cda0240d965feb7018ffff8bafd8d7390b",
+        "equal": true
+      },
+      {
+        "file": "role-corpus.json",
+        "sha256": "f618e6c35e0af1cbc37af01b7fbda5725f8ab82d71dd462c32244eb4ca5a781e",
+        "equal": true
+      },
+      {
+        "file": "role-final-labels.json",
+        "sha256": "21516a8efd2ab76d13833b4461f680eefd48d29c65ab04c8035e853532220720",
+        "equal": true
+      },
+      {
+        "file": "role-manifest.json",
+        "sha256": "6ee4dab26587afd712434523091d5f3f4256e12400b1d5728b2ca7d6bc0fa174",
+        "equal": true
+      }
+    ],
+    "maximum_drift": 0,
+    "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+  },
+  "refits": {
+    "25000-forward": {
+      "status": "PASS",
+      "kind": "fits",
+      "original": ".semantic/cycle-11/alignment-25000-forward",
+      "fresh": ".semantic/cycle-11/fresh-refit-25000-forward",
+      "records": [
+        {
+          "file": "atom-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        }
+      ],
+      "maximum_drift": 0.0,
+      "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+    },
+    "25000-reverse": {
+      "status": "PASS",
+      "kind": "fits",
+      "original": ".semantic/cycle-11/alignment-25000-reverse",
+      "fresh": ".semantic/cycle-11/fresh-refit-25000-reverse",
+      "records": [
+        {
+          "file": "atom-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "atom-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        }
+      ],
+      "maximum_drift": 0.0,
+      "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+    },
+    "50000-forward": {
+      "status": "PASS",
+      "kind": "fits",
+      "original": ".semantic/cycle-11/alignment-50000-forward",
+      "fresh": ".semantic/cycle-11/fresh-refit-50000-forward",
+      "records": [
+        {
+          "file": "relation-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        }
+      ],
+      "maximum_drift": 0.0,
+      "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+    },
+    "50000-reverse": {
+      "status": "PASS",
+      "kind": "fits",
+      "original": ".semantic/cycle-11/alignment-50000-reverse",
+      "fresh": ".semantic/cycle-11/fresh-refit-50000-reverse",
+      "records": [
+        {
+          "file": "relation-identity.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-identity.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-procrustes.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-random.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-ridge.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-shuffled.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-source-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "source_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "target_mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-spectral.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mode",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "classes",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "mean",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "scale",
+          "max_abs": 0.0,
+          "equal": true
+        },
+        {
+          "file": "relation-target-prototype.npz",
+          "array": "weight",
+          "max_abs": 0.0,
+          "equal": true
+        }
+      ],
+      "maximum_drift": 0.0,
+      "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+    }
+  },
+  "cache_disabled_inference": {
+    "checkout": "Fresh detached frozen implementation",
+    "documents": 24,
+    "maximum_cache_drift": 0.0,
+    "both_encoders_controlled": true,
+    "padding": [
+      6.794929504394531e-06,
+      2.905726432800293e-06
+    ],
+    "orthogonal_gram_drift": [
+      1.3322676295501878e-15,
+      1.3322676295501878e-15
+    ]
+  },
+  "environment": "Reused dependencies and pinned assets; no independent reinstall"
+}

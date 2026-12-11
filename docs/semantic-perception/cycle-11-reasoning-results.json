@@ -1,0 +1,423 @@
+{
+  "status": "PASS",
+  "authored": true,
+  "records": [
+    {
+      "text": "The engine overheated.",
+      "claims": [
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:64ed3fe8352fb385a3fdbb552cbe3f9b08b2ceb9a6b559874f482f1b4e54e021"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:a1426718bbcdace069d6512c5d2f08d01e3402ea37e638a4e82c96e2e13e0ca2"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:9626b9457028d352397fd91c4c6df17ecde40242b8e6f41a3488e4d41df1e59b",
+            "0",
+            "proposition:6f8328d0246ebcb9af1ad0ec32de4d32d17dc40cd50cd3b2a5886d2532cdb9c1",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "POSITIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:5d0a151d6c951eb6828aef58cbb6df0e5a394263b4a168fc1b33bff1fef67eed"
+        }
+      ],
+      "event_count": 1,
+      "answers": [
+        {
+          "event": "event-v1:64ed3fe8352fb385a3fdbb552cbe3f9b08b2ceb9a6b559874f482f1b4e54e021",
+          "lookup": false,
+          "rules": true,
+          "pln": {
+            "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:8d8a446a634b00249394e3a73488a3895d1cc7812f2d97854da481d0c2332c77))",
+            "confidence": 0.6480000000000001,
+            "premises": 1,
+            "stamps": [
+              1,
+              2,
+              "source-observation:8d8a446a634b00249394e3a73488a3895d1cc7812f2d97854da481d0c2332c77"
+            ],
+            "strength": 0.65712,
+            "trace": "(SELECTED 1 (Sentence ((ScopedEvent reasoning event-v1:64ed3fe8352fb385a3fdbb552cbe3f9b08b2ceb9a6b559874f482f1b4e54e021 predicate:overheat) (stv 0.8 0.8)) (source-observation:8d8a446a634b00249394e3a73488a3895d1cc7812f2d97854da481d0c2332c77)))\n(SELECTED 2 (Sentence ((ScopedRisk reasoning event-v1:64ed3fe8352fb385a3fdbb552cbe3f9b08b2ceb9a6b559874f482f1b4e54e021) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:8d8a446a634b00249394e3a73488a3895d1cc7812f2d97854da481d0c2332c77)))\n(SELECTED 3 (Sentence ((ScopedInspection reasoning event-v1:64ed3fe8352fb385a3fdbb552cbe3f9b08b2ceb9a6b559874f482f1b4e54e021) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:8d8a446a634b00249394e3a73488a3895d1cc7812f2d97854da481d0c2332c77)))\n"
+          },
+          "lookup_seconds": 0.00020102038979530334,
+          "rule_seconds": 4.936009645462036e-07,
+          "pln_seconds": 0.0009358227252960205,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        }
+      ],
+      "withdraw_rebuild_equal": true
+    },
+    {
+      "text": "The engine did not overheat.",
+      "claims": [
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:5897a449b340a1c1addf9f49a8e122757fa440f77096cd3f79dfef78362aed01"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:b4125f9c663781ce7cb5957c5c49ffee85be655ca74670f667a8bf8d0b6aadec"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:785bf5b5ca893c9158d5b15b94b679ae8eea52d2ea52f7bb011501e3699f14cc",
+            "1",
+            "proposition:f949d2a08c6125b641df573bfe50e0a33dd3fca65ec26092cff3ddb82230944b",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "NEGATIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:197eba38bafc7467f72ba68d90d03f4f9d2a980989f2ed3376351f9af65e0e7a"
+        }
+      ],
+      "event_count": 1,
+      "answers": [
+        {
+          "event": "event-v1:5897a449b340a1c1addf9f49a8e122757fa440f77096cd3f79dfef78362aed01",
+          "lookup": false,
+          "rules": false,
+          "pln": {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          },
+          "lookup_seconds": 0.00023524463176727295,
+          "rule_seconds": 8.959323167800903e-07,
+          "pln_seconds": 0.0001970939338207245,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        }
+      ],
+      "withdraw_rebuild_equal": true
+    },
+    {
+      "text": "The engine might overheat.",
+      "claims": [
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:beb349411482bb7484e844f4ed0ce6d6011a87fb72643a31639439d4cede115a"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:3fddfad240a1116924874bf92cd46a24f86866625029c3ce8d295fc4dfb8a46e"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:adadc4edb968800ffd87edf272faf340f83b644cafdb81254ddf3fd3244a3503",
+            "2",
+            "proposition:5bff6c379a014adbbccbc860bd17619899afeb404997c8c642aaf16898a58cc3",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "POSITIVE",
+            "POSSIBLE",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:1f4c10b0cad87a051622a0a3ca9f2d876da1c89c805d006ec3853574ebe0f428"
+        }
+      ],
+      "event_count": 1,
+      "answers": [
+        {
+          "event": "event-v1:beb349411482bb7484e844f4ed0ce6d6011a87fb72643a31639439d4cede115a",
+          "lookup": false,
+          "rules": false,
+          "pln": {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          },
+          "lookup_seconds": 0.00024555064737796783,
+          "rule_seconds": 6.966292858123779e-07,
+          "pln_seconds": 0.0002081599086523056,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        }
+      ],
+      "withdraw_rebuild_equal": true
+    },
+    {
+      "text": "Alice said the engine overheated.",
+      "claims": [
+        {
+          "expression": [
+            "Relation",
+            "predicate:say",
+            [
+              "Arg",
+              "event",
+              "event-v1:0310f61253293422d5047d5b710fd2767e39438e0ff16c774d7a8c9ef3360309"
+            ],
+            [
+              "Arg",
+              "agent",
+              "referent:b9809757d4048fab7290fc8cbca4c7ba976182f1d29b0707fc9ecb3d5a01b1c4"
+            ],
+            [
+              "Arg",
+              "content",
+              "proposition:ef62133d97fa627d4f7eec8a923786b25221106c635d02b3d4a294292f8e3eb1"
+            ],
+            [
+              "Arg",
+              "patient",
+              "UNKNOWN"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:e86e0ea789e5fe9acc0e3d24dfd4204452bc569933fb2d2687f2240efffa47f7",
+            "3",
+            "proposition:973348db933f89fc4ca4f44b358ecefadd9856bc2c8f9061c6c5181766545f25",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "POSITIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:b23560a0d239e32037b0c48112906bffa0e3a407155ba289ac5ecd7e23ce3e32"
+        },
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:729b393bea2136cf2d9e4015ba2bae219de250a8bba8fd31a678e2f9d4a462e0"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:2ad7996ef309d2650ecc4fa2584710e62a9902762c3fd3f15b2f5089edd07199"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:5dd7970cd94bba6cb296d0335c6c781cc9d14a1eaf76dce9d3e4a164535fda2c",
+            "3",
+            "proposition:ef62133d97fa627d4f7eec8a923786b25221106c635d02b3d4a294292f8e3eb1",
+            "referent:b9809757d4048fab7290fc8cbca4c7ba976182f1d29b0707fc9ecb3d5a01b1c4",
+            "POSITIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "REPORTED",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:2560d793aa38e7181db6a31ce5082b6da2e0d49f25c348def4b1a9141a25c62c"
+        }
+      ],
+      "event_count": 1,
+      "answers": [
+        {
+          "event": "event-v1:729b393bea2136cf2d9e4015ba2bae219de250a8bba8fd31a678e2f9d4a462e0",
+          "lookup": false,
+          "rules": false,
+          "pln": {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          },
+          "lookup_seconds": 0.0002248082309961319,
+          "rule_seconds": 5.122274160385132e-07,
+          "pln_seconds": 0.0001940019428730011,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        }
+      ],
+      "withdraw_rebuild_equal": true
+    },
+    {
+      "text": "Did the engine overheat?",
+      "claims": [],
+      "event_count": 0,
+      "answers": [],
+      "withdraw_rebuild_equal": true
+    },
+    {
+      "text": "The engine overheated, but Bob said it did not overheat.",
+      "claims": [
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:23649ee0da797052c01c962973f6c6193a99791c604efe4b2fe1b7ce2396bb0a"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:5d1dceb22a46c826dfd32de79c8f534de253a0601a9528785816d4cd22bb7c0d"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:03ff210501d64392a78ba8339045fdbc8dc988ec2daf868ac336cd8be3082106",
+            "5",
+            "proposition:5a75fa53fc2a942a707196c042b8c3d7d5891d4f2cf885e5067525c83a26812b",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "POSITIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:fd1bc9d507bc9f1e4dce84beda662f9b37c060fda3acbbd61c146f8d687baaf3"
+        },
+        {
+          "expression": [
+            "Relation",
+            "predicate:say",
+            [
+              "Arg",
+              "event",
+              "event-v1:3f3af172aeb4364ce2a7124481f75e195050c66c635e11f256c36a07f9f2123c"
+            ],
+            [
+              "Arg",
+              "agent",
+              "referent:d83d7cf6c55bc535327e3f537e2ae666b085e20b955cf605fcf86eba945c43fa"
+            ],
+            [
+              "Arg",
+              "content",
+              "proposition:dbb1fde3d7f6794f073bf3bedcc0c42303b544c7d8eb0e5f9168bf5f5db7c97f"
+            ],
+            [
+              "Arg",
+              "patient",
+              "UNKNOWN"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:07ddbc724f835a00a34b726d413c85c10db8b36f703ca8abab9298ef13b94842",
+            "5",
+            "proposition:5ddad1c0c4f83796944c02c1df07dd10c540e80482aa0595a666cd851ee23a85",
+            "speaker:f53a91dd7748494ecbdbb109aea2e0c79bf6a8aed5228b4800e64f0b681d40fd",
+            "POSITIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "DIRECT",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:02d3de2b4bbe8657c1c84468eb6d07f8d22c1dc3816d8c5543e62be1f7eadf71"
+        },
+        {
+          "expression": [
+            "Relation",
+            "predicate:overheat",
+            [
+              "Arg",
+              "event",
+              "event-v1:2bd32b0859f9403f31d088875840dc0e3fdf80c4ff85f48209884d50e082d3c8"
+            ],
+            [
+              "Arg",
+              "participant",
+              "referent:d82b6dbb9c5da6971cf90ca634dd815434f05ad29c274e7db117f614319b2387"
+            ]
+          ],
+          "assertion": [
+            "Assertion",
+            "assertion:57c5f51eebbb9bcd91701999482cc65b169087beb88a69f78473acf520e020e2",
+            "5",
+            "proposition:dbb1fde3d7f6794f073bf3bedcc0c42303b544c7d8eb0e5f9168bf5f5db7c97f",
+            "referent:d83d7cf6c55bc535327e3f537e2ae666b085e20b955cf605fcf86eba945c43fa",
+            "NEGATIVE",
+            "ASSERTED",
+            "UNKNOWN",
+            "REPORTED",
+            "UNQUOTED"
+          ],
+          "evidence": "evidence:318235db926eb6f7f8c18b60bef2f63a481867b79c6c55bbf0ac4ce595d63968"
+        }
+      ],
+      "event_count": 2,
+      "answers": [
+        {
+          "event": "event-v1:23649ee0da797052c01c962973f6c6193a99791c604efe4b2fe1b7ce2396bb0a",
+          "lookup": false,
+          "rules": true,
+          "pln": {
+            "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:164785f080875805c13c228e90821b28cc54879579eb3109ccd69a373a5a5929))",
+            "confidence": 0.6480000000000001,
+            "premises": 1,
+            "stamps": [
+              1,
+              2,
+              "source-observation:164785f080875805c13c228e90821b28cc54879579eb3109ccd69a373a5a5929"
+            ],
+            "strength": 0.65712,
+            "trace": "(SELECTED 1 (Sentence ((ScopedEvent reasoning event-v1:23649ee0da797052c01c962973f6c6193a99791c604efe4b2fe1b7ce2396bb0a predicate:overheat) (stv 0.8 0.8)) (source-observation:164785f080875805c13c228e90821b28cc54879579eb3109ccd69a373a5a5929)))\n(SELECTED 2 (Sentence ((ScopedRisk reasoning event-v1:23649ee0da797052c01c962973f6c6193a99791c604efe4b2fe1b7ce2396bb0a) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:164785f080875805c13c228e90821b28cc54879579eb3109ccd69a373a5a5929)))\n(SELECTED 3 (Sentence ((ScopedInspection reasoning event-v1:23649ee0da797052c01c962973f6c6193a99791c604efe4b2fe1b7ce2396bb0a) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:164785f080875805c13c228e90821b28cc54879579eb3109ccd69a373a5a5929)))\n"
+          },
+          "lookup_seconds": 0.0002586580812931061,
+          "rule_seconds": 1.084059476852417e-06,
+          "pln_seconds": 0.0009770188480615616,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        },
+        {
+          "event": "event-v1:2bd32b0859f9403f31d088875840dc0e3fdf80c4ff85f48209884d50e082d3c8",
+          "lookup": false,
+          "rules": false,
+          "pln": {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          },
+          "lookup_seconds": 0.00028406642377376556,
+          "rule_seconds": 6.48200511932373e-07,
+          "pln_seconds": 0.00019701197743415833,
+          "truth_source": "Authored mechanics constants; not fitted reliability"
+        }
+      ],
+      "withdraw_rebuild_equal": true
+    }
+  ],
+  "informative_queries": 2,
+  "total_queries": 6,
+  "independent_utility_gate": "BLOCKED_ANNOTATION"
+}

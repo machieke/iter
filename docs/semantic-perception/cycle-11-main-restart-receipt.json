@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "main_exit_code": 0,
+  "real_main_cycles": 3,
+  "loaded_experience_messages": 28,
+  "new_tool_messages": [
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-0",
+      "content": "Step 2026-12-11 13:21:55: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [[\"referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\", \"event-v1:1b481654dfac72e72af7ac63ead5a4404bb20c46e20e36805c2b479eba7a0dcd\", \"event-v1:3a0f57fff3dfa294b758b5f9a11a0a22424a8ac55763fc91f22ed8284a62a45d\", \"referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b\"]]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-1",
+      "content": "Step 2026-12-11 13:22:01: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [{\"expression\": [\"Relation\", \"predicate:visit\", [\"Arg\", \"event\", \"event-v1:3a0f57fff3dfa294b758b5f9a11a0a22424a8ac55763fc91f22ed8284a62a45d\"], [\"Arg\", \"agent\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\"], [\"Arg\", \"destination\", \"referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b\"], [\"Arg\", \"participant\", \"referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6\"]], \"assertion\": [\"Assertion\", \"assertion:239b8e1a1649cfa40f1eafd8797bca1e9092ebd03e3c8faa382a6e1e00e13243\", \"main-1\", \"proposition:1ba28607e23c53f13ab1b35a9dc298f66aba88c282827ad1c975efd3ab31737e\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"yesterday\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:07a048983c00fedc827240ff263e8a280c1cf9ed2fd11b9eb93c511aeef482dd\", \"frame\": [\"event-v1:3a0f57fff3dfa294b758b5f9a11a0a22424a8ac55763fc91f22ed8284a62a45d\", \"occurrence:952296d46c95c8141e6f72cc5b85966467ccf45173a6767f2f3cf63239f9aa2d\", \"visit\", \"VERBAL\", [[\"agent\", 7], [\"participant\", 9], [\"destination\", 12]]]}], \"total\": 6, \"returned\": 1, \"next_offset\": 1, \"status\": \"BOUNDED_PAGE\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-2",
+      "content": "Step 2026-12-11 13:22:09: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [[\"kinship\", [[\"kind\", \"brother\"], [\"person\", \"SOURCE:alice\"], [\"relative\", \"brother#1\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"kinship\", [[\"kind\", \"brother\"], [\"person\", \"SOURCE:bob\"], [\"relative\", \"brother#2\"]], [\"SOURCE:bob\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"overheat\", [[\"participant\", \"jaguar\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"yesterday\", \"DIRECT\", \"UNQUOTED\"]], [\"owns\", [[\"owner\", \"brother#1\"], [\"possessed\", \"jaguar\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"owns\", [[\"owner\", \"brother#2\"], [\"possessed\", \"it#3\"]], [\"SOURCE:bob\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"visit\", [[\"agent\", \"SOURCE:alice\"], [\"destination\", \"garage\"], [\"participant\", \"jaguar\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"yesterday\", \"DIRECT\", \"UNQUOTED\"]]], \"total\": 6, \"returned\": 6, \"next_offset\": null, \"status\": \"BOUNDED_PAGE\"}"
+    }
+  ],
+  "native_paths": [
+    [
+      "referent:95c20ca1ec19884f0d05d0d09c5f64993e8bd2754423287ea5cc957761aae53c",
+      "referent:dfc4bb26ed2d206ab7d52d30714da05ac452c3e6084c39a07d074d33a0d5b3a6",
+      "event-v1:1b481654dfac72e72af7ac63ead5a4404bb20c46e20e36805c2b479eba7a0dcd",
+      "event-v1:3a0f57fff3dfa294b758b5f9a11a0a22424a8ac55763fc91f22ed8284a62a45d",
+      "referent:dcc05655da88a076bb789f44d523217030d50525d8883f848d499d959ef77e0b"
+    ]
+  ],
+  "native_state_unchanged": true,
+  "source_main_receipt_sha256": "cf18a822d414a908c6a3780e3bbe75f2e74c1b256be77cba08449a5da3a7a9ac",
+  "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+  "model_transport": "Deterministic loopback, no live model quality or paid calls"
+}

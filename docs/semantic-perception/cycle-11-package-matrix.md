@@ -7,7 +7,7 @@
 | 03 Event-centered generation | Verbs, selected nominalizations, states, copulas, possessives, coordination, passives, embedding and particles; bounded shared-frame pairs | Parser errors and narrow frame coverage; event candidates miss most document-level benchmark relations |
 | 04 Roles | Dependency baseline, composition, trigger/span/label oracles and native head/grouping readback on UP English EWT | Local pretrained SRL unavailable; native-to-PropBank role mapping is approximate and sense-dependent; full argument spans unavailable |
 | 05 Native contract | Source-trigger event IDs, scoped n-ary propositions, original source/evidence, native queries and contract-version rejection | New isolated ingest required for pre-composition stages; no automatic migration |
-| 06 Recognition/commitment | Lexical, contextual, structural and fused rankings; all unique occurrences, missing spans, retrieval misses and NIL; reversible alternatives | No calibrated reuse probability or permanent merge; structural ranking is a bounded dependency proxy |
+| 06 Recognition/commitment | Lexical, contextual, structural and fused rankings; all unique occurrences, missing spans, retrieval misses and NIL; reversible alternatives; separate post-final native Reference/Hypothesis/role retrieval audit | No calibrated reuse probability or permanent merge; original structural ranking is a bounded dependency proxy; post-final native audit changes no selection or primary gate |
 | 07 Coreference | No-link, lexical, frozen baseline, strict/balanced, gold candidates/referents and pinned FastCoref; pair/cluster and coverage-risk diagnostics | Selective rules fail development acceptance constraint; learned model is a separate comparison, not silently selected after final |
 | 08 Existence/grounding | NONE/UNKNOWN/ABSTAIN native proposals; pairwise/event/filter controls with identical positives, direction and unsupported counts | Missing labels are not certified negatives; existence probability calibration unavailable; selected event/frozen-feature attachment has authored validation, while natural event comparison uses fixed trigger features |
 | 09 Provisional predicates | Stable scoped signatures, no/always/alias/contextual controls, repetition, passive paraphrases, role reversals and withdrawal | Post-lock authored probes expose same-signature bank homonyms sharing a provisional type and calibrate/tune synonyms staying separate; independent sense/identity gold unavailable; no permanent promotion |
@@ -25,7 +25,9 @@ download or remote code is required. Public source licenses and offsets are
 documented in the [reproduction guide](cycle-11-reproduction.md).
 
 The source and measurement implementation froze at
-`d52db5c32cb6cc6b816c3fa8e26e1aaf2799ac02`. Reporting code added afterward only
-aggregates fixed outputs and renders figures; it does not refit, retune or alter
-final measurements. Execution status is distinct from acceptance in the
+`d52db5c32cb6cc6b816c3fa8e26e1aaf2799ac02`. Reporting code added afterward
+aggregates fixed outputs and renders figures. Two separately labeled diagnostic
+drivers probe authored predicate senses and actual native retrieval after final
+access; neither refits, retunes or alters primary final measurements. Execution
+status is distinct from acceptance in the
 [cell registry](cycle-11-cell-registry.json) and [gates](cycle-11-gates.json).

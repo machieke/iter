@@ -1,0 +1,366 @@
+{
+  "native_engineering": "PASS_FIXTURES",
+  "independent_full_graph": "BLOCKED_ANNOTATION",
+  "independent_qa": "BLOCKED_ANNOTATION",
+  "independent_paraphrase": "BLOCKED_ANNOTATION",
+  "coreference": {
+    "status": "FAIL_COMPONENT",
+    "baseline": {
+      "tp": 179,
+      "predicted": 2483,
+      "gold": 567,
+      "macro_f1": 0.08674303985740206,
+      "micro_precision": 0.07209021345147,
+      "micro_recall": 0.31569664902998235,
+      "micro_f1": 0.11737704918032787
+    },
+    "composition": {
+      "tp": 30,
+      "predicted": 577,
+      "gold": 567,
+      "macro_f1": 0.05188215543175112,
+      "micro_precision": 0.05199306759098787,
+      "micro_recall": 0.05291005291005291,
+      "micro_f1": 0.05244755244755245
+    },
+    "contrast": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 48,
+      "mean": -0.03486088442565094,
+      "lower": -0.08956955693523841,
+      "upper": 0.019075519595789295,
+      "family": 8,
+      "seed": 11,
+      "replicates": 2000
+    }
+  },
+  "relations": {
+    "status": "FAIL_COMPONENT",
+    "candidate_coverage_gain": -0.1738655002733734,
+    "relation_f1_gain": -0.02088471246360939,
+    "relation_contrast": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 48,
+      "mean": -0.020884712463609397,
+      "lower": -0.028309415876766702,
+      "upper": -0.013830414153213781,
+      "family": 8,
+      "seed": 11,
+      "replicates": 2000
+    },
+    "coverage_contrast": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 48,
+      "mean": -0.19506558937507879,
+      "lower": -0.24342888309843816,
+      "upper": -0.1483748123700655,
+      "family": 8,
+      "seed": 11,
+      "replicates": 2000
+    },
+    "comparison": "Fixed event-trigger338/role candidate arm versus matched frozen398/ranked linear baseline; selected frozen398 positive classifier remains a separate cell. No independent full graph claim."
+  },
+  "late_chunking": {
+    "status": "PASS_COMPONENT",
+    "quality": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 24,
+      "mean": 0.21639444070816619,
+      "lower": 0.11546668846653528,
+      "upper": 0.2974683901139936,
+      "family": 8,
+      "seed": 11,
+      "replicates": 2000
+    },
+    "cost": {
+      "contextual": {
+        "forward_calls": 24,
+        "tokens": 5999,
+        "seconds": 26.469045186415315
+      },
+      "isolated": {
+        "forward_calls": 3247,
+        "tokens": 118572,
+        "seconds": 1072.0591864641756
+      },
+      "batched": {
+        "forward_calls": 416,
+        "tokens": 118572,
+        "seconds": 480.29155883193016
+      }
+    },
+    "documents": 24
+  },
+  "anytime": {
+    "status": "FAIL_AUTHORED_COST",
+    "operation_saving": 0.0,
+    "points": {
+      "fifo": {
+        "turn": 52,
+        "message": "scenario:10",
+        "completed_stage": 2,
+        "operations": 53,
+        "worker_seconds": 1.80510494671762,
+        "native_queries": 1080,
+        "dispatch_queries": 40,
+        "encoder_passes": 0,
+        "task_path_recall": 1.0,
+        "scoped_pln_recall": 0.6666666666666666
+      },
+      "local": {
+        "turn": 52,
+        "message": "scenario:10",
+        "completed_stage": 2,
+        "operations": 53,
+        "worker_seconds": 1.9945657178759575,
+        "native_queries": 1197,
+        "dispatch_queries": 40,
+        "encoder_passes": 0,
+        "task_path_recall": 1.0,
+        "scoped_pln_recall": 0.6666666666666666
+      },
+      "graph": {
+        "turn": 52,
+        "message": "scenario:10",
+        "completed_stage": 2,
+        "operations": 53,
+        "worker_seconds": 2.205402746796608,
+        "native_queries": 1539,
+        "dispatch_queries": 40,
+        "encoder_passes": 0,
+        "task_path_recall": 1.0,
+        "scoped_pln_recall": 0.6666666666666666
+      },
+      "event": {
+        "turn": 52,
+        "message": "scenario:10",
+        "completed_stage": 2,
+        "operations": 53,
+        "worker_seconds": 3.7820083629339933,
+        "native_queries": 2037,
+        "dispatch_queries": 40,
+        "encoder_passes": 0,
+        "task_path_recall": 1.0,
+        "scoped_pln_recall": 0.6666666666666666
+      },
+      "oracle": {
+        "turn": 17,
+        "message": "scenario:10",
+        "completed_stage": 2,
+        "operations": 18,
+        "worker_seconds": 0.7470051944255829,
+        "native_queries": 402,
+        "dispatch_queries": 36,
+        "encoder_passes": 0,
+        "task_path_recall": 1.0,
+        "scoped_pln_recall": 0.6666666666666666
+      }
+    },
+    "independent_gate": "BLOCKED_ANNOTATION"
+  },
+  "calibration": "UNAVAILABLE",
+  "learned_srl": "UNAVAILABLE",
+  "permanent_promotion": "DISABLED",
+  "transfer": {
+    "bge-to-mxbai": {
+      "atom": {
+        "selection": {
+          "pairs": 25000,
+          "method": "procrustes",
+          "development_mrr": 0.6535325977790998,
+          "fits": ".semantic/cycle-11/alignment-25000-forward"
+        },
+        "native": {
+          "queries": 313,
+          "candidate_count": 981,
+          "mrr": 0.9020094832395151,
+          "recall_at_8": 0.9904153354632588,
+          "groups": 48,
+          "target_query_forwards": "separately cached native control, see encoder receipts"
+        },
+        "mapped": {
+          "queries": 313,
+          "candidate_count": 981,
+          "mrr": 0.7210761917090615,
+          "recall_at_8": 0.9456869009584664,
+          "groups": 48,
+          "target_query_forwards": 0
+        },
+        "primary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": -0.15674748086512305,
+          "lower": -0.23733212943667573,
+          "upper": -0.08146796846015215,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "noninferiority_margin": 0.05,
+          "gate": "FAIL_COMPONENT"
+        },
+        "secondary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "baseline": "procrustes",
+          "required_gain": 0.03,
+          "gate": "FAIL_COMPONENT"
+        }
+      },
+      "relation": {
+        "selection": {
+          "pairs": 50000,
+          "method": "spectral",
+          "development_mrr": 0.3354630632915589,
+          "fits": ".semantic/cycle-11/alignment-50000-forward"
+        },
+        "native": {
+          "queries": 921,
+          "candidate_count": 95,
+          "mrr": 0.3629995136771442,
+          "recall_at_8": 0.6047774158523345,
+          "groups": 48,
+          "target_query_forwards": "separately cached native control, see encoder receipts"
+        },
+        "mapped": {
+          "queries": 921,
+          "candidate_count": 95,
+          "mrr": 0.32712006935629845,
+          "recall_at_8": 0.5504885993485342,
+          "groups": 48,
+          "target_query_forwards": 0
+        },
+        "primary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": -0.03938941081008243,
+          "lower": -0.1345974170080569,
+          "upper": 0.045017896577552244,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "noninferiority_margin": 0.05,
+          "gate": "FAIL_COMPONENT"
+        },
+        "secondary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": 0.004405272986595272,
+          "lower": -0.044416263156712474,
+          "upper": 0.06486820249494148,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "baseline": "procrustes",
+          "required_gain": 0.03,
+          "gate": "FAIL_COMPONENT"
+        }
+      }
+    },
+    "mxbai-to-bge": {
+      "atom": {
+        "selection": {
+          "pairs": 25000,
+          "method": "spectral",
+          "development_mrr": 0.595468014699251,
+          "fits": ".semantic/cycle-11/alignment-25000-reverse"
+        },
+        "native": {
+          "queries": 313,
+          "candidate_count": 981,
+          "mrr": 0.8779507898916843,
+          "recall_at_8": 0.9712460063897763,
+          "groups": 48,
+          "target_query_forwards": "separately cached native control, see encoder receipts"
+        },
+        "mapped": {
+          "queries": 313,
+          "candidate_count": 981,
+          "mrr": 0.5377806144597854,
+          "recall_at_8": 0.8849840255591054,
+          "groups": 48,
+          "target_query_forwards": 0
+        },
+        "primary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": -0.3165472404351872,
+          "lower": -0.43671925590444866,
+          "upper": -0.19231932716965516,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "noninferiority_margin": 0.05,
+          "gate": "FAIL_COMPONENT"
+        },
+        "secondary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": -0.027742261823788732,
+          "lower": -0.15641642237983003,
+          "upper": 0.11140708166638748,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "baseline": "ridge",
+          "required_gain": 0.03,
+          "gate": "FAIL_COMPONENT"
+        }
+      },
+      "relation": {
+        "selection": {
+          "pairs": 50000,
+          "method": "spectral",
+          "development_mrr": 0.26554377677638635,
+          "fits": ".semantic/cycle-11/alignment-50000-reverse"
+        },
+        "native": {
+          "queries": 921,
+          "candidate_count": 95,
+          "mrr": 0.3851443387791417,
+          "recall_at_8": 0.6091205211726385,
+          "groups": 48,
+          "target_query_forwards": "separately cached native control, see encoder receipts"
+        },
+        "mapped": {
+          "queries": 921,
+          "candidate_count": 95,
+          "mrr": 0.30476023186575935,
+          "recall_at_8": 0.5309446254071661,
+          "groups": 48,
+          "target_query_forwards": 0
+        },
+        "primary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": -0.07374366441874244,
+          "lower": -0.16637174920821624,
+          "upper": 0.01879175167201034,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "noninferiority_margin": 0.05,
+          "gate": "FAIL_COMPONENT"
+        },
+        "secondary": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 48,
+          "mean": 0.06364565935215623,
+          "lower": -0.005467418140125231,
+          "upper": 0.12993568552663506,
+          "family": 240,
+          "seed": 11,
+          "replicates": 2000,
+          "baseline": "procrustes",
+          "required_gain": 0.03,
+          "gate": "FAIL_COMPONENT"
+        }
+      }
+    }
+  }
+}
