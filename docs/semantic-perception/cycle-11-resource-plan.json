@@ -1,0 +1,23 @@
+{
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 6442450944,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "start_utc": "2026-12-11T12:24:49.920196+00:00",
+  "neural_deadline_utc": "2026-12-11T16:24:49.920196+00:00",
+  "numerical_deadline_utc": "2026-12-11T20:24:49.920196+00:00",
+  "neural_verification_reserve_seconds": 600,
+  "host": {
+    "memory_available_bytes": 63949185024,
+    "free_disk_bytes": 41073221632
+  },
+  "scope": "Registered supervised process trees and new Cycle 11 root artifacts; reused assets/environment excluded; metadata/hash publication audits outside supervisor",
+  "baseline": "1098b17743a4d2c43808d3e31c5ec94d5fdb3e7a"
+}
