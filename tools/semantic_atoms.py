@@ -27,6 +27,7 @@ def run(action, payload):
     context = options.get(
         "conversation_id", os.getenv("ITER_CONVERSATION_ID", "iter-default")
     )
+    page = {}
     if action == "status":
         result = space.stats()
     elif action == "claims":
@@ -40,6 +41,24 @@ def run(action, payload):
             native_frames(space, context)
             if action == "frames"
             else normalized_graph(space, context)
+        )
+        # Preserve valid JSON inside the ordinary agent's 5,000-character tool cap.
+        # Oversized single frames require a projected structural query.
+        offset = max(0, int(options.get("offset", 0)))
+        limit = max(
+            1, min(64, int(options.get("limit", 1 if action == "frames" else 16)))
+        )
+        total = len(result)
+        result = result[offset : offset + limit]
+        while result and len(json.dumps(result, ensure_ascii=False)) > 3800:
+            result.pop()
+        page = dict(
+            total=total,
+            returned=len(result),
+            next_offset=offset + len(result) if offset + len(result) < total else None,
+            status="USE_PROJECTED_QUERY"
+            if not result and offset < total
+            else "BOUNDED_PAGE",
         )
     elif action == "history":
         result = space.query(
@@ -134,6 +153,6 @@ def run(action, payload):
     else:
         raise ValueError("Unknown action")
     return json.dumps(
-        dict(authority="actual PeTTa contextual AtomSpace", result=result),
+        dict(authority="actual PeTTa contextual AtomSpace", result=result, **page),
         ensure_ascii=False,
     )

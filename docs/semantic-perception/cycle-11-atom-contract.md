@@ -10,7 +10,7 @@ native space. Source strings are data and are never evaluated as MeTTa code.
 | `(Occurrence id message ((start end) ...) surface EXACT_UNICODE_OFFSETS)` | Half-open Unicode character components, including discontinuous spans |
 | `(Concept id label lifecycle context)` | Existing or scoped provisional concept |
 | `(Referent id context source kind)` | Discourse instance or declared speaker, independent of coordinates |
-| `(Reference occurrence referent context status)` | Reversible observed/candidate mention link |
+| `(Reference occurrence referent status message)` | Reversible observed/candidate mention link |
 | `(Predicate id arity (Roles event role ...) status)` | Immutable named-role signature; provisional predicates stay provisional |
 | `(Event id message predicate)` | Source-trigger event occurrence, distinct from event type |
 | `(Proposition id message (Relation predicate (Arg event event-id) (Arg agent ref) ...))` | Ordered, named, potentially n-ary role bindings |

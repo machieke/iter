@@ -63,7 +63,12 @@ def run(output, split, cache, runtime, verification=False):
     )
     extractor = LatticeExtractor()
     records = []
+    failed_inputs = []
     for i, row in enumerate(cohort(split)[: 1 if verification else 24]):
+        header = json.loads((Path(cache) / f"{i}.json").read_text())
+        if header.get("failure"):
+            failed_inputs.append(dict(id=row["id"], failure=header["failure"]))
+            continue
         record, vectors, doc = load(i, row, cache, extractor)
         spec = record["specs"]["gold"]
         required = {r["id"] for r in spec["rows"]} | {
@@ -160,6 +165,10 @@ def run(output, split, cache, runtime, verification=False):
         verification=verification,
         split=split,
         records=records,
+        failed_inputs=failed_inputs,
+        quality_status="BLOCKED_MISSING_INPUT"
+        if failed_inputs
+        else "COMPLETE_MATCHED_COHORT",
         controls=control,
         independent_controls=independent_control,
         native_relation_attachment=native,

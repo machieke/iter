@@ -152,7 +152,7 @@ def run(source, output, runtime):
             for item, expected_value in zip(
                 tool_messages[1:],
                 [
-                    native_frames(space, "main-loop"),
+                    native_frames(space, "main-loop")[:1],
                     normalized_graph(space, "main-loop"),
                 ],
             ):

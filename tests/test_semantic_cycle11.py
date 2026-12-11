@@ -327,3 +327,34 @@ def test_revision_replay_payload_and_nary_attention(space, extractor):
     assert sorted(space.atoms(), key=canonical) == before
     with pytest.raises(ValueError):
         p.revise(correction, repair["assertion"][1], scope={"temporal": "yesterday"})
+
+
+def test_ordered_trigger_features_and_structural_abstention(extractor):
+    import numpy as np
+    from perception.atom_lattice import occurrence
+    from perception.context_relations import relation_rows
+    from perception.event_relations import event_features, pair_evidence, WIDTHS
+
+    m = msg(1, "The mechanic repaired the engine. A star shone.")
+    doc = extractor.parse(m)
+    rows = []
+    for word in ["mechanic", "engine", "star"]:
+        token = next(t for t in doc if t.text == word)
+        rows.append(occurrence(m, [[token.idx, token.idx + len(token.text)]], ["NOUN"]))
+    pairs = [(0, 1), (1, 0), (0, 0), (0, 2)]
+    auxiliary, lookup = relation_rows(m, doc, rows, pairs)
+    vectors = {
+        r["id"]: np.random.default_rng(i).normal(size=1024)
+        for i, r in enumerate(rows + auxiliary)
+    }
+    spec = dict(rows=rows, pairs=pairs, lookup=lookup)
+    for kind, width in WIDTHS.items():
+        features = event_features(m, doc, spec, vectors, kind)
+        assert features.shape == (4, width)
+        assert not np.allclose(features[0], features[1])
+    assert [r["state"] for r in pair_evidence(m, doc, rows, pairs)] == [
+        "UNKNOWN",
+        "UNKNOWN",
+        "NONE",
+        "ABSTAIN",
+    ]
