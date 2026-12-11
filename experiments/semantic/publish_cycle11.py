@@ -60,6 +60,7 @@ def export():
         ("coreference-final/results.json", "coreference-results"),
         ("fresh-scenarios/results.json", "scenarios"),
         ("reasoning/results.json", "reasoning-results"),
+        ("predicate-probes/results.json", "predicate-probes"),
         ("fresh-main-2/receipt.json", "main-receipt"),
         ("fresh-main-restart/restart-receipt.json", "main-restart-receipt"),
     ]:
