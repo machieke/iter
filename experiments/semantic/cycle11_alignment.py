@@ -195,6 +195,28 @@ def evaluate(split, cache, fits, output):
     ):
         raise ValueError("Alignment contracts incompatible")
     extractor = LatticeExtractor()
+    failed_inputs = [
+        dict(id=row["id"], failure=header["failure"])
+        for i, row in enumerate(cohort(split))
+        if (header := json.loads((Path(cache) / (str(i) + ".json")).read_text())).get(
+            "failure"
+        )
+    ]
+    if failed_inputs:
+        save(
+            output / "results.json",
+            dict(
+                status="BLOCKED_MISSING_INPUT",
+                failed_inputs=failed_inputs,
+                requested_documents=len(cohort(split)),
+                fit_pairs=lock["pairs"],
+                direction=lock.get("direction"),
+                results={},
+                contrasts={},
+                reason="Exact matched gallery/query population cannot be encoded; no successful-only primary transfer score",
+            ),
+        )
+        return
     gallery = []
     gkeys = []
     queries = []

@@ -194,14 +194,46 @@ def evaluate(split, cache, fits, output, runtime):
             "trigger-linear",
         ]
     }
+    failed_inputs = []
     for index, row in enumerate(cohort(split)):
         began = time.perf_counter()
         header = json.loads((Path(cache) / f"{index}.json").read_text())
         if header.get("failure"):
-            raise ValueError(
-                "Missing encoded final/development input retained as blocked neural cell: "
-                + row["id"]
-            )
+            failed_inputs.append(dict(id=row["id"], failure=header["failure"]))
+            gold = sets(row["labels"])[3]
+            for endpoints in ("gold", "ranked", "role"):
+                for arm in (
+                    "pairwise-frozen-prototype",
+                    "pairwise-frozen-linear",
+                    "pairwise-simple-linear",
+                    "pairwise-trigger-linear",
+                    "event-trigger-linear",
+                    "existence-filtered-linear",
+                    "gold-predicate-auto-candidates",
+                ):
+                    records.append(
+                        dict(
+                            id=row["id"],
+                            source=row["source"],
+                            endpoints=endpoints,
+                            arm=arm,
+                            relation=prf(set(), gold),
+                            positive=prf(set(), gold),
+                            candidate_coverage=0,
+                            gold_relations=len(gold),
+                            candidate_pairs=0,
+                            unverified_predictions=0,
+                            direction_errors=0,
+                            annotation_relative_existence=prf(
+                                set(), {(h, t) for h, _, t in gold}
+                            ),
+                            structural_states={},
+                            pair_counts={},
+                            native=None,
+                            failure=header["failure"],
+                        )
+                    )
+            continue
         record, vectors, doc = load(index, row, cache, extractor)
         msg = message(row)
         recognition_rows.append(
@@ -367,6 +399,11 @@ def evaluate(split, cache, fits, output, runtime):
             summary=summary,
             records=records,
             recognition=recognition_rows,
+            failed_inputs=failed_inputs,
+            recognition_status="BLOCKED_MISSING_INPUT"
+            if failed_inputs
+            else "COMPLETE_POPULATION",
+            missing_policy="Encoding failures retain zero predictions and all relation gold; conditional positive-classification comparison is blocked if any input failed",
             feature_contracts=WIDTHS,
             annotation_scope="Positive-unlabeled diagnostics; absent labels and rejected frame candidates are not certified negatives",
             calibration="UNAVAILABLE",
