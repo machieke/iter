@@ -11,7 +11,7 @@ native space. Source strings are data and are never evaluated as MeTTa code.
 | `(Concept id label lifecycle context)` | Existing or scoped provisional concept |
 | `(Referent id context source kind)` | Discourse instance or declared speaker, independent of coordinates |
 | `(Reference occurrence referent status message)` | Reversible observed/candidate mention link |
-| `(Predicate id arity (Roles event role ...) status)` | Immutable named-role signature; provisional predicates stay provisional |
+| `(Predicate id 1 (Roles ...) status)` | Immutable contextual predicate declaration; provisional predicates stay provisional |
 | `(Event id message predicate)` | Source-trigger event occurrence, distinct from event type |
 | `(Proposition id message (Relation predicate (Arg event event-id) (Arg agent ref) ...))` | Ordered, named, potentially n-ary role bindings |
 | `(Assertion id message proposition speaker polarity modality temporal attribution quotation)` | Scoped attribution of a proposition, including questions and hypotheses |
@@ -31,6 +31,13 @@ kinds include ATOM_CONTRACT, MENTION_V1, EVENT_FRAME, PREDICATE_CANDIDATE,
 REVISION_REQUEST, RELATION_EXISTENCE, RELATION_CANDIDATE and ATTENTION.
 EVENT_FRAME retains trigger, extraction form and source argument-head indices;
 ordinary frame queries join this metadata to actual active native claims.
+
+New predicate declarations use `(Roles event NAMED_CONTEXTUAL_ROLES)` so missing
+arguments cannot mutate an existing type's declaration. Existing seed declarations
+remain unchanged, including legacy signatures that omit an event slot. Actual
+event and named-role bindings are carried by Proposition and EVENT_FRAME, with
+unique role names validated structurally. This is not a full ontology-level role
+type checker against the seed metadata.
 
 Role names are sorted after the event argument. Coordinated values use a nested
 `Participants` expression; embedded contents reference scoped propositions. UNKNOWN

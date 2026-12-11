@@ -56,6 +56,11 @@ and contextual reuse policy, independently of embedding coordinates. No-creation
 always-create, alias and contextual policies preserve their separate controls.
 New predicate types stay provisional; none is promoted permanently.
 
+New predicate metadata admits generic named contextual roles; actual bindings
+live in the proposition/frame. Legacy seed signatures are retained, so this
+cycle does not provide complete ontology-level role checking against those
+declarations. The atom contract records this distinction explicitly.
+
 Automatic ownership correction is narrowly source-scoped and anchor-based.
 `revise` is a separate explicit-target mechanics API for roles and scope, not a
 claim of general natural-language correction resolution. It checks active target,

@@ -61,17 +61,34 @@ def export():
         ("fresh-scenarios/results.json", "scenarios"),
         ("reasoning/results.json", "reasoning-results"),
         ("predicate-probes/results.json", "predicate-probes"),
+        ("native-recognition-audit/results.json", "native-recognition-audit"),
         ("fresh-main-2/receipt.json", "main-receipt"),
         ("fresh-main-restart/restart-receipt.json", "main-restart-receipt"),
     ]:
         save(DOCS / f"cycle-11-{name}.json", read(source))
     save(DOCS / "cycle-11-neural-results.json", cost)
     maps = {}
+    fit_metadata = {}
     for n in [1000, 5000, 10000, 25000, 50000]:
         for suffix in ["forward", "reverse"]:
             value = read(f"alignment-final-{n}-{suffix}/results.json")
             maps[f"{n}-{suffix}"] = value
+            fit_metadata[f"{n}-{suffix}"] = read(f"alignment-{n}-{suffix}/fits.json")
             save(DOCS / f"cycle-11-alignment-{n}-{suffix}-results.json", value)
+    save(DOCS / "cycle-11-alignment-fits.json", fit_metadata)
+    save(DOCS / "cycle-11-relation-fits.json", read("relation-fits/fits.json"))
+    save(
+        DOCS / "cycle-11-encoding-summary.json",
+        {
+            name: read(name + "/summary.json")
+            for name in [
+                "neural-pilot",
+                "neural-train-complete",
+                "neural-development",
+                "neural-final",
+            ]
+        },
+    )
     recognition = {}
     curves = defaultdict(
         lambda: dict(occurrences=0, accepted=0, correct=0, gold_link=0)
@@ -266,7 +283,39 @@ def export():
     save(
         DOCS / "cycle-11-cell-registry.json",
         dict(
-            cells=cells,
+            cells=cells
+            + [
+                dict(
+                    dataset="independent-contextual-graph",
+                    status="BLOCKED_ANNOTATION",
+                    requested_messages=200,
+                    reviewed_messages=0,
+                    requested_sequences=100,
+                    reviewed_sequences=0,
+                ),
+                dict(
+                    dataset="learned-local-srl",
+                    status="UNAVAILABLE",
+                    reason="No pinned local SRL asset admitted",
+                ),
+                dict(
+                    dataset="event-concept-transfer",
+                    status="UNAVAILABLE_REPRESENTATION_CONTRACT",
+                    reason="No independent matching event/concept identity labels; entity map not silently reused",
+                ),
+                dict(
+                    dataset="probability-calibration",
+                    status="UNAVAILABLE",
+                    reason="No suitable independently labeled negative/scope reliability population",
+                ),
+                dict(
+                    dataset="neural-training",
+                    status="COMPLETED_WITH_REJECTED_INPUTS",
+                    attempted=512,
+                    successful=509,
+                    rejected=3,
+                ),
+            ],
             gates=gates,
             scope="Execution is separate from gate acceptance; oracle and authored cells are explicitly named",
             illustrative_zero_error_bound=dict(
@@ -278,6 +327,49 @@ def export():
         ),
     )
     figures(graph, roles, relations, maps, comparisons, schedule_points)
+    validation = dict(
+        frozen_implementation="d52db5c32cb6cc6b816c3fa8e26e1aaf2799ac02",
+        fresh_suite=dict(
+            status=read("jobs/fresh-suite.json")["status"],
+            passed=304,
+            seconds=read("jobs/fresh-suite.json")["seconds"],
+            log_sha256=sha(ROOT / "jobs/fresh-suite.log"),
+        ),
+        baseline_suite=dict(passed=271, job=read("jobs/baseline-suite.json")),
+        main=dict(
+            status=read("fresh-main-2/receipt.json")["status"],
+            cycles=read("fresh-main-2/receipt.json")["request_count"],
+            normal_exit_code=read("fresh-main-2/receipt.json")["main_exit_code"],
+        ),
+        restart=dict(
+            status=read("fresh-main-restart/restart-receipt.json")["status"],
+            cycles=3,
+            native_unchanged=read("fresh-main-restart/restart-receipt.json")[
+                "native_state_unchanged"
+            ],
+        ),
+        corpus=read("fresh-corpus-verification.json"),
+        refits={
+            f"{n}-{suffix}": read(f"fresh-refit-{n}-{suffix}-verification.json")
+            for n in [25000, 50000]
+            for suffix in ["forward", "reverse"]
+        },
+        cache_disabled_inference=dict(
+            checkout="Fresh detached frozen implementation",
+            documents=len(cost["records"]),
+            maximum_cache_drift=max(r["cache_disabled_drift"] for r in cost["records"]),
+            both_encoders_controlled=True,
+            padding=[
+                cost[k]["padding_max_abs"] for k in ["controls", "independent_controls"]
+            ],
+            orthogonal_gram_drift=[
+                cost[k]["orthogonal_fp64_gram_max_abs"]
+                for k in ["controls", "independent_controls"]
+            ],
+        ),
+        environment="Reused dependencies and pinned assets; no independent reinstall",
+    )
+    save(DOCS / "cycle-11-validation.json", validation)
     print(json.dumps(gates))
 
 
@@ -402,8 +494,86 @@ def resources():
         maximum_sample_gap_seconds=max(s["gap_seconds"] for s in samples),
         sum_registered_job_seconds=sum(j.get("seconds", 0) for j in jobs),
         scope="Registered overlapping process trees, not a whole-host profiler; summed job times overlap; reused weights/environment excluded; metadata/publication outside supervisor",
+        revision_scope="Job metadata records Git HEAD. Some pre-lock development/test iterations used workspace edits subsequently committed; all primary final and fresh verification jobs use the clean detached d52db5c implementation.",
     )
     save(DOCS / "cycle-11-resources.json", result)
+    neural = []
+    for name in [
+        "neural-pilot",
+        "neural-train-complete",
+        "neural-development",
+        "neural-final",
+    ]:
+        value = read(name + "/summary.json")
+        neural.append(
+            dict(
+                job=name,
+                measured_new_counts=value["counts"],
+                reused_documents=value.get("reused_documents", 0),
+            )
+        )
+    partial = {
+        model: {key: 0 for key in ["forwards", "tokens"]} for model in ["bge", "mxbai"]
+    }
+    for path in (ROOT / "neural-train").glob("[0-9]*.json"):
+        value = json.loads(path.read_text())
+        if value.get("reused_from"):
+            continue
+        for model, cost in value["costs"].items():
+            partial[model]["forwards"] += cost["forward_calls"]
+            partial[model]["tokens"] += cost["tokens"]
+    neural.append(
+        dict(
+            job="neural-training interrupted successful records",
+            measured_new_counts=partial,
+        )
+    )
+    checks = {
+        name: {
+            k: read(name + "/results.json")[k]
+            for k in ["total_forwards", "total_tokens"]
+        }
+        for name in ["neural-development-controls", "neural-cost-final"]
+    }
+    learned = {
+        name: dict(
+            forwards=read(name + "/results.json")["forward_calls"],
+            padded_tokens=sum(
+                v["padded_tokens"] or 0
+                for r in read(name + "/results.json")["records"]
+                for v in r["forwards"]
+            ),
+        )
+        for name in [
+            "learned-coreference-pilot",
+            "learned-coreference-development",
+            "learned-coreference-final",
+        ]
+    }
+    recovery = read("neural-training-recovery.json")
+    save(
+        DOCS / "cycle-11-neural-ledger.json",
+        dict(
+            encoded_jobs=neural,
+            checks=checks,
+            learned=learned,
+            interrupted_failure_reconstruction={
+                k: recovery[k]
+                for k in [
+                    "reconstructed_aborted_forward_counts",
+                    "reconstructed_aborted_tokens",
+                    "count_scope",
+                ]
+            },
+            measured_bidirectional_forward_calls=sum(
+                v["forwards"] for j in neural for v in j["measured_new_counts"].values()
+            )
+            + sum(v["total_forwards"] for v in checks.values()),
+            count_note="Reused caches counted once; interrupted failed-source calls are reconstructed separately, not called directly logged measurements. FastCoref padded-token counts remain separate.",
+            paid_api_usd=0,
+            paid_gpu_usd=0,
+        ),
+    )
     with (DOCS / "cycle-11-resource-samples.jsonl").open("w") as f:
         for row in samples:
             f.write(json.dumps(row, separators=(",", ":")) + "\n")
