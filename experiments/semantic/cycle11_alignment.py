@@ -62,6 +62,8 @@ def training_arrays(cache):
     positive_y = []
     positive_labels = []
     for i, row in enumerate(cohort("train")):
+        if json.loads((Path(cache) / (str(i) + ".json")).read_text()).get("failure"):
+            continue
         record, x, doc = load(i, row, cache, extractor)
         with np.load(Path(cache) / (str(i) + ".npz"), allow_pickle=False) as arrays:
             y = {r["id"]: v for r, v in zip(record["rows"], arrays["mxbai"])}
@@ -124,6 +126,9 @@ def fit(cache, output, n):
         contracts=json.loads((Path(cache) / "summary.json").read_text())["contracts"],
         concept_space="UNAVAILABLE: no independent persistent concept identity labels; no entity map silently reused",
         training_corpus_sha256=sha(ROOT / "component-corpus.json"),
+        training_failures=json.loads((Path(cache) / "summary.json").read_text()).get(
+            "failed_documents", []
+        ),
         neural_forwards=0,
         score_precision="float64",
     )

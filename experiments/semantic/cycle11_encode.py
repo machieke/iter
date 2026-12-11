@@ -4,6 +4,7 @@ import argparse
 import json
 import time
 import shutil
+import os
 from dataclasses import asdict
 from pathlib import Path
 
@@ -99,7 +100,14 @@ def run(split, output, limit=None, verification=False, reuse=None):
     for index, row in enumerate(rows):
         if reuse and (Path(reuse) / (str(index) + ".json")).exists():
             previous = json.loads((Path(reuse) / (str(index) + ".json")).read_text())
-            old_summary = json.loads((Path(reuse) / "summary.json").read_text())
+            summary_path = Path(reuse) / "summary.json"
+            old_summary = json.loads(
+                (
+                    summary_path
+                    if summary_path.exists()
+                    else ROOT / "neural-training-recovery.json"
+                ).read_text()
+            )
             contracts = {
                 name: asdict(enc.contracts["mean-prefix"])
                 for name, enc in encoders.items()
@@ -111,10 +119,7 @@ def run(split, output, limit=None, verification=False, reuse=None):
                 or sha(Path(reuse) / (str(index) + ".npz")) != previous["array_sha256"]
             ):
                 raise ValueError("Reusable view cache contract mismatch")
-            for suffix in (".npz", ".json"):
-                shutil.copyfile(
-                    Path(reuse) / (str(index) + suffix), output / (str(index) + suffix)
-                )
+            os.link(Path(reuse) / (str(index) + ".npz"), output / (str(index) + ".npz"))
             previous["reused_from"] = str(reuse)
             save(output / (str(index) + ".json"), previous)
             records.append(previous)
@@ -122,6 +127,54 @@ def run(split, output, limit=None, verification=False, reuse=None):
         spans, specs, mentions = prepare(row, base, rankers)
         encoded = {}
         costs = {}
+        failures = []
+        for model, encoder in encoders.items():
+            encoder.load()
+            tokenized = encoder.tokenizer(
+                row["text"],
+                add_special_tokens=False,
+                return_offsets_mapping=True,
+                truncation=False,
+            )
+            covered = {i for a, b in tokenized["offset_mapping"] for i in range(a, b)}
+            missing = sorted(
+                {
+                    i
+                    for r in spans
+                    for a, b in r["components"]
+                    for i in range(a, b)
+                    if not row["text"][i].isspace() and i not in covered
+                }
+            )
+            if missing:
+                failures.append(
+                    dict(
+                        model=model,
+                        indices=missing,
+                        codepoints=[hex(ord(row["text"][i])) for i in missing],
+                    )
+                )
+        if failures:
+            record = dict(
+                id=row["id"],
+                index=index,
+                rows=spans,
+                specs=specs,
+                mentions=mentions,
+                costs={},
+                failure="TOKENIZER_OFFSET_COVERAGE",
+                details=failures,
+                new_forwards=0,
+            )
+            save(output / (str(index) + ".json"), record)
+            records.append(record)
+            print(
+                json.dumps(
+                    dict(index=index, status=record["failure"], details=failures)
+                ),
+                flush=True,
+            )
+            continue
         for model, encoder in encoders.items():
             vectors, receipt = encoder.encode(row["text"], spans)
             encoded[model] = vectors["mean-prefix"]
@@ -153,6 +206,12 @@ def run(split, output, limit=None, verification=False, reuse=None):
     summary = dict(
         split=split,
         documents=len(rows),
+        successful_documents=sum(not r.get("failure") for r in records),
+        failed_documents=[
+            dict(id=r["id"], index=r["index"], failure=r["failure"])
+            for r in records
+            if r.get("failure")
+        ],
         seconds=time.perf_counter() - began,
         cache_reused=bool(reuse),
         reused_documents=sum("reused_from" in r for r in records),
@@ -168,7 +227,7 @@ def run(split, output, limit=None, verification=False, reuse=None):
             )
             for name, enc in encoders.items()
         },
-        artifact_pairs=sum(len(r["mentions"]) for r in records),
+        artifact_pairs=sum(len(r["mentions"]) for r in records if not r.get("failure")),
     )
     save(output / "summary.json", summary)
     print(json.dumps(summary))

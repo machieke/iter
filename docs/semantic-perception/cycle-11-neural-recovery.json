@@ -1,0 +1,42 @@
+{
+  "split": "train",
+  "contracts": {
+    "bge": {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "layer": "24",
+      "pooling": "mean-prefix",
+      "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "normalization": "l2-after-pooling",
+      "width": 1024,
+      "precision": "float32",
+      "transform_id": "original"
+    },
+    "mxbai": {
+      "model": "mixedbread-ai/mxbai-embed-large-v1",
+      "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+      "layer": "24",
+      "pooling": "mean-prefix",
+      "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+      "normalization": "l2",
+      "width": 1024,
+      "precision": "float32",
+      "transform_id": "original"
+    }
+  },
+  "corpus_sha256": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+  "partial_cache": ".semantic/cycle-11/neural-train",
+  "verified_records": 166,
+  "failed_index": 166,
+  "failure": "mxbai tokenizer omits Kannada vowel sign U+0CC6; exact offset contract rejects it",
+  "reconstructed_aborted_forward_counts": {
+    "bge": 1,
+    "mxbai": 1
+  },
+  "reconstructed_aborted_tokens": {
+    "bge": 203,
+    "mxbai": 177
+  },
+  "count_scope": "Aborted-document counts reconstructed from pinned tokenization/window lengths, not a retained per-forward receipt",
+  "recovery": "Immutable complete arrays reused by checksum and hardlink; all 512 source inputs remain in attempted cohort; failed inputs explicitly retained, not replaced"
+}
