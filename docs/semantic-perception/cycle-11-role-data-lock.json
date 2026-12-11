@@ -1,0 +1,61 @@
+{
+  "source": "https://github.com/UniversalPropositions/UP-1.0",
+  "revision": "b955f2aa8295834fcd0256c131de641116a8443a",
+  "source_sha256": {
+    "en_ewt-up-train.conllu": "7be88e3ba470f65277582f05fa596805dd095a23477142a75db7f0f5190d5355",
+    "en_ewt-up-dev.conllu": "70588297850e6ce287d220dc1c24f4511268eb7c9000b9aa93ab9d2a56224c6a",
+    "en_ewt-up-test.conllu": "f511b4b39cf9525945fbb89660757b401d339d2deee805a36c3b4fc9ea2cd8b7"
+  },
+  "requested": {
+    "train": 256,
+    "calibration": 16,
+    "development": 48,
+    "final": 96
+  },
+  "exclusions": {
+    "train_missing_annotation": 1,
+    "dev_missing_annotation": 28,
+    "test_missing_annotation": 15,
+    "train_column_mismatch": 1239,
+    "train_document_cap": 4731,
+    "train_duplicate": 60,
+    "train_hash_cap": 6256,
+    "calibration_column_mismatch": 103,
+    "calibration_document_cap": 132,
+    "calibration_hash_cap": 378,
+    "calibration_duplicate": 1,
+    "development_column_mismatch": 217,
+    "development_document_cap": 197,
+    "development_duplicate": 16,
+    "development_hash_cap": 866,
+    "final_column_mismatch": 353,
+    "final_document_cap": 493,
+    "final_duplicate": 25,
+    "final_hash_cap": 1095
+  },
+  "license": "UP-1.0 CDLA-Sharing-1.0; upstream English PropBank CC BY-SA 4.0 and UD EWT attribution/share-alike; raw data stays outside Git",
+  "annotation_scope": "English human PropBank roles converted onto UD dependency heads, not full original argument spans or independent contextual graphs",
+  "preprocessing": "Space-joined original token surfaces; exact offsets into this recorded text; multiword range lines excluded, integer component tokens retained",
+  "missing_labels": "Documented no-up/mismatched rows excluded and counted; unannotated predicates are not certified negatives",
+  "counts": {
+    "train": 256,
+    "calibration": 16,
+    "development": 48,
+    "final": 96
+  },
+  "groups": {
+    "train": 194,
+    "calibration": 12,
+    "development": 39,
+    "final": 77
+  },
+  "artifacts": {
+    "role-corpus.json": "f618e6c35e0af1cbc37af01b7fbda5725f8ab82d71dd462c32244eb4ca5a781e",
+    "role-final-labels.json": "21516a8efd2ab76d13833b4461f680eefd48d29c65ab04c8035e853532220720",
+    "role-manifest.json": "6ee4dab26587afd712434523091d5f3f4256e12400b1d5728b2ca7d6bc0fa174"
+  },
+  "full_semantic_gate": "BLOCKED_ANNOTATION",
+  "independent_reviewed_messages": 0,
+  "independent_reviewed_sequences": 0,
+  "deduplication": "Source grouping, normalized full text and five-token Jaccard >=.8 versus prior exposed contexts and within cohort"
+}

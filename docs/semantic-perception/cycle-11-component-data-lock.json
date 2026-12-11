@@ -1,0 +1,59 @@
+{
+  "source": "https://github.com/tonytan48/Re-DocRED",
+  "revision": "ccfb54f5ddf5836027c87badda10f6dfc56efaac",
+  "source_sha256": {
+    "train": "c40a137a1c57f3e2daaf5ebf511eaa1518f9305ffaa3052d46271921a91826f2",
+    "dev": "051ee1d057204a5d08ef5502beacdadf191245b5eaf0e29ec2c607cf002c016f",
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c"
+  },
+  "prior_cohort_sha256": {
+    ".semantic/cycle-8/redocred-corpus.json": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+    ".semantic/cycle-9/component-corpus.json": "c89a13cfcb75735fa9c59a2f6d5bf43dff5be7d2f7ec8d2f9061c060730fc58d",
+    ".semantic/cycle-10/component-corpus.json": "5deab7827d8e3ef0207b855f6aa2c4740900c2a122670960112b0996f1ced535"
+  },
+  "requested": {
+    "train": 512,
+    "calibration": 16,
+    "development": 24,
+    "final": 48
+  },
+  "exclusions": {
+    "train_exposed_source": 704,
+    "train_duplicate_entries_removed": 43,
+    "train_ambiguous_identity_source": 6,
+    "train_hash_cap": 1831,
+    "calibration_exposed_source": 97,
+    "calibration_duplicate_entries_removed": 4,
+    "calibration_hash_cap": 131,
+    "development_exposed_source": 103,
+    "development_duplicate_entries_removed": 2,
+    "development_hash_cap": 128,
+    "development_ambiguous_identity_source": 1,
+    "final_duplicate_entries_removed": 4,
+    "final_exposed_source": 368,
+    "final_hash_cap": 84
+  },
+  "annotation_scope": "Human entity clusters and relations only; duplicates removed and ambiguous exact-span identities excluded before locking",
+  "license": "MIT repository; Wikipedia/Wikidata text outside Git",
+  "counts": {
+    "train": 512,
+    "calibration": 16,
+    "development": 24,
+    "final": 48
+  },
+  "groups": {
+    "train": 512,
+    "calibration": 16,
+    "development": 24,
+    "final": 48
+  },
+  "artifacts": {
+    "component-corpus.json": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    "component-final-labels.json": "1673c399b449fcae0561ef26e1e7c760d2bcceb5cf1b278f0fdac168218efec7",
+    "component-manifest.json": "ba7fa17f45a95ce0b91c96aab94e77cda0240d965feb7018ffff8bafd8d7390b"
+  },
+  "full_semantic_gate": "BLOCKED_ANNOTATION",
+  "independent_reviewed_messages": 0,
+  "independent_reviewed_sequences": 0,
+  "deduplication": "Source grouping, normalized full text and five-token Jaccard >=.8 versus prior exposed contexts and within cohort"
+}

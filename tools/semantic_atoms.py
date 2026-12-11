@@ -1,6 +1,6 @@
 """Read actual contextual atoms from the opt-in local PeTTa service."""
 
-DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, paths, history, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
+DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
 
 
 def run(action, payload):
@@ -19,6 +19,11 @@ def run(action, payload):
     if not isinstance(options, dict):
         raise ValueError("Expected a JSON object")
     space = AtomClient(config_path(config, "atom_socket"))
+    pipeline_class = AtomPipeline
+    if config.get("atomspace", {}).get("cycle11"):
+        from perception.composition import CompositionalPipeline
+
+        pipeline_class = CompositionalPipeline
     context = options.get(
         "conversation_id", os.getenv("ITER_CONVERSATION_ID", "iter-default")
     )
@@ -27,7 +32,15 @@ def run(action, payload):
     elif action == "claims":
         result = AtomPipeline(space).current_claims(context)
     elif action == "paths":
-        result = AtomPipeline(space).contextual_paths(context)
+        result = pipeline_class(space).contextual_paths(context)
+    elif action in {"frames", "normalized"}:
+        from perception.composition import native_frames, normalized_graph
+
+        result = (
+            native_frames(space, context)
+            if action == "frames"
+            else normalized_graph(space, context)
+        )
     elif action == "history":
         result = space.query(
             [
@@ -87,9 +100,15 @@ def run(action, payload):
         import subprocess
 
         interpreter = config_path(config, "worker_python")
-        if not config.get("atomspace", {}).get("cycle10") or interpreter is None:
+        if (
+            not (
+                config.get("atomspace", {}).get("cycle10")
+                or config.get("atomspace", {}).get("cycle11")
+            )
+            or interpreter is None
+        ):
             raise ValueError(
-                "Refinement requires opt-in Cycle 10 and configured worker_python"
+                "Refinement requires opt-in contextual pipeline and configured worker_python"
             )
         completed = subprocess.run(
             [

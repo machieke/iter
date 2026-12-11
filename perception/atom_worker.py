@@ -20,7 +20,7 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
     connection = store.connection
     connection.execute("BEGIN IMMEDIATE")
     try:
-        if config.get("cycle10"):
+        if config.get("cycle10") or config.get("cycle11"):
             cursor = connection.execute(
                 "SELECT value FROM metadata WHERE key='atom_dispatches'"
             ).fetchone()
@@ -78,6 +78,10 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
                 from .context_attention import context_priority
 
                 score += context_priority(pipeline.space, message.conversation_id)
+            if not fifo and config.get("policy") == "event":
+                from .composition import event_priority
+
+                score += event_priority(pipeline.space, message.conversation_id)
             candidates.append((-score, row["seq"], message))
         if not candidates:
             connection.commit()
@@ -88,7 +92,7 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
             "UPDATE jobs SET status='running',attempts=attempts+1,lease_until=?,lease_token=? WHERE message_id=?",
             (time.time() + lease_seconds, token, message.message_id),
         )
-        if config.get("cycle10"):
+        if config.get("cycle10") or config.get("cycle11"):
             connection.execute(
                 "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
                 (str(turn + 1),),
@@ -113,8 +117,10 @@ def defer(store, message_id, token):
 
 async def run_atom_worker(config, once=False):
     options = config["atomspace"]
-    if options.get("policy", "fifo") not in {"fifo", "priority", "graph"}:
+    if options.get("policy", "fifo") not in {"fifo", "priority", "graph", "event"}:
         raise ValueError("Unknown atom worker policy")
+    if options.get("policy") == "event" and not options.get("cycle11"):
+        raise ValueError("Event policy requires opt-in Cycle 11")
     database = config_path(config, "database", ".semantic/state.sqlite3")
     database.parent.mkdir(parents=True, exist_ok=True)
     lock = open(str(database) + ".worker.lock", "a")
@@ -124,7 +130,7 @@ async def run_atom_worker(config, once=False):
         client.apply("contextual-seeds-v1", seed_atoms())
         pipeline_class = AtomPipeline
         extra = {}
-        if options.get("cycle10", False):
+        if options.get("cycle10", False) or options.get("cycle11", False):
             from .contextual import ContextPipeline
 
             pipeline_class = ContextPipeline
@@ -139,6 +145,17 @@ async def run_atom_worker(config, once=False):
                 )
                 if k in options
             }
+        if options.get("cycle11", False):
+            from .composition import CompositionalPipeline
+
+            pipeline_class = CompositionalPipeline
+            extra.update(
+                {
+                    k: options[k]
+                    for k in ("identity_policy", "roles", "existence")
+                    if k in options
+                }
+            )
         pipeline = pipeline_class(
             client,
             mode=options.get("mode", "hierarchical"),

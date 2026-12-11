@@ -1,0 +1,199 @@
+{
+  "bge_contract": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "layer": "24",
+    "pooling": "mean-prefix",
+    "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "normalization": "l2-after-pooling",
+    "width": 1024,
+    "precision": "float32",
+    "transform_id": "original"
+  },
+  "mxbai_contract": {
+    "model": "mixedbread-ai/mxbai-embed-large-v1",
+    "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+    "layer": "24",
+    "pooling": "mean-prefix",
+    "carrier": "bidirectional-context-window512-overlap64-tokenizer:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66-bert-absolute-position",
+    "normalization": "l2",
+    "width": 1024,
+    "precision": "float32",
+    "transform_id": "original"
+  },
+  "assets": {
+    "1": {
+      "spec": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "mit",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": false,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 687
+          },
+          {
+            "name": "pytorch_model.bin",
+            "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+            "bytes": 2271145830
+          },
+          {
+            "name": "sentencepiece.bpe.model",
+            "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "bytes": 5069051
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 964
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "bytes": 17098108
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 444
+          }
+        ],
+        "source": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/README.md"
+      },
+      "files": [
+        {
+          "name": "config.json",
+          "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+          "bytes": 687
+        },
+        {
+          "name": "pytorch_model.bin",
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+          "bytes": 2271145830
+        },
+        {
+          "name": "sentencepiece.bpe.model",
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "bytes": 5069051
+        },
+        {
+          "name": "special_tokens_map.json",
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+          "bytes": 964
+        },
+        {
+          "name": "tokenizer.json",
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "bytes": 17098108
+        },
+        {
+          "name": "tokenizer_config.json",
+          "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+          "bytes": 444
+        }
+      ]
+    },
+    "2": {
+      "spec": {
+        "model_id": "mixedbread-ai/mxbai-embed-large-v1",
+        "revision": "b33106f585b9ce46904ad7443a3b52b7a63e231c",
+        "hidden_width": 1024,
+        "output_width": 1024,
+        "layers": 24,
+        "license": "apache-2.0",
+        "pooling": "cls",
+        "causal": false,
+        "mrl": true,
+        "remote_code_required": false,
+        "files": [
+          {
+            "name": "config.json",
+            "sha256": null,
+            "bytes": 677
+          },
+          {
+            "name": "model.safetensors",
+            "sha256": "36bfa45da00eb762ef9feebe4cff315ec779efadd08da11846bef5ba5b59b8f8",
+            "bytes": 670328392
+          },
+          {
+            "name": "special_tokens_map.json",
+            "sha256": null,
+            "bytes": 695
+          },
+          {
+            "name": "tokenizer.json",
+            "sha256": null,
+            "bytes": 711396
+          },
+          {
+            "name": "tokenizer_config.json",
+            "sha256": null,
+            "bytes": 1242
+          },
+          {
+            "name": "vocab.txt",
+            "sha256": null,
+            "bytes": 231508
+          }
+        ],
+        "source": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1/blob/b33106f585b9ce46904ad7443a3b52b7a63e231c/README.md"
+      },
+      "files": [
+        {
+          "name": "config.json",
+          "sha256": "ce13f118fc183c005236901d2662ced752de632ebb161e6af800aadda2d176f7",
+          "bytes": 677
+        },
+        {
+          "name": "model.safetensors",
+          "sha256": "36bfa45da00eb762ef9feebe4cff315ec779efadd08da11846bef5ba5b59b8f8",
+          "bytes": 670328392
+        },
+        {
+          "name": "special_tokens_map.json",
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "bytes": 695
+        },
+        {
+          "name": "tokenizer.json",
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "bytes": 711396
+        },
+        {
+          "name": "tokenizer_config.json",
+          "sha256": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53",
+          "bytes": 1242
+        },
+        {
+          "name": "vocab.txt",
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "bytes": 231508
+        }
+      ]
+    }
+  },
+  "threads": 2,
+  "model_precision": "float32",
+  "pool_accumulation": "float64",
+  "max_tokens": 512,
+  "overlap": 64,
+  "paired_pilot": 1000,
+  "larger_pilot": 5000,
+  "pool_controls": [
+    "mean-prefix",
+    "head-token",
+    "fixed-center-attention"
+  ],
+  "relation_feature_projection": "seed10 fixed Gaussian 1024x64, identical across endpoints, 6 pools plus direction/type/role fields",
+  "no_output_cache_on_first_forwards": true,
+  "cycle11_reuse": "Exact Cycle 10 BGE/mxbai assets; no coordinate or tokenizer change"
+}
