@@ -143,6 +143,16 @@ query forwards. Native controls are separately charged. Persistent concept/event
 alignment requires separate exact labels/contracts; no map is silently reused.
 Common full-width orthogonal rotation must preserve native within-space cosine.
 
+Pre-final expansion amendment: the measured distinct populations admit more than
+the initial two sizes in both directions. Use family **240**, replacing 48, for
+all reported transfer intervals: five possible sizes × two directions × two
+spaces × six maps × two comparisons. This is conservative for blocked cells.
+The secondary comparator is the development-best identity/Procrustes/ridge method
+per direction and space (largest admitted matched size for selection); compare
+that fixed method at the same size in final cells. Spectral conditioning is the
+conditioned treatment; shuffled/random remain controls. This amendment is committed
+before any final-label access and does not change the absolute resource deadlines.
+
 The committed resource plan locks absolute 4h primary/8h numerical windows,
 16 GiB registered RSS, 6 GiB new root artifacts, >=20 GiB free disk, <=5s monitor
 gap and 600s inference verification reserve. No deadline reset. Preserve failed

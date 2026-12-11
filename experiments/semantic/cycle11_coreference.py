@@ -122,7 +122,7 @@ def run(split, output, runtime):
             split=split,
             records=records,
             antecedent_bound=32,
-            local_pretrained_resolver="UNAVAILABLE: no pinned local coreference resolver asset",
+            local_pretrained_resolver="See cycle11_learned_coref: separately admitted pinned FastCoref comparison",
             annotation_scope="Existing entity clusters, no independently annotated cross-turn/speaker correction sequences",
         ),
     )

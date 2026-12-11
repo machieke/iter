@@ -336,7 +336,7 @@ def evaluate(split, cache, fits, output):
         baseline = per_group[key.split("-")[0] + "-target-native"]
         if key.endswith("native"):
             continue
-        ci = interval([v - baseline[g] for g, v in values.items()], family=48)
+        ci = interval([v - baseline[g] for g, v in values.items()], family=240)
         ci["noninferiority_margin"] = 0.05
         ci["gate"] = (
             "PASS_COMPONENT"
@@ -346,12 +346,37 @@ def evaluate(split, cache, fits, output):
             else "INCONCLUSIVE"
         )
         contrasts[key] = ci
+    secondary = {}
+    selection_path = Path("docs/semantic-perception/cycle-11-selection.json")
+    if selection_path.exists():
+        selected = json.loads(selection_path.read_text())
+        direction = lock.get("direction", "bge-to-mxbai")
+        for space in ("atom", "relation"):
+            name = selected["unconditioned_maps"][direction][space]
+            baseline = per_group.get(space + "-" + name)
+            if baseline:
+                for key, values in per_group.items():
+                    if key.startswith(space + "-") and not key.endswith("native"):
+                        ci = interval(
+                            [v - baseline[g] for g, v in values.items()], family=240
+                        )
+                        ci.update(
+                            baseline=name,
+                            required_gain=0.03,
+                            gate="PASS_COMPONENT"
+                            if ci.get("lower", -1) >= 0.03
+                            else "FAIL_COMPONENT"
+                            if ci["status"] != "INCONCLUSIVE"
+                            else "INCONCLUSIVE",
+                        )
+                        secondary[key] = ci
     save(
         output / "results.json",
         dict(
             split=split,
             results=results,
             contrasts=contrasts,
+            secondary_contrasts=secondary,
             per_source_mrr=per_group,
             fit_pairs=lock["pairs"],
             direction=lock.get("direction", "bge-to-mxbai"),

@@ -117,8 +117,9 @@ general inference over every new predicate.
 
 Independent full contextual graph/correction/QA annotations remain unavailable:
 0/200 reviewed messages and 0/100 sequences. Public Re-DocRED and UP English EWT
-provide narrower component labels. No pinned local learned SRL or coreference
-asset was admitted; those cells are UNAVAILABLE. UP labels are dependency heads
+provide narrower component labels. The pinned MIT FastCoref asset from Cycle 7 is available and receives a new
+source-disjoint component evaluation. No local learned SRL asset was admitted;
+that cell is UNAVAILABLE. UP labels are dependency heads
 projected from English PropBank, not original full argument spans. Native
 Agent/Patient mappings to ARG0/ARG1 are explicitly approximate and sense-dependent.
 Authored fixtures, public component results and blocked semantic gates remain

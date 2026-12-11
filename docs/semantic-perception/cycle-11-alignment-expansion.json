@@ -1,0 +1,52 @@
+{
+  "measured_fit": ".semantic/cycle-11/alignment-5000-forward/fits.json",
+  "observed_seconds": 81.79652949608862,
+  "available_distinct": {
+    "atom": 31229,
+    "relation": 104726
+  },
+  "admitted": [
+    {
+      "pairs": 10000,
+      "direction": "bge-to-mxbai",
+      "atom_status": "ADMITTED",
+      "relation_status": "ADMITTED"
+    },
+    {
+      "pairs": 10000,
+      "direction": "mxbai-to-bge",
+      "atom_status": "ADMITTED",
+      "relation_status": "ADMITTED"
+    },
+    {
+      "pairs": 25000,
+      "direction": "bge-to-mxbai",
+      "atom_status": "ADMITTED",
+      "relation_status": "ADMITTED"
+    },
+    {
+      "pairs": 25000,
+      "direction": "mxbai-to-bge",
+      "atom_status": "ADMITTED",
+      "relation_status": "ADMITTED"
+    },
+    {
+      "pairs": 50000,
+      "direction": "bge-to-mxbai",
+      "atom_status": "BLOCKED_INSUFFICIENT_PAIRS",
+      "relation_status": "ADMITTED"
+    },
+    {
+      "pairs": 50000,
+      "direction": "mxbai-to-bge",
+      "atom_status": "BLOCKED_INSUFFICIENT_PAIRS",
+      "relation_status": "ADMITTED"
+    }
+  ],
+  "pessimistic_total_seconds": 4171.62300430052,
+  "numerical_deadline_utc": "2026-12-11T20:24:49.920196+00:00",
+  "estimated_new_artifact_bytes": 314572800,
+  "no_neural_forwards": true,
+  "created_utc": "2026-12-11T13:07:20.041918+00:00",
+  "uniqueness": "Explicit source/occurrence and source/ordered-pair keys; no replicated rows"
+}
