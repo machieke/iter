@@ -422,6 +422,16 @@ class CompositionalPipeline(ContextPipeline):
                     or (word in {"it", "its"} and old[4] != "PERSON")
                     or word in {"they", "them", "their"}
                 )
+                if old[4] in {
+                    "DATE",
+                    "TIME",
+                    "CARDINAL",
+                    "ORDINAL",
+                    "QUANTITY",
+                    "PERCENT",
+                    "MONEY",
+                }:
+                    pronominal = False
                 if (
                     pronominal
                     and old[0] != message.message_id
@@ -608,7 +618,7 @@ class CompositionalPipeline(ContextPipeline):
         return adds, refs, uncertain, speaker
 
     def _assertions(self, message, doc, refs, uncertain, speaker):
-        frames, _ = event_frames(doc)
+        frames, _ = self._event_frames(doc)
         present = {
             a[1]
             for a in self.space.query(
@@ -667,13 +677,33 @@ class CompositionalPipeline(ContextPipeline):
                 if kind == "owns"
                 else {"participant"}
                 if kind in {"overheat", "leak"}
+                else {"agent", "participant", "destination"}
+                if kind == "visit"
                 else {"agent", "patient"}
                 if frame["form"] in {"VERBAL", "PASSIVE", "NOMINAL"}
                 else set()
             ):
                 arguments.setdefault(required, ["UNKNOWN"])
             for nested in frames:
-                if nested["embedded_in"] == frame["trigger"] and nested is not frame:
+                if (
+                    nested["embedded_in"] == frame["trigger"]
+                    and nested is not frame
+                    and (
+                        kind
+                        in {
+                            "say",
+                            "think",
+                            "deny",
+                            "claim",
+                            "believe",
+                            "promise",
+                            "want",
+                            "ask",
+                            "plan",
+                        }
+                        or (nested["trigger"] > frame["trigger"] and kind != "visit")
+                    )
+                ):
                     arguments["content"].append(build(nested, (*stack, key)))
             if "kind" in frame["extra"]:
                 arguments["kind"] = [frame["extra"]["kind"]]
@@ -769,6 +799,51 @@ class CompositionalPipeline(ContextPipeline):
             )
             built[key] = prop
             claims.append((expr, aid, eid, scope))
+            if self.feedback:
+                # Delayed context re-ranks existing alternatives, without new support.
+                old_types = self.space.atoms("Hypothesis")
+                values = {
+                    v for vs in arguments.values() for v in vs if isinstance(v, str)
+                }
+                for hypothesis in old_types[:4096]:
+                    if hypothesis[2] not in values or hypothesis[3] not in {
+                        "concept:vehicle",
+                        "concept:animal",
+                    }:
+                        continue
+                    concept = hypothesis[3]
+                    cue = int(
+                        (
+                            concept == "concept:vehicle"
+                            and any(
+                                w in message.content.casefold()
+                                for w in ("garage", "cooling", "repair", "mechanic")
+                            )
+                        )
+                        or (
+                            concept == "concept:animal"
+                            and any(
+                                w in message.content.casefold()
+                                for w in ("prey", "forest", "stalk", "wild")
+                            )
+                        )
+                    )
+                    adds.append(
+                        [
+                            "Hypothesis",
+                            identity(
+                                "delayed-type-v1",
+                                message.message_id,
+                                hypothesis[2],
+                                concept,
+                            ),
+                            hypothesis[2],
+                            concept,
+                            1.0 + cue,
+                            "UNCALIBRATED_NOT_INDEPENDENT_EVIDENCE",
+                            message.message_id,
+                        ]
+                    )
             return prop
 
         for f in frames:
@@ -810,7 +885,8 @@ class CompositionalPipeline(ContextPipeline):
                     matches = [
                         role(expr, k)
                         for k in anchors
-                        if role(expr, k) not in {None, "UNKNOWN"}
+                        if isinstance(role(expr, k), str)
+                        and role(expr, k) != "UNKNOWN"
                         and role(expr, k) == role(old_expr, k)
                         and role(expr, k) not in uncertain
                     ]
@@ -828,6 +904,9 @@ class CompositionalPipeline(ContextPipeline):
                     )
         return adds, removes
 
+    def _event_frames(self, doc):
+        return event_frames(doc)
+
     @staticmethod
     def _consistent_predicates(adds):
         # Signature records admit named roles without asserting world semantics.
@@ -841,6 +920,134 @@ class CompositionalPipeline(ContextPipeline):
                 a = [*a[:3], ["Roles", "event", "NAMED_CONTEXTUAL_ROLES"], a[4]]
             out.append(a)
         return out
+
+    def revise(self, message, assertion_id, *, roles=None, scope=None, budget=None):
+        """Explicit source-authorized revision of one active event, with history.
+
+        This API is a mechanics contract, not a claim that arbitrary corrections
+        can be resolved from language. The caller must identify the target.
+        """
+        from .scheduling import Budget
+
+        budget = budget or Budget(30, 2)
+        budget.reserve()
+        request_id = identity("revision-request", message.message_id, assertion_id)
+        payload = canonical([roles or {}, scope or {}])
+        previous = self.space.query(
+            [
+                "Proposal",
+                request_id,
+                "REVISION_REQUEST",
+                message.message_id,
+                V("payload"),
+                "EXPLICIT_TARGET",
+            ],
+            V("payload"),
+            limit=1,
+        )
+        if previous:
+            self.run(message, budget, 0)
+            if previous != [payload]:
+                raise ValueError("Revision request identity is immutable")
+            return dict(replayed=True)
+        messages = {a[1]: a for a in self.space.atoms("Message")}
+        current = [
+            c
+            for c in self.current_claims(message.conversation_id)
+            if c["assertion"][1] == assertion_id
+        ]
+        if len(current) != 1 or message.source_id.endswith(":unspecified"):
+            raise ValueError(
+                "Revision requires a unique active assertion and declared source"
+            )
+        old = current[0]
+        old_message = messages[old["assertion"][2]]
+        if (
+            old_message[3] != message.source_id
+            or old_message[2] != message.conversation_id
+        ):
+            raise ValueError(
+                "Revision source/context does not own original observation"
+            )
+        self.run(message, budget, 0)
+        expr = [
+            old["expression"][0],
+            old["expression"][1],
+            *[list(a) for a in old["expression"][2:]],
+        ]
+        roles = roles or {}
+        scope = scope or {}
+        names = {a[1] for a in expr[2:] if a[1] != "event"}
+        if not set(roles) <= names:
+            raise ValueError("Revision cannot invent roles or change event identity")
+        known = {a[1] for a in self.space.atoms("Referent")} | {"UNKNOWN"}
+        for arg in expr[2:]:
+            if arg[1] in roles:
+                if roles[arg[1]] not in known:
+                    raise ValueError(
+                        "Revised argument must be a native referent or UNKNOWN"
+                    )
+                arg[2] = roles[arg[1]]
+        fields = [
+            "speaker",
+            "polarity",
+            "modality",
+            "temporal",
+            "attribution",
+            "quotation",
+        ]
+        if not set(scope) <= set(fields):
+            raise ValueError("Unknown revision scope field")
+        values = [scope.get(k, v) for k, v in zip(fields, old["assertion"][4:])]
+        if values[0] not in known:
+            raise ValueError("Revised attribution requires a native source referent")
+        prop = identity("proposition", message.message_id, expr)
+        aid = identity("assertion", prop, values)
+        evidence = identity("evidence", message.message_id, prop, values)
+        own = occurrence(
+            message, [[0, len(message.content)]], ["EXPLICIT_REVISION_SOURCE"]
+        )
+        adds = [
+            *occurrence_atoms(own, CONTRACT),
+            ["Proposition", prop, message.message_id, expr],
+            ["Assertion", aid, message.message_id, prop, *values],
+            ["Evidence", evidence, message.message_id, own["id"]],
+            [
+                "Support",
+                evidence,
+                aid,
+                message.message_id,
+                identity(
+                    "source-observation",
+                    message.conversation_id,
+                    message.source_id,
+                    message.content,
+                ),
+                "EXPLICIT_TARGETED_REVISION",
+            ],
+            ["Active", evidence],
+            ["Supersedes", aid, assertion_id, "EXPLICIT_SOURCE_SCOPED_REVISION"],
+            [
+                "Proposal",
+                request_id,
+                "REVISION_REQUEST",
+                message.message_id,
+                payload,
+                "EXPLICIT_TARGET",
+            ],
+        ]
+        removes = [
+            ["Active", old["evidence"]],
+            *self.dependent_removals(old["evidence"]),
+        ]
+        budget.check()
+        return self.space.apply(
+            identity(
+                "targeted-revision", message.message_id, assertion_id, roles, scope
+            ),
+            adds,
+            removes,
+        )
 
     def contextual_paths(self, conversation):
         expressions = [
