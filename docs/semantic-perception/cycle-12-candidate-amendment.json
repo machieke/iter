@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-11T15:35:15.407724+00:00",
+  "phase": "PREFINAL_DEVELOPMENT_FIX",
+  "issue": "The initial ranked channel admitted overlapping spans and consumed relation slots with nested self-pairs; it did not preserve the intended frozen ranked64/nonoverlap candidate semantics.",
+  "repair": "Use frozen structural ranking at shared 64 and bounded_pairs overlap exclusion before complementary quotas. Keep initial development output, regenerate new development cache and evaluations under v2.",
+  "preserved": [
+    "neural-development",
+    "relations-development",
+    "neural-development-2",
+    "relations-development-2"
+  ],
+  "training": "Gold endpoints, ordered gold pairs, frozen398 features and fitted positive scorers unchanged; prior automatic training-cache channels are unused.",
+  "final_labels_accessed": false,
+  "additional_prefinal_fix": "The evaluator initially passed entity endpoints only while production passed the full registered lattice. v3 passes the full same lattice before shared-64 ranking in both paths; development-2 outputs are preserved and superseded."
+}

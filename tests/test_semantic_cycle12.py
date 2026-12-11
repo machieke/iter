@@ -169,3 +169,96 @@ def test_source_mutation_rejected(space, extractor):
     p.register(msg(), Budget(30, 0))
     with pytest.raises(ValueError, match="immutable"):
         p.register(msg("Changed source"), Budget(30, 0))
+
+
+def test_new_context_invalidates_prepared_ticket(space, extractor):
+    p = LazyPipeline(space, extractor)
+    m = msg()
+    p.register(m, Budget(30, 0))
+    ticket = p.prepare_operation(m, p.work("1")[0], Budget(30, 1))
+    p.register(msg("Later evidence arrived.", i="2"), Budget(30, 0))
+    with pytest.raises(RuntimeError, match="stale_required_atom"):
+        p.publish(ticket, Budget(30, 1))
+
+
+def test_withdrawn_evidence_cannot_resurrect(space, extractor):
+    p = LazyPipeline(space, extractor)
+    m = msg("Alice repaired the engine.")
+    p.run(m, Budget(60, 500))
+    assert p.current_claims("c")
+    p.withdraw("1")
+    assert not p.current_claims("c")
+    assert all(r["state"] == "INVALIDATED" for r in p.state("1"))
+    p.invalidate("1", "resume-with-later-evidence")
+    p.run(m, Budget(60, 500))
+    assert not p.current_claims("c")
+
+
+def test_targeted_revision_preserves_unrelated_claims(space, extractor):
+    from perception.atom_pipeline import role
+
+    p = LazyPipeline(space, extractor)
+    p.run(msg("Alice repaired the engine. Bob inspected the car."), Budget(60, 500))
+    claims = p.current_claims("c")
+    target = next(c for c in claims if c["expression"][1] == "predicate:repair")
+    unrelated = [c for c in claims if c["expression"][1] != "predicate:repair"]
+    replacement = role(unrelated[0]["expression"], "agent")
+    correction = msg("Actually Bob repaired it.", i="2")
+    p.revise(correction, target["assertion"][1], roles={"agent": replacement})
+    assert all(c in p.current_claims("c") for c in unrelated)
+    assert p.revise(correction, target["assertion"][1], roles={"agent": replacement})[
+        "replayed"
+    ]
+    assert not space.query(["Active", target["evidence"]])
+
+
+def test_jaguar_alternatives_native(space, extractor):
+    p = LazyPipeline(space, extractor)
+    p.run(msg("A Jaguar rested."), Budget(60, 500))
+    assert {a[3] for a in space.atoms("Hypothesis")} >= {
+        "concept:animal",
+        "concept:vehicle",
+    }
+
+
+def test_native_count_admission_is_atomic(space):
+    space.apply("one", [["Active", "one"]])
+    before = space.sequence
+    with pytest.raises(RuntimeError, match="native_count_admission"):
+        space.apply("two", [["Active", "two"]], max_counts={"Active": 1})
+    assert space.sequence == before and space.atoms("Active") == [["Active", "one"]]
+
+
+def test_reentered_completion_state(space, extractor):
+    p = LazyPipeline(space, extractor)
+    m = msg("Alice repaired the engine.")
+    p.run(m, Budget(60, 500))
+    p.invalidate("1", "new-evidence")
+    p.run(m, Budget(60, 500))
+    assert all(r["state"] == "REFINED" for r in p.state("1"))
+
+
+def test_prepared_operation_is_deterministic(space, extractor):
+    p = LazyPipeline(space, extractor)
+    m = msg()
+    p.register(m, Budget(30, 0))
+    w = p.work("1")[0]
+    a = p.prepare_operation(m, w, Budget(30, 1))
+    b = p.prepare_operation(m, w, Budget(30, 1))
+    assert a == b
+
+
+def test_reserved_json_words_remain_source_strings(space, extractor):
+    p = LazyPipeline(space, extractor)
+    m = msg("Alice said true, false and null.")
+    p.run(m, Budget(60, 500))
+    rows = p.rows(m.message_id)
+    assert {r["lexical"] for r in rows} >= {"true", "false", "null"}
+    assert all(isinstance(r["surface"], str) for r in rows)
+    space.apply(
+        "literal-nested",
+        [["Proposal", "literal", "TEST", "true", ["false", "null", 1], "DATA"]],
+    )
+    assert space.query(
+        ["Proposal", "literal", "TEST", V("a"), V("b"), "DATA"], [V("a"), V("b")]
+    ) == [["true", ["false", "null", 1]]]

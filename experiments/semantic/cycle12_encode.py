@@ -17,7 +17,7 @@ from perception.registration_lattice import (
     RegistrationLattice,
     registered_occurrence,
 )
-from perception.registration_relations import relation_candidates
+from perception.registration_relations import CANDIDATE_CONTRACT, relation_candidates
 from .cycle4_corpus import save
 from .cycle8_corpus import sha
 from .cycle12_common import ROOT, cohort, message
@@ -48,6 +48,7 @@ def run(split, output, limit=None, reuse=None, verification=False):
             assert old["id"] == row["id"] and old["contract"] == asdict(
                 enc.contracts["mean-prefix"]
             )
+            assert old.get("candidate_contract") == CANDIDATE_CONTRACT
             if old.get("array_sha256"):
                 assert sha(Path(reuse) / f"{index}.npz") == old["array_sha256"]
                 os.link(Path(reuse) / f"{index}.npz", output / f"{index}.npz")
@@ -106,7 +107,7 @@ def run(split, output, limit=None, reuse=None, verification=False):
                         "union",
                     ]:
                         triples, counts = relation_candidates(
-                            doc, endpoints, policy, vectors
+                            doc, registered, policy, vectors
                         )
                         candidates[policy] = (
                             [(byid[a], byid[b]) for a, b, _ in triples],
@@ -153,6 +154,7 @@ def run(split, output, limit=None, reuse=None, verification=False):
             failure=failure,
             cost=cost,
             contract=asdict(enc.contracts["mean-prefix"]),
+            candidate_contract=CANDIDATE_CONTRACT,
             array_sha256=sha(output / f"{index}.npz") if not failure else None,
         )
         records.append(record)

@@ -17,6 +17,8 @@ from .storage import SQLiteStore
 
 def claim_priority(store, pipeline, config, turn, lease_seconds):
     """Fair bounded priority across contexts; FIFO within each conversation."""
+    if config.get("cycle12"):
+        return claim_registration(store, pipeline, config, lease_seconds)
     connection = store.connection
     connection.execute("BEGIN IMMEDIATE")
     try:
@@ -97,6 +99,85 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
                 "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
                 (str(turn + 1),),
             )
+        connection.commit()
+        return message, token
+    except BaseException:
+        connection.rollback()
+        raise
+
+
+def claim_registration(store, pipeline, config, lease_seconds):
+    """Register new ingress before refinement; every fourth dispatch serves oldest work."""
+    connection = store.connection
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        cursor = connection.execute(
+            "SELECT value FROM metadata WHERE key='atom_dispatches'"
+        ).fetchone()
+        turn = int(cursor[0]) if cursor else 0
+        connection.execute(
+            "UPDATE jobs SET status='failed',error='retry limit after worker interruption' WHERE status='running' AND lease_until<? AND attempts>=3",
+            (time.time(),),
+        )
+        order = (
+            "m.seq"
+            if turn % 4 == 0
+            else "CASE WHEN EXISTS (SELECT 1 FROM metadata x WHERE x.key='registered:'||m.id) THEN 1 ELSE 0 END,m.seq"
+        )
+        rows = connection.execute(
+            "SELECT m.payload,m.seq,j.attempts FROM messages m JOIN jobs j ON m.id=j.message_id WHERE (j.status='pending' OR (j.status='running' AND j.lease_until<?)) AND j.attempts<3 ORDER BY "
+            + order
+            + " LIMIT 64",
+            (time.time(),),
+        ).fetchall()
+        if not rows:
+            connection.commit()
+            return None
+        selected = rows[0]
+        if turn % 4 and config.get("policy") in {"task", "priority"}:
+            from .atomspace import variable as V
+
+            requested = set(
+                pipeline.space.query(
+                    [
+                        ",",
+                        [
+                            "Proposal",
+                            V("p"),
+                            "REFINEMENT_REQUEST",
+                            V("o"),
+                            V("c"),
+                            "REQUESTED",
+                        ],
+                        ["Occurrence", V("o"), V("m"), V("s"), V("t"), V("x")],
+                    ],
+                    V("m"),
+                    100000,
+                )
+            )
+            # New ingress retains priority; target requests rank registered work only.
+            if connection.execute(
+                "SELECT 1 FROM metadata WHERE key=?",
+                ("registered:" + json.loads(selected["payload"])["message_id"],),
+            ).fetchone():
+                selected = next(
+                    (
+                        r
+                        for r in rows
+                        if json.loads(r["payload"])["message_id"] in requested
+                    ),
+                    selected,
+                )
+        message = Message(**json.loads(selected["payload"]))
+        token = uid("lease")
+        connection.execute(
+            "UPDATE jobs SET status='running',attempts=attempts+1,lease_until=?,lease_token=? WHERE message_id=?",
+            (time.time() + lease_seconds, token, message.message_id),
+        )
+        connection.execute(
+            "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
+            (str(turn + 1),),
+        )
         connection.commit()
         return message, token
     except BaseException:
@@ -207,6 +288,13 @@ async def run_atom_worker(config, once=False):
 
                 encoder_class = LazyContextEncoder
             pipeline.encoder = encoder_class(**encoder_config)
+        if options.get("cycle12") and options.get("learned_coreference"):
+            from .learned_coreference import FastCorefEvidence
+
+            resolver = options["learned_coreference"]
+            pipeline.resolver = FastCorefEvidence(
+                resolver["path"], resolver["resource_root"]
+            )
         seconds = float(config.get("budget_seconds", 30))
         operations = int(config.get("max_operations", 5))
         if operations < 1:
@@ -224,6 +312,37 @@ async def run_atom_worker(config, once=False):
                 message, token = claimed
                 turn += 1
                 try:
+                    if (
+                        options.get("cycle12")
+                        and not store.connection.execute(
+                            "SELECT 1 FROM metadata WHERE key=?",
+                            ("registered:" + message.message_id,),
+                        ).fetchone()
+                    ):
+                        receipt = pipeline.register(message, Budget(seconds, 0))
+                        with store.connection:
+                            store.connection.execute(
+                                "INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)",
+                                (
+                                    "registered:" + message.message_id,
+                                    json.dumps(
+                                        dict(
+                                            native_version=receipt["version"],
+                                            operational_receipt_only=True,
+                                        )
+                                    ),
+                                ),
+                            )
+                        defer(store, message.message_id, token)
+                        print(
+                            json.dumps(
+                                dict(message=message.message_id, registration=receipt)
+                            ),
+                            flush=True,
+                        )
+                        if once:
+                            return
+                        continue
                     receipts = pipeline.run(
                         message,
                         Budget(seconds, operations),

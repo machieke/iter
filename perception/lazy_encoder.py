@@ -50,6 +50,16 @@ class LazyContextEncoder(ContextEncoder):
                 "TOKEN_CONTEXT_ADMISSION: original source remains registered"
             )
         size = self.max_tokens - 2
+        forecast = 0
+        for start in range(0, len(ids), size - self.overlap):
+            end = min(len(ids), start + size)
+            forecast += (end - start) * 2 * 1024 * 8 + 1024 * 8
+            if end == len(ids):
+                break
+        if forecast > self.token_cache_bytes:
+            raise ValueError(
+                "TOKEN_CACHE_ADMISSION: complete context exceeds cache before forwarding"
+            )
         windows = []
         for start in range(0, len(ids), size - self.overlap):
             end = min(len(ids), start + size)

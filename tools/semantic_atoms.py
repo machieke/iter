@@ -1,6 +1,6 @@
 """Read actual contextual atoms from the opt-in local PeTTa service."""
 
-DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
+DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, occurrences, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
 
 
 def run(action, payload):
@@ -24,6 +24,10 @@ def run(action, payload):
         from perception.composition import CompositionalPipeline
 
         pipeline_class = CompositionalPipeline
+    if config.get("atomspace", {}).get("cycle12"):
+        from perception.lazy_grounding import LazyPipeline
+
+        pipeline_class = LazyPipeline
     context = options.get(
         "conversation_id", os.getenv("ITER_CONVERSATION_ID", "iter-default")
     )
@@ -59,6 +63,34 @@ def run(action, payload):
             status="USE_PROJECTED_QUERY"
             if not result and offset < total
             else "BOUNDED_PAGE",
+        )
+    elif action == "occurrences":
+        from perception.lazy_grounding import LazyPipeline
+
+        message_id = options["message_id"]
+        if not space.query(
+            [
+                "Message",
+                message_id,
+                context,
+                variable("s"),
+                variable("t"),
+                variable("x"),
+                variable("q"),
+            ]
+        ):
+            raise ValueError("Message outside requested context")
+        offset = max(0, int(options.get("offset", 0)))
+        states = LazyPipeline(space).state(message_id, 1024)
+        result = states[offset : offset + min(16, max(1, int(options.get("limit", 4))))]
+        while result and len(json.dumps(result, ensure_ascii=False)) > 3800:
+            result.pop()
+        page = dict(
+            total=len(states),
+            returned=len(result),
+            next_offset=offset + len(result)
+            if offset + len(result) < len(states)
+            else None,
         )
     elif action == "history":
         result = space.query(
@@ -123,12 +155,51 @@ def run(action, payload):
             not (
                 config.get("atomspace", {}).get("cycle10")
                 or config.get("atomspace", {}).get("cycle11")
+                or config.get("atomspace", {}).get("cycle12")
             )
             or interpreter is None
         ):
             raise ValueError(
                 "Refinement requires opt-in contextual pipeline and configured worker_python"
             )
+        if options.get("occurrence_id") and config.get("atomspace", {}).get("cycle12"):
+            from perception.atomspace import identity
+
+            occurrence_id = options["occurrence_id"]
+            found = space.query(
+                [
+                    ",",
+                    [
+                        "Occurrence",
+                        occurrence_id,
+                        variable("m"),
+                        variable("s"),
+                        variable("t"),
+                        variable("x"),
+                    ],
+                    [
+                        "Message",
+                        variable("m"),
+                        context,
+                        variable("who"),
+                        variable("when"),
+                        variable("text"),
+                        variable("q"),
+                    ],
+                ],
+                variable("m"),
+            )
+            if not found:
+                raise ValueError("Occurrence outside requested context")
+            request = [
+                "Proposal",
+                identity("refinement-request", context, occurrence_id),
+                "REFINEMENT_REQUEST",
+                occurrence_id,
+                context,
+                "REQUESTED",
+            ]
+            space.apply(request[1], [request])
         completed = subprocess.run(
             [
                 str(interpreter),

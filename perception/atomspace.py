@@ -245,7 +245,17 @@ class AtomSpace:
             raise ValueError("Unknown atom type")
         return self.query([head] + [variable(str(i)) for i in range(n)])
 
-    def apply(self, delta_id, add=(), remove=(), *, fault=None, require=(), absent=()):
+    def apply(
+        self,
+        delta_id,
+        add=(),
+        remove=(),
+        *,
+        fault=None,
+        require=(),
+        absent=(),
+        max_counts=None,
+    ):
         if not isinstance(delta_id, str) or not delta_id or len(delta_id) > 1024:
             raise ValueError("A bounded string delta identity is required")
         add, remove = list(add), list(remove)
@@ -263,6 +273,17 @@ class AtomSpace:
             for atom in require + absent:
                 validate_term(atom, query=True)
             payload.update(require=require, absent=absent)
+        if max_counts:
+            if any(
+                head not in ARITIES
+                or not isinstance(cap, int)
+                or not 1 <= cap <= 100000
+                for head, cap in max_counts.items()
+            ):
+                raise ValueError("Invalid native count admission")
+            payload["max_counts"] = [
+                [head, cap] for head, cap in sorted(max_counts.items())
+            ]
         checksum = identity("delta", payload)
         request = dict(op="apply", hash=checksum, **payload)
         if len(canonical(request).encode()) > 4 * 1024 * 1024:
@@ -279,15 +300,7 @@ class AtomSpace:
             if fault == "rollback":
                 return self._request(dict(request, fault="rollback"))
             # Validate identity conflicts in a native snapshot before admitting a durable intent.
-            self._request(
-                dict(
-                    op="validate",
-                    add=add,
-                    remove=remove,
-                    require=list(require),
-                    absent=list(absent),
-                )
-            )
+            self._request(dict(op="validate", **payload))
             record = dict(
                 sequence=self.sequence + 1, previous=self.previous, request=request
             )

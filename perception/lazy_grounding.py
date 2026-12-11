@@ -60,6 +60,8 @@ class LazyPipeline(CompositionalPipeline):
         self.binding_policy, self.antecedent_limit = identity_policy, antecedent_limit
         self.policy, self.relation_policy, self.top_k = policy, relation_policy, top_k
         self.vectors, self.learned_links = {}, {}
+        self.resolver = None
+        self.costs = {}
         self._composition_trigger = None
 
     def _query(self, pattern, template=None, limit=100000):
@@ -298,6 +300,7 @@ class LazyPipeline(CompositionalPipeline):
                 batch_id,
                 atoms,
                 require=[["Active", version]],
+                max_counts={"Work": 32768},
             )
             added += 0 if receipt.get("replayed") else len(rows[start : start + 64])
         return dict(
@@ -310,6 +313,8 @@ class LazyPipeline(CompositionalPipeline):
 
     @property
     def operation_contract(self):
+        from .registration_relations import CANDIDATE_CONTRACT
+
         encoder = (
             self.encoder.contracts["mean-prefix"].identity
             if self.encoder is not None
@@ -323,18 +328,44 @@ class LazyPipeline(CompositionalPipeline):
             self.antecedent_limit,
             self.top_k,
             self.relation_policy,
+            CANDIDATE_CONTRACT,
+            self.resolver.contract if self.resolver is not None else "no-resolver",
         )
 
     def state(self, message_id, limit=64):
         version = self.version(message_id)
         work = {w[1]: w for w in self.work(message_id) if w[2] == version}
         rows = self.rows(message_id)
+        invalidated = set(
+            self._query(
+                [
+                    "Refinement",
+                    V("r"),
+                    V("o"),
+                    version,
+                    "invalidate",
+                    "INVALIDATED",
+                    V("p"),
+                ],
+                V("o"),
+            )
+        )
+        invalidated.difference_update(
+            self._query(
+                ["Refinement", V("r"), V("o"), version, V("op"), "COMPLETED", V("p")],
+                V("o"),
+            )
+        )
         return [
             dict(
                 occurrence=r["id"],
                 spans=r["components"],
                 kinds=r["kinds"],
-                state=STATES[work[r["id"]][3]] if r["id"] in work else "REFINED",
+                state=STATES[work[r["id"]][3]]
+                if r["id"] in work
+                else "INVALIDATED"
+                if r["id"] in invalidated
+                else "REFINED",
                 pending=work[r["id"]][3] if r["id"] in work else None,
                 evidence_version=version,
             )
@@ -369,6 +400,7 @@ class LazyPipeline(CompositionalPipeline):
             ],
             ["Active", version],
         ]
+        add += [self.retired(evidence) for evidence in support]
         for rank, r in enumerate(rows):
             add.append(
                 [
@@ -401,6 +433,32 @@ class LazyPipeline(CompositionalPipeline):
         )
         return version
 
+    @staticmethod
+    def retired(evidence):
+        return [
+            "Proposal",
+            identity("retired-support", evidence),
+            "RETIRED_SUPPORT",
+            evidence,
+            "EXPLICIT_WITHDRAWAL",
+            "HISTORY_ONLY",
+        ]
+
+    def withdraw(self, message_id):
+        return dict(
+            version=self.invalidate(message_id, "withdraw-source", reenter=False)
+        )
+
+    def _revision_commit(self, message, delta_id, adds, removes):
+        context = self.context_version(message.conversation_id)
+        evidence = [a[1] for a in removes if a[0] == "Active"]
+        return self.space.apply(
+            delta_id,
+            [*adds, *[self.retired(e) for e in evidence]],
+            removes,
+            require=[["Active", context], *[["Active", e] for e in evidence]],
+        )
+
     def candidates(self, message, row):
         messages = self._query(
             [
@@ -426,64 +484,35 @@ class LazyPipeline(CompositionalPipeline):
                 ):
                     continue
                 prior.append(other)
-        bounded = prior[-self.antecedent_limit :]
-        # Retrieval-assisted lexical matches beyond recency: within the same total bound.
-        long = [
-            r for r in prior[: -self.antecedent_limit] if r["lexical"] == row["lexical"]
-        ][-8:]
-        candidates = (
-            (long + bounded)[-self.antecedent_limit :]
-            if not long
-            else long + bounded[: self.antecedent_limit - len(long)]
-        )
-        scored = []
-        import numpy as np
+        from .identity_ranking import rank_candidates
 
-        for r in candidates:
-            lexical = float(r["lexical"] == row["lexical"])
-            compatible = float(
-                r["number"] == row["number"]
-                and (
-                    row["entity_type"] == "UNKNOWN"
-                    or r["entity_type"] in {"UNKNOWN", row["entity_type"]}
-                )
-            )
-            contextual = 0.0
-            if row["id"] in self.vectors and r["id"] in self.vectors:
-                contextual = float(
-                    np.asarray(self.vectors[row["id"]], dtype=np.float64)
-                    @ np.asarray(self.vectors[r["id"]], dtype=np.float64)
-                )
-            learned = float(r["id"] in self.learned_links.get(row["id"], ()))
-            scores = {
-                "none": 0.0,
-                "lexical": lexical,
-                "contextual": contextual,
-                "learned": learned,
-                "graph": compatible * lexical,
-                "fused": lexical + contextual + learned + 0.1 * compatible,
-                "immediate": lexical + 0.2 * compatible,
-                "strict": lexical * compatible,
-                "deferred": lexical + contextual + learned + 0.1 * compatible,
-            }
-            scored.append(
-                [
-                    r["id"],
-                    scores[self.binding_policy],
-                    lexical,
-                    contextual,
-                    learned,
-                    compatible,
-                ]
-            )
-        scored.sort(key=lambda r: (-r[1], r[0]))
-        return scored[: self.top_k], dict(
-            retrieved=len(candidates),
-            scanned=len(prior),
-            bound=self.antecedent_limit,
-            graph_scope="Native registration compatibility; no independent support",
-            calibrated=False,
+        self._restore_vectors([row, *prior[-self.antecedent_limit :]])
+        return rank_candidates(
+            row,
+            prior,
+            self.vectors,
+            self.learned_links,
+            self.binding_policy,
+            self.antecedent_limit,
+            self.top_k,
         )
+
+    def _restore_vectors(self, rows):
+        if self.encoder is None:
+            return
+        from .atom_views import read_vector
+
+        contract = self.encoder.contracts["mean-prefix"].identity
+        for row in rows:
+            if row["id"] in self.vectors:
+                continue
+            views = self._query(
+                ["View", V("v"), row["id"], contract, V("path"), V("sha")]
+            )
+            if views:
+                self.vectors[row["id"]] = read_vector(views[0])
+        while len(self.vectors) > 4096:
+            del self.vectors[next(iter(self.vectors))]
 
     def prepare_operation(self, message, work, budget):
         budget.check()
@@ -494,7 +523,7 @@ class LazyPipeline(CompositionalPipeline):
             )
         row = next(r for r in self.rows(message.message_id) if r["id"] == work[1])
         op, version = work[3], work[2]
-        opid = identity("operation", work[1], version, op, work[4])
+        opid = identity("operation", work[1], version, op, work[4], context_version)
         atoms, remove, detail = [], [], {}
         if op == "represent":
             if self.encoder is not None:
@@ -504,10 +533,12 @@ class LazyPipeline(CompositionalPipeline):
                 views = [
                     a
                     for a in atoms
-                    if a[4] == self.encoder.contracts["mean-prefix"].identity
+                    if a[3] == self.encoder.contracts["mean-prefix"].identity
                 ]
                 if views:
-                    self.vectors[row["id"]] = np.load(views[0][5], allow_pickle=False)
+                    self.vectors[row["id"]] = np.load(views[0][4], allow_pickle=False)
+                    while len(self.vectors) > 4096:
+                        del self.vectors[next(iter(self.vectors))]
             else:
                 detail = dict(
                     representation="SYMBOLIC_SOURCE",
@@ -527,14 +558,23 @@ class LazyPipeline(CompositionalPipeline):
                 ]
             )
         elif op == "candidates":
+            resolver_receipt = None
+            if self.resolver is not None:
+                self.learned_links, resolver_receipt = self.resolver.predict(
+                    message, self.rows(message.message_id), budget
+                )
             candidates, detail = self.candidates(message, row)
+            if resolver_receipt is not None:
+                detail["resolver"] = {
+                    k: v for k, v in resolver_receipt.items() if k != "raw_clusters"
+                }
             atoms.append(
                 [
                     "Proposal",
                     identity("candidates", opid),
                     "IDENTITY_CANDIDATES",
                     row["id"],
-                    [version, candidates, "NIL", "UNRESOLVED"],
+                    [version, context_version, candidates, "NIL", "UNRESOLVED"],
                     "UNCALIBRATED_NOT_SUPPORT",
                 ]
             )
@@ -545,36 +585,72 @@ class LazyPipeline(CompositionalPipeline):
                     V("p"),
                     "IDENTITY_CANDIDATES",
                     row["id"],
-                    [version, V("c"), "NIL", "UNRESOLVED"],
+                    [version, context_version, V("c"), "NIL", "UNRESOLVED"],
                     V("s"),
                 ],
                 V("c"),
             )
-            candidates = matches[0] if matches else []
+            candidates = matches[0] if matches else self.candidates(message, row)[0]
             own = identity("local-referent", row["id"])
             atoms.append(
                 ["Referent", own, message.conversation_id, row["id"], "PROVISIONAL_NIL"]
             )
-            selected = None
-            if candidates and self.binding_policy != "none":
-                first = candidates[0]
-                margin = first[1] - (candidates[1][1] if len(candidates) > 1 else 0)
-                if self.binding_policy in {"lexical", "strict", "immediate"}:
-                    accepted = first[2] == 1 and (
-                        self.binding_policy != "strict" or first[5] == 1
-                    )
-                elif self.binding_policy == "learned":
-                    accepted = first[4] == 1
-                elif self.binding_policy == "contextual":
-                    accepted = first[3] >= 0.8 and margin >= 0.05
-                else:
-                    accepted = (
-                        (first[2] == 1 or first[4] == 1)
-                        and first[5] == 1
-                        and margin >= 0.1
-                    )
-                if accepted:
-                    selected = first[0]
+            atoms.append(
+                [
+                    "Reference",
+                    row["id"],
+                    own,
+                    "OCCURRENCE_LOCAL_ONLY",
+                    message.message_id,
+                ]
+            )
+            atoms.append(
+                [
+                    "Proposal",
+                    identity("mention-v12", opid),
+                    "MENTION_V1",
+                    message.message_id,
+                    [
+                        message.message_id,
+                        row["id"],
+                        own,
+                        row["lexical"],
+                        row["entity_type"],
+                        row["number"],
+                        "UNKNOWN",
+                        row["sentence"],
+                        "UNKNOWN",
+                        "NEW_OR_NIL",
+                    ],
+                    "OBSERVED_UNCOMMITTED",
+                ]
+            )
+            concepts = {a[1]: a for a in self.space.atoms("Concept")}
+            matches = [
+                a[1]
+                for a in self.space.atoms("Alias")
+                if a[2].casefold() == row["lexical"]
+                and a[1] in concepts
+                and (
+                    concepts[a[1]][3] == "EXISTING"
+                    or concepts[a[1]][4] == message.conversation_id
+                )
+            ]
+            for concept in matches:
+                atoms.append(
+                    [
+                        "Hypothesis",
+                        identity("registered-type", opid, concept),
+                        own,
+                        concept,
+                        1.0,
+                        "UNCALIBRATED_SCORE",
+                        message.message_id,
+                    ]
+                )
+            from .identity_ranking import choose_candidate
+
+            selected = choose_candidate(candidates, self.binding_policy)
             for candidate in candidates:
                 atoms.append(
                     [
@@ -719,8 +795,20 @@ class LazyPipeline(CompositionalPipeline):
         else:
             raise ValueError("Unknown refinement operation")
         budget.check()
+        evidence = {a[1] for a in atoms if a[0] == "Support"}
+        retired = {e for e in evidence if self._query(self.retired(e))}
+        atoms = [a for a in atoms if not (a[0] == "Active" and a[1] in retired)]
+        atoms += [self.retired(a[1]) for a in remove if a[0] == "Active"]
         atoms.append(
-            ["Refinement", opid, row["id"], version, op, "COMPLETED", canonical(detail)]
+            [
+                "Refinement",
+                opid,
+                row["id"],
+                version,
+                op,
+                "COMPLETED",
+                [work[4], context_version, "NO_NEW_INDEPENDENT_SUPPORT"],
+            ]
         )
         next_op = self._next(row, op)
         if next_op:
@@ -730,6 +818,7 @@ class LazyPipeline(CompositionalPipeline):
             add=atoms,
             remove=[work, *remove],
             require=[["Active", version], ["Active", context_version], work],
+            absent=[self.retired(e) for e in evidence - retired],
             detail=detail,
             occurrence=row["id"],
             operation=op,
@@ -777,10 +866,72 @@ class LazyPipeline(CompositionalPipeline):
     def publish(self, ticket, budget):
         budget.check()
         return self.space.apply(
-            ticket["id"], ticket["add"], ticket["remove"], require=ticket["require"]
+            ticket["id"],
+            ticket["add"],
+            ticket["remove"],
+            require=ticket["require"],
+            absent=ticket["absent"],
         )
 
+    def select_work(self, message, work, turn):
+        ordered = sorted(work, key=lambda w: (OPS.index(w[3]), w[5], w[1]))
+        if self.policy == "fifo" or turn % 4 == 0:
+            return ordered[0]
+        if self.policy == "random":
+            return min(work, key=lambda w: identity("random-priority", 12, turn, w))
+        rows = {r["id"]: r for r in self.rows(message.message_id)}
+        relevant = set(
+            self._query(
+                [
+                    "Proposal",
+                    V("p"),
+                    "REFINEMENT_REQUEST",
+                    V("o"),
+                    message.conversation_id,
+                    "REQUESTED",
+                ],
+                V("o"),
+            )
+        )
+        costs = self._query(
+            [
+                "Proposal",
+                V("p"),
+                "OPERATION_COST",
+                message.conversation_id,
+                V("v"),
+                "OPERATIONAL_NOT_SUPPORT",
+            ],
+            V("v"),
+        )
+        means = {
+            op: sum(v[1] for v in costs if v[0] == op)
+            / max(1, sum(v[0] == op for v in costs))
+            for op in OPS
+        }
+
+        def score(w):
+            kinds = set(rows[w[1]]["kinds"])
+            salience = (
+                1
+                + 2 * bool(kinds & {"ENTITY", "PROPN"})
+                + bool(kinds & {"ARGUMENT_HEAD"})
+            )
+            if self.policy in {"event", "graph"}:
+                salience += 4 * ("PREDICATE_TRIGGER" in kinds)
+            if self.policy in {"task", "priority"}:
+                salience += 12 * (w[1] in relevant) + 2 * ("PREDICATE_TRIGGER" in kinds)
+            if self.policy == "oracle":
+                salience += 30 * (w[1] in relevant)
+            return (-salience / max(0.001, means[w[3]]), w[5], w[1])
+
+        return min(work, key=score)
+
     def run(self, message, budget, max_stage=4):
+        if max_stage not in {0, 4}:
+            raise ValueError(
+                "Lazy refinement uses operation budgets; max_stage must be 0 or 4"
+            )
         receipts = []
         started = time.perf_counter()
         registered = self.register(message, budget)
@@ -823,31 +974,25 @@ class LazyPipeline(CompositionalPipeline):
                     V("r"),
                 )
             )
-            work.sort(key=lambda w: (OPS.index(w[3]), w[5], w[1]))
-            if self.policy != "fifo" and turn % 4:
-                relevance = {
-                    p[3]
-                    for p in self._query(
+            chosen = self.select_work(message, work, turn)
+            started = time.perf_counter()
+            ticket = self.prepare_operation(message, chosen, budget)
+            result = self.publish(ticket, budget)
+            elapsed = time.perf_counter() - started
+            if not result.get("replayed"):
+                self.space.apply(
+                    identity("operation-cost", ticket["id"]),
+                    [
                         [
                             "Proposal",
-                            V("p"),
-                            "REFINEMENT_REQUEST",
-                            V("o"),
-                            V("x"),
-                            "REQUESTED",
+                            identity("operation-cost", ticket["id"]),
+                            "OPERATION_COST",
+                            message.conversation_id,
+                            [ticket["operation"], elapsed],
+                            "OPERATIONAL_NOT_SUPPORT",
                         ]
-                    )
-                }
-                work.sort(
-                    key=lambda w: (
-                        w[1] not in relevance,
-                        0 if w[3] == "compose" else 1,
-                        w[5],
-                    )
+                    ],
                 )
-            started = time.perf_counter()
-            ticket = self.prepare_operation(message, work[0], budget)
-            result = self.publish(ticket, budget)
             receipts.append(
                 dict(
                     operation=ticket["operation"],
@@ -857,6 +1002,137 @@ class LazyPipeline(CompositionalPipeline):
                     detail=ticket["detail"],
                 )
             )
+
+    def revise(self, message, assertion_id, *, roles=None, scope=None, budget=None):
+        """Explicit source-authorized revision of one active event, with history.
+
+        This API is a mechanics contract, not a claim that arbitrary corrections
+        can be resolved from language. The caller must identify the target.
+        """
+        from .scheduling import Budget
+
+        budget = budget or Budget(30, 2)
+        budget.reserve()
+        request_id = identity("revision-request", message.message_id, assertion_id)
+        payload = canonical([roles or {}, scope or {}])
+        previous = self.space.query(
+            [
+                "Proposal",
+                request_id,
+                "REVISION_REQUEST",
+                message.message_id,
+                V("payload"),
+                "EXPLICIT_TARGET",
+            ],
+            V("payload"),
+            limit=1,
+        )
+        if previous:
+            self.run(message, budget, 0)
+            if previous != [payload]:
+                raise ValueError("Revision request identity is immutable")
+            return dict(replayed=True)
+        messages = {a[1]: a for a in self.space.atoms("Message")}
+        current = [
+            c
+            for c in self.current_claims(message.conversation_id)
+            if c["assertion"][1] == assertion_id
+        ]
+        if len(current) != 1 or message.source_id.endswith(":unspecified"):
+            raise ValueError(
+                "Revision requires a unique active assertion and declared source"
+            )
+        old = current[0]
+        old_message = messages[old["assertion"][2]]
+        if (
+            old_message[3] != message.source_id
+            or old_message[2] != message.conversation_id
+        ):
+            raise ValueError(
+                "Revision source/context does not own original observation"
+            )
+        self.run(message, budget, 0)
+        expr = [
+            old["expression"][0],
+            old["expression"][1],
+            *[list(a) for a in old["expression"][2:]],
+        ]
+        roles = roles or {}
+        scope = scope or {}
+        names = {a[1] for a in expr[2:] if a[1] != "event"}
+        if not set(roles) <= names:
+            raise ValueError("Revision cannot invent roles or change event identity")
+        known = {a[1] for a in self.space.atoms("Referent")} | {"UNKNOWN"}
+        for arg in expr[2:]:
+            if arg[1] in roles:
+                if roles[arg[1]] not in known:
+                    raise ValueError(
+                        "Revised argument must be a native referent or UNKNOWN"
+                    )
+                arg[2] = roles[arg[1]]
+        fields = [
+            "speaker",
+            "polarity",
+            "modality",
+            "temporal",
+            "attribution",
+            "quotation",
+        ]
+        if not set(scope) <= set(fields):
+            raise ValueError("Unknown revision scope field")
+        values = [scope.get(k, v) for k, v in zip(fields, old["assertion"][4:])]
+        if values[0] not in known:
+            raise ValueError("Revised attribution requires a native source referent")
+        prop = identity("proposition", message.message_id, expr)
+        aid = identity("assertion", prop, values)
+        evidence = identity("evidence", message.message_id, prop, values)
+        from .registration_lattice import registered_occurrence
+
+        own = registered_occurrence(
+            message, [[0, len(message.content)]], ["EXPLICIT_REVISION_SOURCE"]
+        )
+        adds = [
+            *occurrence_atoms(own, CONTRACT),
+            ["Proposition", prop, message.message_id, expr],
+            ["Assertion", aid, message.message_id, prop, *values],
+            ["Evidence", evidence, message.message_id, own["id"]],
+            [
+                "Support",
+                evidence,
+                aid,
+                message.message_id,
+                identity(
+                    "source-observation",
+                    message.conversation_id,
+                    message.source_id,
+                    message.content,
+                ),
+                "EXPLICIT_TARGETED_REVISION",
+            ],
+            ["Active", evidence],
+            ["Supersedes", aid, assertion_id, "EXPLICIT_SOURCE_SCOPED_REVISION"],
+            [
+                "Proposal",
+                request_id,
+                "REVISION_REQUEST",
+                message.message_id,
+                payload,
+                "EXPLICIT_TARGET",
+            ],
+        ]
+        removes = [
+            ["Active", old["evidence"]],
+            *self.dependent_removals(old["evidence"]),
+        ]
+        budget.check()
+        return self._revision_commit(
+            message,
+            identity(
+                "targeted-revision", message.message_id, assertion_id, roles, scope
+            ),
+            adds,
+            removes,
+        )
 
     def completed_stage(self, message_id):
         if not self._query(

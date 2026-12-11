@@ -32,6 +32,12 @@ decode(X, Env, Env, X) :- number(X), !.
 decode_list([], E, E, []).
 decode_list([X|Xs], E0,E,[Y|Ys]) :- decode(X,E0,E1,Y),decode_list(Xs,E1,E,Ys).
 
+% Native symbols are source strings, including JSON's reserved literal names.
+% Protocol booleans remain booleans; only query terms use this conversion.
+encode_term(X,Y) :- is_list(X), !, maplist(encode_term,X,Y).
+encode_term(X,Y) :- atom(X), !, atom_string(X,Y).
+encode_term(X,X) :- number(X), !.
+
 allowed('Message',6). allowed('Occurrence',5). allowed('Concept',4).
 allowed('Alias',2). allowed('Predicate',4). allowed('Referent',4).
 allowed('Event',3). allowed('Proposition',3). allowed('Assertion',9).
@@ -65,11 +71,16 @@ guard_absent(Term) :- (present(Term) -> throw(error(stale_forbidden_atom,Term)) 
 guards(R) :-
  (get_dict(require,R,Required) -> decode(Required,[],_,Terms),maplist(guard_present,Terms) ; true),
  (get_dict(absent,R,Absent) -> decode(Absent,[],_,Missing),maplist(guard_absent,Missing) ; true).
+count_bound([Head,Limit]) :- allowed(Head,Arity),integer(Limit),Limit>0,Limit=<100000,
+ length(Args,Arity),Probe is Limit+1,
+ findnsols(Probe,Args,match('&iter-perception',[Head|Args],Args,Args),Values),length(Values,N),
+ (N=<Limit -> true ; throw(error(native_count_admission,[Head,Limit]))).
+count_bounds(R) :- (get_dict(max_counts,R,Bounds) -> decode(Bounds,[],[],Terms),maplist(count_bound,Terms) ; true).
 
 dispatch(R, _{valid:true}) :- R.op == "validate", !,
  decode(R.add,[],EA,Adds), EA=[],maplist(valid_atom,Adds),
  decode(R.remove,[],ER,Removes), ER=[],maplist(valid_removal,Removes),
- snapshot((guards(R),maplist(insert_unique,Adds),maplist(remove_term,Removes))).
+ snapshot((guards(R),maplist(insert_unique,Adds),maplist(remove_term,Removes),count_bounds(R))).
 dispatch(R, Result) :- R.op == "apply", !,
  decode(R.add,[],EA,Adds), EA=[], maplist(valid_atom,Adds),
  decode(R.remove,[],ER,Removes), ER=[],maplist(valid_removal,Removes),
@@ -77,7 +88,7 @@ dispatch(R, Result) :- R.op == "apply", !,
  transaction((
    ( once(match('&iter-perception',['Delta',ID,Old],Old,Old))
    -> (Old == Hash -> Result=_{replayed:true} ; throw(error(delta_identity_conflict,ID)))
-   ; guards(R),maplist(insert_unique,Adds), maplist(remove_term,Removes),
+   ; guards(R),maplist(insert_unique,Adds), maplist(remove_term,Removes),count_bounds(R),
      insert_unique(['Delta',ID,Hash]),
      ( get_dict(fault,R,"rollback") -> throw(error(injected_rollback,ID)) ; true ),
      length(Adds,NA),length(Removes,NR),Result=_{replayed:false,added:NA,removed:NR}
@@ -86,9 +97,9 @@ dispatch(R, Results) :- R.op == "query", !,
  decode(R.pattern,[],E,Pattern), decode(R.template,E,_,Template),
  Limit is min(100000,max(1,R.limit)),
  Probe is Limit+1,
- findnsols(Probe,Template,match('&iter-perception',Pattern,Template,Template),Results),
- length(Results,N),(N =< Limit -> true ; throw(error(query_bound_exceeded,Limit))),
- ground(Results).
+ findnsols(Probe,Template,match('&iter-perception',Pattern,Template,Template),Native),
+ length(Native,N),(N =< Limit -> true ; throw(error(query_bound_exceeded,Limit))),
+ ground(Native), encode_term(Native,Results).
 dispatch(R, Result) :- R.op == "stats", !,
  findall(A,'get-atoms'('&iter-perception',A),Atoms),length(Atoms,N),sort(Atoms,U),length(U,Unique),
  Result=_{atoms:N,unique_atoms:Unique}.

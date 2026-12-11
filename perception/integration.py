@@ -94,6 +94,39 @@ def append_context(messages, tools):
         snapshot = contextual_snapshot(
             space, os.getenv("ITER_CONVERSATION_ID", "iter-default")
         )
+        if config.get("atomspace", {}).get("cycle12"):
+            from .atomspace import variable as V
+
+            pending = space.query(
+                [
+                    ",",
+                    [
+                        "Message",
+                        V("m"),
+                        os.getenv("ITER_CONVERSATION_ID", "iter-default"),
+                        V("who"),
+                        V("when"),
+                        V("text"),
+                        V("seq"),
+                    ],
+                    [
+                        "Occurrence",
+                        V("o"),
+                        V("m"),
+                        V("spans"),
+                        V("surface"),
+                        V("offset"),
+                    ],
+                    ["Work", V("o"), V("v"), V("op"), V("contract"), V("rank")],
+                ],
+                [V("m"), V("o"), V("op")],
+                100000,
+            )
+            snapshot["pending_occurrences"] = len(pending)
+            snapshot["unresolved_examples"] = pending[:4]
+            snapshot["pending_scope"] = (
+                "Registered source occurrences, not assertions; query occurrences or request bounded refine"
+            )
         cap = int(config.get("context_output_chars", 4000))
         while (
             snapshot["claims"] and len(json.dumps(snapshot, ensure_ascii=False)) > cap

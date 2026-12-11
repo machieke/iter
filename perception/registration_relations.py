@@ -5,7 +5,10 @@ from __future__ import annotations
 from collections import defaultdict
 
 from .composition import event_frames
+from .context_relations import bounded_pairs
 from .registration_lattice import ENTITY
+
+CANDIDATE_CONTRACT = "complementary-v3-shared64-nonoverlap"
 
 
 def relation_candidates(doc, rows, policy="union", vectors=None, limit=256):
@@ -22,19 +25,31 @@ def relation_candidates(doc, rows, policy="union", vectors=None, limit=256):
         span = doc.char_span(*r["components"][0], alignment_mode="expand")
         heads[r["id"]] = span.root.i if span else None
     channels = {k: [] for k in ("ranked", "local", "cross-sentence", "semantic")}
-    for i, a in enumerate(entities):
-        for b in entities[max(0, i - 8) : i + 9]:
-            if a["id"] != b["id"]:
-                channels["ranked"].append((a["id"], b["id"]))
-    channels["ranked"].sort(
-        key=lambda pair: (
-            abs(
-                next(r["components"][0][0] for r in entities if r["id"] == pair[0])
-                - next(r["components"][0][0] for r in entities if r["id"] == pair[1])
-            ),
-            pair,
-        )
-    )
+    scores = {
+        "ENTITY": 8,
+        "KNOWLEDGE_ALIAS": 7,
+        "NOUN_PHRASE": 6,
+        "PROPN": 5,
+        "NOUN": 4,
+        "PRON": 4,
+        "VERB": 5,
+        "EVENT": 3,
+        "PROPOSITION": 2,
+    }
+    # Preserve the frozen shared-64 ranker's structural filter; nested copies
+    # must not consume the relation quota as self-overlap pseudo-relations.
+    original = [r for r in rows if set(r["kinds"]) & (set(scores) | {"AUX", "ADJ"})]
+    ranked = sorted(
+        original,
+        key=lambda r: (
+            -max(scores.get(k, 1) for k in r["kinds"]),
+            r["components"],
+            r["id"],
+        ),
+    )[:64]
+    endpoints = [r for r in ranked if set(r["kinds"]) & ENTITY]
+    pairs, _ = bounded_pairs(endpoints, limit=limit)
+    channels["ranked"] = [(endpoints[i]["id"], endpoints[j]["id"]) for i, j in pairs]
     for frame in event_frames(doc)[0]:
         role_heads = {h for _, h in frame["roles"]}
         eligible = [r for r in entities if heads[r["id"]] in role_heads][:16]
@@ -110,4 +125,5 @@ def relation_candidates(doc, rows, policy="union", vectors=None, limit=256):
         endpoint_occurrences=len(entities),
         semantic_available=bool(vectors),
         interpretation="Candidate hypotheses only; missing annotations are not certified negatives",
+        candidate_contract=CANDIDATE_CONTRACT,
     )
