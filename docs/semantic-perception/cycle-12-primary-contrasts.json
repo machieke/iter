@@ -1,0 +1,72 @@
+{
+  "mention_recall": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 48,
+    "mean": 0.41633160248835227,
+    "lower": 0.32701420004175796,
+    "upper": 0.5161050458183664,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "argument_head_recall": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 81,
+    "mean": 0.1609782953873368,
+    "lower": 0.1091121714869417,
+    "upper": 0.22035392775627136,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "identity_f1": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 48,
+    "mean": 0.1234981650315088,
+    "lower": 0.07353756300318313,
+    "upper": 0.1749529265121585,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "identity_precision": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 48,
+    "mean": 0.0869068871273206,
+    "lower": 0.04390203457869346,
+    "upper": 0.12988923965555343,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "relation_candidate_recall": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 48,
+    "mean": 0.0,
+    "lower": 0.0,
+    "upper": 0.0,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "relation_f1": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 48,
+    "mean": 0.0,
+    "lower": 0.0,
+    "upper": 0.0,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  },
+  "late_chunking": {
+    "status": "COMPONENT_DIAGNOSTIC",
+    "groups": 24,
+    "mean": 0.23222614503047254,
+    "lower": 0.15034134724762518,
+    "upper": 0.33204380647341936,
+    "family": 8,
+    "seed": 12,
+    "replicates": 10000
+  }
+}

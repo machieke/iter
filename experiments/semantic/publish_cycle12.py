@@ -124,7 +124,7 @@ def export():
             read(p)["status"] == "PASS"
             for p in [
                 "fresh-scenarios/results.json",
-                "fresh-main/receipt.json",
+                "fresh-main-2/receipt.json",
                 "fresh-main-restart/restart-receipt.json",
             ]
         )
@@ -143,7 +143,7 @@ def export():
     )
     for source, name in [
         ("fresh-scenarios/results.json", "scenarios"),
-        ("fresh-main/receipt.json", "main-receipt"),
+        ("fresh-main-2/receipt.json", "main-receipt"),
         ("fresh-main-restart/restart-receipt.json", "main-restart-receipt"),
         ("native-growth/results.json", "growth"),
         ("corpus-verification.json", "corpus-verification"),
@@ -163,9 +163,11 @@ def export():
             1, v["antecedent_queries"]
         )
         v["mrr"] = v["rr_sum"] / max(1, v["antecedent_queries"])
-        v["eligible_acceptance_coverage"] = v["accepted"] / max(
-            1, v["antecedent_queries"]
+        v["mention_acceptance_coverage"] = v["accepted"] / max(1, v["occurrences"])
+        v["nil_precision"] = v["nil_correct"] / max(
+            1, v["occurrences"] - v["missing_mentions"] - v["accepted"]
         )
+        v["nil_recall"] = v["nil_correct"] / max(1, v["nil_gold"])
         v["accepted_precision"] = (
             v["accepted_correct"] / v["accepted"] if v["accepted"] else None
         )
@@ -242,6 +244,176 @@ def export():
     print(json.dumps(dict(gates=gates, contrasts=ci, forwards=forwards)), flush=True)
 
 
+def resources():
+    jobs, samples = [], []
+    for path in sorted((ROOT / "jobs").glob("*.json")):
+        if path.name.endswith(".lease.json"):
+            continue
+        job = json.loads(path.read_text())
+        assert job["status"] != "RUNNING", path
+        jobs.append(job)
+        sampling = path.with_suffix(".samples.jsonl")
+        if sampling.exists():
+            samples.extend(
+                dict(job=path.stem, **json.loads(line))
+                for line in sampling.read_text().splitlines()
+            )
+    result = dict(
+        jobs=jobs,
+        peak_registered_rss_bytes=max(s["rss_bytes"] for s in samples),
+        peak_artifact_bytes=max(s["artifact_bytes"] for s in samples),
+        minimum_free_bytes=min(s["free_bytes"] for s in samples),
+        maximum_sample_gap_seconds=max(s["gap_seconds"] for s in samples),
+        unhealthy_samples=sum(not s["healthy"] for s in samples),
+        sum_registered_job_seconds=sum(j.get("seconds", 0) for j in jobs),
+        scope="Overlapping registered process trees, not a whole-host profiler. Job times overlap. Existing weights and environment excluded. Metadata, edits, hashes and publication verification outside supervision.",
+        revision_scope="Development jobs may include dirty edits later frozen; all final/fresh jobs use clean d519fd5dc32901759bdb1d48f93725f24bd1af39",
+    )
+    save(DOCS / "cycle-12-resources.json", result)
+    with (DOCS / "cycle-12-resource-samples.jsonl").open("w") as f:
+        for row in samples:
+            f.write(json.dumps(row, separators=(",", ":")) + "\n")
+    neural = {}
+    for path in sorted(ROOT.glob("neural-*/summary.json")):
+        value = json.loads(path.read_text())
+        neural[path.parent.name] = dict(
+            counts=value["counts"],
+            reused_documents=value.get("reused_documents", 0),
+            failed_documents=value["failed_documents"],
+        )
+    controls = {
+        name: {
+            k: read(name + "/results.json")[k]
+            for k in ["total_forwards", "total_tokens"]
+        }
+        for name in ["neural-cost-development", "neural-cost-final"]
+    }
+    learned = {}
+    for name in ["learned-development", "learned-final"]:
+        value = read(name + "/results.json")
+        learned[name] = dict(
+            forwards=value["forward_calls"],
+            padded_tokens=sum(r["padded_tokens"] or 0 for r in value["forwards"]),
+        )
+        sanitized = dict(
+            value,
+            records=[
+                dict(
+                    r,
+                    detail={
+                        k: v for k, v in r["detail"].items() if k != "raw_clusters"
+                    },
+                )
+                for r in value["records"]
+            ],
+        )
+        save(DOCS / ("cycle-12-" + name + ".json"), sanitized)
+    save(
+        DOCS / "cycle-12-neural-ledger.json",
+        dict(
+            encoded_jobs=neural,
+            controls=controls,
+            learned=learned,
+            measured_bge_forwards=sum(v["counts"]["forwards"] for v in neural.values())
+            + sum(v["total_forwards"] for v in controls.values()),
+            measured_bge_tokens=sum(v["counts"]["tokens"] for v in neural.values())
+            + sum(v["total_tokens"] for v in controls.values()),
+            paid_api_usd=0,
+            paid_gpu_usd=0,
+            scope="All attempted successful encoder jobs, including superseded candidates; cache reuse charged once; FastCoref separately counted. CPU/electricity unpriced.",
+        ),
+    )
+    failures = []
+    cell_ledger = []
+    for folder in [
+        "registration-development",
+        "identity-development",
+        "identity-development-2",
+        "identity-development-3",
+        "relations-development",
+        "relations-development-2",
+        "relations-development-3",
+        "roles-development-2",
+        "roles-development-3",
+        "registration-final",
+        "identity-final",
+        "relations-final",
+        "roles-final",
+    ]:
+        value = read(folder + "/results.json")
+        for r in value["records"]:
+            errors = {
+                k: v
+                for k, v in r.items()
+                if k in {"failure", "encoder_failure", "resolver_failure"} and v
+            }
+            if errors:
+                failures.append(
+                    dict(
+                        job=folder,
+                        id=r["id"],
+                        arm=r.get("arm", r.get("policy")),
+                        errors=errors,
+                    )
+                )
+        cell_ledger.append(
+            dict(
+                job=folder,
+                cells=len(value["records"]),
+                status="COMPLETED_WITH_RETAINED_FAILURES"
+                if any(r.get("failure") for r in value["records"])
+                else "COMPLETED",
+                sha256=__import__("hashlib")
+                .sha256((ROOT / folder / "results.json").read_bytes())
+                .hexdigest(),
+            )
+        )
+        if "development" in folder:
+            save(
+                DOCS / ("cycle-12-" + folder + "-summary.json"),
+                {k: v for k, v in value.items() if k != "records"},
+            )
+    save(
+        DOCS / "cycle-12-failure-census.json",
+        dict(
+            failed_process_attempts=[j for j in jobs if j["status"] != "COMPLETED"],
+            failed_cells=failures,
+            amendments=[
+                "Native builder tuple and registered occurrence ID integration fixed during development",
+                "Candidate v1 overlap and v2 shared universe corrected before freeze; superseded outputs retained",
+                "Role driver missing import stopped and rerun",
+                "Authored prior fixture attempted immutable removal; rerun with alternate input seed set",
+                "Literal true/false/null query output converted to strings before freeze; affected development cases rerun",
+                "Fresh main first attempt exceeded existing five-second tool deadline under concurrent load; unchanged frozen code rerun after numerical jobs completed",
+                "Additional authored ownership probe corrected its expected predicate name from own to owns; implementation unchanged",
+            ],
+            research_gates=read_public("cycle-12-gates.json"),
+        ),
+    )
+    save(
+        DOCS / "cycle-12-cell-registry.json",
+        dict(
+            executed=cell_ledger,
+            planned_registry="cycle-12-planned-cells.json",
+            blocked=[
+                "Independent full graph and QA",
+                "Calibrated selective identity",
+                "Population lazy utility",
+                "New transfer alignment quality: no map admitted",
+            ],
+            growth=read("native-growth/results.json")["records"],
+            scope="Registration finals are actual native insertion; identity/relation cells persist cached comparison atoms, not online interpretation latency. Oracle scheduling and growth vectors are authored/synthetic mechanics.",
+        ),
+    )
+    print(json.dumps({k: v for k, v in result.items() if k != "jobs"}))
+
+
+def read_public(name):
+    return json.loads((DOCS / name).read_text())
+
+
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    export()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--resources", action="store_true")
+    a = p.parse_args()
+    resources() if a.resources else export()

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "main_exit_code": 0,
+  "real_main_cycles": 3,
+  "loaded_experience_messages": 22,
+  "new_tool_messages": [
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-0",
+      "content": "Step 2026-12-11 16:03:13: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-1",
+      "content": "Step 2026-12-11 16:03:18: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [{\"expression\": [\"Relation\", \"predicate:repair\", [\"Arg\", \"event\", \"event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0\"], [\"Arg\", \"agent\", \"local-referent:8172a540c5d05d5c1dfacbb2177a76613600264f681807147d17c5e7a6b80e08\"], [\"Arg\", \"patient\", \"local-referent:1577f6a1ee8a127135afa814b0d8275e4c1d5cc459722a3e3dd56cbf0d38d480\"]], \"assertion\": [\"Assertion\", \"assertion:b1219899610a8e3550040512379c9ba14d299e5fcda14e020dd6975bb255fb61\", \"main-1\", \"proposition:f0d54328467cc299741bab086579840f1e542aacffdf73edeca5c3b527141dc4\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:f584e77b5c6bfddc3a7bc3ba791c38a1ee5b47595beb5facd652276ea2e1db27\", \"frame\": [\"event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0\", \"occurrence-v12:9d4006efc2bef80fcecea24b740f0300745d0fc5a1495b820588fae7d8769714\", \"repair\", \"VERBAL\", [[\"agent\", 1], [\"patient\", 4]]]}], \"total\": 2, \"returned\": 1, \"next_offset\": 1, \"status\": \"BOUNDED_PAGE\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "restart-call-2",
+      "content": "Step 2026-12-11 16:03:22: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [[\"overheat\", [[\"participant\", \"engine#2\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"repair\", [[\"agent\", \"mechanic\"], [\"patient\", \"engine#1\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]]], \"total\": 2, \"returned\": 2, \"next_offset\": null, \"status\": \"BOUNDED_PAGE\"}"
+    }
+  ],
+  "native_paths": [],
+  "native_state_unchanged": true,
+  "source_main_receipt_sha256": "ad2a2deaca758fc215371eb865e8e1d8db3dcb1c927138c3d2b0b1af6cfb42af",
+  "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+  "model_transport": "Deterministic loopback, no live model quality or paid calls"
+}

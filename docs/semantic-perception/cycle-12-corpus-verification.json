@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "kind": "corpus",
+  "original": ".semantic/cycle-12",
+  "fresh": ".semantic/cycle-12/fresh-corpus",
+  "records": [
+    {
+      "file": "component-corpus.json",
+      "sha256": "ebdcd3bc9f535c436605699d58b13238500a2bc7d7d9eab8e4247d6208cfe9e8",
+      "equal": true
+    },
+    {
+      "file": "component-final-labels.json",
+      "sha256": "6942c9c8096b122e3fef97da3e0c47c8653f230afe886e4b80d2eaa57fee7dc7",
+      "equal": true
+    },
+    {
+      "file": "component-manifest.json",
+      "sha256": "f187f3b0ec348a7b16550e5ab0549acb07b365b6843cfb7f17cd0baae2c58cb0",
+      "equal": true
+    },
+    {
+      "file": "role-corpus.json",
+      "sha256": "7665cdfef22d2e142abf20640072d28107faaad8ef6c36aa2ed262e16d0458e8",
+      "equal": true
+    },
+    {
+      "file": "role-final-labels.json",
+      "sha256": "3a4f3e769b5b73c0964a5c64563096b9ece1406517f30e44541cf4371b659a7b",
+      "equal": true
+    },
+    {
+      "file": "role-manifest.json",
+      "sha256": "0e6e75c9a9ddca1cacdf08031595165a48b2cf7c3d1cd171496b73cff8779454",
+      "equal": true
+    }
+  ],
+  "maximum_drift": 0,
+  "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+}

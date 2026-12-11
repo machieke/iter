@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+from perception.atomspace import AtomSpace, canonical
+from perception.lazy_grounding import LazyPipeline
+from perception.registration_lattice import RegistrationLattice
+from perception.contracts import Message
+from perception.scheduling import Budget
+from perception.atom_pipeline import role
+from experiments.semantic.cycle4_corpus import save
+root=Path('.semantic/cycle-12/additional-native-2')
+root.mkdir(exist_ok=False)
+def msg(i,text,source='alice'):
+ return Message(i,'authored-probe',source,'2026-12-11T00:00:00Z',text,'ownership')
+with AtomSpace(root/'atoms','/tmp/iter-cycle5-petta-clean-akvg6w11') as s:
+ p=LazyPipeline(s,RegistrationLattice('high-recall',512),identity_policy='lexical',antecedent_limit=16,relation_policy='ranked')
+ original=msg('1','I own a car. My brother inspected a reactor. The engine overheated.')
+ p.run(original,Budget(120,5000))
+ before=p.current_claims('ownership');save(root/'before.json',before)
+ print('predicates',[c['expression'][1] for c in before],flush=True)
+ target=next(c for c in before if c['expression'][1] in {'predicate:own','predicate:ownership','predicate:owns'})
+ other=next(c for c in before if c['expression'][1]=='predicate:inspect')
+ owner=role(other['expression'],'agent')
+ oldroles=[a[1] for a in target['expression'][2:]]
+ field='owner' if 'owner' in oldroles else 'agent'
+ try:
+  p.revise(msg('wrong','Actually my brother owns it.','bob'),target['assertion'][1],roles={field:owner})
+  raise AssertionError('Wrong sender revised ownership')
+ except ValueError:
+  pass
+ correction=msg('2','Actually my brother owns it.')
+ p.revise(correction,target['assertion'][1],roles={field:owner})
+ after=p.current_claims('ownership');unrelated=[c for c in before if c!=target]
+ assert all(c in after for c in unrelated)
+ state=sorted(s.atoms(),key=canonical)
+ assert p.revise(correction,target['assertion'][1],roles={field:owner})['replayed']
+ assert sorted(s.atoms(),key=canonical)==state
+ event=next(a[1] for a in s.atoms('Event') if a[3]=='predicate:overheat')
+ a=s.pln('ownership',event);b=s.pln('ownership',event)
+ assert all(a[k]==b[k] for k in ['strength','confidence','stamps','premises'])
+ assert a['premises']>0 and a['strength']>0 and sorted(s.atoms(),key=canonical)==state
+ support=len(s.atoms('Support'));p.run(original,Budget(120,5000));assert len(s.atoms('Support'))==support
+ contradiction=msg('3','The engine did not overheat.')
+ p.run(contradiction,Budget(120,5000));negative=[c for c in p.current_claims('ownership') if c['assertion'][5]=='NEGATIVE'];assert negative
+ p.withdraw('1');withdrawn=p.current_claims('ownership');p.invalidate('1','authored-reentry');p.run(original,Budget(120,5000));assert p.current_claims('ownership')==withdrawn
+ save(root/'receipt.json',dict(status='PASS',scope='Additional authored mechanics after freeze; no semantic code or selection changes',before=before,after=after,sender_isolation=True,unrelated_preserved=True,replay_exact=True,pln=a,pln_repeat_stamps_equal=True,inference_adds_no_support=True,negative_observation=negative,after_withdrawal=withdrawn,withdrawn_support_does_not_resurrect=True,limitation='Negative observations remain scoped; positive-only diagnostic PLN does not combine them into calibrated disambiguation',atoms=s.atoms()))
+print('PASS',flush=True)

@@ -1,0 +1,361 @@
+{
+  "split": "development",
+  "summary": {
+    "baseline": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 53,
+          "predicted": 61,
+          "gold": 137,
+          "macro_f1": 0.48017827080327075,
+          "micro_precision": 0.8688524590163934,
+          "micro_recall": 0.38686131386861317,
+          "micro_f1": 0.5353535353535354
+        },
+        "argument": {
+          "tp": 49,
+          "predicted": 64,
+          "gold": 252,
+          "macro_f1": 0.2802630818255818,
+          "micro_precision": 0.765625,
+          "micro_recall": 0.19444444444444445,
+          "micro_f1": 0.310126582278481
+        },
+        "role": {
+          "tp": 41,
+          "predicted": 64,
+          "gold": 252,
+          "macro_f1": 0.22831202362452363,
+          "micro_precision": 0.640625,
+          "micro_recall": 0.1626984126984127,
+          "micro_f1": 0.25949367088607594
+        },
+        "grouping": {
+          "tp": 8,
+          "predicted": 61,
+          "gold": 137,
+          "macro_f1": 0.07486772486772486,
+          "micro_precision": 0.13114754098360656,
+          "micro_recall": 0.058394160583941604,
+          "micro_f1": 0.08080808080808081
+        }
+      }
+    },
+    "composition": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 74,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.5823578042328043,
+          "micro_precision": 0.7708333333333334,
+          "micro_recall": 0.5401459854014599,
+          "micro_f1": 0.6351931330472103
+        },
+        "argument": {
+          "tp": 73,
+          "predicted": 110,
+          "gold": 252,
+          "macro_f1": 0.35495357266190597,
+          "micro_precision": 0.6636363636363637,
+          "micro_recall": 0.2896825396825397,
+          "micro_f1": 0.40331491712707185
+        },
+        "role": {
+          "tp": 65,
+          "predicted": 110,
+          "gold": 252,
+          "macro_f1": 0.3202184004267338,
+          "micro_precision": 0.5909090909090909,
+          "micro_recall": 0.25793650793650796,
+          "micro_f1": 0.35911602209944754
+        },
+        "grouping": {
+          "tp": 14,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.0955191798941799,
+          "micro_precision": 0.14583333333333334,
+          "micro_recall": 0.10218978102189781,
+          "micro_f1": 0.12017167381974249
+        }
+      }
+    },
+    "frozen-composition": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 74,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.5823578042328043,
+          "micro_precision": 0.7708333333333334,
+          "micro_recall": 0.5401459854014599,
+          "micro_f1": 0.6351931330472103
+        },
+        "argument": {
+          "tp": 89,
+          "predicted": 135,
+          "gold": 252,
+          "macro_f1": 0.39541346354668727,
+          "micro_precision": 0.6592592592592592,
+          "micro_recall": 0.3531746031746032,
+          "micro_f1": 0.4599483204134367
+        },
+        "role": {
+          "tp": 77,
+          "predicted": 135,
+          "gold": 252,
+          "macro_f1": 0.3468640886404044,
+          "micro_precision": 0.5703703703703704,
+          "micro_recall": 0.3055555555555556,
+          "micro_f1": 0.3979328165374677
+        },
+        "grouping": {
+          "tp": 17,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.12453703703703704,
+          "micro_precision": 0.17708333333333334,
+          "micro_recall": 0.12408759124087591,
+          "micro_f1": 0.1459227467811159
+        }
+      }
+    },
+    "gold-all": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 136,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.9947916666666666,
+          "micro_precision": 0.9927007299270073,
+          "micro_recall": 0.9927007299270073,
+          "micro_f1": 0.9927007299270073
+        },
+        "argument": {
+          "tp": 213,
+          "predicted": 215,
+          "gold": 252,
+          "macro_f1": 0.8664427008177008,
+          "micro_precision": 0.9906976744186047,
+          "micro_recall": 0.8452380952380952,
+          "micro_f1": 0.9122055674518201
+        },
+        "role": {
+          "tp": 213,
+          "predicted": 215,
+          "gold": 252,
+          "macro_f1": 0.8664427008177008,
+          "micro_precision": 0.9906976744186047,
+          "micro_recall": 0.8452380952380952,
+          "micro_f1": 0.9122055674518201
+        },
+        "grouping": {
+          "tp": 101,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.7141203703703703,
+          "micro_precision": 0.7372262773722628,
+          "micro_recall": 0.7372262773722628,
+          "micro_f1": 0.7372262773722628
+        }
+      }
+    },
+    "gold-labels": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 74,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.5823578042328043,
+          "micro_precision": 0.7708333333333334,
+          "micro_recall": 0.5401459854014599,
+          "micro_f1": 0.6351931330472103
+        },
+        "argument": {
+          "tp": 89,
+          "predicted": 135,
+          "gold": 252,
+          "macro_f1": 0.39541346354668727,
+          "micro_precision": 0.6592592592592592,
+          "micro_recall": 0.3531746031746032,
+          "micro_f1": 0.4599483204134367
+        },
+        "role": {
+          "tp": 89,
+          "predicted": 135,
+          "gold": 252,
+          "macro_f1": 0.39541346354668727,
+          "micro_precision": 0.6592592592592592,
+          "micro_recall": 0.3531746031746032,
+          "micro_f1": 0.4599483204134367
+        },
+        "grouping": {
+          "tp": 18,
+          "predicted": 96,
+          "gold": 137,
+          "macro_f1": 0.13495370370370371,
+          "micro_precision": 0.1875,
+          "micro_recall": 0.13138686131386862,
+          "micro_f1": 0.15450643776824036
+        }
+      }
+    },
+    "gold-spans": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 136,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.9947916666666666,
+          "micro_precision": 0.9927007299270073,
+          "micro_recall": 0.9927007299270073,
+          "micro_f1": 0.9927007299270073
+        },
+        "argument": {
+          "tp": 213,
+          "predicted": 215,
+          "gold": 252,
+          "macro_f1": 0.8664427008177008,
+          "micro_precision": 0.9906976744186047,
+          "micro_recall": 0.8452380952380952,
+          "micro_f1": 0.9122055674518201
+        },
+        "role": {
+          "tp": 48,
+          "predicted": 215,
+          "gold": 252,
+          "macro_f1": 0.19574811762311764,
+          "micro_precision": 0.22325581395348837,
+          "micro_recall": 0.19047619047619047,
+          "micro_f1": 0.20556745182012848
+        },
+        "grouping": {
+          "tp": 31,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.21203703703703702,
+          "micro_precision": 0.22627737226277372,
+          "micro_recall": 0.22627737226277372,
+          "micro_f1": 0.22627737226277372
+        }
+      }
+    },
+    "gold-triggers": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 136,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.9947916666666666,
+          "micro_precision": 0.9927007299270073,
+          "micro_recall": 0.9927007299270073,
+          "micro_f1": 0.9927007299270073
+        },
+        "argument": {
+          "tp": 95,
+          "predicted": 111,
+          "gold": 252,
+          "macro_f1": 0.4520420262607763,
+          "micro_precision": 0.8558558558558559,
+          "micro_recall": 0.376984126984127,
+          "micro_f1": 0.5234159779614325
+        },
+        "role": {
+          "tp": 77,
+          "predicted": 111,
+          "gold": 252,
+          "macro_f1": 0.36869264994264994,
+          "micro_precision": 0.6936936936936937,
+          "micro_recall": 0.3055555555555556,
+          "micro_f1": 0.42424242424242425
+        },
+        "grouping": {
+          "tp": 38,
+          "predicted": 137,
+          "gold": 137,
+          "macro_f1": 0.2501157407407408,
+          "micro_precision": 0.2773722627737226,
+          "micro_recall": 0.2773722627737226,
+          "micro_f1": 0.2773722627737226
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "trigger": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 43,
+      "mean": 0.09524564582704119,
+      "lower": 0.0228625069213732,
+      "upper": 0.18270598950468123,
+      "family": 8,
+      "seed": 12,
+      "replicates": 10000
+    },
+    "argument": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 43,
+      "mean": 0.062470356947101124,
+      "lower": -0.05345963471417687,
+      "upper": 0.18099102259712718,
+      "family": 8,
+      "seed": 12,
+      "replicates": 10000
+    },
+    "role": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 43,
+      "mean": 0.08655789731371127,
+      "lower": -0.014125029591962731,
+      "upper": 0.19438287924661468,
+      "family": 8,
+      "seed": 12,
+      "replicates": 10000
+    },
+    "grouping": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 43,
+      "mean": 0.02056109265411591,
+      "lower": -0.08612812615356219,
+      "upper": 0.1103509712993722,
+      "family": 8,
+      "seed": 12,
+      "replicates": 10000
+    }
+  },
+  "mapping": {
+    "agent": "ARG0",
+    "patient": "ARG1",
+    "participant": "ARG1",
+    "owner": "ARG0",
+    "possessed": "ARG1",
+    "recipient": "ARG2",
+    "destination": "ARG2",
+    "location": "ARGM-LOC",
+    "speaker": "ARG0",
+    "thinker": "ARG0",
+    "person": "ARG0",
+    "relative": "ARG1",
+    "part": "ARG1",
+    "whole": "ARG2",
+    "value": "ARG2"
+  },
+  "mapping_scope": "Explicit approximate role-head diagnostic: ARG0/ARG1 are sense-dependent and not universally Agent/Patient; unmapped labels retained",
+  "oracle_scope": "Explicit gold interventions; no full contextual graph score",
+  "local_srl_model": "UNAVAILABLE: no pinned legally audited local SRL asset admitted"
+}

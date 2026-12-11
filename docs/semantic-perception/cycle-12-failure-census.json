@@ -1,0 +1,225 @@
+{
+  "failed_process_attempts": [
+    {
+      "name": "additional-native",
+      "command": [
+        ".venv-semantic/bin/python",
+        ".semantic/cycle-12/additional-native-probe.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:57:32.062128+00:00",
+      "deadline_epoch": 1797004892.0555575,
+      "revision": "d519fd5dc32901759bdb1d48f93725f24bd1af39",
+      "status": "FAILED",
+      "pid": 430622,
+      "start_stamp": "961612051",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:57:39.060810+00:00",
+      "seconds": 6.973020924255252,
+      "peak_sampled_rss_bytes": 6267514880,
+      "samples": 6,
+      "max_sample_gap_seconds": 1.2108418941497803
+    },
+    {
+      "name": "fresh-main",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle12_agent",
+        "--root",
+        ".semantic/cycle-12/fresh-main"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:56:49.518654+00:00",
+      "deadline_epoch": 1797005809.5183344,
+      "revision": "d519fd5dc32901759bdb1d48f93725f24bd1af39",
+      "status": "FAILED",
+      "pid": 428954,
+      "start_stamp": "961607799",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:57:36.872830+00:00",
+      "seconds": 47.306949296966195,
+      "peak_sampled_rss_bytes": 6846914560,
+      "samples": 40,
+      "max_sample_gap_seconds": 1.2771337032318115
+    },
+    {
+      "name": "native-scenarios",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle12_scenarios",
+        "--root",
+        ".semantic/cycle-12/native-scenarios"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:46:21.457982+00:00",
+      "deadline_epoch": 1797005181.4577825,
+      "revision": "0dbffe2572680b62774860fc49fb855f78657c7e",
+      "status": "FAILED",
+      "pid": 409978,
+      "start_stamp": "961544988",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:47:13.662310+00:00",
+      "seconds": 52.20308246836066,
+      "peak_sampled_rss_bytes": 1436049408,
+      "samples": 49,
+      "max_sample_gap_seconds": 1.1204159259796143
+    },
+    {
+      "name": "native-tests-1",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle12.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:10:21.679559+00:00",
+      "deadline_epoch": 1797003021.6792636,
+      "revision": "ec02553dc18de95adab470b4a26c727a600c511c",
+      "status": "FAILED",
+      "pid": 376319,
+      "start_stamp": "961329011",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:10:29.021675+00:00",
+      "seconds": 7.339378288015723,
+      "peak_sampled_rss_bytes": 502853632,
+      "samples": 7,
+      "max_sample_gap_seconds": 1.057424545288086
+    },
+    {
+      "name": "native-tests-2",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle12.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:11:52.451498+00:00",
+      "deadline_epoch": 1797003112.4512787,
+      "revision": "ec02553dc18de95adab470b4a26c727a600c511c",
+      "status": "FAILED",
+      "pid": 377634,
+      "start_stamp": "961338088",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:12:00.795200+00:00",
+      "seconds": 8.342128904536366,
+      "peak_sampled_rss_bytes": 508715008,
+      "samples": 8,
+      "max_sample_gap_seconds": 1.0505125522613525
+    },
+    {
+      "name": "roles-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle12_roles",
+        "--split",
+        "development",
+        "--output",
+        ".semantic/cycle-12/roles-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:35:57.508606+00:00",
+      "deadline_epoch": 1797004557.5083978,
+      "revision": "0dbffe2572680b62774860fc49fb855f78657c7e",
+      "status": "FAILED",
+      "pid": 398076,
+      "start_stamp": "961482593",
+      "exit_code": -15,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:36:24.886232+00:00",
+      "seconds": 27.376069452613592,
+      "peak_sampled_rss_bytes": 2766315520,
+      "samples": 26,
+      "max_sample_gap_seconds": 1.0851802825927734
+    },
+    {
+      "name": "roles-failure-diagnostic",
+      "command": [
+        ".venv-semantic/bin/python",
+        ".semantic/cycle-12/diagnose-role.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-11T15:49:07.496335+00:00",
+      "deadline_epoch": 1797004327.496002,
+      "revision": "0dbffe2572680b62774860fc49fb855f78657c7e",
+      "status": "FAILED",
+      "pid": 413927,
+      "start_stamp": "961561592",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-11T15:49:15.251182+00:00",
+      "seconds": 7.752394443377852,
+      "peak_sampled_rss_bytes": 3593527296,
+      "samples": 7,
+      "max_sample_gap_seconds": 1.1174914836883545
+    }
+  ],
+  "failed_cells": [
+    {
+      "job": "roles-development-2",
+      "id": "up-ewt:52aec0f7672d72248bc183947bd41ea3c9cd1f5fe9e27c1c762faf4b0396e22d",
+      "arm": "composition",
+      "errors": {
+        "failure": "ValueError: Unsupported typed atom field"
+      }
+    },
+    {
+      "job": "roles-development-2",
+      "id": "up-ewt:52aec0f7672d72248bc183947bd41ea3c9cd1f5fe9e27c1c762faf4b0396e22d",
+      "arm": "gold-spans",
+      "errors": {
+        "failure": "TypeError: object of type 'bool' has no len()"
+      }
+    },
+    {
+      "job": "roles-development-2",
+      "id": "up-ewt:52aec0f7672d72248bc183947bd41ea3c9cd1f5fe9e27c1c762faf4b0396e22d",
+      "arm": "gold-all",
+      "errors": {
+        "failure": "TypeError: object of type 'bool' has no len()"
+      }
+    }
+  ],
+  "amendments": [
+    "Native builder tuple and registered occurrence ID integration fixed during development",
+    "Candidate v1 overlap and v2 shared universe corrected before freeze; superseded outputs retained",
+    "Role driver missing import stopped and rerun",
+    "Authored prior fixture attempted immutable removal; rerun with alternate input seed set",
+    "Literal true/false/null query output converted to strings before freeze; affected development cases rerun",
+    "Fresh main first attempt exceeded existing five-second tool deadline under concurrent load; unchanged frozen code rerun after numerical jobs completed",
+    "Additional authored ownership probe corrected its expected predicate name from own to owns; implementation unchanged"
+  ],
+  "research_gates": {
+    "gates": {
+      "native_mention": "PASS",
+      "identity": "PASS",
+      "relation_candidate": "FAIL",
+      "relation_f1": "FAIL",
+      "late_chunking": "PASS_COMPONENT_FIXED_SCORER",
+      "full_contextual_graph": "BLOCKED_ANNOTATION",
+      "independent_downstream_qa": "BLOCKED_ANNOTATION",
+      "selective_calibration": "BLOCKED_ANNOTATION",
+      "independent_lazy_utility": "BLOCKED_ANNOTATION",
+      "native_mechanics": "PASS"
+    },
+    "forwards": {
+      "contextual": 25,
+      "isolated": 3260,
+      "batched": 418
+    },
+    "independent_reviewed_messages": 0,
+    "independent_reviewed_sequences": 0,
+    "scope": "Component gates use annotation-relative labels; authored mechanics are not independent semantic quality"
+  }
+}

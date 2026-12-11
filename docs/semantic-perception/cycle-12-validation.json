@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "tests": 304,
+    "job": "baseline-suite"
+  },
+  "fresh": {
+    "tests": 330,
+    "job": "fresh-suite",
+    "checkout": "/tmp/iter-cycle12-frozen",
+    "revision": "d519fd5dc32901759bdb1d48f93725f24bd1af39",
+    "clean": true
+  },
+  "source_hashes_unchanged": 279,
+  "fit_hashes_unchanged": 3,
+  "main": {
+    "status": "PASS",
+    "request_count": 16,
+    "main_exit_code": 0,
+    "restart_exact": true,
+    "registered_before_interpretation": true,
+    "original_channel_text_preserved": true
+  },
+  "main_restart": {
+    "status": "PASS",
+    "main_exit_code": 0,
+    "real_main_cycles": 3,
+    "loaded_experience_messages": 22,
+    "new_tool_messages": [
+      {
+        "role": "tool",
+        "tool_call_id": "restart-call-0",
+        "content": "Step 2026-12-11 16:03:13: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": []}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "restart-call-1",
+        "content": "Step 2026-12-11 16:03:18: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [{\"expression\": [\"Relation\", \"predicate:repair\", [\"Arg\", \"event\", \"event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0\"], [\"Arg\", \"agent\", \"local-referent:8172a540c5d05d5c1dfacbb2177a76613600264f681807147d17c5e7a6b80e08\"], [\"Arg\", \"patient\", \"local-referent:1577f6a1ee8a127135afa814b0d8275e4c1d5cc459722a3e3dd56cbf0d38d480\"]], \"assertion\": [\"Assertion\", \"assertion:b1219899610a8e3550040512379c9ba14d299e5fcda14e020dd6975bb255fb61\", \"main-1\", \"proposition:f0d54328467cc299741bab086579840f1e542aacffdf73edeca5c3b527141dc4\", \"speaker:a88df110acecaff969c5e13e23375d31b87eefc8b0582fd7d5e0e658792b3f80\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"], \"evidence\": \"evidence:f584e77b5c6bfddc3a7bc3ba791c38a1ee5b47595beb5facd652276ea2e1db27\", \"frame\": [\"event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0\", \"occurrence-v12:9d4006efc2bef80fcecea24b740f0300745d0fc5a1495b820588fae7d8769714\", \"repair\", \"VERBAL\", [[\"agent\", 1], [\"patient\", 4]]]}], \"total\": 2, \"returned\": 1, \"next_offset\": 1, \"status\": \"BOUNDED_PAGE\"}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "restart-call-2",
+        "content": "Step 2026-12-11 16:03:22: {\"authority\": \"actual PeTTa contextual AtomSpace\", \"result\": [[\"overheat\", [[\"participant\", \"engine#2\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]], [\"repair\", [[\"agent\", \"mechanic\"], [\"patient\", \"engine#1\"]], [\"SOURCE:alice\", \"POSITIVE\", \"ASSERTED\", \"UNKNOWN\", \"DIRECT\", \"UNQUOTED\"]]], \"total\": 2, \"returned\": 2, \"next_offset\": null, \"status\": \"BOUNDED_PAGE\"}"
+      }
+    ],
+    "native_paths": [],
+    "native_state_unchanged": true,
+    "source_main_receipt_sha256": "ad2a2deaca758fc215371eb865e8e1d8db3dcb1c927138c3d2b0b1af6cfb42af",
+    "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+    "model_transport": "Deterministic loopback, no live model quality or paid calls"
+  },
+  "corpus": {
+    "status": "PASS",
+    "kind": "corpus",
+    "original": ".semantic/cycle-12",
+    "fresh": ".semantic/cycle-12/fresh-corpus",
+    "records": [
+      {
+        "file": "component-corpus.json",
+        "sha256": "ebdcd3bc9f535c436605699d58b13238500a2bc7d7d9eab8e4247d6208cfe9e8",
+        "equal": true
+      },
+      {
+        "file": "component-final-labels.json",
+        "sha256": "6942c9c8096b122e3fef97da3e0c47c8653f230afe886e4b80d2eaa57fee7dc7",
+        "equal": true
+      },
+      {
+        "file": "component-manifest.json",
+        "sha256": "f187f3b0ec348a7b16550e5ab0549acb07b365b6843cfb7f17cd0baae2c58cb0",
+        "equal": true
+      },
+      {
+        "file": "role-corpus.json",
+        "sha256": "7665cdfef22d2e142abf20640072d28107faaad8ef6c36aa2ed262e16d0458e8",
+        "equal": true
+      },
+      {
+        "file": "role-final-labels.json",
+        "sha256": "3a4f3e769b5b73c0964a5c64563096b9ece1406517f30e44541cf4371b659a7b",
+        "equal": true
+      },
+      {
+        "file": "role-manifest.json",
+        "sha256": "0e6e75c9a9ddca1cacdf08031595165a48b2cf7c3d1cd171496b73cff8779454",
+        "equal": true
+      }
+    ],
+    "maximum_drift": 0,
+    "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+  },
+  "refits": {
+    "status": "PASS",
+    "kind": "fits",
+    "original": ".semantic/cycle-12/relation-fits",
+    "fresh": ".semantic/cycle-12/fresh-fits",
+    "records": [
+      {
+        "file": "linear.npz",
+        "array": "mode",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "linear.npz",
+        "array": "classes",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "linear.npz",
+        "array": "mean",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "linear.npz",
+        "array": "scale",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "linear.npz",
+        "array": "weight",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "prototype.npz",
+        "array": "mode",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "prototype.npz",
+        "array": "classes",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "prototype.npz",
+        "array": "mean",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "prototype.npz",
+        "array": "scale",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "prototype.npz",
+        "array": "weight",
+        "max_abs": 0.0,
+        "equal": true
+      },
+      {
+        "file": "training-features.npz",
+        "array": "x",
+        "max_abs": 0.0,
+        "equal": true
+      }
+    ],
+    "maximum_drift": 0.0,
+    "environment": "Fresh detached code checkout; reused pinned environment, assets and training cache; no independent reinstall"
+  },
+  "scenarios": {
+    "status": "PASS",
+    "journal_restart": "Exact all atoms",
+    "recompute": "Exact semantic atoms excluding Delta and OPERATION_COST"
+  },
+  "prior_failed_main_attempt": "Existing five-second tool timeout under concurrent jobs; no code change; both attempts retained",
+  "environment": "Reused pinned assets and virtual environment; fresh code checkout, not independent reinstall",
+  "cache_disabled_inference": {
+    "documents": 24,
+    "failed_inputs": [],
+    "maximum_vector_drift": 0.0,
+    "maximum_lazy_pooling_drift": 0.0,
+    "original_encoder_drift": 0,
+    "controls": {
+      "padding_max_abs": 6.794929504394531e-06,
+      "orthogonal_gram_drift": 1.3322676295501878e-15,
+      "suffix_cosine": 0.9472417048637132,
+      "prefix_cosine": 0.9562674107083607
+    },
+    "scope": "Fixed contextual-trained linear scorer on annotated positive gold endpoint pairs; isolated representations not retrained; no graph equivalence claim"
+  }
+}

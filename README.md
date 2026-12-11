@@ -27,6 +27,12 @@ revision. Its fresh suite passes 304 tests. Argument extraction and contextual
 encoding show component gains; identity, relation coverage and cross-model
 alignment remain below the locked research gates.
 
+Cycle 12's `atomspace.cycle12` opt-in separates high-recall native occurrence
+registration from bounded, resumable interpretation. The fresh suite passes 330
+tests. Mention recall rises from 46.9% to 88.5% and tentative identity pair F1 from
+5.0% to 17.4% on new component cohorts. Precision remains low, relation discovery
+does not improve, and independent semantic quality/calibration gates remain open.
+
 - [Setup, configuration, interfaces and demo](docs/semantic-perception/usage.md)
 - [Architecture and repository integration decisions](docs/semantic-perception/architecture.md)
 - [Work-package status and remaining acceptance criteria](docs/semantic-perception/status.md)
@@ -43,6 +49,8 @@ alignment remain below the locked research gates.
 - [Cycle 10 contracts and audit](docs/semantic-perception/cycle-10-architecture-audit.md) · [Work packages and environment](docs/semantic-perception/cycle-10-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-10-reproduction.md)
 - [Cycle 11: compositional atoms, contextual identity and component quality](docs/semantic-perception/cycle-11-results.md)
 - [Cycle 11 native contract](docs/semantic-perception/cycle-11-atom-contract.md) · [Work packages and limits](docs/semantic-perception/cycle-11-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-11-reproduction.md)
+- [Cycle 12: high-recall registration and lazy native grounding](docs/semantic-perception/cycle-12-results.md)
+- [Cycle 12 native contract](docs/semantic-perception/cycle-12-atom-contract.md) · [Work packages and limits](docs/semantic-perception/cycle-12-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-12-reproduction.md)
 
 Run the optional tests in a separate environment:
 

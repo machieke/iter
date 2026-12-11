@@ -1,0 +1,292 @@
+{
+  "records": [
+    {
+      "requested": 64,
+      "status": "EXECUTED",
+      "forecast": {
+        "occurrences": 64,
+        "estimated_native_bytes": 524288,
+        "eager_vector_bytes": 262144,
+        "admission": "Complete registration cell, <=32768 pending operations; neural inference not included"
+      },
+      "native": {
+        "atoms": 515,
+        "unique_atoms": 515
+      },
+      "journal_bytes": 107613,
+      "insertion_seconds": {
+        "p50": 1.7397231720387936,
+        "p95": 1.7397231720387936,
+        "p99": 1.7397231720387936
+      },
+      "readback_seconds": {
+        "p50": 0.003931663930416107,
+        "p95": 0.003931663930416107,
+        "p99": 0.003931663930416107
+      },
+      "percentile_unit": "64-occurrence message batch, cumulative population",
+      "registered_process_rss_bytes": 366088192,
+      "correction_seconds": 0.05560334958136082,
+      "eager_vector_bytes": 262272,
+      "lazy_vector_bytes": 131200,
+      "eager_allocation_seconds": 0.004148293286561966,
+      "lazy_allocation_seconds": 0.0004951637238264084,
+      "allocation_scope": "Synthetic 1024D float32 storage only, zero neural forwards and no semantic View attachment",
+      "source_retention": "All source/evidence/history retained; no archival policy enabled"
+    },
+    {
+      "requested": 256,
+      "status": "EXECUTED",
+      "forecast": {
+        "occurrences": 256,
+        "estimated_native_bytes": 2097152,
+        "eager_vector_bytes": 1048576,
+        "admission": "Complete registration cell, <=32768 pending operations; neural inference not included"
+      },
+      "native": {
+        "atoms": 2035,
+        "unique_atoms": 2035
+      },
+      "journal_bytes": 483657,
+      "insertion_seconds": {
+        "p50": 0.09262845665216446,
+        "p95": 1.4940845149569209,
+        "p99": 1.6905954406224186
+      },
+      "readback_seconds": {
+        "p50": 0.0028089238330721855,
+        "p95": 0.0038702148012816906,
+        "p99": 0.003919374104589223
+      },
+      "percentile_unit": "64-occurrence message batch, cumulative population",
+      "registered_process_rss_bytes": 369614848,
+      "correction_seconds": 0.04271586239337921,
+      "eager_vector_bytes": 1048704,
+      "lazy_vector_bytes": 131200,
+      "eager_allocation_seconds": 0.005365755409002304,
+      "lazy_allocation_seconds": 0.00031175650656223297,
+      "allocation_scope": "Synthetic 1024D float32 storage only, zero neural forwards and no semantic View attachment",
+      "source_retention": "All source/evidence/history retained; no archival policy enabled"
+    },
+    {
+      "requested": 1024,
+      "status": "EXECUTED",
+      "forecast": {
+        "occurrences": 1024,
+        "estimated_native_bytes": 8388608,
+        "eager_vector_bytes": 4194304,
+        "admission": "Complete registration cell, <=32768 pending operations; neural inference not included"
+      },
+      "native": {
+        "atoms": 7881,
+        "unique_atoms": 7881
+      },
+      "journal_bytes": 1806867,
+      "insertion_seconds": {
+        "p50": 0.12142641562968493,
+        "p95": 0.5391973434016109,
+        "p99": 1.4996180063113564
+      },
+      "readback_seconds": {
+        "p50": 0.0036162305623292923,
+        "p95": 0.003875281661748886,
+        "p99": 0.003920387476682663
+      },
+      "percentile_unit": "64-occurrence message batch, cumulative population",
+      "registered_process_rss_bytes": 374448128,
+      "correction_seconds": 0.03571786545217037,
+      "eager_vector_bytes": 4194432,
+      "lazy_vector_bytes": 131200,
+      "eager_allocation_seconds": 0.01052265614271164,
+      "lazy_allocation_seconds": 0.0004487745463848114,
+      "allocation_scope": "Synthetic 1024D float32 storage only, zero neural forwards and no semantic View attachment",
+      "source_retention": "All source/evidence/history retained; no archival policy enabled"
+    },
+    {
+      "requested": 4096,
+      "status": "EXECUTED",
+      "forecast": {
+        "occurrences": 4096,
+        "estimated_native_bytes": 33554432,
+        "eager_vector_bytes": 16777216,
+        "admission": "Complete registration cell, <=32768 pending operations; neural inference not included"
+      },
+      "native": {
+        "atoms": 30281,
+        "unique_atoms": 30281
+      },
+      "journal_bytes": 6805815,
+      "insertion_seconds": {
+        "p50": 0.11782264709472656,
+        "p95": 0.13973973225802183,
+        "p99": 0.7436537774465938
+      },
+      "readback_seconds": {
+        "p50": 0.002500970847904682,
+        "p95": 0.004490195214748382,
+        "p99": 0.006587416939437389
+      },
+      "percentile_unit": "64-occurrence message batch, cumulative population",
+      "registered_process_rss_bytes": 395841536,
+      "correction_seconds": 0.03961650840938091,
+      "eager_vector_bytes": 16777344,
+      "lazy_vector_bytes": 131200,
+      "eager_allocation_seconds": 0.03476118855178356,
+      "lazy_allocation_seconds": 0.00032481923699378967,
+      "allocation_scope": "Synthetic 1024D float32 storage only, zero neural forwards and no semantic View attachment",
+      "source_retention": "All source/evidence/history retained; no archival policy enabled"
+    },
+    {
+      "requested": 16384,
+      "status": "EXECUTED",
+      "forecast": {
+        "occurrences": 16384,
+        "estimated_native_bytes": 134217728,
+        "eager_vector_bytes": 67108864,
+        "admission": "Complete registration cell, <=32768 pending operations; neural inference not included"
+      },
+      "native": {
+        "atoms": 120488,
+        "unique_atoms": 120488
+      },
+      "journal_bytes": 26707402,
+      "insertion_seconds": {
+        "p50": 0.12415944691747427,
+        "p95": 0.15584207698702812,
+        "p99": 0.2369912498630576
+      },
+      "readback_seconds": {
+        "p50": 0.002379455603659153,
+        "p95": 0.004903942346572876,
+        "p99": 0.007030611112713808
+      },
+      "percentile_unit": "64-occurrence message batch, cumulative population",
+      "registered_process_rss_bytes": 479887360,
+      "correction_seconds": 0.04373625107109547,
+      "eager_vector_bytes": 67108992,
+      "lazy_vector_bytes": 131200,
+      "eager_allocation_seconds": 0.07392627373337746,
+      "lazy_allocation_seconds": 0.0002744533121585846,
+      "allocation_scope": "Synthetic 1024D float32 storage only, zero neural forwards and no semantic View attachment",
+      "source_retention": "All source/evidence/history retained; no archival policy enabled"
+    }
+  ],
+  "restart_seconds": 8.350553154945374,
+  "rebuild_seconds": 7.5187080428004265,
+  "native_hashes": {
+    "Message": {
+      "count": 256,
+      "sha256": "411a802d58b38a52b1261c15c73f266540b8b2a5fe8a33699f161f676bf4adeb"
+    },
+    "Occurrence": {
+      "count": 16384,
+      "sha256": "5095b26e470156864677642f1da06ef029b6f0fa5f5c99fb6795bc77174036b3"
+    },
+    "Concept": {
+      "count": 2,
+      "sha256": "66ea90b0bc80a80387479904148e5afaddbf37e4fc497d5eef6eb21e6eb1d82a"
+    },
+    "Alias": {
+      "count": 2,
+      "sha256": "8e3a703535505346bb22f0d9951ee8707488cc77e06b067206a1e63d1be5f48f"
+    },
+    "Predicate": {
+      "count": 11,
+      "sha256": "f870cdf8d38b66c8e8dd93953d0ee28130b15cc92079120ffb76942d95af1c37"
+    },
+    "Referent": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Event": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Proposition": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Assertion": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Evidence": {
+      "count": 16384,
+      "sha256": "60367d789cdb31efabb62e059bcb07cb8d31c80861f3705994455b2607defed7"
+    },
+    "Support": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Active": {
+      "count": 264,
+      "sha256": "8ac48b9690ef7311cc911e756d70dd63ea4d347d4d2e9e953bb742041a17e567"
+    },
+    "Reference": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Hypothesis": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Indicator": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "DependsOn": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Derived": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Stage": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Focus": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Supersedes": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "View": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Prior": {
+      "count": 2,
+      "sha256": "3bb8cd707dc49f83033a7b540b6efc8ea6c7cd6e317d92260599d13e33ceec11"
+    },
+    "Proposal": {
+      "count": 17157,
+      "sha256": "90dcfe46a106da5999a2ead2b03dfb0baaf7c2f66e042c9abb435e2d3d7f3eb6"
+    },
+    "Episode": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Annotation": {
+      "count": 36487,
+      "sha256": "86456a2e2f99c1620d86be9ec2bf57498a5cc1b0c5cd3d42bd41f9c1f7c97fa4"
+    },
+    "Contains": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Work": {
+      "count": 16384,
+      "sha256": "2b1910e0b6c2bed869c093cfc081be938cf9cb04fe6ef767efc57140e7d4c688"
+    },
+    "Refinement": {
+      "count": 16704,
+      "sha256": "212ef0ab8cc09d3d317680af77094955935c8d23719f7745c6998e44a28d303a"
+    }
+  },
+  "retained_rebuilt_exact": true,
+  "scope": "Cumulative authored growth; no constant-time or total-memory claim"
+}

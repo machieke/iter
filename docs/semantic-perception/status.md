@@ -1,5 +1,17 @@
 # Specification coverage
 
+Cycle 12 separates native occurrence registration from resumable interpretation.
+The frozen fresh checkout passes 330 tests and actual main/restart checks. On
+new public component cohorts, mention recall rises from 46.88% to 88.52% and
+identity pair F1 from 5.04% to 17.39%, passing those component gates. Mention
+precision falls, identity precision remains 14.89%, and relation candidate/F1
+improvement gates fail. Native argument coverage improves while composed role
+quality remains below frozen Cycle 11. Independent contextual graph, QA,
+calibration and anytime utility stay blocked by missing annotations. Defaults,
+permanent promotion and irreversible identity union remain off. See
+[Cycle 12 results](cycle-12-results.md), [native contract](cycle-12-atom-contract.md)
+and [work packages](cycle-12-package-matrix.md). Earlier findings remain below.
+
 Cycle 11 adds opt-in native event/role composition and source-scoped revision.
 The fresh checkout passes 304 tests, actual main/restart checks and exact cached
 refits. Argument-head and event-grouping extraction improve on independent

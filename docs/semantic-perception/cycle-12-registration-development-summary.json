@@ -1,0 +1,519 @@
+{
+  "split": "development",
+  "summary": {
+    "component/frozen/64": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.22075089843460333,
+        "recall": 0.44936503089830726,
+        "f1": 0.290235882456336
+      },
+      "totals": {
+        "tp": 351,
+        "predicted": 1543,
+        "gold": 834
+      },
+      "seconds": 0.35298970341682434
+    },
+    "component/quotas/64": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.5373626462895764,
+        "recall": 0.6988263408663031,
+        "f1": 0.5961977980466129
+      },
+      "totals": {
+        "tp": 577,
+        "predicted": 1080,
+        "gold": 834
+      },
+      "seconds": 0.020225156098604202
+    },
+    "component/quotas/128": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.26568586995035515,
+        "recall": 0.7560715353539863,
+        "f1": 0.3873131940702551
+      },
+      "totals": {
+        "tp": 628,
+        "predicted": 2375,
+        "gold": 834
+      },
+      "seconds": 0.02227306179702282
+    },
+    "component/quotas/256": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1875866734157658,
+        "recall": 0.7768446161512438,
+        "f1": 0.2998677707427857
+      },
+      "totals": {
+        "tp": 647,
+        "predicted": 3507,
+        "gold": 834
+      },
+      "seconds": 0.025932902470231056
+    },
+    "component/quotas/512": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1838047050778097,
+        "recall": 0.781879338373466,
+        "f1": 0.29487601891345727
+      },
+      "totals": {
+        "tp": 652,
+        "predicted": 3684,
+        "gold": 834
+      },
+      "seconds": 0.02717657759785652
+    },
+    "component/quotas/1024": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1838047050778097,
+        "recall": 0.781879338373466,
+        "f1": 0.29487601891345727
+      },
+      "totals": {
+        "tp": 652,
+        "predicted": 3684,
+        "gold": 834
+      },
+      "seconds": 0.02676521986722946
+    },
+    "component/union/64": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.31340297158536085,
+        "recall": 0.7449095491920001,
+        "f1": 0.4360108639101473
+      },
+      "totals": {
+        "tp": 619,
+        "predicted": 1967,
+        "gold": 834
+      },
+      "seconds": 0.01655528135597706
+    },
+    "component/union/128": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.19805668298312798,
+        "recall": 0.7752821161512438,
+        "f1": 0.3130969971477091
+      },
+      "totals": {
+        "tp": 645,
+        "predicted": 3263,
+        "gold": 834
+      },
+      "seconds": 0.018919477239251137
+    },
+    "component/union/256": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1840299931246696,
+        "recall": 0.781879338373466,
+        "f1": 0.2952233157861316
+      },
+      "totals": {
+        "tp": 652,
+        "predicted": 3670,
+        "gold": 834
+      },
+      "seconds": 0.021696897223591805
+    },
+    "component/union/512": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1838047050778097,
+        "recall": 0.781879338373466,
+        "f1": 0.29487601891345727
+      },
+      "totals": {
+        "tp": 652,
+        "predicted": 3684,
+        "gold": 834
+      },
+      "seconds": 0.02224920131266117
+    },
+    "component/union/1024": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1838047050778097,
+        "recall": 0.781879338373466,
+        "f1": 0.29487601891345727
+      },
+      "totals": {
+        "tp": 652,
+        "predicted": 3684,
+        "gold": 834
+      },
+      "seconds": 0.02274816669523716
+    },
+    "component/high-recall/64": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.31340297158536085,
+        "recall": 0.7449095491920001,
+        "f1": 0.4360108639101473
+      },
+      "totals": {
+        "tp": 619,
+        "predicted": 1967,
+        "gold": 834
+      },
+      "seconds": 0.0162962656468153
+    },
+    "component/high-recall/128": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.19411992270666004,
+        "recall": 0.8275909485262471,
+        "f1": 0.31201910494236607
+      },
+      "totals": {
+        "tp": 684,
+        "predicted": 3519,
+        "gold": 834
+      },
+      "seconds": 0.01846148632466793
+    },
+    "component/high-recall/256": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.1701506498603913,
+        "recall": 0.8802143690065596,
+        "f1": 0.2828021710356904
+      },
+      "totals": {
+        "tp": 731,
+        "predicted": 4419,
+        "gold": 834
+      },
+      "seconds": 0.02174193412065506
+    },
+    "component/high-recall/512": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.16919047754877478,
+        "recall": 0.8822977023398928,
+        "f1": 0.28137435586618853
+      },
+      "totals": {
+        "tp": 733,
+        "predicted": 4497,
+        "gold": 834
+      },
+      "seconds": 0.022246016189455986
+    },
+    "component/high-recall/1024": {
+      "documents": 32,
+      "groups": 32,
+      "failures": 0,
+      "macro": {
+        "precision": 0.16919047754877478,
+        "recall": 0.8822977023398928,
+        "f1": 0.28137435586618853
+      },
+      "totals": {
+        "tp": 733,
+        "predicted": 4497,
+        "gold": 834
+      },
+      "seconds": 0.022286569699645042
+    },
+    "role/frozen/64": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.3038148330427742,
+        "recall": 0.8249000420875422,
+        "f1": 0.42740529339914685
+      },
+      "totals": {
+        "tp": 179,
+        "predicted": 594,
+        "gold": 212
+      },
+      "seconds": 0.031162219122052193
+    },
+    "role/quotas/64": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.003283310681581497
+    },
+    "role/quotas/128": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.002805633470416069
+    },
+    "role/quotas/256": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.002691524103283882
+    },
+    "role/quotas/512": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.0025712884962558746
+    },
+    "role/quotas/1024": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.0025416873395442963
+    },
+    "role/union/64": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.00206153467297554
+    },
+    "role/union/128": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.0019829347729682922
+    },
+    "role/union/256": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.0019630733877420425
+    },
+    "role/union/512": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.001936381682753563
+    },
+    "role/union/1024": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.28005902740140104,
+        "recall": 0.9791666666666666,
+        "f1": 0.42044486382869795
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 804,
+        "gold": 212
+      },
+      "seconds": 0.001928962767124176
+    },
+    "role/high-recall/64": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.25603570184463736,
+        "recall": 0.9791666666666666,
+        "f1": 0.3911083590838862
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 895,
+        "gold": 212
+      },
+      "seconds": 0.0019029956310987473
+    },
+    "role/high-recall/128": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.25603570184463736,
+        "recall": 0.9791666666666666,
+        "f1": 0.3911083590838862
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 895,
+        "gold": 212
+      },
+      "seconds": 0.0018974021077156067
+    },
+    "role/high-recall/256": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.25603570184463736,
+        "recall": 0.9791666666666666,
+        "f1": 0.3911083590838862
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 895,
+        "gold": 212
+      },
+      "seconds": 0.0018308497965335846
+    },
+    "role/high-recall/512": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.25603570184463736,
+        "recall": 0.9791666666666666,
+        "f1": 0.3911083590838862
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 895,
+        "gold": 212
+      },
+      "seconds": 0.0017971005290746689
+    },
+    "role/high-recall/1024": {
+      "documents": 48,
+      "groups": 43,
+      "failures": 0,
+      "macro": {
+        "precision": 0.25603570184463736,
+        "recall": 0.9791666666666666,
+        "f1": 0.3911083590838862
+      },
+      "totals": {
+        "tp": 212,
+        "predicted": 895,
+        "gold": 212
+      },
+      "seconds": 0.0017933659255504608
+    }
+  },
+  "native_registration": false,
+  "scope": "Entity mention or argument-head component labels; unannotated spans are not certified false occurrences"
+}

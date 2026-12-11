@@ -1,0 +1,22 @@
+{
+  "gates": {
+    "native_mention": "PASS",
+    "identity": "PASS",
+    "relation_candidate": "FAIL",
+    "relation_f1": "FAIL",
+    "late_chunking": "PASS_COMPONENT_FIXED_SCORER",
+    "full_contextual_graph": "BLOCKED_ANNOTATION",
+    "independent_downstream_qa": "BLOCKED_ANNOTATION",
+    "selective_calibration": "BLOCKED_ANNOTATION",
+    "independent_lazy_utility": "BLOCKED_ANNOTATION",
+    "native_mechanics": "PASS"
+  },
+  "forwards": {
+    "contextual": 25,
+    "isolated": 3260,
+    "batched": 418
+  },
+  "independent_reviewed_messages": 0,
+  "independent_reviewed_sequences": 0,
+  "scope": "Component gates use annotation-relative labels; authored mechanics are not independent semantic quality"
+}

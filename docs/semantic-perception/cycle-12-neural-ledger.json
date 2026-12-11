@@ -1,0 +1,83 @@
+{
+  "encoded_jobs": {
+    "neural-development": {
+      "counts": {
+        "forwards": 31,
+        "sequences": 31,
+        "tokens": 7880
+      },
+      "reused_documents": 2,
+      "failed_documents": []
+    },
+    "neural-development-2": {
+      "counts": {
+        "forwards": 33,
+        "sequences": 33,
+        "tokens": 8389
+      },
+      "reused_documents": 0,
+      "failed_documents": []
+    },
+    "neural-development-3": {
+      "counts": {
+        "forwards": 33,
+        "sequences": 33,
+        "tokens": 8389
+      },
+      "reused_documents": 0,
+      "failed_documents": []
+    },
+    "neural-final": {
+      "counts": {
+        "forwards": 50,
+        "sequences": 50,
+        "tokens": 12790
+      },
+      "reused_documents": 0,
+      "failed_documents": []
+    },
+    "neural-pilot": {
+      "counts": {
+        "forwards": 2,
+        "sequences": 2,
+        "tokens": 509
+      },
+      "reused_documents": 0,
+      "failed_documents": []
+    },
+    "neural-train": {
+      "counts": {
+        "forwards": 262,
+        "sequences": 262,
+        "tokens": 69811
+      },
+      "reused_documents": 0,
+      "failed_documents": []
+    }
+  },
+  "controls": {
+    "neural-cost-development": {
+      "total_forwards": 373,
+      "total_tokens": 19746
+    },
+    "neural-cost-final": {
+      "total_forwards": 3715,
+      "total_tokens": 273363
+    }
+  },
+  "learned": {
+    "learned-development": {
+      "forwards": 32,
+      "padded_tokens": 7594
+    },
+    "learned-final": {
+      "forwards": 50,
+      "padded_tokens": 11584
+    }
+  },
+  "measured_bge_forwards": 4499,
+  "measured_bge_tokens": 400877,
+  "paid_api_usd": 0,
+  "paid_gpu_usd": 0,
+  "scope": "All attempted successful encoder jobs, including superseded candidates; cache reuse charged once; FastCoref separately counted. CPU/electricity unpriced."
+}
