@@ -340,7 +340,12 @@ class RoleOracleLattice(RoleLattice):
             for span, kind in spans:
                 value = doc.char_span(*span, alignment_mode="expand")
                 r = occurrence(msg, [span], [kind], value.root.i if value else None)
-                out.setdefault(r["id"], r)
+                if r["id"] in out:
+                    out[r["id"]]["kinds"] = sorted(
+                        set(out[r["id"]]["kinds"] + r["kinds"])
+                    )
+                else:
+                    out[r["id"]] = r
         return (
             doc,
             list(out.values()),
@@ -481,7 +486,11 @@ def role_readback(space, msg, doc):
                 if isinstance(value, str):
                     spans.update(references.get(value, set()))
             if event in metadata:
-                indices = [i for name, i in metadata[event][4] if name == a[1]]
+                indices = [
+                    i
+                    for name, i in metadata[event][4]
+                    if name == a[1] or a[1] == "argument"
+                ]
                 spans &= {(doc[i].idx, doc[i].idx + len(doc[i].text)) for i in indices}
             elif spans:
                 # Frozen baseline lacks role-span binding: nearest native occurrence.

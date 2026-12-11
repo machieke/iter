@@ -10,7 +10,7 @@ from .composition import event_frames
 from .context_relations import features
 from .contextual import ContextPipeline
 
-WIDTHS = {"simple": 256, "frozen": 398, "trigger": 480}
+WIDTHS = {"simple": 256, "frozen": 398, "trigger": 338}
 ROLE_FLAGS = ("agent", "patient", "participant", "owner", "possessed", "other")
 
 
@@ -94,7 +94,42 @@ def event_features(message, doc, spec, vectors, kind="trigger"):
             ]
         )
         extra.append(np.concatenate([pools.get(e["trigger"], np.zeros(64)), flags]))
-    return np.concatenate([old, np.asarray(extra).reshape(len(old), 82)], axis=1)
+    return np.concatenate(
+        [old[:, :256], np.asarray(extra).reshape(len(old), 82)], axis=1
+    )
+
+
+def event_pairs(doc, rows, limit=256):
+    """Frame-local pairs, up to 16 endpoint alternatives per bounded event."""
+    if not 1 <= limit <= 256 or len(rows) > 512:
+        raise ValueError("Unadmitted event-pair bound")
+    heads = []
+    for r in rows:
+        span = doc.char_span(*r["components"][0], alignment_mode="expand")
+        heads.append(span.root.i if span else None)
+    candidates = set()
+    frames, counts = event_frames(doc)
+    for frame in frames:
+        roles = {i for _, i in frame["roles"]}
+        eligible = [i for i, head in enumerate(heads) if head in roles][:16]
+        for i in eligible:
+            for j in eligible:
+                if i != j and heads[i] != heads[j]:
+                    candidates.add((i, j))
+    ordered = sorted(
+        candidates,
+        key=lambda pair: (
+            abs(rows[pair[0]]["components"][0][0] - rows[pair[1]]["components"][0][0]),
+            pair,
+        ),
+    )
+    return ordered[:limit], dict(
+        generated=len(ordered),
+        retained=min(limit, len(ordered)),
+        limit=limit,
+        frame_count=counts["retained"],
+        endpoint_alternatives_per_frame=16,
+    )
 
 
 def existence_atoms(message, rows, pairs, evidence):
