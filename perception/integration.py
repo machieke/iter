@@ -82,9 +82,11 @@ def append_context(messages, tools):
     config = load_config()
     if config is None:
         return messages, tools
-    if config.get("atomspace", {}).get("cycle10", False) or config.get(
-        "atomspace", {}
-    ).get("cycle11", False):
+    if (
+        config.get("atomspace", {}).get("cycle10", False)
+        or config.get("atomspace", {}).get("cycle11", False)
+        or config.get("atomspace", {}).get("cycle12", False)
+    ):
         from .atom_service import AtomClient
         from .contextual import contextual_snapshot
 

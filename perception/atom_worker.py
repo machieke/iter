@@ -20,7 +20,7 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
     connection = store.connection
     connection.execute("BEGIN IMMEDIATE")
     try:
-        if config.get("cycle10") or config.get("cycle11"):
+        if config.get("cycle10") or config.get("cycle11") or config.get("cycle12"):
             cursor = connection.execute(
                 "SELECT value FROM metadata WHERE key='atom_dispatches'"
             ).fetchone()
@@ -92,7 +92,7 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
             "UPDATE jobs SET status='running',attempts=attempts+1,lease_until=?,lease_token=? WHERE message_id=?",
             (time.time() + lease_seconds, token, message.message_id),
         )
-        if config.get("cycle10") or config.get("cycle11"):
+        if config.get("cycle10") or config.get("cycle11") or config.get("cycle12"):
             connection.execute(
                 "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
                 (str(turn + 1),),
@@ -117,9 +117,19 @@ def defer(store, message_id, token):
 
 async def run_atom_worker(config, once=False):
     options = config["atomspace"]
-    if options.get("policy", "fifo") not in {"fifo", "priority", "graph", "event"}:
+    if options.get("policy", "fifo") not in {
+        "fifo",
+        "priority",
+        "graph",
+        "event",
+        "task",
+        "random",
+        "local",
+    }:
         raise ValueError("Unknown atom worker policy")
-    if options.get("policy") == "event" and not options.get("cycle11"):
+    if options.get("policy") == "event" and not (
+        options.get("cycle11") or options.get("cycle12")
+    ):
         raise ValueError("Event policy requires opt-in Cycle 11")
     database = config_path(config, "database", ".semantic/state.sqlite3")
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +140,11 @@ async def run_atom_worker(config, once=False):
         client.apply("contextual-seeds-v1", seed_atoms())
         pipeline_class = AtomPipeline
         extra = {}
-        if options.get("cycle10", False) or options.get("cycle11", False):
+        if (
+            options.get("cycle10", False)
+            or options.get("cycle11", False)
+            or options.get("cycle12", False)
+        ):
             from .contextual import ContextPipeline
 
             pipeline_class = ContextPipeline
@@ -152,6 +166,23 @@ async def run_atom_worker(config, once=False):
             extra.update(
                 {k: options[k] for k in ("identity_policy", "roles") if k in options}
             )
+        if options.get("cycle12", False):
+            from .lazy_grounding import LazyPipeline
+
+            pipeline_class = LazyPipeline
+            extra = {
+                k: options[k]
+                for k in (
+                    "selection",
+                    "span_budget",
+                    "identity_policy",
+                    "antecedent_limit",
+                    "relation_policy",
+                    "top_k",
+                    "policy",
+                )
+                if k in options
+            }
         pipeline = pipeline_class(
             client,
             mode=options.get("mode", "hierarchical"),
@@ -171,6 +202,10 @@ async def run_atom_worker(config, once=False):
                     from .event_relation_encoder import EventRelationEncoder
 
                     encoder_class = EventRelationEncoder
+            if options.get("cycle12"):
+                from .lazy_encoder import LazyContextEncoder
+
+                encoder_class = LazyContextEncoder
             pipeline.encoder = encoder_class(**encoder_config)
         seconds = float(config.get("budget_seconds", 30))
         operations = int(config.get("max_operations", 5))
@@ -194,7 +229,10 @@ async def run_atom_worker(config, once=False):
                         Budget(seconds, operations),
                         int(options.get("max_stage", 4)),
                     )
-                    store.finish(message.message_id, token)
+                    if options.get("cycle12") and pipeline.work(message.message_id):
+                        defer(store, message.message_id, token)
+                    else:
+                        store.finish(message.message_id, token)
                     # Operational receipts only; semantic readback always queries native atoms.
                     print(
                         json.dumps(dict(message=message.message_id, stages=receipts)),

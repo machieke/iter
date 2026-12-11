@@ -1,0 +1,800 @@
+{
+  "cells": [
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "frozen",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "union",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "union",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "union",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "union",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "union",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "component",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "frozen",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "quotas",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "union",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "union",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "union",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "union",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "union",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 64,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 128,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 256,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 512,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "registration",
+      "dataset": "role",
+      "split": "development",
+      "policy": "high-recall",
+      "cap": 1024,
+      "status": "PLANNED_ADMISSION_DIAGNOSTIC"
+    },
+    {
+      "package": "storage",
+      "occurrences": 64,
+      "status": "FORECAST_BEFORE_ADMISSION"
+    },
+    {
+      "package": "storage",
+      "occurrences": 256,
+      "status": "FORECAST_BEFORE_ADMISSION"
+    },
+    {
+      "package": "storage",
+      "occurrences": 1024,
+      "status": "FORECAST_BEFORE_ADMISSION"
+    },
+    {
+      "package": "storage",
+      "occurrences": 4096,
+      "status": "FORECAST_BEFORE_ADMISSION"
+    },
+    {
+      "package": "storage",
+      "occurrences": 16384,
+      "status": "FORECAST_BEFORE_ADMISSION"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "none",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "none",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "none",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "none",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "lexical",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "lexical",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "lexical",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "lexical",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "contextual",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "contextual",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "contextual",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "contextual",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "learned",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "learned",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "learned",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "learned",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "graph",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "graph",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "graph",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "graph",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "fused",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "fused",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "fused",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "fused",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "immediate",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "immediate",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "immediate",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "immediate",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "strict",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "strict",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "strict",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "strict",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "deferred",
+      "bound": 16,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "deferred",
+      "bound": 32,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "deferred",
+      "bound": 64,
+      "status": "PLANNED"
+    },
+    {
+      "package": "identity",
+      "split": "development",
+      "policy": "deferred",
+      "bound": 128,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "baseline",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "ranked",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "local",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "cross-sentence",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "semantic",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "union",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "gold-endpoints",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "gold-candidates",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "relations",
+      "policy": "gold-predicates",
+      "limit": 256,
+      "status": "PLANNED"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-frozen",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-frozen",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-frozen",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-frozen",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-high-recall",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-high-recall",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-high-recall",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "eager-high-recall",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "fifo",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "fifo",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "fifo",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "fifo",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "random",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "random",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "random",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "random",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "local",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "local",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "local",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "local",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "event",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "event",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "event",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "event",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "task",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "task",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "task",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "task",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "oracle",
+      "operations": 16,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "oracle",
+      "operations": 32,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "oracle",
+      "operations": 64,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "anytime",
+      "policy": "oracle",
+      "operations": 128,
+      "status": "AUTHORED_ONLY_UNLESS_INDEPENDENT_GOLD_AVAILABLE"
+    },
+    {
+      "package": "full-contextual-graph",
+      "status": "BLOCKED_ANNOTATION"
+    },
+    {
+      "package": "downstream-qa",
+      "status": "BLOCKED_ANNOTATION"
+    },
+    {
+      "package": "independent-context-utility",
+      "status": "BLOCKED_ANNOTATION"
+    },
+    {
+      "package": "selective-calibration",
+      "status": "BLOCKED_ANNOTATION"
+    }
+  ],
+  "final_accessed": false
+}

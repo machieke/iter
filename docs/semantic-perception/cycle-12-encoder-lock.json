@@ -1,0 +1,151 @@
+{
+  "bge_contract": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "layer": "24",
+    "pooling": "mean-prefix",
+    "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "normalization": "l2-after-pooling",
+    "width": 1024,
+    "precision": "float32",
+    "transform_id": "original"
+  },
+  "threads": 2,
+  "model_precision": "float32",
+  "pool_accumulation": "float64",
+  "max_tokens": 512,
+  "overlap": 64,
+  "pool_controls": [
+    "mean-prefix",
+    "head-token",
+    "fixed-center-attention"
+  ],
+  "relation_feature_projection": "seed10 fixed Gaussian 1024x64, identical across endpoints, 6 pools plus direction/type/role fields",
+  "bge_assets": {
+    "spec": {
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "hidden_width": 1024,
+      "output_width": 1024,
+      "layers": 24,
+      "license": "mit",
+      "pooling": "cls",
+      "causal": false,
+      "mrl": false,
+      "remote_code_required": false,
+      "files": [
+        {
+          "name": "config.json",
+          "sha256": null,
+          "bytes": 687
+        },
+        {
+          "name": "pytorch_model.bin",
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+          "bytes": 2271145830
+        },
+        {
+          "name": "sentencepiece.bpe.model",
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "bytes": 5069051
+        },
+        {
+          "name": "special_tokens_map.json",
+          "sha256": null,
+          "bytes": 964
+        },
+        {
+          "name": "tokenizer.json",
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "bytes": 17098108
+        },
+        {
+          "name": "tokenizer_config.json",
+          "sha256": null,
+          "bytes": 444
+        }
+      ],
+      "source": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/README.md"
+    },
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+        "bytes": 687
+      },
+      {
+        "name": "pytorch_model.bin",
+        "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+        "bytes": 2271145830
+      },
+      {
+        "name": "sentencepiece.bpe.model",
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "bytes": 5069051
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+        "bytes": 964
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+        "bytes": 17098108
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4",
+        "bytes": 444
+      }
+    ]
+  },
+  "fastcoref_assets": {
+    "model": "biu-nlp/f-coref",
+    "revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "2d96a29d2ebd497d34580594f40ded241440411bcd83885b89d8fbb86189bc3b",
+        "bytes": 819
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862",
+        "bytes": 456356
+      },
+      {
+        "name": "pytorch_model.bin",
+        "sha256": "30ea6efe2bce49a857fe8aba41dcfe28b4147f77e3dec9f14100950bf4de1aa5",
+        "bytes": 362162101
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "bytes": 239
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "4b0608f76bb14eda47a3492aa22b0bdf167922aada04249816950b0993364c2a",
+        "bytes": 1355880
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "bb1975e5fd1f387d961e64ea6b674df48316f1de69169047eca851817e917ae1",
+        "bytes": 393
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e",
+        "bytes": 798293
+      }
+    ],
+    "remote_code": false
+  },
+  "reuse": "Exact pinned prior assets; no new model admission, no alignment sweep",
+  "lazy_cache": {
+    "bytes": 134217728,
+    "max_source_tokens": 8192,
+    "retention": "LRU derived token states only; no source or identity eviction"
+  }
+}

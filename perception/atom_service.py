@@ -47,9 +47,14 @@ class AtomClient:
             raise ValueError("Unknown atom type")
         return self.query([head] + [variable(str(i)) for i in range(n)])
 
-    def apply(self, delta_id, add=(), remove=()):
+    def apply(self, delta_id, add=(), remove=(), *, require=(), absent=()):
         return self.request(
-            "apply", delta_id=delta_id, add=list(add), remove=list(remove)
+            "apply",
+            delta_id=delta_id,
+            add=list(add),
+            remove=list(remove),
+            require=list(require),
+            absent=list(absent),
         )
 
     def stats(self):

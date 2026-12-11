@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-11T15:16:21.219644+00:00",
+  "pilot": "neural-pilot",
+  "successful": 2,
+  "measured_warm_document_seconds": 1.2868856098502874,
+  "measured_bytes_per_document": 3927917.5,
+  "admitted": {
+    "train": 256,
+    "development": 32,
+    "final": 48,
+    "cost_final": 24,
+    "cache_disabled_final": 24
+  },
+  "forecast_encoding_seconds": 1789.5742596387863,
+  "forecast_encoding_bytes": 5279121120.0,
+  "cost_control_reserve_seconds": 3600,
+  "verification_reserve_seconds": 600,
+  "absolute_deadline_unchanged": true,
+  "decision": "ADMIT complete cells under locked resource supervisor; fourfold warm/cached-size allowance, $0 paid compute"
+}

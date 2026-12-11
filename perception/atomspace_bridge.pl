@@ -41,14 +41,16 @@ allowed('DependsOn',2). allowed('Derived',6). allowed('Stage',3).
 allowed('Focus',4). allowed('Supersedes',3). allowed('View',5).
 allowed('Prior',4). allowed('Proposal',5). allowed('Episode',3).
 allowed('Annotation',4). allowed('Contains',2).
+allowed('Work',5). allowed('Refinement',6).
 
 valid_atom([Head|Args]) :- ground([Head|Args]), allowed(Head, N), length(Args,N).
-valid_removal([Head|Args]) :- memberchk(Head,['Active','Derived','DependsOn','Focus']),
+valid_removal([Head|Args]) :- memberchk(Head,['Active','Derived','DependsOn','Focus','Work']),
  valid_atom([Head|Args]).
 identity_head('Message'). identity_head('Occurrence'). identity_head('Concept').
 identity_head('Predicate'). identity_head('Referent'). identity_head('Event').
 identity_head('Proposition'). identity_head('Assertion'). identity_head('Evidence').
 identity_head('View').
+identity_head('Refinement').
 insert_unique(Term) :-
  (Term=[Head,ID|_],identity_head(Head),allowed(Head,Arity),Rest is Arity-1,length(Tail,Rest),
   once(match('&iter-perception',[Head,ID|Tail],Tail,Tail)),
@@ -57,10 +59,17 @@ insert_unique(Term) :-
  ; 'add-atom'('&iter-perception',Term,true) ).
 remove_term(Term) :- 'remove-atom'('&iter-perception',Term,true).
 
+present(Term) :- once(match('&iter-perception',Term,Term,Term)).
+guard_present(Term) :- (present(Term) -> true ; throw(error(stale_required_atom,Term))).
+guard_absent(Term) :- (present(Term) -> throw(error(stale_forbidden_atom,Term)) ; true).
+guards(R) :-
+ (get_dict(require,R,Required) -> decode(Required,[],_,Terms),maplist(guard_present,Terms) ; true),
+ (get_dict(absent,R,Absent) -> decode(Absent,[],_,Missing),maplist(guard_absent,Missing) ; true).
+
 dispatch(R, _{valid:true}) :- R.op == "validate", !,
  decode(R.add,[],EA,Adds), EA=[],maplist(valid_atom,Adds),
  decode(R.remove,[],ER,Removes), ER=[],maplist(valid_removal,Removes),
- snapshot((maplist(insert_unique,Adds),maplist(remove_term,Removes))).
+ snapshot((guards(R),maplist(insert_unique,Adds),maplist(remove_term,Removes))).
 dispatch(R, Result) :- R.op == "apply", !,
  decode(R.add,[],EA,Adds), EA=[], maplist(valid_atom,Adds),
  decode(R.remove,[],ER,Removes), ER=[],maplist(valid_removal,Removes),
@@ -68,7 +77,7 @@ dispatch(R, Result) :- R.op == "apply", !,
  transaction((
    ( once(match('&iter-perception',['Delta',ID,Old],Old,Old))
    -> (Old == Hash -> Result=_{replayed:true} ; throw(error(delta_identity_conflict,ID)))
-   ; maplist(insert_unique,Adds), maplist(remove_term,Removes),
+   ; guards(R),maplist(insert_unique,Adds), maplist(remove_term,Removes),
      insert_unique(['Delta',ID,Hash]),
      ( get_dict(fault,R,"rollback") -> throw(error(injected_rollback,ID)) ; true ),
      length(Adds,NA),length(Removes,NR),Result=_{replayed:false,added:NA,removed:NR}

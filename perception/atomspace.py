@@ -43,8 +43,10 @@ ARITIES = dict(
     Episode=3,
     Annotation=4,
     Contains=2,
+    Work=5,
+    Refinement=6,
 )
-REMOVABLE = {"Active", "Derived", "DependsOn", "Focus"}
+REMOVABLE = {"Active", "Derived", "DependsOn", "Focus", "Work"}
 
 
 def canonical(value):
@@ -243,7 +245,7 @@ class AtomSpace:
             raise ValueError("Unknown atom type")
         return self.query([head] + [variable(str(i)) for i in range(n)])
 
-    def apply(self, delta_id, add=(), remove=(), *, fault=None):
+    def apply(self, delta_id, add=(), remove=(), *, fault=None, require=(), absent=()):
         if not isinstance(delta_id, str) or not delta_id or len(delta_id) > 1024:
             raise ValueError("A bounded string delta identity is required")
         add, remove = list(add), list(remove)
@@ -254,6 +256,13 @@ class AtomSpace:
         for atom in remove:
             validate_atom(atom, removal=True)
         payload = dict(id=delta_id, add=add, remove=remove)
+        if require or absent:
+            require, absent = list(require), list(absent)
+            if len(require) + len(absent) > 1024:
+                raise ValueError("Transaction guard bound exceeded")
+            for atom in require + absent:
+                validate_term(atom, query=True)
+            payload.update(require=require, absent=absent)
         checksum = identity("delta", payload)
         request = dict(op="apply", hash=checksum, **payload)
         if len(canonical(request).encode()) > 4 * 1024 * 1024:
@@ -270,7 +279,15 @@ class AtomSpace:
             if fault == "rollback":
                 return self._request(dict(request, fault="rollback"))
             # Validate identity conflicts in a native snapshot before admitting a durable intent.
-            self._request(dict(op="validate", add=add, remove=remove))
+            self._request(
+                dict(
+                    op="validate",
+                    add=add,
+                    remove=remove,
+                    require=list(require),
+                    absent=list(absent),
+                )
+            )
             record = dict(
                 sequence=self.sequence + 1, previous=self.previous, request=request
             )
