@@ -150,11 +150,7 @@ async def run_atom_worker(config, once=False):
 
             pipeline_class = CompositionalPipeline
             extra.update(
-                {
-                    k: options[k]
-                    for k in ("identity_policy", "roles", "existence")
-                    if k in options
-                }
+                {k: options[k] for k in ("identity_policy", "roles") if k in options}
             )
         pipeline = pipeline_class(
             client,

@@ -292,7 +292,6 @@ class CompositionalPipeline(ContextPipeline):
         span_budget=64,
         identity_policy="strict",
         roles=True,
-        existence=True,
         **kwargs,
     ):
         if identity_policy not in {"none", "lexical", "strict", "balanced"}:
@@ -302,7 +301,6 @@ class CompositionalPipeline(ContextPipeline):
         )
         self.identity_policy = identity_policy
         self.roles_enabled = roles
-        self.existence = existence
 
     def completed_stage(self, message_id):
         stage = super().completed_stage(message_id)
