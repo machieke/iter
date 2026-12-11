@@ -1,0 +1,57 @@
+{
+  "model": {
+    "model": "biu-nlp/f-coref",
+    "revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "2d96a29d2ebd497d34580594f40ded241440411bcd83885b89d8fbb86189bc3b",
+        "bytes": 819
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862",
+        "bytes": 456356
+      },
+      {
+        "name": "pytorch_model.bin",
+        "sha256": "30ea6efe2bce49a857fe8aba41dcfe28b4147f77e3dec9f14100950bf4de1aa5",
+        "bytes": 362162101
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "bytes": 239
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "4b0608f76bb14eda47a3492aa22b0bdf167922aada04249816950b0993364c2a",
+        "bytes": 1355880
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "bb1975e5fd1f387d961e64ea6b674df48316f1de69169047eca851817e917ae1",
+        "bytes": 393
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e",
+        "bytes": 798293
+      }
+    ],
+    "remote_code": false
+  },
+  "pilot_seconds": 1.2911073993891478,
+  "pilot_documents": 2,
+  "guard_seconds": 8.559566067531705,
+  "admitted_documents": {
+    "development": 24,
+    "final": 48
+  },
+  "forecast_seconds": 462.21656764671206,
+  "deadline": "2026-12-11T16:24:49.920196+00:00",
+  "license": "MIT per pinned model card retained in .semantic/cycle-7/model-audit/biu-nlp--f-coref/README.md",
+  "license_source": "https://huggingface.co/biu-nlp/f-coref/blob/e91dfff12879495d882ba9460d0c5d5dd44ade59/README.md",
+  "local_srl": "UNAVAILABLE: no pinned local SRL weights in asset inventory",
+  "created_utc": "2026-12-11T13:07:50.382225+00:00"
+}
