@@ -3,7 +3,6 @@
 import argparse
 import json
 import time
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +23,7 @@ from .cycle4_corpus import save
 from .cycle8_corpus import sha
 from .cycle9_evaluate import prf, sets
 from .cycle10_relations import load, targets
-from .cycle11_common import cohort, message, interval, ROOT
+from .cycle11_common import cohort, message
 
 
 def train(cache, output):
@@ -43,7 +42,7 @@ def train(cache, output):
         record, vectors, doc = load(i, row, cache, extractor)
         spec = record["specs"]["gold"]
         labs, _, _ = targets(spec, row["labels"], True)
-        eligible = [k for k, l in enumerate(labs) if l]
+        eligible = [k for k, label in enumerate(labs) if label]
         for kind in WIDTHS:
             arrays[kind].extend(
                 event_features(message(row), doc, spec, vectors, kind)[eligible]
@@ -286,7 +285,7 @@ def evaluate(split, cache, fits, output, runtime):
                 predictions = (
                     models[model_name].predict(x)
                     if model_name != "ORACLE"
-                    else [(l[0] if l else "UNKNOWN", 0.0) for l in labels]
+                    else [(label[0] if label else "UNKNOWN", 0.0) for label in labels]
                 )
                 exist = pair_evidence(msg, doc, spec["rows"], spec["pairs"])
                 with AtomSpace(
@@ -337,7 +336,7 @@ def evaluate(split, cache, fits, output, runtime):
                     for k, (labs, (p, _)) in enumerate(zip(labels, predictions))
                     if labs
                 }
-                pg = {(k, l) for k, labs in enumerate(labels) for l in labs}
+                pg = {(k, label) for k, labs in enumerate(labels) for label in labs}
                 directed = {(h, t) for h, _, t in gold}
                 predicted_pairs = {(h, t) for h, _, t in predicted}
                 records.append(

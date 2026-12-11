@@ -617,19 +617,6 @@ class CompositionalPipeline(ContextPipeline):
 
     def _assertions(self, message, doc, refs, uncertain, speaker):
         frames, _ = self._event_frames(doc)
-        present = {
-            a[1]
-            for a in self.space.query(
-                [
-                    "Occurrence",
-                    V("id"),
-                    message.message_id,
-                    V("parts"),
-                    V("surface"),
-                    V("offset"),
-                ]
-            )
-        }
         # Lexical stage-zero tokens are not an excuse to bypass semantic selection.
         _, selected, _, _ = self._parse(message)
         allowed = {r["id"] for r in selected}
@@ -642,7 +629,6 @@ class CompositionalPipeline(ContextPipeline):
         removes = []
         built = {}
         claims = []
-        by_trigger = {f["trigger"]: f for f in frames}
 
         def build(frame, stack=()):
             key = (frame["trigger"], frame["kind"])

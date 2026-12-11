@@ -3,7 +3,6 @@
 import argparse
 import json
 import time
-import shutil
 import os
 from dataclasses import asdict
 from pathlib import Path

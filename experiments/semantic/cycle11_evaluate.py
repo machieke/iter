@@ -11,7 +11,7 @@ from scipy.optimize import linear_sum_assignment
 
 from perception.atom_lattice import occurrence
 from perception.atom_pipeline import AtomPipeline, seed_atoms, role
-from perception.atomspace import AtomSpace, canonical
+from perception.atomspace import AtomSpace
 from perception.composition import (
     CompositionalPipeline,
     RoleLattice,

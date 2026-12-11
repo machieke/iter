@@ -1,8 +1,6 @@
 """Native no-link and gold-antecedent candidate oracles with bounded antecedents."""
 
 import argparse
-import json
-from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -40,7 +38,6 @@ def run(split, output, runtime):
         ]:
             for mode in ("no-link", "antecedent-oracle"):
                 refs = {}
-                links = []
                 eligible = hits = 0
                 for i, span in enumerate(spans):
                     candidates = spans[max(0, i - 32) : i]

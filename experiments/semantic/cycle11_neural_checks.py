@@ -64,7 +64,9 @@ def run(output, split, cache, runtime, verification=False):
     extractor = LatticeExtractor()
     records = []
     failed_inputs = []
-    for i, row in enumerate(cohort(split)[: 1 if verification else 24]):
+    for i, row in enumerate(cohort(split)[:24]):
+        if verification and records:
+            break
         header = json.loads((Path(cache) / f"{i}.json").read_text())
         if header.get("failure"):
             failed_inputs.append(dict(id=row["id"], failure=header["failure"]))
