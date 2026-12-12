@@ -239,3 +239,67 @@ def test_native_frontier_matches_bounded_candidate_set(tmp_path, extractor, poli
             if a[2] == "DOCUMENT_RELATION"
         }
         assert actual == {(a, b) for a, b, _ in expected}
+
+
+def test_selection_only_stream_bounds_cache_without_changing_scores(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+    import perception.joint_grounding as joint
+
+    monkeypatch.setattr(joint, "VECTOR_LIMIT", 64)
+
+    class Encoder:
+        contracts = {"mean-prefix": SimpleNamespace(identity="authored-cache-fixture")}
+
+        def encode(self, text, rows, budget=None):
+            return {
+                "mean-prefix": np.asarray(
+                    [
+                        np.full(1024, (i + 1) / 1000, dtype=np.float32)
+                        for i in range(len(rows))
+                    ]
+                )
+            }, {"forward_calls": 0, "mock": True}
+
+        def attach(self, message, rows, budget):
+            return [], {"forward_calls": 0, "mock": True}
+
+    ranker = SimpleNamespace(
+        contextual=True,
+        contract="authored-cache-ranker",
+        predict=lambda x: x[:, -16:].sum(1),
+    )
+    ex = RegistrationLattice("high-recall", 64)
+    with AtomSpace(tmp_path / "stream", RUNTIME) as space:
+        p = JointPipeline(
+            space, ex, encoder=Encoder(), selector="independent", selected_budget=32
+        )
+        p.ranker = ranker
+        for i in range(3):
+            m = Message(
+                f"cache-{i}",
+                "fixture",
+                "author",
+                "2026",
+                " ".join(f"Entity{i}_{j}" for j in range(72)) + " arrived.",
+                f"cache-context-{i}",
+            )
+            with pytest.raises(BudgetExhausted):
+                p.run(m, Budget(120, 1))
+            rows = p.rows(m.message_id)
+            assert len(p.vectors) <= 64
+            assert {r["id"] for r in rows} <= set(p.vectors)
+            with AtomSpace(tmp_path / f"isolated-{i}", RUNTIME) as isolated:
+                fresh = JointPipeline(
+                    isolated,
+                    ex,
+                    encoder=Encoder(),
+                    selector="independent",
+                    selected_budget=32,
+                )
+                fresh.ranker = ranker
+                with pytest.raises(BudgetExhausted):
+                    fresh.run(m, Budget(120, 1))
+                assert p.selection(m.message_id)[1] == fresh.selection(m.message_id)[1]
+            assert not space.atoms("Support")

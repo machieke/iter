@@ -1,0 +1,22 @@
+{
+  "frozen_evaluation_revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+  "kind": "Cache lifecycle compatibility repair",
+  "reason": "Selection-only calls could retain more than the existing 4096-vector cache limit until later representation. The same retention limit is now enforced immediately and current-source pools are protected during restoration.",
+  "files": {
+    "perception/joint_grounding.py": {
+      "frozen_sha256": "75e6b5357039deba2a5e5662fa3c08f26b90a29036bcbdce25585dd5f4d8c140",
+      "repaired_sha256": "1cda2c81eb13b2bb95541fb3ccdc9b11e71d77f76c08213838e11b3411e954ad"
+    },
+    "tests/test_semantic_cycle13.py": {
+      "frozen_sha256": "6323b9092142594cffc526e14be30b76f2143638287dac73068962ae298adea3",
+      "repaired_sha256": "9e4559e62c4f720e6ee740fb0c4d864ba6b668228a825da4379d5799768fbb71"
+    }
+  },
+  "semantic_retuning": false,
+  "selection_lock_unchanged": true,
+  "models_features_thresholds_budgets_unchanged": true,
+  "final_component_metrics_runtime": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+  "final_component_metrics_recomputed": false,
+  "regression": "A repeated native selection-only stream remains bounded and emits exactly the same selections and raw scores as isolated source processing. Test capacity is reduced to 64 to exercise eviction without neural or large-store overhead.",
+  "verification": "Separate committed compatibility checkout: full suite, native rebuild and development cache-disabled inference. Frozen final evidence remains attributed to its original revision."
+}

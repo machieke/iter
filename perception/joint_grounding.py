@@ -10,6 +10,9 @@ from .semantic_selection import CONTRACT, MentionRanker, select
 from .semantic_neighborhoods import CONTRACT as NEIGHBOR_CONTRACT, neighbors
 
 
+VECTOR_LIMIT = 4096
+
+
 class JointPipeline(LazyPipeline):
     def __init__(
         self,
@@ -74,6 +77,17 @@ class JointPipeline(LazyPipeline):
             neighborhood_budget,
             neighborhood_fanout,
         )
+
+    def _remember_vectors(self, values, keep=()):
+        # Cache retention is not semantic state. Retain the current bounded source
+        # before evicting older reconstructible pools, including selection-only calls.
+        self.vectors.update(values)
+        for occurrence_id in dict.fromkeys([*values, *keep]):
+            if occurrence_id in self.vectors:
+                value = self.vectors.pop(occurrence_id)
+                self.vectors[occurrence_id] = value
+        while len(self.vectors) > VECTOR_LIMIT:
+            self.vectors.pop(next(iter(self.vectors)))
 
     @property
     def operation_contract(self):
@@ -323,7 +337,7 @@ class JointPipeline(LazyPipeline):
                 if self.encoder is None:
                     raise ValueError("Contextual selector requires its encoder")
                 outputs, cost = self.encoder.encode(message.content, rows, budget)
-                self.vectors.update(
+                self._remember_vectors(
                     {r["id"]: v for r, v in zip(rows, outputs["mean-prefix"])}
                 )
             prior_scores = {}
@@ -657,8 +671,9 @@ class JointPipeline(LazyPipeline):
                     outputs, restoration = self.encoder.encode(
                         message.content, missing, budget
                     )
-                    self.vectors.update(
-                        {r["id"]: v for r, v in zip(missing, outputs["mean-prefix"])}
+                    self._remember_vectors(
+                        {r["id"]: v for r, v in zip(missing, outputs["mean-prefix"])},
+                        keep=[r["id"] for r in rows],
                     )
                     detail["context_restoration"] = restoration
             if self.relation_policy == "lazy":
