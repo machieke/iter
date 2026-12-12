@@ -1,0 +1,13 @@
+# Cycle 13 development decisions and limits
+
+Before sealed final access, the source-disjoint development comparisons selected a contextual mention ranker with greedy typed competition at 64 spans and factor 0.25. Selection preserves all registered occurrences. Native role argument registration is therefore unchanged; selected-head diagnostics and downstream composition remain separate endpoints.
+
+The joint role assignment and selected independent composition tied on the development component metrics. Both repaired part of Cycle 12's role-head binding loss, but the development gain over frozen Cycle 11 was below the five-point gate. The joint arm remains a diagnostic comparison, not a demonstrated quality improvement from joint factors. Its fixed role policy is syntax selection at 64; it is explicitly distinct from the learned Re-DocRED entity-mention selector.
+
+At 256 pairs the development global score ordering outperformed fair lazy ordering in candidate recall. The implementation therefore supports a bounded native plan for each comparison policy, followed by resumable per-anchor dispatch. The lazy arm remains separately reported. Candidate generation searches registered alternatives; its expansion cost is materially larger than frozen ranked retrieval. Equal pair counts do not establish equal cost.
+
+Three source-resampled seeds are used for each learned mention and predicate family. The classifier comparison is positive-only, with annotation-relative end-to-end predictions. Unannotated relations are unverified, not certified absent. A gold endpoint/predicate intervention is never an automatic score. Three-seed fitting does not make the deterministic parser or pretrained FastCoref newly trained.
+
+The initial native tests caught immutable referent metadata reuse and an unsupported counter deletion; counter versions now use guarded Active markers. The first anytime attempt used a base AtomSpace without the query-counting wrapper; the retry uses the actual instrumented bridge. The first main-loop harness expected the old initial state name; initial native rows now correctly report REGISTERED. Slow development neighborhood and classifier sweeps were interrupted and replaced by shared-prefix generation and batched native comparison readback. All attempts and their costs remain in the failure census. These changes precede final access.
+
+Archive work is deferred. Full contextual scope, calibrated selective identity, independent graph/QA and independent scheduling utility remain blocked by missing annotations. Broad model alignment and ontology expansion remain suspended.

@@ -17,12 +17,16 @@ from .storage import SQLiteStore
 
 def claim_priority(store, pipeline, config, turn, lease_seconds):
     """Fair bounded priority across contexts; FIFO within each conversation."""
-    if config.get("cycle12"):
+    if config.get("cycle12") or config.get("cycle13"):
         return claim_registration(store, pipeline, config, lease_seconds)
     connection = store.connection
     connection.execute("BEGIN IMMEDIATE")
     try:
-        if config.get("cycle10") or config.get("cycle11") or config.get("cycle12"):
+        if (
+            config.get("cycle10")
+            or config.get("cycle11")
+            or (config.get("cycle12") or config.get("cycle13"))
+        ):
             cursor = connection.execute(
                 "SELECT value FROM metadata WHERE key='atom_dispatches'"
             ).fetchone()
@@ -94,7 +98,11 @@ def claim_priority(store, pipeline, config, turn, lease_seconds):
             "UPDATE jobs SET status='running',attempts=attempts+1,lease_until=?,lease_token=? WHERE message_id=?",
             (time.time() + lease_seconds, token, message.message_id),
         )
-        if config.get("cycle10") or config.get("cycle11") or config.get("cycle12"):
+        if (
+            config.get("cycle10")
+            or config.get("cycle11")
+            or (config.get("cycle12") or config.get("cycle13"))
+        ):
             connection.execute(
                 "INSERT OR REPLACE INTO metadata(key,value) VALUES ('atom_dispatches',?)",
                 (str(turn + 1),),
@@ -209,7 +217,7 @@ async def run_atom_worker(config, once=False):
     }:
         raise ValueError("Unknown atom worker policy")
     if options.get("policy") == "event" and not (
-        options.get("cycle11") or options.get("cycle12")
+        options.get("cycle11") or (options.get("cycle12") or options.get("cycle13"))
     ):
         raise ValueError("Event policy requires opt-in Cycle 11")
     database = config_path(config, "database", ".semantic/state.sqlite3")
@@ -224,7 +232,7 @@ async def run_atom_worker(config, once=False):
         if (
             options.get("cycle10", False)
             or options.get("cycle11", False)
-            or options.get("cycle12", False)
+            or (options.get("cycle12", False) or options.get("cycle13", False))
         ):
             from .contextual import ContextPipeline
 
@@ -247,7 +255,7 @@ async def run_atom_worker(config, once=False):
             extra.update(
                 {k: options[k] for k in ("identity_policy", "roles") if k in options}
             )
-        if options.get("cycle12", False):
+        if options.get("cycle12", False) or options.get("cycle13", False):
             from .lazy_grounding import LazyPipeline
 
             pipeline_class = LazyPipeline
@@ -264,6 +272,27 @@ async def run_atom_worker(config, once=False):
                 )
                 if k in options
             }
+        if options.get("cycle13"):
+            from .joint_grounding import JointPipeline
+
+            pipeline_class = JointPipeline
+            extra.update(
+                {
+                    k: options[k]
+                    for k in (
+                        "selector",
+                        "use_priors",
+                        "predicate_model",
+                        "predicate_features",
+                        "selected_budget",
+                        "selection_factor",
+                        "selection_model",
+                        "composition",
+                        "neighborhood_budget",
+                    )
+                    if k in options
+                }
+            )
         pipeline = pipeline_class(
             client,
             mode=options.get("mode", "hierarchical"),
@@ -283,12 +312,14 @@ async def run_atom_worker(config, once=False):
                     from .event_relation_encoder import EventRelationEncoder
 
                     encoder_class = EventRelationEncoder
-            if options.get("cycle12"):
+            if options.get("cycle12") or options.get("cycle13"):
                 from .lazy_encoder import LazyContextEncoder
 
                 encoder_class = LazyContextEncoder
             pipeline.encoder = encoder_class(**encoder_config)
-        if options.get("cycle12") and options.get("learned_coreference"):
+        if (options.get("cycle12") or options.get("cycle13")) and options.get(
+            "learned_coreference"
+        ):
             from .learned_coreference import FastCorefEvidence
 
             resolver = options["learned_coreference"]
@@ -313,12 +344,11 @@ async def run_atom_worker(config, once=False):
                 turn += 1
                 try:
                     if (
-                        options.get("cycle12")
-                        and not store.connection.execute(
-                            "SELECT 1 FROM metadata WHERE key=?",
-                            ("registered:" + message.message_id,),
-                        ).fetchone()
-                    ):
+                        options.get("cycle12") or options.get("cycle13")
+                    ) and not store.connection.execute(
+                        "SELECT 1 FROM metadata WHERE key=?",
+                        ("registered:" + message.message_id,),
+                    ).fetchone():
                         receipt = pipeline.register(message, Budget(seconds, 0))
                         with store.connection:
                             store.connection.execute(
@@ -348,7 +378,9 @@ async def run_atom_worker(config, once=False):
                         Budget(seconds, operations),
                         int(options.get("max_stage", 4)),
                     )
-                    if options.get("cycle12") and pipeline.work(message.message_id):
+                    if (
+                        options.get("cycle12") or options.get("cycle13")
+                    ) and pipeline.work(message.message_id):
                         defer(store, message.message_id, token)
                     else:
                         store.finish(message.message_id, token)

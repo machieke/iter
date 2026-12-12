@@ -85,7 +85,10 @@ def append_context(messages, tools):
     if (
         config.get("atomspace", {}).get("cycle10", False)
         or config.get("atomspace", {}).get("cycle11", False)
-        or config.get("atomspace", {}).get("cycle12", False)
+        or (
+            config.get("atomspace", {}).get("cycle12", False)
+            or config.get("atomspace", {}).get("cycle13", False)
+        )
     ):
         from .atom_service import AtomClient
         from .contextual import contextual_snapshot
@@ -94,7 +97,9 @@ def append_context(messages, tools):
         snapshot = contextual_snapshot(
             space, os.getenv("ITER_CONVERSATION_ID", "iter-default")
         )
-        if config.get("atomspace", {}).get("cycle12"):
+        if config.get("atomspace", {}).get("cycle12") or config.get(
+            "atomspace", {}
+        ).get("cycle13"):
             from .atomspace import variable as V
 
             pending = space.query(

@@ -1,0 +1,62 @@
+{
+  "source": "https://github.com/tonytan48/Re-DocRED",
+  "revision": "ccfb54f5ddf5836027c87badda10f6dfc56efaac",
+  "source_sha256": {
+    "train": "c40a137a1c57f3e2daaf5ebf511eaa1518f9305ffaa3052d46271921a91826f2",
+    "dev": "051ee1d057204a5d08ef5502beacdadf191245b5eaf0e29ec2c607cf002c016f",
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c"
+  },
+  "prior_cohort_sha256": {
+    ".semantic/cycle-8/redocred-corpus.json": "7404cfcee34b64ae37ebadac653561288f2fa54f470561afa98f7ad782daaadc",
+    ".semantic/cycle-9/component-corpus.json": "c89a13cfcb75735fa9c59a2f6d5bf43dff5be7d2f7ec8d2f9061c060730fc58d",
+    ".semantic/cycle-10/component-corpus.json": "5deab7827d8e3ef0207b855f6aa2c4740900c2a122670960112b0996f1ced535",
+    ".semantic/cycle-11/component-corpus.json": "20ecffe3806c3e69d1222e37450a6b328dcda608d72d569b3bed83703b7cdca9",
+    ".semantic/cycle-12/component-corpus.json": "ebdcd3bc9f535c436605699d58b13238500a2bc7d7d9eab8e4247d6208cfe9e8",
+    ".semantic/cycle-11/role-corpus.json": "f618e6c35e0af1cbc37af01b7fbda5725f8ab82d71dd462c32244eb4ca5a781e",
+    ".semantic/cycle-12/role-corpus.json": "7665cdfef22d2e142abf20640072d28107faaad8ef6c36aa2ed262e16d0458e8"
+  },
+  "requested": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 96
+  },
+  "exclusions": {
+    "train_duplicate_entries_removed": 20,
+    "train_exposed_source": 1472,
+    "train_ambiguous_identity_source": 6,
+    "train_hash_cap": 1319,
+    "calibration_duplicate_entries_removed": 4,
+    "calibration_exposed_source": 144,
+    "calibration_hash_cap": 52,
+    "development_duplicate_entries_removed": 2,
+    "development_exposed_source": 152,
+    "development_ambiguous_identity_source": 1,
+    "development_hash_cap": 55,
+    "final_exposed_source": 464,
+    "final_duplicate_entries_removed": 0
+  },
+  "annotation_scope": "Human entity clusters and relations only; duplicates removed and ambiguous exact-span identities excluded before locking",
+  "license": "MIT repository; Wikipedia/Wikidata text outside Git",
+  "counts": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 36
+  },
+  "groups": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 36
+  },
+  "artifacts": {
+    "component-corpus.json": "a2ec34341586aa435ba0a662e4bbb3c7d35980e4e4d3d250334a4f1ef7e2f667",
+    "component-final-labels.json": "ed105616d16850d1b667b094f63d77ad6f3c541ed8238221005ae2cef24083e6",
+    "component-manifest.json": "4d5b6a8971827dd82cba75ded37f71cc6e949a5ca4e9c620cb11ac5351129f64"
+  },
+  "full_semantic_gate": "BLOCKED_ANNOTATION",
+  "independent_reviewed_messages": 0,
+  "independent_reviewed_sequences": 0,
+  "deduplication": "Source grouping, normalized full text and five-token Jaccard >=.8 versus prior exposed contexts and within cohort"
+}

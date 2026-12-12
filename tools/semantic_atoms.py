@@ -1,6 +1,6 @@
 """Read actual contextual atoms from the opt-in local PeTTa service."""
 
-DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, occurrences, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
+DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, occurrences, selected, unselected, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
 
 
 def run(action, payload):
@@ -24,10 +24,16 @@ def run(action, payload):
         from perception.composition import CompositionalPipeline
 
         pipeline_class = CompositionalPipeline
-    if config.get("atomspace", {}).get("cycle12"):
+    if config.get("atomspace", {}).get("cycle12") or config.get("atomspace", {}).get(
+        "cycle13"
+    ):
         from perception.lazy_grounding import LazyPipeline
 
         pipeline_class = LazyPipeline
+    if config.get("atomspace", {}).get("cycle13"):
+        from perception.joint_grounding import JointPipeline
+
+        pipeline_class = JointPipeline
     context = options.get(
         "conversation_id", os.getenv("ITER_CONVERSATION_ID", "iter-default")
     )
@@ -64,7 +70,7 @@ def run(action, payload):
             if not result and offset < total
             else "BOUNDED_PAGE",
         )
-    elif action == "occurrences":
+    elif action in {"occurrences", "selected", "unselected"}:
         from perception.lazy_grounding import LazyPipeline
 
         message_id = options["message_id"]
@@ -81,7 +87,17 @@ def run(action, payload):
         ):
             raise ValueError("Message outside requested context")
         offset = max(0, int(options.get("offset", 0)))
-        states = LazyPipeline(space).state(message_id, 1024)
+        states = (
+            pipeline_class
+            if config.get("atomspace", {}).get("cycle13")
+            else LazyPipeline
+        )(space).state(message_id, 1024)
+        if action in {"selected", "unselected"}:
+            states = [
+                r
+                for r in states
+                if (r.get("selected") == "SELECTED") == (action == "selected")
+            ]
         result = states[offset : offset + min(16, max(1, int(options.get("limit", 4))))]
         while result and len(json.dumps(result, ensure_ascii=False)) > 3800:
             result.pop()
@@ -155,14 +171,20 @@ def run(action, payload):
             not (
                 config.get("atomspace", {}).get("cycle10")
                 or config.get("atomspace", {}).get("cycle11")
-                or config.get("atomspace", {}).get("cycle12")
+                or (
+                    config.get("atomspace", {}).get("cycle12")
+                    or config.get("atomspace", {}).get("cycle13")
+                )
             )
             or interpreter is None
         ):
             raise ValueError(
                 "Refinement requires opt-in contextual pipeline and configured worker_python"
             )
-        if options.get("occurrence_id") and config.get("atomspace", {}).get("cycle12"):
+        if options.get("occurrence_id") and (
+            config.get("atomspace", {}).get("cycle12")
+            or config.get("atomspace", {}).get("cycle13")
+        ):
             from perception.atomspace import identity
 
             occurrence_id = options["occurrence_id"]
