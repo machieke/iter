@@ -1,0 +1,673 @@
+{
+  "validation": {
+    "status": "PASS",
+    "restart_exact": true,
+    "rebuild_exact": true,
+    "rebuild_excludes": [
+      "Delta transaction hashes",
+      "OPERATION_COST timing telemetry"
+    ],
+    "equivalence": [
+      true,
+      true,
+      false
+    ],
+    "contrastive": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "main": {
+    "status": "PASS",
+    "actual_entrypoint": "iter.metta !(main)",
+    "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+    "model_transport": "loopback scripted OpenAI-compatible responses, no live generative quality",
+    "paid_calls": 0,
+    "command": [
+      "swipl",
+      "-q",
+      "-s",
+      "/tmp/iter-cycle13-verify-cfe32f0/experiments/semantic/cycle10_main.pl",
+      "--",
+      "/tmp/iter-cycle5-petta-clean-akvg6w11",
+      "/tmp/iter-cycle13-verify-cfe32f0/iter.metta"
+    ],
+    "controlled_shutdown": "Normal main return after 16 cycles via opt-in ITER_MAX_CYCLES",
+    "main_exit_code": 0,
+    "request_count": 16,
+    "context_injected_requests": 16,
+    "seconds": 78.46419621258974,
+    "restart_exact": true,
+    "registered_before_interpretation": true,
+    "sender_isolation": "Separate native scenario and test suite",
+    "original_channel_text_preserved": true,
+    "peTTa_runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+    "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9"
+  },
+  "private_artifacts": {
+    "fresh-verification/native/results.json": "51d884c6f9184d9140601b2acb67470a9e15aa33a3ab285e42f89ded68861e68",
+    "fresh-verification/main-isolated/receipt.json": "e3c67d82b5a20ad90f8bd858205dbd3854498ca35cdb190ff5c9b2f7b841d6d5",
+    "fresh-verification/neural/controls.json": "3b0574afedf8684ed8609cf4399c261324885cfce67069ab50aec5e4f9c45435"
+  },
+  "constraints": {
+    "selection": [
+      {
+        "seed": 0,
+        "method": "independent",
+        "objective": 3.703098713612146,
+        "exact": 3.731747971576297,
+        "gap": 0.028649257964151076,
+        "expansions": 0,
+        "seconds": 2.687610685825348e-05,
+        "edges": 52
+      },
+      {
+        "seed": 0,
+        "method": "greedy",
+        "objective": 3.731747971576297,
+        "exact": 3.731747971576297,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 5.783699452877045e-05,
+        "edges": 52
+      },
+      {
+        "seed": 0,
+        "method": "beam",
+        "objective": 3.731747971576297,
+        "exact": 3.731747971576297,
+        "gap": 0.0,
+        "expansions": 47,
+        "seconds": 0.0003267712891101837,
+        "edges": 52
+      },
+      {
+        "seed": 0,
+        "method": "joint",
+        "objective": 3.731747971576297,
+        "exact": 3.731747971576297,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00024627335369586945,
+        "edges": 52
+      },
+      {
+        "seed": 1,
+        "method": "independent",
+        "objective": 1.954805100983076,
+        "exact": 3.745142778661004,
+        "gap": 1.790337677677928,
+        "expansions": 0,
+        "seconds": 1.7916783690452576e-05,
+        "edges": 43
+      },
+      {
+        "seed": 1,
+        "method": "greedy",
+        "objective": 3.426865666965373,
+        "exact": 3.745142778661004,
+        "gap": 0.3182771116956311,
+        "expansions": 42,
+        "seconds": 3.697723150253296e-05,
+        "edges": 43
+      },
+      {
+        "seed": 1,
+        "method": "beam",
+        "objective": 3.7451427786610036,
+        "exact": 3.745142778661004,
+        "gap": 4.440892098500626e-16,
+        "expansions": 29,
+        "seconds": 0.00015150196850299835,
+        "edges": 43
+      },
+      {
+        "seed": 1,
+        "method": "joint",
+        "objective": 3.426865666965373,
+        "exact": 3.745142778661004,
+        "gap": 0.3182771116956311,
+        "expansions": 74,
+        "seconds": 0.0001940801739692688,
+        "edges": 43
+      },
+      {
+        "seed": 2,
+        "method": "independent",
+        "objective": 4.245247292611828,
+        "exact": 4.898890511283442,
+        "gap": 0.6536432186716139,
+        "expansions": 0,
+        "seconds": 1.6007572412490845e-05,
+        "edges": 47
+      },
+      {
+        "seed": 2,
+        "method": "greedy",
+        "objective": 4.898890511283442,
+        "exact": 4.898890511283442,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 3.227218985557556e-05,
+        "edges": 47
+      },
+      {
+        "seed": 2,
+        "method": "beam",
+        "objective": 4.898890511283442,
+        "exact": 4.898890511283442,
+        "gap": 0.0,
+        "expansions": 26,
+        "seconds": 0.00011787936091423035,
+        "edges": 47
+      },
+      {
+        "seed": 2,
+        "method": "joint",
+        "objective": 4.898890511283442,
+        "exact": 4.898890511283442,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00014991126954555511,
+        "edges": 47
+      },
+      {
+        "seed": 3,
+        "method": "independent",
+        "objective": 5.6578040979837665,
+        "exact": 6.357772873613798,
+        "gap": 0.6999687756300315,
+        "expansions": 0,
+        "seconds": 1.58604234457016e-05,
+        "edges": 52
+      },
+      {
+        "seed": 3,
+        "method": "greedy",
+        "objective": 6.357772873613798,
+        "exact": 6.357772873613798,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 3.542378544807434e-05,
+        "edges": 52
+      },
+      {
+        "seed": 3,
+        "method": "beam",
+        "objective": 6.357772873613798,
+        "exact": 6.357772873613798,
+        "gap": 0.0,
+        "expansions": 45,
+        "seconds": 0.0002119150012731552,
+        "edges": 52
+      },
+      {
+        "seed": 3,
+        "method": "joint",
+        "objective": 6.357772873613798,
+        "exact": 6.357772873613798,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00018941611051559448,
+        "edges": 52
+      },
+      {
+        "seed": 4,
+        "method": "independent",
+        "objective": 2.940269649531765,
+        "exact": 4.243294508482982,
+        "gap": 1.3030248589512166,
+        "expansions": 0,
+        "seconds": 1.5888363122940063e-05,
+        "edges": 51
+      },
+      {
+        "seed": 4,
+        "method": "greedy",
+        "objective": 4.243294508482982,
+        "exact": 4.243294508482982,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 3.5297125577926636e-05,
+        "edges": 51
+      },
+      {
+        "seed": 4,
+        "method": "beam",
+        "objective": 4.243294508482982,
+        "exact": 4.243294508482982,
+        "gap": 0.0,
+        "expansions": 39,
+        "seconds": 0.00015420280396938324,
+        "edges": 51
+      },
+      {
+        "seed": 4,
+        "method": "joint",
+        "objective": 4.243294508482982,
+        "exact": 4.243294508482982,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00018754228949546814,
+        "edges": 51
+      },
+      {
+        "seed": 5,
+        "method": "independent",
+        "objective": 2.190020584248333,
+        "exact": 3.3212137240875625,
+        "gap": 1.1311931398392296,
+        "expansions": 0,
+        "seconds": 1.6219913959503174e-05,
+        "edges": 49
+      },
+      {
+        "seed": 5,
+        "method": "greedy",
+        "objective": 3.3212137240875625,
+        "exact": 3.3212137240875625,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 3.427639603614807e-05,
+        "edges": 49
+      },
+      {
+        "seed": 5,
+        "method": "beam",
+        "objective": 3.3212137240875625,
+        "exact": 3.3212137240875625,
+        "gap": 0.0,
+        "expansions": 50,
+        "seconds": 0.00019247643649578094,
+        "edges": 49
+      },
+      {
+        "seed": 5,
+        "method": "joint",
+        "objective": 3.3212137240875625,
+        "exact": 3.3212137240875625,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.0001622326672077179,
+        "edges": 49
+      },
+      {
+        "seed": 6,
+        "method": "independent",
+        "objective": 2.978866736273581,
+        "exact": 6.041116949874313,
+        "gap": 3.0622502136007324,
+        "expansions": 0,
+        "seconds": 1.9023194909095764e-05,
+        "edges": 46
+      },
+      {
+        "seed": 6,
+        "method": "greedy",
+        "objective": 6.041116949874313,
+        "exact": 6.041116949874313,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 3.714114427566528e-05,
+        "edges": 46
+      },
+      {
+        "seed": 6,
+        "method": "beam",
+        "objective": 6.041116949874313,
+        "exact": 6.041116949874313,
+        "gap": 0.0,
+        "expansions": 33,
+        "seconds": 0.000185476616024971,
+        "edges": 46
+      },
+      {
+        "seed": 6,
+        "method": "joint",
+        "objective": 6.041116949874313,
+        "exact": 6.041116949874313,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00018116645514965057,
+        "edges": 46
+      },
+      {
+        "seed": 7,
+        "method": "independent",
+        "objective": 0.7356898414082624,
+        "exact": 3.4881744572572746,
+        "gap": 2.752484615849012,
+        "expansions": 0,
+        "seconds": 1.6164034605026245e-05,
+        "edges": 52
+      },
+      {
+        "seed": 7,
+        "method": "greedy",
+        "objective": 3.488174457257275,
+        "exact": 3.4881744572572746,
+        "gap": -4.440892098500626e-16,
+        "expansions": 42,
+        "seconds": 3.250874578952789e-05,
+        "edges": 52
+      },
+      {
+        "seed": 7,
+        "method": "beam",
+        "objective": 3.488174457257275,
+        "exact": 3.4881744572572746,
+        "gap": -4.440892098500626e-16,
+        "expansions": 38,
+        "seconds": 0.00016183964908123016,
+        "edges": 52
+      },
+      {
+        "seed": 7,
+        "method": "joint",
+        "objective": 3.488174457257275,
+        "exact": 3.4881744572572746,
+        "gap": -4.440892098500626e-16,
+        "expansions": 74,
+        "seconds": 0.0001536402851343155,
+        "edges": 52
+      },
+      {
+        "seed": 8,
+        "method": "independent",
+        "objective": 4.610175764743008,
+        "exact": 4.610175764743008,
+        "gap": 0.0,
+        "expansions": 0,
+        "seconds": 2.5816261768341064e-05,
+        "edges": 45
+      },
+      {
+        "seed": 8,
+        "method": "greedy",
+        "objective": 4.610175764743007,
+        "exact": 4.610175764743008,
+        "gap": 1.7763568394002505e-15,
+        "expansions": 42,
+        "seconds": 5.1120296120643616e-05,
+        "edges": 45
+      },
+      {
+        "seed": 8,
+        "method": "beam",
+        "objective": 4.610175764743008,
+        "exact": 4.610175764743008,
+        "gap": 0.0,
+        "expansions": 53,
+        "seconds": 0.00019731931388378143,
+        "edges": 45
+      },
+      {
+        "seed": 8,
+        "method": "joint",
+        "objective": 4.610175764743007,
+        "exact": 4.610175764743008,
+        "gap": 1.7763568394002505e-15,
+        "expansions": 74,
+        "seconds": 0.00015419162809848785,
+        "edges": 45
+      },
+      {
+        "seed": 9,
+        "method": "independent",
+        "objective": 2.940467129814735,
+        "exact": 4.427212159337071,
+        "gap": 1.4867450295223357,
+        "expansions": 0,
+        "seconds": 1.597963273525238e-05,
+        "edges": 53
+      },
+      {
+        "seed": 9,
+        "method": "greedy",
+        "objective": 4.4272121593370715,
+        "exact": 4.427212159337071,
+        "gap": -8.881784197001252e-16,
+        "expansions": 42,
+        "seconds": 3.094971179962158e-05,
+        "edges": 53
+      },
+      {
+        "seed": 9,
+        "method": "beam",
+        "objective": 4.427212159337071,
+        "exact": 4.427212159337071,
+        "gap": 0.0,
+        "expansions": 49,
+        "seconds": 0.00018207170069217682,
+        "edges": 53
+      },
+      {
+        "seed": 9,
+        "method": "joint",
+        "objective": 4.4272121593370715,
+        "exact": 4.427212159337071,
+        "gap": -8.881784197001252e-16,
+        "expansions": 74,
+        "seconds": 0.00014710240066051483,
+        "edges": 53
+      },
+      {
+        "seed": 10,
+        "method": "independent",
+        "objective": 3.2431386186230835,
+        "exact": 3.243138618623084,
+        "gap": 4.440892098500626e-16,
+        "expansions": 0,
+        "seconds": 1.6257166862487793e-05,
+        "edges": 44
+      },
+      {
+        "seed": 10,
+        "method": "greedy",
+        "objective": 3.2431386186230835,
+        "exact": 3.243138618623084,
+        "gap": 4.440892098500626e-16,
+        "expansions": 42,
+        "seconds": 3.213062882423401e-05,
+        "edges": 44
+      },
+      {
+        "seed": 10,
+        "method": "beam",
+        "objective": 3.2431386186230835,
+        "exact": 3.243138618623084,
+        "gap": 4.440892098500626e-16,
+        "expansions": 32,
+        "seconds": 0.00013574771583080292,
+        "edges": 44
+      },
+      {
+        "seed": 10,
+        "method": "joint",
+        "objective": 3.2431386186230835,
+        "exact": 3.243138618623084,
+        "gap": 4.440892098500626e-16,
+        "expansions": 74,
+        "seconds": 0.00014878250658512115,
+        "edges": 44
+      },
+      {
+        "seed": 11,
+        "method": "independent",
+        "objective": 6.397903009851959,
+        "exact": 6.397903009851959,
+        "gap": 0.0,
+        "expansions": 0,
+        "seconds": 1.4353543519973755e-05,
+        "edges": 56
+      },
+      {
+        "seed": 11,
+        "method": "greedy",
+        "objective": 6.397903009851959,
+        "exact": 6.397903009851959,
+        "gap": 0.0,
+        "expansions": 42,
+        "seconds": 2.954714000225067e-05,
+        "edges": 56
+      },
+      {
+        "seed": 11,
+        "method": "beam",
+        "objective": 6.397903009851959,
+        "exact": 6.397903009851959,
+        "gap": 0.0,
+        "expansions": 34,
+        "seconds": 0.00013918057084083557,
+        "edges": 56
+      },
+      {
+        "seed": 11,
+        "method": "joint",
+        "objective": 6.397903009851959,
+        "exact": 6.397903009851959,
+        "gap": 0.0,
+        "expansions": 74,
+        "seconds": 0.00014603324234485626,
+        "edges": 56
+      }
+    ],
+    "roles": [
+      {
+        "groups": 2,
+        "method": "independent",
+        "receipt": {
+          "solver": "independent",
+          "objective": 2.0,
+          "expansions": 8,
+          "possible_assignments": 16,
+          "approximation_gap": null,
+          "convergence": "bounded",
+          "seconds": 1.864321529865265e-05,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0"
+        ]
+      },
+      {
+        "groups": 2,
+        "method": "joint",
+        "receipt": {
+          "solver": "exact",
+          "objective": 2.0,
+          "expansions": 16,
+          "possible_assignments": 16,
+          "approximation_gap": 0.0,
+          "convergence": "exact",
+          "seconds": 4.420243203639984e-05,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0"
+        ]
+      },
+      {
+        "groups": 4,
+        "method": "independent",
+        "receipt": {
+          "solver": "independent",
+          "objective": 4.0,
+          "expansions": 16,
+          "possible_assignments": 256,
+          "approximation_gap": null,
+          "convergence": "bounded",
+          "seconds": 1.3062730431556702e-05,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0",
+          "2-0",
+          "3-0"
+        ]
+      },
+      {
+        "groups": 4,
+        "method": "joint",
+        "receipt": {
+          "solver": "exact",
+          "objective": 4.0,
+          "expansions": 256,
+          "possible_assignments": 256,
+          "approximation_gap": 0.0,
+          "convergence": "exact",
+          "seconds": 0.0010481961071491241,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0",
+          "2-0",
+          "3-0"
+        ]
+      },
+      {
+        "groups": 8,
+        "method": "independent",
+        "receipt": {
+          "solver": "independent",
+          "objective": 8.0,
+          "expansions": 32,
+          "possible_assignments": 65536,
+          "approximation_gap": null,
+          "convergence": "bounded",
+          "seconds": 3.2532960176467896e-05,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0",
+          "2-0",
+          "3-0",
+          "4-0",
+          "5-0",
+          "6-0",
+          "7-0"
+        ]
+      },
+      {
+        "groups": 8,
+        "method": "joint",
+        "receipt": {
+          "solver": "beam",
+          "objective": 8.0,
+          "expansions": 212,
+          "possible_assignments": 65536,
+          "approximation_gap": null,
+          "convergence": "bounded",
+          "seconds": 0.0006817113608121872,
+          "missing": 0,
+          "width": 8
+        },
+        "selected": [
+          "0-0",
+          "1-0",
+          "2-0",
+          "3-0",
+          "4-0",
+          "5-0",
+          "6-0",
+          "7-0"
+        ]
+      }
+    ],
+    "scope": "Authored structural assignments, no semantic accuracy inference"
+  },
+  "scope": "Authored native mechanics and exact replay; full independent graph and PLN utility blocked"
+}

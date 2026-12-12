@@ -1,0 +1,446 @@
+{
+  "mention_type_coverage": {
+    "LOC": {
+      "gold": 334,
+      "registered": 320,
+      "selected": 317
+    },
+    "MISC": {
+      "gold": 147,
+      "registered": 109,
+      "selected": 100
+    },
+    "ORG": {
+      "gold": 111,
+      "registered": 90,
+      "selected": 88
+    },
+    "PER": {
+      "gold": 204,
+      "registered": 196,
+      "selected": 195
+    },
+    "TIME": {
+      "gold": 129,
+      "registered": 97,
+      "selected": 92
+    },
+    "NUM": {
+      "gold": 58,
+      "registered": 48,
+      "selected": 42
+    }
+  },
+  "suppressed_registered_gold": 26,
+  "role_summary": {
+    "frozen-composition": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 167,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.6661623677248677,
+          "micro_precision": 0.8434343434343434,
+          "micro_recall": 0.6278195488721805,
+          "micro_f1": 0.7198275862068966
+        },
+        "argument": {
+          "tp": 206,
+          "predicted": 294,
+          "gold": 540,
+          "macro_f1": 0.443082424545106,
+          "micro_precision": 0.7006802721088435,
+          "micro_recall": 0.3814814814814815,
+          "micro_f1": 0.4940047961630695
+        },
+        "role": {
+          "tp": 173,
+          "predicted": 294,
+          "gold": 540,
+          "macro_f1": 0.3773897297122116,
+          "micro_precision": 0.5884353741496599,
+          "micro_recall": 0.32037037037037036,
+          "micro_f1": 0.4148681055155875
+        },
+        "grouping": {
+          "tp": 36,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.16804728835978833,
+          "micro_precision": 0.18181818181818182,
+          "micro_recall": 0.13533834586466165,
+          "micro_f1": 0.15517241379310345
+        }
+      }
+    },
+    "composition": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 167,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.6661623677248677,
+          "micro_precision": 0.8434343434343434,
+          "micro_recall": 0.6278195488721805,
+          "micro_f1": 0.7198275862068966
+        },
+        "argument": {
+          "tp": 172,
+          "predicted": 251,
+          "gold": 540,
+          "macro_f1": 0.38407705859814995,
+          "micro_precision": 0.6852589641434262,
+          "micro_recall": 0.31851851851851853,
+          "micro_f1": 0.43489254108723135
+        },
+        "role": {
+          "tp": 143,
+          "predicted": 251,
+          "gold": 540,
+          "macro_f1": 0.3269445520509762,
+          "micro_precision": 0.5697211155378487,
+          "micro_recall": 0.26481481481481484,
+          "micro_f1": 0.3615676359039191
+        },
+        "grouping": {
+          "tp": 33,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.15849867724867725,
+          "micro_precision": 0.16666666666666666,
+          "micro_recall": 0.12406015037593984,
+          "micro_f1": 0.14224137931034483
+        }
+      }
+    },
+    "independent": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 167,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.6661623677248677,
+          "micro_precision": 0.8434343434343434,
+          "micro_recall": 0.6278195488721805,
+          "micro_f1": 0.7198275862068966
+        },
+        "argument": {
+          "tp": 206,
+          "predicted": 296,
+          "gold": 540,
+          "macro_f1": 0.44233456129724275,
+          "micro_precision": 0.6959459459459459,
+          "micro_recall": 0.3814814814814815,
+          "micro_f1": 0.49282296650717705
+        },
+        "role": {
+          "tp": 173,
+          "predicted": 296,
+          "gold": 540,
+          "macro_f1": 0.37690896048144235,
+          "micro_precision": 0.5844594594594594,
+          "micro_recall": 0.32037037037037036,
+          "micro_f1": 0.4138755980861244
+        },
+        "grouping": {
+          "tp": 36,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.16804728835978833,
+          "micro_precision": 0.18181818181818182,
+          "micro_recall": 0.13533834586466165,
+          "micro_f1": 0.15517241379310345
+        }
+      }
+    },
+    "joint": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 167,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.6661623677248677,
+          "micro_precision": 0.8434343434343434,
+          "micro_recall": 0.6278195488721805,
+          "micro_f1": 0.7198275862068966
+        },
+        "argument": {
+          "tp": 206,
+          "predicted": 296,
+          "gold": 540,
+          "macro_f1": 0.44233456129724275,
+          "micro_precision": 0.6959459459459459,
+          "micro_recall": 0.3814814814814815,
+          "micro_f1": 0.49282296650717705
+        },
+        "role": {
+          "tp": 173,
+          "predicted": 296,
+          "gold": 540,
+          "macro_f1": 0.37690896048144235,
+          "micro_precision": 0.5844594594594594,
+          "micro_recall": 0.32037037037037036,
+          "micro_f1": 0.4138755980861244
+        },
+        "grouping": {
+          "tp": 36,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.16804728835978833,
+          "micro_precision": 0.18181818181818182,
+          "micro_recall": 0.13533834586466165,
+          "micro_f1": 0.15517241379310345
+        }
+      }
+    },
+    "gold-triggers": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 262,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.9857638888888888,
+          "micro_precision": 0.9849624060150376,
+          "micro_recall": 0.9849624060150376,
+          "micro_f1": 0.9849624060150376
+        },
+        "argument": {
+          "tp": 213,
+          "predicted": 250,
+          "gold": 540,
+          "macro_f1": 0.49194410152469364,
+          "micro_precision": 0.852,
+          "micro_recall": 0.39444444444444443,
+          "micro_f1": 0.5392405063291139
+        },
+        "role": {
+          "tp": 173,
+          "predicted": 250,
+          "gold": 540,
+          "macro_f1": 0.39725849503810035,
+          "micro_precision": 0.692,
+          "micro_recall": 0.32037037037037036,
+          "micro_f1": 0.4379746835443038
+        },
+        "grouping": {
+          "tp": 62,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.2548611111111111,
+          "micro_precision": 0.23308270676691728,
+          "micro_recall": 0.23308270676691728,
+          "micro_f1": 0.23308270676691728
+        }
+      }
+    },
+    "gold-spans": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 262,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.9857638888888888,
+          "micro_precision": 0.9849624060150376,
+          "micro_recall": 0.9849624060150376,
+          "micro_f1": 0.9849624060150376
+        },
+        "argument": {
+          "tp": 465,
+          "predicted": 467,
+          "gold": 540,
+          "macro_f1": 0.8941103347237235,
+          "micro_precision": 0.9957173447537473,
+          "micro_recall": 0.8611111111111112,
+          "micro_f1": 0.9235352532274081
+        },
+        "role": {
+          "tp": 122,
+          "predicted": 467,
+          "gold": 540,
+          "macro_f1": 0.23842151587545288,
+          "micro_precision": 0.26124197002141325,
+          "micro_recall": 0.22592592592592592,
+          "micro_f1": 0.2423038728897716
+        },
+        "grouping": {
+          "tp": 48,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.18133680555555554,
+          "micro_precision": 0.18045112781954886,
+          "micro_recall": 0.18045112781954886,
+          "micro_f1": 0.18045112781954886
+        }
+      }
+    },
+    "gold-labels": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 167,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.6661623677248677,
+          "micro_precision": 0.8434343434343434,
+          "micro_recall": 0.6278195488721805,
+          "micro_f1": 0.7198275862068966
+        },
+        "argument": {
+          "tp": 206,
+          "predicted": 294,
+          "gold": 540,
+          "macro_f1": 0.443082424545106,
+          "micro_precision": 0.7006802721088435,
+          "micro_recall": 0.3814814814814815,
+          "micro_f1": 0.4940047961630695
+        },
+        "role": {
+          "tp": 206,
+          "predicted": 294,
+          "gold": 540,
+          "macro_f1": 0.443082424545106,
+          "micro_precision": 0.7006802721088435,
+          "micro_recall": 0.3814814814814815,
+          "micro_f1": 0.4940047961630695
+        },
+        "grouping": {
+          "tp": 41,
+          "predicted": 198,
+          "gold": 266,
+          "macro_f1": 0.18411871693121692,
+          "micro_precision": 0.20707070707070707,
+          "micro_recall": 0.15413533834586465,
+          "micro_f1": 0.17672413793103448
+        }
+      }
+    },
+    "gold-all": {
+      "documents": 96,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 262,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.9857638888888888,
+          "micro_precision": 0.9849624060150376,
+          "micro_recall": 0.9849624060150376,
+          "micro_f1": 0.9849624060150376
+        },
+        "argument": {
+          "tp": 465,
+          "predicted": 467,
+          "gold": 540,
+          "macro_f1": 0.8941103347237235,
+          "micro_precision": 0.9957173447537473,
+          "micro_recall": 0.8611111111111112,
+          "micro_f1": 0.9235352532274081
+        },
+        "role": {
+          "tp": 465,
+          "predicted": 467,
+          "gold": 540,
+          "macro_f1": 0.8941103347237235,
+          "micro_precision": 0.9957173447537473,
+          "micro_recall": 0.8611111111111112,
+          "micro_f1": 0.9235352532274081
+        },
+        "grouping": {
+          "tp": 201,
+          "predicted": 266,
+          "gold": 266,
+          "macro_f1": 0.7190972222222222,
+          "micro_precision": 0.7556390977443609,
+          "micro_recall": 0.7556390977443609,
+          "micro_f1": 0.7556390977443609
+        }
+      }
+    }
+  },
+  "relation_interventions": {
+    "ranked/linear": {
+      "documents": 36,
+      "macro_f1": 0.02020542385736811,
+      "tp": 107,
+      "predicted": 9128,
+      "gold": 1364,
+      "candidate_coverage": 270,
+      "candidates": 9216,
+      "macro_candidate_recall": 0.21452846836360903,
+      "macro_positive_accuracy": 0.5146169326316384,
+      "micro_precision": 0.011722173531989483,
+      "micro_recall": 0.07844574780058651
+    },
+    "global/linear": {
+      "documents": 36,
+      "macro_f1": 0.0586585237204941,
+      "tp": 240,
+      "predicted": 6912,
+      "gold": 1364,
+      "candidate_coverage": 630,
+      "candidates": 9216,
+      "macro_candidate_recall": 0.48162462948183776,
+      "macro_positive_accuracy": 0.42366320820557735,
+      "micro_precision": 0.034722222222222224,
+      "micro_recall": 0.17595307917888564
+    },
+    "global/gold-predicate": {
+      "documents": 36,
+      "macro_f1": 0.539003246149321,
+      "tp": 515,
+      "predicted": 515,
+      "gold": 1364,
+      "candidate_coverage": 630,
+      "candidates": 9216,
+      "macro_candidate_recall": 0.48162462948183776,
+      "macro_positive_accuracy": 0.9722222222222222,
+      "micro_precision": 1.0,
+      "micro_recall": 0.3775659824046921
+    },
+    "gold/linear": {
+      "documents": 36,
+      "macro_f1": 0.07596632214317783,
+      "tp": 312,
+      "predicted": 7546,
+      "gold": 1364,
+      "candidate_coverage": 899,
+      "candidates": 7546,
+      "macro_candidate_recall": 0.7072185922042907,
+      "macro_positive_accuracy": 0.4428511342669308,
+      "micro_precision": 0.04134640869334747,
+      "micro_recall": 0.2287390029325513
+    },
+    "gold/gold-predicate": {
+      "documents": 36,
+      "macro_f1": 0.7065495598036762,
+      "tp": 729,
+      "predicted": 729,
+      "gold": 1364,
+      "candidate_coverage": 899,
+      "candidates": 7546,
+      "macro_candidate_recall": 0.7072185922042907,
+      "macro_positive_accuracy": 0.9722222222222222,
+      "micro_precision": 1.0,
+      "micro_recall": 0.5344574780058651
+    }
+  },
+  "limitations": [
+    "Final selection contrast does not isolate pair-factor contribution from the learned ranker; the full equal-supervision solver grid is development evidence.",
+    "Joint and independent role arms coincide on these component labels; optimizer correctness is not semantic utility.",
+    "Gold spans/roles are component interventions, not a fully labeled contextual graph.",
+    "Positive-only relation training does not calibrate NONE or existence; unsupported predicate proposals remain unverified."
+  ]
+}

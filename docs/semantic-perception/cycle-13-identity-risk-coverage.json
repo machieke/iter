@@ -1,0 +1,186 @@
+{
+  "arms": {
+    "contextual/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 50,
+        "top1_correct": 157,
+        "top8_correct": 196,
+        "rr_sum": 172.79999999999998,
+        "nil_gold": 737,
+        "nil_correct": 535,
+        "accepted": 166,
+        "accepted_correct": 51
+      },
+      "candidate_recall": 0.7967479674796748,
+      "mrr": 0.7024390243902439,
+      "annotated_mention_acceptance": 0.1688708036622584,
+      "annotated_link_precision": 0.3072289156626506,
+      "all_prediction_pair_precision": 0.042515500442869794
+    },
+    "fused/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 52,
+        "top1_correct": 161,
+        "top8_correct": 194,
+        "rr_sum": 171.54166666666666,
+        "nil_gold": 737,
+        "nil_correct": 616,
+        "accepted": 113,
+        "accepted_correct": 85
+      },
+      "candidate_recall": 0.7886178861788617,
+      "mrr": 0.6973238482384824,
+      "annotated_mention_acceptance": 0.11495422177009156,
+      "annotated_link_precision": 0.7522123893805309,
+      "all_prediction_pair_precision": 0.13043478260869565
+    },
+    "gold-candidate-oracle": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 49,
+        "top1_correct": 197,
+        "top8_correct": 197,
+        "rr_sum": 197.0,
+        "nil_gold": 737,
+        "nil_correct": 626,
+        "accepted": 197,
+        "accepted_correct": 197
+      },
+      "candidate_recall": 0.8008130081300813,
+      "mrr": 0.8008130081300813,
+      "annotated_mention_acceptance": 0.20040691759918616,
+      "annotated_link_precision": 1.0,
+      "all_prediction_pair_precision": 1.0
+    },
+    "gold-mention-oracle": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 0,
+        "antecedent_queries": 246,
+        "candidate_misses": 14,
+        "top1_correct": 186,
+        "top8_correct": 232,
+        "rr_sum": 201.96309523809524,
+        "nil_gold": 737,
+        "nil_correct": 736,
+        "accepted": 168,
+        "accepted_correct": 167
+      },
+      "candidate_recall": 0.943089430894309,
+      "mrr": 0.8209881920247774,
+      "annotated_mention_acceptance": 0.17090539165818922,
+      "annotated_link_precision": 0.9940476190476191,
+      "all_prediction_pair_precision": 0.9942857142857143
+    },
+    "joint/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 40,
+        "top1_correct": 171,
+        "top8_correct": 206,
+        "rr_sum": 183.66190476190476,
+        "nil_gold": 737,
+        "nil_correct": 615,
+        "accepted": 116,
+        "accepted_correct": 90
+      },
+      "candidate_recall": 0.8373983739837398,
+      "mrr": 0.7465931087882307,
+      "annotated_mention_acceptance": 0.11800610376398779,
+      "annotated_link_precision": 0.7758620689655172,
+      "all_prediction_pair_precision": 0.3466666666666667
+    },
+    "learned/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 90,
+        "top1_correct": 84,
+        "top8_correct": 156,
+        "rr_sum": 103.95833333333334,
+        "nil_gold": 737,
+        "nil_correct": 625,
+        "accepted": 95,
+        "accepted_correct": 78
+      },
+      "candidate_recall": 0.6341463414634146,
+      "mrr": 0.4225948509485095,
+      "annotated_mention_acceptance": 0.09664292980671414,
+      "annotated_link_precision": 0.8210526315789474,
+      "all_prediction_pair_precision": 0.23024054982817868
+    },
+    "lexical/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 59,
+        "top1_correct": 139,
+        "top8_correct": 187,
+        "rr_sum": 155.4607142857143,
+        "nil_gold": 737,
+        "nil_correct": 602,
+        "accepted": 213,
+        "accepted_correct": 137
+      },
+      "candidate_recall": 0.7601626016260162,
+      "mrr": 0.6319541231126597,
+      "annotated_mention_acceptance": 0.21668362156663276,
+      "annotated_link_precision": 0.6431924882629108,
+      "all_prediction_pair_precision": 0.1195065535851966
+    },
+    "none/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 120,
+        "top1_correct": 17,
+        "top8_correct": 126,
+        "rr_sum": 47.296428571428564,
+        "nil_gold": 737,
+        "nil_correct": 626,
+        "accepted": 0,
+        "accepted_correct": 0
+      },
+      "candidate_recall": 0.5121951219512195,
+      "mrr": 0.19226190476190472,
+      "annotated_mention_acceptance": 0.0,
+      "annotated_link_precision": 0.0,
+      "all_prediction_pair_precision": 0.0
+    },
+    "selected/16": {
+      "totals": {
+        "occurrences": 983,
+        "missing_mentions": 123,
+        "antecedent_queries": 246,
+        "candidate_misses": 49,
+        "top1_correct": 147,
+        "top8_correct": 197,
+        "rr_sum": 165.2178571428571,
+        "nil_gold": 737,
+        "nil_correct": 607,
+        "accepted": 201,
+        "accepted_correct": 139
+      },
+      "candidate_recall": 0.8008130081300813,
+      "mrr": 0.6716173054587687,
+      "annotated_mention_acceptance": 0.20447609359104782,
+      "annotated_link_precision": 0.6915422885572139,
+      "all_prediction_pair_precision": 0.3642691415313225
+    }
+  },
+  "calibrated": false,
+  "scope": "Descriptive component diagnostic only. Acceptance/link precision is conditional on annotated gold mentions; all-prediction pair precision is separate and includes unmatched endpoints. First annotated occurrences are component NIL cases, not independently reviewed unresolved/nonlink labels. No reliability threshold fitted."
+}

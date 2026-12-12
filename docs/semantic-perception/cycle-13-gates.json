@@ -1,0 +1,326 @@
+{
+  "gates": {
+    "registration_recall": {
+      "status": "PASS",
+      "rule": "NI .02; unchanged frozen registration implementation",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "selected_mentions": {
+      "status": "PASS",
+      "rule": "Precision +.10 and recall NI .05",
+      "precision": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.21513711973888316,
+        "lower": 0.1706807517855231,
+        "upper": 0.26624812723732755,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      },
+      "recall": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": -0.02543369318293546,
+        "lower": -0.043197278176196986,
+        "upper": -0.011256686368127385,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "argument_registration": {
+      "status": "PASS",
+      "rule": "NI .02; registration preserved independently of selection",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 96,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "composition": {
+      "status": "FAIL",
+      "rule": "Role or grouping +.05, other endpoints NI .02",
+      "contrasts": {
+        "argument": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": -0.0007478632478632481,
+          "lower": -0.0026442307692307702,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        },
+        "role": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": -0.0004807692307692308,
+          "lower": -0.0018696581196581193,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        },
+        "grouping": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        }
+      }
+    },
+    "identity": {
+      "status": "PASS",
+      "rule": "Macro pair F1 +.05 and positive precision gain",
+      "f1": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.15778714814009218,
+        "lower": 0.10268440711839914,
+        "upper": 0.22284782153401825,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      },
+      "precision": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.24333809965656686,
+        "lower": 0.1542534021839391,
+        "upper": 0.34248549690943786,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "relation_candidate": {
+      "status": "PASS",
+      "rule": "Recall +.15 at pair cap256; measured cost separate",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.2670961611182287,
+        "lower": 0.1675193293964231,
+        "upper": 0.3741865889441023,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "relation_f1": {
+      "status": "FAIL",
+      "rule": "Macro end-to-end annotation-relative F1 +.05",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.038453099863125985,
+        "lower": 0.021054029645776365,
+        "upper": 0.06143023374364439,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "late_chunking": {
+      "status": "PASS",
+      "rule": "Fixed contract/scorer NI .01 and fewer forwards",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 24,
+        "mean": 0.17574249992808177,
+        "lower": 0.055005879185966305,
+        "upper": 0.31595979803426205,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      },
+      "forwards": {
+        "contextual": 25,
+        "isolated": 3198,
+        "batched": 410
+      },
+      "max_raw_drift": 9.253015020860289e-14
+    },
+    "native_mechanics": {
+      "status": "FAIL",
+      "rule": "Zero final fixture violations, exact semantic rebuild/restart, raw drift <=1e-10",
+      "scope": "Authored fixtures, not a population safety guarantee",
+      "semantic_integrity": "PASS",
+      "main_deadline_under_load": "FAIL",
+      "isolated_main": "PASS"
+    },
+    "selective_identity": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "full_contextual_graph": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "independent_qa": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "independent_anytime": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    }
+  },
+  "contrasts": {
+    "mention_precision": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.21513711973888316,
+      "lower": 0.1706807517855231,
+      "upper": 0.26624812723732755,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "mention_recall": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": -0.02543369318293546,
+      "lower": -0.043197278176196986,
+      "upper": -0.011256686368127385,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "mention_f1": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.24029691755490143,
+      "lower": 0.19884692685366087,
+      "upper": 0.2885925677631117,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "composition_argument": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 96,
+      "mean": -0.0007478632478632481,
+      "lower": -0.0026442307692307702,
+      "upper": 0.0,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "composition_role": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 96,
+      "mean": -0.0004807692307692308,
+      "lower": -0.0018696581196581193,
+      "upper": 0.0,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "composition_grouping": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 96,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "identity_f1": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.15778714814009218,
+      "lower": 0.10268440711839914,
+      "upper": 0.22284782153401825,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "identity_precision": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.24333809965656686,
+      "lower": 0.1542534021839391,
+      "upper": 0.34248549690943786,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "relation_candidate": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.2670961611182287,
+      "lower": 0.1675193293964231,
+      "upper": 0.3741865889441023,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "relation_f1": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.038453099863125985,
+      "lower": 0.021054029645776365,
+      "upper": 0.06143023374364439,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "registration_recall": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 36,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "argument_registration": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 96,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    },
+    "late_chunking": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 24,
+      "mean": 0.17574249992808177,
+      "lower": 0.055005879185966305,
+      "upper": 0.31595979803426205,
+      "family": 12,
+      "seed": 13,
+      "replicates": 10000
+    }
+  },
+  "family": 12,
+  "replicates": 10000,
+  "seed": 13,
+  "component_groups": 36,
+  "role_groups": 96,
+  "scope": "Component annotation-relative quality; authored engineering evidence kept separate; no independent full graph claim"
+}

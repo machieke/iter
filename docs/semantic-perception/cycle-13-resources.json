@@ -1,0 +1,67 @@
+{
+  "plan": {
+    "limits": {
+      "primary_inference_hours": 4,
+      "cache_numerical_hours": 8,
+      "aggregate_rss_bytes": 17179869184,
+      "new_artifact_bytes": 6442450944,
+      "minimum_free_disk_bytes": 21474836480,
+      "maximum_sampling_gap_seconds": 5,
+      "inference_threads": 2,
+      "api_budget_usd": 0,
+      "paid_gpu_budget_usd": 0
+    },
+    "start_epoch": 1797089527.083152,
+    "start_utc": "2026-12-12T15:32:07.083152+00:00",
+    "neural_deadline_epoch": 1797103927.083152,
+    "numerical_deadline_epoch": 1797118327.083152,
+    "verification_reserve_seconds": 600,
+    "starting_free_disk_bytes": 32501538816,
+    "scope": "Registered process trees; private Cycle13 artifact root; existing assets/environment reused; edits, metadata, hashes and publication verification unmetered; $0 paid compute"
+  },
+  "jobs": 56,
+  "inference_jobs": 14,
+  "sum_job_wall_seconds": 10287.870227728039,
+  "peak_registered_aggregate_rss": 7757225984,
+  "maximum_sample_gap_seconds": 1.378904104232788,
+  "artifact_bytes_at_report": 4073015002,
+  "sample_fields": [
+    "artifact_bytes",
+    "disk_attempts",
+    "epoch",
+    "free_bytes",
+    "gap_seconds",
+    "healthy",
+    "pids",
+    "rss_bytes",
+    "utc"
+  ],
+  "api_usd": 0,
+  "paid_gpu_usd": 0,
+  "scope": "Registered process trees and private Cycle13 root; overlapping job wall sums are not elapsed makespan; pytest temporary journals outside this root are covered only by global free-disk monitoring; edits/hashes/publication metadata are unmetered",
+  "sample_artifact_bytes": {
+    "min": 28672,
+    "max": 4090077184
+  },
+  "sample_disk_attempts": {
+    "min": 1,
+    "max": 2
+  },
+  "sample_epoch": {
+    "min": 1797089527.6610656,
+    "max": 1797094008.8958352
+  },
+  "sample_free_bytes": {
+    "min": 27803217920,
+    "max": 32327057408
+  },
+  "sample_gap_seconds": {
+    "min": 0.027689218521118164,
+    "max": 1.378904104232788
+  },
+  "sample_rss_bytes": {
+    "min": 0,
+    "max": 7757225984
+  },
+  "unhealthy_samples": 0
+}

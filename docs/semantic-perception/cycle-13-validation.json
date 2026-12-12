@@ -1,0 +1,244 @@
+{
+  "implementation_revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+  "tests": {
+    "baseline-suite": {
+      "status": "COMPLETED",
+      "passed": 330,
+      "revision": "3ee271c6a039135efe1b0823cb8f6a454cf3b97a",
+      "seconds": 129.51949475705624,
+      "log_sha256": "d6cde79175ef027b96ad6f11f69ef16b69652aa6677928671148f8797d8ce87b"
+    },
+    "full-suite-development": {
+      "status": "COMPLETED",
+      "passed": 341,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "seconds": 253.06144848838449,
+      "log_sha256": "81eed9c1dd9c86b535e231c900f01b1a82a035b5444902c46ad6103a208cdb94"
+    },
+    "full-suite-prefreeze": {
+      "status": "COMPLETED",
+      "passed": 346,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "seconds": 153.79931982792914,
+      "log_sha256": "60e21c4c26f13897d79aeccdf99052b348c2cfeae90fcea3e573e3a140a2b254"
+    },
+    "fresh-suite": {
+      "status": "COMPLETED",
+      "passed": 346,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "seconds": 190.23563958518207,
+      "log_sha256": "d6c499fd6fcc9af256f85ee5075da0ed684fbc3eb42e966c8463a55fbc206e34"
+    },
+    "compat-suite": {
+      "status": "COMPLETED",
+      "passed": 347,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "seconds": 272.2226898986846,
+      "log_sha256": "f6979e9cf8b93281ebd659808afe5e77eba39b901f26a6cc25900d9fe4f7c207"
+    }
+  },
+  "fresh_checkout": "/tmp/iter-cycle13-verify-cfe32f0",
+  "fresh_refits": {
+    "status": "PASS",
+    "refits": [
+      {
+        "cycle": 12,
+        "kind": "cached relation refit",
+        "mode": "prototype",
+        "drift": 5.551115123125783e-17
+      },
+      {
+        "cycle": 12,
+        "kind": "cached relation refit",
+        "mode": "linear",
+        "drift": 9.253015020860289e-14
+      },
+      {
+        "cycle": 13,
+        "kind": "cached relation refit",
+        "mode": "prototype",
+        "drift": 0.0
+      },
+      {
+        "cycle": 13,
+        "kind": "cached relation refit",
+        "mode": "linear",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "syntax-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "syntax-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "syntax-2",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "context-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "context-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "selector refit",
+        "model": "context-2",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "prototype-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "linear-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "event-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "evidence-0",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "prototype-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "linear-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "event-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "evidence-1",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "prototype-2",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "linear-2",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "event-2",
+        "drift": 0.0
+      },
+      {
+        "kind": "relation variant refit",
+        "model": "evidence-2",
+        "drift": 0.0
+      }
+    ],
+    "corpus_hashes": {
+      "component-corpus.json": "a2ec34341586aa435ba0a662e4bbb3c7d35980e4e4d3d250334a4f1ef7e2f667",
+      "component-final-labels.json": "ed105616d16850d1b667b094f63d77ad6f3c541ed8238221005ae2cef24083e6",
+      "component-manifest.json": "4d5b6a8971827dd82cba75ded37f71cc6e949a5ca4e9c620cb11ac5351129f64",
+      "role-corpus.json": "32ab21118c84443c265b596090fa61cd7127fbdeaa5955c81fb2a660a3dbc0a2",
+      "role-final-labels.json": "74088b11a383988315f4498be967c936d45eeadcfb7c5de231ad4287c0db6c90",
+      "role-manifest.json": "1f8cf297ed5516ad4d91fe0fdc7eae132f6fed4ecce5ec461a0781b5033420d0"
+    },
+    "scope": "Fresh detached source checkout; reused pinned Python environment and local model assets; no independent reinstall; cached-feature refits separated from fresh inference"
+  },
+  "native": {
+    "status": "PASS",
+    "restart_exact": true,
+    "rebuild_exact": true,
+    "rebuild_excludes": [
+      "Delta transaction hashes",
+      "OPERATION_COST timing telemetry"
+    ],
+    "equivalence": [
+      true,
+      true,
+      false
+    ],
+    "contrastive": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "main": {
+    "status": "PASS",
+    "actual_entrypoint": "iter.metta !(main)",
+    "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+    "model_transport": "loopback scripted OpenAI-compatible responses, no live generative quality",
+    "paid_calls": 0,
+    "command": [
+      "swipl",
+      "-q",
+      "-s",
+      "/tmp/iter-cycle13-verify-cfe32f0/experiments/semantic/cycle10_main.pl",
+      "--",
+      "/tmp/iter-cycle5-petta-clean-akvg6w11",
+      "/tmp/iter-cycle13-verify-cfe32f0/iter.metta"
+    ],
+    "controlled_shutdown": "Normal main return after 16 cycles via opt-in ITER_MAX_CYCLES",
+    "main_exit_code": 0,
+    "request_count": 16,
+    "context_injected_requests": 16,
+    "seconds": 78.46419621258974,
+    "restart_exact": true,
+    "registered_before_interpretation": true,
+    "sender_isolation": "Separate native scenario and test suite",
+    "original_channel_text_preserved": true,
+    "peTTa_runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+    "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9"
+  },
+  "max_raw_drift": 9.253015020860289e-14,
+  "environment": "Reused pinned local environment/assets, not independent reinstall",
+  "post_final_semantic_retuning": false,
+  "compatibility_revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+  "compatibility_tests": {
+    "status": "COMPLETED",
+    "passed": 347,
+    "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+    "seconds": 272.2226898986846,
+    "log_sha256": "f6979e9cf8b93281ebd659808afe5e77eba39b901f26a6cc25900d9fe4f7c207"
+  },
+  "compatibility_native": {
+    "status": "PASS",
+    "restart_exact": true,
+    "rebuild_exact": true
+  },
+  "compatibility_main": {
+    "status": "PASS",
+    "restart_exact": true,
+    "actual_entrypoint": "iter.metta !(main)",
+    "seconds": 78.3243792373687
+  },
+  "compatibility_neural": {
+    "documents": 2,
+    "max_raw_drift": 0.0
+  },
+  "frozen_main_under_load": "FAILED_DEADLINE"
+}

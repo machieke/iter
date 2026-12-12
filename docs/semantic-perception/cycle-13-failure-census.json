@@ -1,0 +1,119 @@
+{
+  "attempts": [
+    {
+      "name": "actual-main",
+      "status": "FAILED",
+      "exit_code": 1,
+      "reason": "Initial state vocabulary mismatch; corrected before final",
+      "seconds": 96.83848438411951,
+      "log_sha256": "ca4047d9a59e2324201ebba7b0eccc4fe1b75dcc3b2fce31cde03a5fcb421f32"
+    },
+    {
+      "name": "anytime",
+      "status": "FAILED",
+      "exit_code": 1,
+      "reason": "Missing instrumented query counter; corrected before final",
+      "seconds": 4.223263431340456,
+      "log_sha256": "a7fdfafeaeb9603bb7ba98fb18c6a31ccf8a0c46f8c48665a0333b16527465bc"
+    },
+    {
+      "name": "fresh-main",
+      "status": "FAILED",
+      "exit_code": 1,
+      "reason": "Two ordinary five-second tool deadlines expired during concurrent workload; no claims before scripted PLN query. Frozen isolated retry and compatibility runtime are reported separately; deadline unchanged.",
+      "seconds": 97.82234736904502,
+      "log_sha256": "4b6511194f4a76851f7a3754aaae17b70d18b0a66ab2ae654a04f78c9a3ab836"
+    },
+    {
+      "name": "native-unit-pilot",
+      "status": "FAILED",
+      "exit_code": 1,
+      "reason": "Referent immutable metadata conflict; corrected before final",
+      "seconds": 7.348446626216173,
+      "log_sha256": "0f4afbd7477a3dac86770bd79a84d480b7720abab63b8a956d49b475fa383185"
+    },
+    {
+      "name": "neighborhoods-development",
+      "status": "FAILED",
+      "exit_code": -15,
+      "reason": "Interrupted to share deterministic bounded search prefixes; partial artifacts retained",
+      "seconds": 102.44919611141086,
+      "log_sha256": "5b94958e0647cf179887b4121d0f6c1a180571e5de2068d8d9e91c01f2345711"
+    },
+    {
+      "name": "relations-development",
+      "status": "FAILED",
+      "exit_code": -15,
+      "reason": "Interrupted to batch native comparison readback; partial artifacts retained",
+      "seconds": 82.18224146775901,
+      "log_sha256": "f1d2745a82824cb5acacbdb2f614f11b1335cbd74fc04a757f71ca114a7bc179"
+    }
+  ],
+  "failed_gates": {
+    "composition": {
+      "status": "FAIL",
+      "rule": "Role or grouping +.05, other endpoints NI .02",
+      "contrasts": {
+        "argument": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": -0.0007478632478632481,
+          "lower": -0.0026442307692307702,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        },
+        "role": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": -0.0004807692307692308,
+          "lower": -0.0018696581196581193,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        },
+        "grouping": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 96,
+          "mean": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "family": 12,
+          "seed": 13,
+          "replicates": 10000
+        }
+      }
+    },
+    "relation_f1": {
+      "status": "FAIL",
+      "rule": "Macro end-to-end annotation-relative F1 +.05",
+      "contrast": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.038453099863125985,
+        "lower": 0.021054029645776365,
+        "upper": 0.06143023374364439,
+        "family": 12,
+        "seed": 13,
+        "replicates": 10000
+      }
+    },
+    "native_mechanics": {
+      "status": "FAIL",
+      "rule": "Zero final fixture violations, exact semantic rebuild/restart, raw drift <=1e-10",
+      "scope": "Authored fixtures, not a population safety guarantee",
+      "semantic_integrity": "PASS",
+      "main_deadline_under_load": "FAIL",
+      "isolated_main": "PASS"
+    }
+  },
+  "blocked_gates": [
+    "selective_identity",
+    "full_contextual_graph",
+    "independent_qa",
+    "independent_anytime"
+  ],
+  "post_final_semantic_retuning": false
+}

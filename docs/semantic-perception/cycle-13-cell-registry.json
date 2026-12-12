@@ -1,0 +1,2573 @@
+{
+  "implementation_revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+  "jobs": [
+    {
+      "name": "actual-main-repair",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_agent",
+        "--root",
+        ".semantic/cycle-13/actual-main-repair"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:59:54.076945+00:00",
+      "deadline_epoch": 1797091674.076633,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1481378,
+      "start_stamp": "970266250",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:01:33.485978+00:00",
+      "seconds": 99.40529727376997,
+      "peak_sampled_rss_bytes": 3477671936,
+      "samples": 93,
+      "max_sample_gap_seconds": 1.1389453411102295
+    },
+    {
+      "name": "actual-main",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_agent",
+        "--root",
+        ".semantic/cycle-13/actual-main"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:56:08.792455+00:00",
+      "deadline_epoch": 1797091448.7922044,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "FAILED",
+      "pid": 1476742,
+      "start_stamp": "970243724",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:57:45.649993+00:00",
+      "seconds": 96.83848438411951,
+      "peak_sampled_rss_bytes": 3833901056,
+      "samples": 90,
+      "max_sample_gap_seconds": 1.1588072776794434
+    },
+    {
+      "name": "anytime-repair",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_anytime",
+        "--output",
+        ".semantic/cycle-13/anytime-repair"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:51:44.563847+00:00",
+      "deadline_epoch": 1797094304.5635772,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1470492,
+      "start_stamp": "970217299",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:02:46.600981+00:00",
+      "seconds": 662.0353233348578,
+      "peak_sampled_rss_bytes": 6188658688,
+      "samples": 612,
+      "max_sample_gap_seconds": 1.2423653602600098
+    },
+    {
+      "name": "anytime",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_anytime",
+        "--output",
+        ".semantic/cycle-13/anytime"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:51:07.717056+00:00",
+      "deadline_epoch": 1797094267.7167802,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "FAILED",
+      "pid": 1469633,
+      "start_stamp": "970213614",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:51:11.941913+00:00",
+      "seconds": 4.223263431340456,
+      "peak_sampled_rss_bytes": 1567834112,
+      "samples": 4,
+      "max_sample_gap_seconds": 1.0596084594726562
+    },
+    {
+      "name": "authored-native",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_scenarios",
+        "--root",
+        ".semantic/cycle-13/authored-native"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:51:06.725603+00:00",
+      "deadline_epoch": 1797091866.7243814,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1469573,
+      "start_stamp": "970213517",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:53:57.514307+00:00",
+      "seconds": 170.7683934904635,
+      "peak_sampled_rss_bytes": 6172217344,
+      "samples": 155,
+      "max_sample_gap_seconds": 1.2020745277404785
+    },
+    {
+      "name": "baseline-suite",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:32:07.630528+00:00",
+      "deadline_epoch": 1797090727.63036,
+      "revision": "3ee271c6a039135efe1b0823cb8f6a454cf3b97a",
+      "status": "COMPLETED",
+      "pid": 1448363,
+      "start_stamp": "970099606",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:34:17.152854+00:00",
+      "seconds": 129.51949475705624,
+      "peak_sampled_rss_bytes": 1616994304,
+      "samples": 124,
+      "max_sample_gap_seconds": 1.07452392578125
+    },
+    {
+      "name": "cache-compat-regression",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:26:59.974868+00:00",
+      "deadline_epoch": 1797093419.974464,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1518027,
+      "start_stamp": "970428840",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:27:35.504226+00:00",
+      "seconds": 35.523571599274874,
+      "peak_sampled_rss_bytes": 3477155840,
+      "samples": 31,
+      "max_sample_gap_seconds": 1.2227721214294434
+    },
+    {
+      "name": "compat-main-isolated",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_agent",
+        "--root",
+        ".semantic/cycle-13/compat-verification/main-isolated"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:44:16.370225+00:00",
+      "deadline_epoch": 1797094336.369916,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1535522,
+      "start_stamp": "970532480",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:45:36.118179+00:00",
+      "seconds": 79.74627222120762,
+      "peak_sampled_rss_bytes": 549335040,
+      "samples": 74,
+      "max_sample_gap_seconds": 1.1000468730926514
+    },
+    {
+      "name": "compat-native",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_scenarios",
+        "--root",
+        ".semantic/cycle-13/compat-verification/native"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:29:15.497536+00:00",
+      "deadline_epoch": 1797094155.4973,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1520322,
+      "start_stamp": "970442396",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:31:34.708097+00:00",
+      "seconds": 139.17456934414804,
+      "peak_sampled_rss_bytes": 5875535872,
+      "samples": 120,
+      "max_sample_gap_seconds": 1.2758584022521973
+    },
+    {
+      "name": "compat-neural",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neural_checks",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--output",
+        ".semantic/cycle-13/compat-verification/neural",
+        "--limit",
+        "2",
+        "--verification"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:29:15.477507+00:00",
+      "deadline_epoch": 1797094155.4772003,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1520318,
+      "start_stamp": "970442390",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:33:21.824676+00:00",
+      "seconds": 246.34492549672723,
+      "peak_sampled_rss_bytes": 5898133504,
+      "samples": 212,
+      "max_sample_gap_seconds": 1.378904104232788
+    },
+    {
+      "name": "compat-suite",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:29:15.523919+00:00",
+      "deadline_epoch": 1797094155.5236492,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1520323,
+      "start_stamp": "970442396",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:33:47.759287+00:00",
+      "seconds": 272.2226898986846,
+      "peak_sampled_rss_bytes": 5879455744,
+      "samples": 236,
+      "max_sample_gap_seconds": 1.2817511558532715
+    },
+    {
+      "name": "constraints",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_constraints",
+        "--output",
+        ".semantic/cycle-13/constraints"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:49:45.393855+00:00",
+      "deadline_epoch": 1797090705.393666,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1467580,
+      "start_stamp": "970205382",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:49:46.436360+00:00",
+      "seconds": 1.0410877112299204,
+      "peak_sampled_rss_bytes": 1315545088,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.040192604064941406
+    },
+    {
+      "name": "corpus",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_corpus",
+        "--root",
+        ".semantic/cycle-13"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:33:19.688791+00:00",
+      "deadline_epoch": 1797090799.6885192,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1449968,
+      "start_stamp": "970106811",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:33:40.575553+00:00",
+      "seconds": 20.885145090520382,
+      "peak_sampled_rss_bytes": 1616994304,
+      "samples": 20,
+      "max_sample_gap_seconds": 1.0549461841583252
+    },
+    {
+      "name": "fresh-main-isolated",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_agent",
+        "--root",
+        ".semantic/cycle-13/fresh-verification/main-isolated"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:41:16.131864+00:00",
+      "deadline_epoch": 1797094156.131663,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1531561,
+      "start_stamp": "970514456",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:42:35.945316+00:00",
+      "seconds": 79.81143897771835,
+      "peak_sampled_rss_bytes": 548265984,
+      "samples": 74,
+      "max_sample_gap_seconds": 1.0980656147003174
+    },
+    {
+      "name": "fresh-main",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_agent",
+        "--root",
+        ".semantic/cycle-13/fresh-verification/main"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:23:49.487704+00:00",
+      "deadline_epoch": 1797093109.4872267,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "FAILED",
+      "pid": 1514210,
+      "start_stamp": "970409791",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:25:27.311664+00:00",
+      "seconds": 97.82234736904502,
+      "peak_sampled_rss_bytes": 3974701056,
+      "samples": 86,
+      "max_sample_gap_seconds": 1.2519667148590088
+    },
+    {
+      "name": "fresh-native",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_scenarios",
+        "--root",
+        ".semantic/cycle-13/fresh-verification/native"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:10:30.677616+00:00",
+      "deadline_epoch": 1797093030.67733,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1494798,
+      "start_stamp": "970329912",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:12:26.166709+00:00",
+      "seconds": 115.46790615841746,
+      "peak_sampled_rss_bytes": 4219293696,
+      "samples": 105,
+      "max_sample_gap_seconds": 1.2056655883789062
+    },
+    {
+      "name": "fresh-neural",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neural_checks",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neural-final",
+        "--output",
+        ".semantic/cycle-13/fresh-verification/neural",
+        "--limit",
+        "2",
+        "--verification"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:14:59.149658+00:00",
+      "deadline_epoch": 1797093299.1493933,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1503188,
+      "start_stamp": "970356758",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:21:04.882569+00:00",
+      "seconds": 365.73012329638004,
+      "peak_sampled_rss_bytes": 7745916928,
+      "samples": 314,
+      "max_sample_gap_seconds": 1.3253514766693115
+    },
+    {
+      "name": "fresh-refits-corpus",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_verify",
+        "--output",
+        ".semantic/cycle-13/fresh-verification/refits-corpus"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:09:57.299095+00:00",
+      "deadline_epoch": 1797092997.2989044,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1493826,
+      "start_stamp": "970326572",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:10:33.869265+00:00",
+      "seconds": 36.56853408366442,
+      "peak_sampled_rss_bytes": 4300713984,
+      "samples": 33,
+      "max_sample_gap_seconds": 1.1964068412780762
+    },
+    {
+      "name": "fresh-suite",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:10:30.711058+00:00",
+      "deadline_epoch": 1797093030.71072,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1494811,
+      "start_stamp": "970329918",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:13:40.995332+00:00",
+      "seconds": 190.23563958518207,
+      "peak_sampled_rss_bytes": 4255461376,
+      "samples": 175,
+      "max_sample_gap_seconds": 1.2294418811798096
+    },
+    {
+      "name": "full-suite-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:52:56.513981+00:00",
+      "deadline_epoch": 1797091976.513699,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1472107,
+      "start_stamp": "970224495",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:57:09.583771+00:00",
+      "seconds": 253.06144848838449,
+      "peak_sampled_rss_bytes": 6162735104,
+      "samples": 229,
+      "max_sample_gap_seconds": 1.2307496070861816
+    },
+    {
+      "name": "full-suite-prefreeze",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:06:55.961758+00:00",
+      "deadline_epoch": 1797092815.9615061,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1489929,
+      "start_stamp": "970308439",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:09:29.763739+00:00",
+      "seconds": 153.79931982792914,
+      "peak_sampled_rss_bytes": 1257873408,
+      "samples": 144,
+      "max_sample_gap_seconds": 1.1728379726409912
+    },
+    {
+      "name": "growth",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_growth",
+        "--output",
+        ".semantic/cycle-13/growth"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:48:58.809975+00:00",
+      "deadline_epoch": 1797091738.8097756,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1466345,
+      "start_stamp": "970200724",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:50:08.780000+00:00",
+      "seconds": 69.96871923096478,
+      "peak_sampled_rss_bytes": 1420972032,
+      "samples": 66,
+      "max_sample_gap_seconds": 1.1338250637054443
+    },
+    {
+      "name": "identity-development",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_identity",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--learned",
+        ".semantic/cycle-13/learned-development",
+        "--output",
+        ".semantic/cycle-13/identity-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:52:03.156750+00:00",
+      "deadline_epoch": 1797091923.1564403,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1470905,
+      "start_stamp": "970219158",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:55:38.811992+00:00",
+      "seconds": 215.65334485843778,
+      "peak_sampled_rss_bytes": 6168432640,
+      "samples": 192,
+      "max_sample_gap_seconds": 1.2605912685394287
+    },
+    {
+      "name": "identity-final",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_identity",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neural-final",
+        "--learned",
+        ".semantic/cycle-13/learned-final",
+        "--output",
+        ".semantic/cycle-13/identity-final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:14:33.969203+00:00",
+      "deadline_epoch": 1797093273.968903,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1502524,
+      "start_stamp": "970354240",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:16:23.862388+00:00",
+      "seconds": 109.88991510495543,
+      "peak_sampled_rss_bytes": 7367778304,
+      "samples": 95,
+      "max_sample_gap_seconds": 1.2663536071777344
+    },
+    {
+      "name": "learned-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_learned",
+        "--split",
+        "development",
+        "--output",
+        ".semantic/cycle-13/learned-development"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:44:30.885260+00:00",
+      "deadline_epoch": 1797091170.884966,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1459541,
+      "start_stamp": "970173931",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:44:54.103628+00:00",
+      "seconds": 23.215014638379216,
+      "peak_sampled_rss_bytes": 4258725888,
+      "samples": 22,
+      "max_sample_gap_seconds": 1.0819883346557617
+    },
+    {
+      "name": "learned-final",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_learned",
+        "--split",
+        "final",
+        "--output",
+        ".semantic/cycle-13/learned-final"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:09:27.853507+00:00",
+      "deadline_epoch": 1797092667.8532212,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1493034,
+      "start_stamp": "970323630",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:09:51.272243+00:00",
+      "seconds": 23.399517476558685,
+      "peak_sampled_rss_bytes": 3877564416,
+      "samples": 21,
+      "max_sample_gap_seconds": 1.1900036334991455
+    },
+    {
+      "name": "native-unit-expanded",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:48:29.994155+00:00",
+      "deadline_epoch": 1797091109.9938343,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1465567,
+      "start_stamp": "970197842",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:48:40.588044+00:00",
+      "seconds": 10.591472221538424,
+      "peak_sampled_rss_bytes": 1184153600,
+      "samples": 10,
+      "max_sample_gap_seconds": 1.085571527481079
+    },
+    {
+      "name": "native-unit-final-design",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:58:42.250213+00:00",
+      "deadline_epoch": 1797091722.2497509,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1480108,
+      "start_stamp": "970259068",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:59:04.506664+00:00",
+      "seconds": 22.254767883569002,
+      "peak_sampled_rss_bytes": 3274649600,
+      "samples": 21,
+      "max_sample_gap_seconds": 1.094083309173584
+    },
+    {
+      "name": "native-unit-pilot",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:42:40.435789+00:00",
+      "deadline_epoch": 1797090760.435498,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "FAILED",
+      "pid": 1457879,
+      "start_stamp": "970162886",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:42:47.786166+00:00",
+      "seconds": 7.348446626216173,
+      "peak_sampled_rss_bytes": 3272425472,
+      "samples": 7,
+      "max_sample_gap_seconds": 1.055903434753418
+    },
+    {
+      "name": "native-unit-policy-equivalence",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:04:35.475699+00:00",
+      "deadline_epoch": 1797092075.4754384,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1487657,
+      "start_stamp": "970294390",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:05:09.417346+00:00",
+      "seconds": 33.93977003544569,
+      "peak_sampled_rss_bytes": 3037274112,
+      "samples": 31,
+      "max_sample_gap_seconds": 1.1611156463623047
+    },
+    {
+      "name": "native-unit-reactivation",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:50:23.165281+00:00",
+      "deadline_epoch": 1797091223.165004,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1468401,
+      "start_stamp": "970209159",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:50:41.154063+00:00",
+      "seconds": 17.987148018553853,
+      "peak_sampled_rss_bytes": 1243586560,
+      "samples": 17,
+      "max_sample_gap_seconds": 1.1079998016357422
+    },
+    {
+      "name": "native-unit-repair",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_semantic_cycle13.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:44:29.717748+00:00",
+      "deadline_epoch": 1797090869.7175553,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1459491,
+      "start_stamp": "970173814",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:44:40.322605+00:00",
+      "seconds": 10.603300847113132,
+      "peak_sampled_rss_bytes": 4258725888,
+      "samples": 10,
+      "max_sample_gap_seconds": 1.1063764095306396
+    },
+    {
+      "name": "neighborhoods-development-optimized",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neighborhoods",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--output",
+        ".semantic/cycle-13/neighborhoods-development-optimized"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:53:44.344335+00:00",
+      "deadline_epoch": 1797094424.343948,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1473558,
+      "start_stamp": "970229277",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:00:46.600481+00:00",
+      "seconds": 422.2537497654557,
+      "peak_sampled_rss_bytes": 5828337664,
+      "samples": 391,
+      "max_sample_gap_seconds": 1.2169075012207031
+    },
+    {
+      "name": "neighborhoods-development",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neighborhoods",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--output",
+        ".semantic/cycle-13/neighborhoods-development"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:52:02.921099+00:00",
+      "deadline_epoch": 1797091922.9208262,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "FAILED",
+      "pid": 1470900,
+      "start_stamp": "970219135",
+      "exit_code": -15,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:53:45.371860+00:00",
+      "seconds": 102.44919611141086,
+      "peak_sampled_rss_bytes": 6176002048,
+      "samples": 90,
+      "max_sample_gap_seconds": 1.2301504611968994
+    },
+    {
+      "name": "neighborhoods-final",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neighborhoods",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neural-final",
+        "--output",
+        ".semantic/cycle-13/neighborhoods-final"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:14:33.965259+00:00",
+      "deadline_epoch": 1797095673.9649637,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1502521,
+      "start_stamp": "970354239",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:22:08.145511+00:00",
+      "seconds": 454.17836820706725,
+      "peak_sampled_rss_bytes": 7757225984,
+      "samples": 394,
+      "max_sample_gap_seconds": 1.3301453590393066
+    },
+    {
+      "name": "neural-cost-final",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neural_checks",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neural-final",
+        "--output",
+        ".semantic/cycle-13/neural-cost-final",
+        "--limit",
+        "24"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:14:33.960819+00:00",
+      "deadline_epoch": 1797095673.9605808,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1502519,
+      "start_stamp": "970354239",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:40:28.472191+00:00",
+      "seconds": 1554.5100534986705,
+      "peak_sampled_rss_bytes": 7727575040,
+      "samples": 1381,
+      "max_sample_gap_seconds": 1.2920618057250977
+    },
+    {
+      "name": "neural-development-controls",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neural_checks",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--output",
+        ".semantic/cycle-13/neural-development-controls",
+        "--limit",
+        "2"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:51:45.635716+00:00",
+      "deadline_epoch": 1797091905.635416,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1470568,
+      "start_stamp": "970217406",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:55:33.008820+00:00",
+      "seconds": 227.371124798432,
+      "peak_sampled_rss_bytes": 6176002048,
+      "samples": 203,
+      "max_sample_gap_seconds": 1.2344448566436768
+    },
+    {
+      "name": "neural-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_encode",
+        "--split",
+        "development",
+        "--reuse",
+        ".semantic/cycle-13/neural-pilot",
+        "--output",
+        ".semantic/cycle-13/neural-development"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:36:42.927175+00:00",
+      "deadline_epoch": 1797091002.9269753,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1452777,
+      "start_stamp": "970127135",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:39:12.800425+00:00",
+      "seconds": 149.8719867039472,
+      "peak_sampled_rss_bytes": 5061201920,
+      "samples": 142,
+      "max_sample_gap_seconds": 1.137031078338623
+    },
+    {
+      "name": "neural-final",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_encode",
+        "--split",
+        "final",
+        "--output",
+        ".semantic/cycle-13/neural-final"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:09:27.814006+00:00",
+      "deadline_epoch": 1797092967.8136804,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1493030,
+      "start_stamp": "970323626",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:11:56.262982+00:00",
+      "seconds": 148.4245292749256,
+      "peak_sampled_rss_bytes": 4303544320,
+      "samples": 134,
+      "max_sample_gap_seconds": 1.284853458404541
+    },
+    {
+      "name": "neural-pilot",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_encode",
+        "--split",
+        "development",
+        "--limit",
+        "2",
+        "--output",
+        ".semantic/cycle-13/neural-pilot"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:35:07.008311+00:00",
+      "deadline_epoch": 1797090007.0081012,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1451451,
+      "start_stamp": "970117543",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:35:22.701520+00:00",
+      "seconds": 15.69050651229918,
+      "peak_sampled_rss_bytes": 2106630144,
+      "samples": 15,
+      "max_sample_gap_seconds": 1.0589349269866943
+    },
+    {
+      "name": "neural-train",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_encode",
+        "--split",
+        "train",
+        "--output",
+        ".semantic/cycle-13/neural-train"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T15:36:41.761197+00:00",
+      "deadline_epoch": 1797091601.7610042,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1452771,
+      "start_stamp": "970127019",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:46:16.393494+00:00",
+      "seconds": 574.6296065505594,
+      "peak_sampled_rss_bytes": 5061201920,
+      "samples": 547,
+      "max_sample_gap_seconds": 1.1198458671569824
+    },
+    {
+      "name": "registration-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_registration",
+        "--split",
+        "development",
+        "--native",
+        "--output",
+        ".semantic/cycle-13/registration-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:45:47.410808+00:00",
+      "deadline_epoch": 1797091547.4106114,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1460705,
+      "start_stamp": "970181584",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:47:22.492320+00:00",
+      "seconds": 95.0799917280674,
+      "peak_sampled_rss_bytes": 3505078272,
+      "samples": 90,
+      "max_sample_gap_seconds": 1.161750078201294
+    },
+    {
+      "name": "registration-final",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_registration",
+        "--split",
+        "final",
+        "--native",
+        "--output",
+        ".semantic/cycle-13/registration-final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:09:27.842997+00:00",
+      "deadline_epoch": 1797092967.8426855,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1493032,
+      "start_stamp": "970323627",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:11:46.647686+00:00",
+      "seconds": 138.80232389643788,
+      "peak_sampled_rss_bytes": 4305874944,
+      "samples": 126,
+      "max_sample_gap_seconds": 1.2302837371826172
+    },
+    {
+      "name": "relation-fit",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_relations",
+        "--train",
+        "--cache",
+        ".semantic/cycle-13/neural-train",
+        "--output",
+        ".semantic/cycle-13/relation-fits"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:46:35.700529+00:00",
+      "deadline_epoch": 1797092195.7002585,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1462109,
+      "start_stamp": "970186413",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:47:12.025426+00:00",
+      "seconds": 36.323336608707905,
+      "peak_sampled_rss_bytes": 1690685440,
+      "samples": 34,
+      "max_sample_gap_seconds": 1.1679580211639404
+    },
+    {
+      "name": "relation-variants",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_relation_fits",
+        "--base",
+        ".semantic/cycle-13/relation-fits",
+        "--output",
+        ".semantic/cycle-13/relation-variants"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:48:29.151511+00:00",
+      "deadline_epoch": 1797091709.1511881,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1465516,
+      "start_stamp": "970197758",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:48:32.446860+00:00",
+      "seconds": 3.2933449521660805,
+      "peak_sampled_rss_bytes": 1145106432,
+      "samples": 3,
+      "max_sample_gap_seconds": 1.109834909439087
+    },
+    {
+      "name": "relations-development-batched",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_relations",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neighborhoods-development-optimized",
+        "--fits",
+        ".semantic/cycle-13/relation-fits",
+        "--output",
+        ".semantic/cycle-13/relations-development-batched"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:02:13.463871+00:00",
+      "deadline_epoch": 1797093133.4635897,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1485422,
+      "start_stamp": "970280189",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:08:13.295639+00:00",
+      "seconds": 359.8301808629185,
+      "peak_sampled_rss_bytes": 3037589504,
+      "samples": 335,
+      "max_sample_gap_seconds": 1.1970124244689941
+    },
+    {
+      "name": "relations-development",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_relations",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neighborhoods-development-optimized",
+        "--fits",
+        ".semantic/cycle-13/relation-fits",
+        "--output",
+        ".semantic/cycle-13/relations-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:00:51.996535+00:00",
+      "deadline_epoch": 1797093051.9962473,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "FAILED",
+      "pid": 1483674,
+      "start_stamp": "970272042",
+      "exit_code": -15,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:02:14.180435+00:00",
+      "seconds": 82.18224146775901,
+      "peak_sampled_rss_bytes": 1090293760,
+      "samples": 77,
+      "max_sample_gap_seconds": 1.183922290802002
+    },
+    {
+      "name": "relations-final",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_relations",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neighborhoods-final",
+        "--fits",
+        ".semantic/cycle-13/relation-fits",
+        "--output",
+        ".semantic/cycle-13/relations-final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:23:48.314701+00:00",
+      "deadline_epoch": 1797094428.314393,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1514190,
+      "start_stamp": "970409674",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:29:01.528854+00:00",
+      "seconds": 313.20810138620436,
+      "peak_sampled_rss_bytes": 3974823936,
+      "samples": 279,
+      "max_sample_gap_seconds": 1.2691547870635986
+    },
+    {
+      "name": "reporting-figure-labels",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.publish_cycle13"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:46:35.869228+00:00",
+      "deadline_epoch": 1797095195.868964,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1539070,
+      "start_stamp": "970546430",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:46:49.897077+00:00",
+      "seconds": 14.024913439527154,
+      "peak_sampled_rss_bytes": 323256320,
+      "samples": 13,
+      "max_sample_gap_seconds": 1.0974860191345215
+    },
+    {
+      "name": "reporting",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.publish_cycle13"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:45:50.205026+00:00",
+      "deadline_epoch": 1797095150.204839,
+      "revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+      "status": "COMPLETED",
+      "pid": 1538418,
+      "start_stamp": "970541863",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:46:03.137514+00:00",
+      "seconds": 12.92985606752336,
+      "peak_sampled_rss_bytes": 421036032,
+      "samples": 12,
+      "max_sample_gap_seconds": 1.084850788116455
+    },
+    {
+      "name": "roles-development",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_roles",
+        "--split",
+        "development",
+        "--output",
+        ".semantic/cycle-13/roles-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:46:26.855525+00:00",
+      "deadline_epoch": 1797093986.8553023,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1461747,
+      "start_stamp": "970185528",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:52:42.686072+00:00",
+      "seconds": 375.82864086329937,
+      "peak_sampled_rss_bytes": 5831528448,
+      "samples": 353,
+      "max_sample_gap_seconds": 1.209106683731079
+    },
+    {
+      "name": "roles-final",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_roles",
+        "--split",
+        "final",
+        "--output",
+        ".semantic/cycle-13/roles-final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:09:27.911584+00:00",
+      "deadline_epoch": 1797095367.911287,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1493038,
+      "start_stamp": "970323636",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:25:05.247624+00:00",
+      "seconds": 937.3120021484792,
+      "peak_sampled_rss_bytes": 7727931392,
+      "samples": 836,
+      "max_sample_gap_seconds": 1.2876381874084473
+    },
+    {
+      "name": "selected-native-neural",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_neural_checks",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--output",
+        ".semantic/cycle-13/selected-native-neural",
+        "--limit",
+        "2"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-12T16:04:03.292171+00:00",
+      "deadline_epoch": 1797092643.2919106,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1487195,
+      "start_stamp": "970291172",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:06:43.518145+00:00",
+      "seconds": 160.22338850609958,
+      "peak_sampled_rss_bytes": 3037274112,
+      "samples": 147,
+      "max_sample_gap_seconds": 1.222313404083252
+    },
+    {
+      "name": "selector-development",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_selection",
+        "--split",
+        "development",
+        "--cache",
+        ".semantic/cycle-13/neural-development",
+        "--fits",
+        ".semantic/cycle-13/selector-fits",
+        "--output",
+        ".semantic/cycle-13/selector-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:47:46.750100+00:00",
+      "deadline_epoch": 1797094066.7498841,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1464607,
+      "start_stamp": "970193518",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:51:29.960850+00:00",
+      "seconds": 223.20793894678354,
+      "peak_sampled_rss_bytes": 1603149824,
+      "samples": 212,
+      "max_sample_gap_seconds": 1.1345984935760498
+    },
+    {
+      "name": "selector-final",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_selection",
+        "--split",
+        "final",
+        "--cache",
+        ".semantic/cycle-13/neural-final",
+        "--fits",
+        ".semantic/cycle-13/selector-fits",
+        "--output",
+        ".semantic/cycle-13/selector-final"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T16:14:33.969685+00:00",
+      "deadline_epoch": 1797093273.969411,
+      "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+      "status": "COMPLETED",
+      "pid": 1502525,
+      "start_stamp": "970354240",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T16:15:21.408806+00:00",
+      "seconds": 47.43230636045337,
+      "peak_sampled_rss_bytes": 7367335936,
+      "samples": 41,
+      "max_sample_gap_seconds": 1.2643406391143799
+    },
+    {
+      "name": "selector-fit",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=2",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle13_selection",
+        "--train",
+        "--cache",
+        ".semantic/cycle-13/neural-train",
+        "--output",
+        ".semantic/cycle-13/selector-fits"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-12T15:46:34.525519+00:00",
+      "deadline_epoch": 1797092194.5252316,
+      "revision": "03b7adc908f6ac378d4729612fe0fd1c2358e6a4",
+      "status": "COMPLETED",
+      "pid": 1462075,
+      "start_stamp": "970186296",
+      "exit_code": 0,
+      "failure": null,
+      "completed_utc": "2026-12-12T15:47:18.271243+00:00",
+      "seconds": 43.73584630899131,
+      "peak_sampled_rss_bytes": 1706487808,
+      "samples": 41,
+      "max_sample_gap_seconds": 1.127716064453125
+    }
+  ],
+  "cells": {
+    "selection": {
+      "context-0/greedy/64/0.25": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": true
+      },
+      "heuristic/none/512/0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      }
+    },
+    "registration": {
+      "component/high-recall/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "component/high-recall/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "component/high-recall/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "role/high-recall/128": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "role/high-recall/256": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "role/high-recall/512": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      }
+    },
+    "composition": {
+      "baseline": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "composition": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "frozen-composition": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-all": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-labels": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-spans": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-triggers": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "independent": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "joint": {
+        "documents": 96,
+        "status": "COMPLETED",
+        "primary": true
+      }
+    },
+    "identity": {
+      "contextual/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "frozen-strict64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "fused/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-candidate-oracle": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold-mention-oracle": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "joint/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "learned/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "none/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "selected/16": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": true
+      }
+    },
+    "neighborhoods": {
+      "global/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": true
+      },
+      "global/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/128": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/256": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/512": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/64": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      }
+    },
+    "relations": {
+      "global/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": true
+      },
+      "global/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "global/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "gold/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "hybrid/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lazy/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "lexical/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "local/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "random/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "ranked/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "semantic/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/event-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/event-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/event-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/evidence-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/evidence-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/evidence-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/gold-predicate": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/linear": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/linear-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/linear-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/linear-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/prototype": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/prototype-0": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/prototype-1": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      },
+      "union/prototype-2": {
+        "documents": 36,
+        "status": "COMPLETED",
+        "primary": false
+      }
+    }
+  },
+  "blocked": {
+    "selective_identity": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "full_contextual_graph": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "independent_qa": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    },
+    "independent_anytime": {
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "No independently reviewed full contextual/nonlink/task annotations; 0/200 messages and 0/100 sequences"
+    }
+  },
+  "archive": "DEFERRED: no safe archive introduced",
+  "ontology_promotion": "DISABLED"
+}
