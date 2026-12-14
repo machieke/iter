@@ -1,0 +1,223 @@
+{
+  "profiles": [
+    {
+      "arm": "reference",
+      "manifest": {
+        "schema_version": 1,
+        "name": "cycle14-integrated-reference-v1",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "path": "../../.semantic/cycle-13/selector-fits/context-0.npz",
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "path": "../../.semantic/cycle-13/relation-fits/linear.npz",
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "path": "../../.semantic/cycle-4/models/1",
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        }
+      },
+      "receipt": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "startup_seconds": 23.543333875015378,
+        "completion_seconds": 41.37402321398258,
+        "claims": 2,
+        "runtime_atoms": 647,
+        "offline_atoms": 647,
+        "parity": true,
+        "fresh_offline_forwards": 1,
+        "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+      }
+    },
+    {
+      "arm": "role-only",
+      "manifest": {
+        "schema_version": 1,
+        "name": "cycle14-role-context-10-0-independent",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "contextual",
+          "assignment": "independent"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "path": "../../.semantic/cycle-13/selector-fits/context-0.npz",
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "path": "../../.semantic/cycle-13/relation-fits/linear.npz",
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "path": "../../.semantic/cycle-4/models/1",
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          },
+          "role": {
+            "path": "../../.semantic/cycle-14/role-fits/context-10-0.npz",
+            "sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55"
+          }
+        }
+      },
+      "receipt": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+        "startup_seconds": 16.97835524752736,
+        "completion_seconds": 24.534952592104673,
+        "claims": 2,
+        "runtime_atoms": 649,
+        "offline_atoms": 649,
+        "parity": true,
+        "fresh_offline_forwards": 1,
+        "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+      }
+    },
+    {
+      "arm": "relation-only",
+      "manifest": {
+        "schema_version": 1,
+        "name": "cycle14-relation-evidence-100-0",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "path": "../../.semantic/cycle-13/selector-fits/context-0.npz",
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "path": "../../.semantic/cycle-13/relation-fits/linear.npz",
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "path": "../../.semantic/cycle-4/models/1",
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          },
+          "relation_evidence": {
+            "path": "../../.semantic/cycle-14/relation-fits/evidence-100-0.npz",
+            "sha256": "69f9ba36e8df931b85266551e2166b921b821367a6c4c59bb970e73f700ab4d8"
+          }
+        }
+      },
+      "receipt": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:f93b32348fcebf48e1589e92555de21d34477893194fb9c2e03844bbf1c691a7",
+        "startup_seconds": 18.155304016545415,
+        "completion_seconds": 29.178529374301434,
+        "claims": 2,
+        "runtime_atoms": 671,
+        "offline_atoms": 671,
+        "parity": true,
+        "fresh_offline_forwards": 1,
+        "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+      }
+    }
+  ],
+  "scope": "Executed native profile receipts and portable artifact paths"
+}

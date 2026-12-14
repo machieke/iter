@@ -1,0 +1,301 @@
+{
+  "frozen_revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+  "worker_offline": [
+    {
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+      "startup_seconds": 23.543333875015378,
+      "completion_seconds": 41.37402321398258,
+      "claims": 2,
+      "runtime_atoms": 647,
+      "offline_atoms": 647,
+      "parity": true,
+      "fresh_offline_forwards": 1,
+      "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+    },
+    {
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+      "startup_seconds": 16.97835524752736,
+      "completion_seconds": 24.534952592104673,
+      "claims": 2,
+      "runtime_atoms": 649,
+      "offline_atoms": 649,
+      "parity": true,
+      "fresh_offline_forwards": 1,
+      "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+    },
+    {
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:f93b32348fcebf48e1589e92555de21d34477893194fb9c2e03844bbf1c691a7",
+      "startup_seconds": 18.155304016545415,
+      "completion_seconds": 29.178529374301434,
+      "claims": 2,
+      "runtime_atoms": 671,
+      "offline_atoms": 671,
+      "parity": true,
+      "fresh_offline_forwards": 1,
+      "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+    }
+  ],
+  "native_integrity": [
+    {
+      "name": "native-reference-guard-repair",
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+      "restart_exact": true,
+      "rebuild_exact": true,
+      "replay_exact": true,
+      "exclusions": [
+        "Delta",
+        "Proposal OPERATION_COST"
+      ],
+      "cache_eviction_restoration_forwards": [
+        15,
+        15
+      ],
+      "scope": "Authored mechanism tests; scope/ambiguity outcomes recorded without claiming semantic accuracy or independent task utility",
+      "scenarios": 15,
+      "faults": {
+        "cancel_before_publish": true,
+        "lost_ack_replayed": true,
+        "stale_rejected": true,
+        "unrelated_preserved": true,
+        "claims_before": 2,
+        "claims_after": 0,
+        "pln_before": [
+          {
+            "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3))",
+            "confidence": 0.6480000000000001,
+            "premises": 1,
+            "stamps": [
+              1,
+              2,
+              "source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3"
+            ],
+            "strength": 0.65712,
+            "trace": "(SELECTED 1 (Sentence ((ScopedEvent fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d predicate:overheat) (stv 0.8 0.8)) (source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 2 (Sentence ((ScopedRisk fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 3 (Sentence ((ScopedInspection fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n"
+          }
+        ],
+        "pln_after": [
+          {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          }
+        ],
+        "tombstones": []
+      },
+      "actual_retired_support": [
+        [
+          "Proposal",
+          "retired-support:0042aaecaf253b50c62ab55184ac9df889de6466bad62e890d5fb29a8dd6138b",
+          "RETIRED_SUPPORT",
+          "evidence:0d6e3333556ea460c36fb069e563a820f0f234bd9c5a3503a2ee774e714c6f7b",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ],
+        [
+          "Proposal",
+          "retired-support:e4841f0ad78f13222fa26547c2ab3fa3e1d6cf6f2f5d7182601375546d234a1b",
+          "RETIRED_SUPPORT",
+          "evidence:da62e570387241c6d9501a79fa2522c3ee9651384f37d60d911352e75dc06c6e",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ]
+      ],
+      "informative_pln_retraction_verified": true,
+      "results_sha256": "2d94f298f8fad76f8b616486471dec49f5e541fc150308a9564c335b12a751a0",
+      "fault_atoms_sha256": "a5b9b262f7da95ae2a78dd79b044a98e1b98569c6d9ab78e990707bd74e73b2c"
+    },
+    {
+      "name": "fresh-native-role-only",
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+      "restart_exact": true,
+      "rebuild_exact": true,
+      "replay_exact": true,
+      "exclusions": [
+        "Delta",
+        "Proposal OPERATION_COST"
+      ],
+      "cache_eviction_restoration_forwards": [
+        15,
+        15
+      ],
+      "scope": "Authored mechanism tests; scope/ambiguity outcomes recorded without claiming semantic accuracy or independent task utility",
+      "scenarios": 15,
+      "faults": {
+        "cancel_before_publish": true,
+        "lost_ack_replayed": true,
+        "stale_rejected": true,
+        "unrelated_preserved": true,
+        "claims_before": 2,
+        "claims_after": 0,
+        "pln_before": [
+          {
+            "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3))",
+            "confidence": 0.6480000000000001,
+            "premises": 1,
+            "stamps": [
+              1,
+              2,
+              "source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3"
+            ],
+            "strength": 0.65712,
+            "trace": "(SELECTED 1 (Sentence ((ScopedEvent fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d predicate:overheat) (stv 0.8 0.8)) (source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 2 (Sentence ((ScopedRisk fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 3 (Sentence ((ScopedInspection fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n"
+          }
+        ],
+        "pln_after": [
+          {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          }
+        ],
+        "tombstones": []
+      },
+      "actual_retired_support": [
+        [
+          "Proposal",
+          "retired-support:5d29ada0613662c5a08d4bc611339fbdca40264dde306f3864faeb703c1c1cfd",
+          "RETIRED_SUPPORT",
+          "evidence:534f32f29fff5865a5c2371a5d8f1284841f8d7f50143175b02ba980d29f8ca0",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ],
+        [
+          "Proposal",
+          "retired-support:6ce3af3cc2c9516e244314bfabf5a9f6830217181844101ca8969309dbabfd30",
+          "RETIRED_SUPPORT",
+          "evidence:0aa34df1c691d0135316fd1f27c765b961d3159660a1b5a5563cccc2a0faecd7",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ]
+      ],
+      "informative_pln_retraction_verified": true,
+      "results_sha256": "3a8c18a39e0501211fcbb5d9e222773c5e60bdd06b0b0b5a7ca91e4d79eb7242",
+      "fault_atoms_sha256": "20e30b87d009e2168d3eace7bf0aea7f2b492c310297de8140a73cd7b1e4017d"
+    },
+    {
+      "name": "fresh-native-relation-only",
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:f93b32348fcebf48e1589e92555de21d34477893194fb9c2e03844bbf1c691a7",
+      "restart_exact": true,
+      "rebuild_exact": true,
+      "replay_exact": true,
+      "exclusions": [
+        "Delta",
+        "Proposal OPERATION_COST"
+      ],
+      "cache_eviction_restoration_forwards": [
+        15,
+        15
+      ],
+      "scope": "Authored mechanism tests; scope/ambiguity outcomes recorded without claiming semantic accuracy or independent task utility",
+      "scenarios": 15,
+      "faults": {
+        "cancel_before_publish": true,
+        "lost_ack_replayed": true,
+        "stale_rejected": true,
+        "unrelated_preserved": true,
+        "claims_before": 2,
+        "claims_after": 0,
+        "pln_before": [
+          {
+            "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3))",
+            "confidence": 0.6480000000000001,
+            "premises": 1,
+            "stamps": [
+              1,
+              2,
+              "source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3"
+            ],
+            "strength": 0.65712,
+            "trace": "(SELECTED 1 (Sentence ((ScopedEvent fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d predicate:overheat) (stv 0.8 0.8)) (source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 2 (Sentence ((ScopedRisk fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n(SELECTED 3 (Sentence ((ScopedInspection fault event-v1:e45d1c3bfe429c8fd1193403869187eb4d6454c64f2ce945f2d5fba868e0202d) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:a0cd916e2acb5f501ccfb01211c959b6291b34f96c08a13184e88478c78aedc3)))\n"
+          }
+        ],
+        "pln_after": [
+          {
+            "answer": "()",
+            "confidence": 0.0,
+            "premises": 0,
+            "stamps": [],
+            "strength": 0.0,
+            "trace": ""
+          }
+        ],
+        "tombstones": []
+      },
+      "actual_retired_support": [
+        [
+          "Proposal",
+          "retired-support:0042aaecaf253b50c62ab55184ac9df889de6466bad62e890d5fb29a8dd6138b",
+          "RETIRED_SUPPORT",
+          "evidence:0d6e3333556ea460c36fb069e563a820f0f234bd9c5a3503a2ee774e714c6f7b",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ],
+        [
+          "Proposal",
+          "retired-support:e4841f0ad78f13222fa26547c2ab3fa3e1d6cf6f2f5d7182601375546d234a1b",
+          "RETIRED_SUPPORT",
+          "evidence:da62e570387241c6d9501a79fa2522c3ee9651384f37d60d911352e75dc06c6e",
+          "EXPLICIT_WITHDRAWAL",
+          "HISTORY_ONLY"
+        ]
+      ],
+      "informative_pln_retraction_verified": true,
+      "results_sha256": "d3b9bd9e9f179b87883440bf94350c38a7711c4e49234ab9e5aa0d8a74398686",
+      "fault_atoms_sha256": "581e3e35c55f361c6e93ea09f930d62dbf2c53065d4fc67e21d0ec2cc9c894d5"
+    }
+  ],
+  "historical_control": {
+    "status": "PASS",
+    "records": [
+      {
+        "component": "selector",
+        "exact_summary": true,
+        "excluded_operational_fields": [
+          "seconds"
+        ],
+        "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864"
+      },
+      {
+        "component": "identity",
+        "exact_summary": true,
+        "excluded_operational_fields": [
+          "seconds"
+        ],
+        "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864"
+      },
+      {
+        "component": "relations",
+        "exact_summary": true,
+        "excluded_operational_fields": [
+          "seconds"
+        ],
+        "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864"
+      },
+      {
+        "component": "roles",
+        "exact_summary": true,
+        "excluded_operational_fields": [
+          "seconds"
+        ],
+        "revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864"
+      }
+    ],
+    "scope": "Original frozen revision with reused compatible caches, same exposed cohorts and exact aggregate component scores; separate from Cycle14 integrated reference."
+  },
+  "postfreeze_reporting_corrections": [
+    "Frozen fault report queried RETIRED_EVIDENCE instead of actual RETIRED_SUPPORT. Supplement counts actual saved native atoms; original report retained.",
+    "Frozen PLN assertion used absent direct_evidence key. Supplemental check requires informative before premises/confidence and zero premises/empty answer/stamps after retraction."
+  ]
+}
