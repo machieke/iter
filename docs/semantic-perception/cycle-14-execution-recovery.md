@@ -1,0 +1,39 @@
+# Cycle 14 operational recovery after freeze
+
+Semantic implementation, models, thresholds, selected treatments and gate code remain
+frozen at `99c49f0a036cf2b516ab267a0c027b57882d8ce4`. This change only repairs
+monitoring and partitions independent source evaluations. No old lock is rewritten.
+
+The original role-final supervisor terminated its child at 08:55:19 UTC after three
+`du` invocations returned an error. Last healthy memory/disk samples were below the
+ceilings. The old supervisor did not preserve `du` stderr, so the exact filesystem
+error cannot be established retrospectively. Concurrent temporary-file deletion is
+a supported failure mechanism, not a proven diagnosis. The failed job, 40 complete
+source triplets and the extra two records for source index40 remain intact.
+
+The new wrapper keeps the existing supervisor, leases, absolute windows, admission
+limits and five-second monitor-gap requirement. It counts allocated blocks with an
+inode-aware, non-following walk, skips only files that have disappeared, and fails
+closed on other errors or a scan exceeding two seconds. It also samples cumulative
+CPU from `/proc`, including reaped children. Earlier jobs lack CPU counters; do not
+invent a full-cycle CPU total. An initial optional CPU sampler failed because psutil
+was absent; this is retained and replaced with the standard-library sampler.
+
+Resume role indices40 through53 using the unchanged frozen evaluator. The primary
+complete result combines original indices0 through39 with these14 resumed triplets.
+Compare the two overlapping completed records at index40 for exact metric agreement.
+All54 sources remain in the denominator; no model, threshold or source is selected
+using final outcomes. Failed attempts retain separate cost and availability records.
+
+Complete native ReDocRED regression is substantially slower than the two-source
+pilot. Execute the same36 sources in four fixed partitions: [0,9), [9,18), [18,27),
+[27,36). Each source already owns an isolated native journal; model, context, message
+ID, selection, identity policy and cap256 are unchanged. Keep the existing sequential
+job for the first partition and stop it once those27 source/arm records are durable.
+Retain any duplicate or partial work and its cost. Run the other partitions with the
+new wrapper on CPUs0–3, leaving the locked runtime matrix on CPUs4–7. Merge exactly
+one complete record per source/arm according to this partition, never by score.
+
+This is execution recovery, not another hypothesis/model search. Original attempts
+remain in the failure census. Semantic gain gates and the locked main matrix are not
+relaxed; resource failures and unresolved cells remain explicit.
