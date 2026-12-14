@@ -1,0 +1,62 @@
+{
+  "source": "https://github.com/UniversalPropositions/UP-1.0",
+  "revision": "b955f2aa8295834fcd0256c131de641116a8443a",
+  "source_sha256": {
+    "en_ewt-up-train.conllu": "7be88e3ba470f65277582f05fa596805dd095a23477142a75db7f0f5190d5355",
+    "en_ewt-up-dev.conllu": "70588297850e6ce287d220dc1c24f4511268eb7c9000b9aa93ab9d2a56224c6a",
+    "en_ewt-up-test.conllu": "f511b4b39cf9525945fbb89660757b401d339d2deee805a36c3b4fc9ea2cd8b7"
+  },
+  "requested": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 96
+  },
+  "exclusions": {
+    "train_missing_annotation": 1,
+    "dev_missing_annotation": 28,
+    "test_missing_annotation": 15,
+    "train_cross_split_source": 12542,
+    "calibration_cross_split_source": 913,
+    "calibration_hash_cap": 97,
+    "calibration_column_mismatch": 41,
+    "calibration_duplicate": 3,
+    "development_hash_cap": 100,
+    "development_cross_split_source": 782,
+    "development_column_mismatch": 35,
+    "development_duplicate": 3,
+    "final_cross_split_source": 1945,
+    "final_column_mismatch": 16,
+    "final_duplicate": 3,
+    "final_document_cap": 44
+  },
+  "license": "UP-1.0 CDLA-Sharing-1.0; upstream English PropBank CC BY-SA 4.0 and UD EWT attribution/share-alike; raw data stays outside Git",
+  "annotation_scope": "English human PropBank roles converted onto UD dependency heads, not full original argument spans or independent contextual graphs",
+  "preprocessing": "Space-joined original token surfaces; exact offsets into this recorded text; multiword range lines excluded, integer component tokens retained",
+  "missing_labels": "Documented no-up/mismatched rows excluded and counted; unannotated predicates are not certified negatives",
+  "exposure": "Reuse legitimate earlier train/calibration/development, never prior final for fitting. Cycle13 finals are regression only. Fresh final excludes all prior exposed source groups and near duplicates.",
+  "confirmatory_available": true,
+  "counts": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 54,
+    "regression": 96
+  },
+  "groups": {
+    "train": 256,
+    "calibration": 48,
+    "development": 48,
+    "final": 54,
+    "regression": 96
+  },
+  "artifacts": {
+    "role-corpus.json": "3b0aab6e9058daa7da8fb378c5016b8b42eb3630e730055d59c083bc7922eaf7",
+    "role-final-labels.json": "4c9117476ffb9dd405c8dc46d3035a6f81d3a6b900cd7134b70deb7e2cb273b0",
+    "role-manifest.json": "562c8ab24f6b3ecef9f1413565aa31269f6883e5004516214ff6a3630fb13c68"
+  },
+  "full_semantic_gate": "BLOCKED_ANNOTATION",
+  "independent_reviewed_messages": 0,
+  "independent_reviewed_sequences": 0,
+  "deduplication": "Source grouping, normalized full text and five-token Jaccard >=.8 versus prior exposed contexts and within cohort"
+}
