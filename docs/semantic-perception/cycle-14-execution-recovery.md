@@ -37,3 +37,17 @@ one complete record per source/arm according to this partition, never by score.
 This is execution recovery, not another hypothesis/model search. Original attempts
 remain in the failure census. Semantic gain gates and the locked main matrix are not
 relaxed; resource failures and unresolved cells remain explicit.
+
+At 09:07:41 UTC the same original `du` monitor failed around the actual-main
+matrix. Fourteen trials had completed; `idle-restart-1` was interrupted and nine
+later cells had not started. Resume these ten cells in the original order with
+unchanged load, cache conditions, profile and 240-second batch budget. Keep the
+original incomplete trial and its logs/queue in the all-attempt census. Report
+completed recovery trials separately: a successful retry cannot establish the
+required all-attempt progress pass. No five-second deadline is extended.
+
+A separate post-freeze development readback audit reopens existing gold oracle
+journals. The legacy adapter collapses repeated roles to one nearest head when
+EVENT_FRAME metadata is absent. The supplemental reader checks every native
+Participants head without changing that adapter, the frozen scores, or their
+denominators. It is an error diagnosis, not a new selected treatment.
