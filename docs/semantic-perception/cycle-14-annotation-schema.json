@@ -1,0 +1,1158 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "calibration",
+        "development",
+        "final"
+      ]
+    },
+    "version": {
+      "const": 1
+    },
+    "prefix": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "text_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "speaker",
+          "text",
+          "text_hash",
+          "index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "masks": {
+      "type": "object",
+      "properties": {
+        "occurrences": {
+          "type": "boolean"
+        },
+        "identities": {
+          "type": "boolean"
+        },
+        "events": {
+          "type": "boolean"
+        },
+        "relations": {
+          "type": "boolean"
+        },
+        "corrections": {
+          "type": "boolean"
+        },
+        "queries": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "occurrences",
+        "identities",
+        "events",
+        "relations",
+        "corrections",
+        "queries"
+      ],
+      "additionalProperties": false
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "occurrences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "turn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "entity",
+                  "concept",
+                  "event",
+                  "argument",
+                  "quantity",
+                  "time",
+                  "other",
+                  "unresolved"
+                ]
+              },
+              "native_expectation": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "array"
+                  },
+                  "template": {},
+                  "acceptable_answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "acceptable_answers"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "turn",
+              "start",
+              "end",
+              "kind"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "identities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "left": {
+                "type": "string",
+                "minLength": 1
+              },
+              "right": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "enum": [
+                  "same",
+                  "nonlink",
+                  "unresolved"
+                ]
+              },
+              "level": {
+                "enum": [
+                  "instance",
+                  "concept"
+                ]
+              },
+              "native_expectation": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "array"
+                  },
+                  "template": {},
+                  "acceptable_answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "acceptable_answers"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "left",
+              "right",
+              "relation",
+              "level"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 1
+              },
+              "predicate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "roleset": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "occurrence": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "occurrence",
+                    "role"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "scope": {
+                "type": "object",
+                "properties": {
+                  "attribution": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "polarity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "modality": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "time": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "attribution",
+                  "polarity",
+                  "modality",
+                  "time"
+                ],
+                "additionalProperties": false
+              },
+              "alternatives": {
+                "type": "array"
+              },
+              "native_expectation": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "array"
+                  },
+                  "template": {},
+                  "acceptable_answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "acceptable_answers"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "trigger",
+              "predicate",
+              "arguments",
+              "scope",
+              "alternatives"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "object": {
+                "type": "string",
+                "minLength": 1
+              },
+              "predicates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "support": {
+                "enum": [
+                  "supported",
+                  "unresolved",
+                  "unsupported"
+                ]
+              },
+              "scope": {
+                "type": "object",
+                "properties": {
+                  "attribution": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "polarity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "modality": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "time": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "attribution",
+                  "polarity",
+                  "modality",
+                  "time"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "turn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "turn",
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "native_expectation": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "array"
+                  },
+                  "template": {},
+                  "acceptable_answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "acceptable_answers"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "subject",
+              "object",
+              "predicates",
+              "support",
+              "scope",
+              "evidence"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "turn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "affected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "authorized": {
+                "enum": [
+                  true,
+                  false,
+                  "unresolved"
+                ]
+              },
+              "native_expectation": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "array"
+                  },
+                  "template": {},
+                  "acceptable_answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "acceptable_answers"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "turn",
+              "affected",
+              "authorized"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prefix": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pattern": {
+                "type": "array"
+              },
+              "template": {},
+              "acceptable_answers": {
+                "type": "array",
+                "items": {
+                  "type": "array"
+                }
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "unresolved",
+                  "unsupported"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "turn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "turn",
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "id",
+              "prefix",
+              "pattern",
+              "acceptable_answers",
+              "status",
+              "evidence"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "occurrences",
+        "identities",
+        "events",
+        "relations",
+        "corrections",
+        "queries"
+      ],
+      "additionalProperties": false
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reviewer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "const": "human_blind_first_pass"
+          },
+          "independence_declaration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "saw_model_predictions": {
+            "const": false
+          },
+          "labels": {
+            "type": "object",
+            "properties": {
+              "occurrences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "turn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "entity",
+                        "concept",
+                        "event",
+                        "argument",
+                        "quantity",
+                        "time",
+                        "other",
+                        "unresolved"
+                      ]
+                    },
+                    "native_expectation": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "array"
+                        },
+                        "template": {},
+                        "acceptable_answers": {
+                          "type": "array",
+                          "items": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "acceptable_answers"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "turn",
+                    "start",
+                    "end",
+                    "kind"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "identities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "left": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "right": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "relation": {
+                      "enum": [
+                        "same",
+                        "nonlink",
+                        "unresolved"
+                      ]
+                    },
+                    "level": {
+                      "enum": [
+                        "instance",
+                        "concept"
+                      ]
+                    },
+                    "native_expectation": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "array"
+                        },
+                        "template": {},
+                        "acceptable_answers": {
+                          "type": "array",
+                          "items": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "acceptable_answers"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "left",
+                    "right",
+                    "relation",
+                    "level"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "trigger": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "predicate": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "roleset": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "arguments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "occurrence": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "role": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "occurrence",
+                          "role"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "scope": {
+                      "type": "object",
+                      "properties": {
+                        "attribution": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "polarity": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "modality": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "time": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "attribution",
+                        "polarity",
+                        "modality",
+                        "time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "alternatives": {
+                      "type": "array"
+                    },
+                    "native_expectation": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "array"
+                        },
+                        "template": {},
+                        "acceptable_answers": {
+                          "type": "array",
+                          "items": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "acceptable_answers"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "trigger",
+                    "predicate",
+                    "arguments",
+                    "scope",
+                    "alternatives"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "object": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "predicates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "support": {
+                      "enum": [
+                        "supported",
+                        "unresolved",
+                        "unsupported"
+                      ]
+                    },
+                    "scope": {
+                      "type": "object",
+                      "properties": {
+                        "attribution": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "polarity": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "modality": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "time": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "attribution",
+                        "polarity",
+                        "modality",
+                        "time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "turn": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "start": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "end": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "turn",
+                          "start",
+                          "end"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "native_expectation": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "array"
+                        },
+                        "template": {},
+                        "acceptable_answers": {
+                          "type": "array",
+                          "items": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "acceptable_answers"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "subject",
+                    "object",
+                    "predicates",
+                    "support",
+                    "scope",
+                    "evidence"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "corrections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "turn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "affected": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "authorized": {
+                      "enum": [
+                        true,
+                        false,
+                        "unresolved"
+                      ]
+                    },
+                    "native_expectation": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "array"
+                        },
+                        "template": {},
+                        "acceptable_answers": {
+                          "type": "array",
+                          "items": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "acceptable_answers"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "turn",
+                    "affected",
+                    "authorized"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "queries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "prefix": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "pattern": {
+                      "type": "array"
+                    },
+                    "template": {},
+                    "acceptable_answers": {
+                      "type": "array",
+                      "items": {
+                        "type": "array"
+                      }
+                    },
+                    "status": {
+                      "enum": [
+                        "supported",
+                        "unresolved",
+                        "unsupported"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "turn": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "start": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "end": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "turn",
+                          "start",
+                          "end"
+                        ],
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "prefix",
+                    "pattern",
+                    "acceptable_answers",
+                    "status",
+                    "evidence"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "occurrences",
+              "identities",
+              "events",
+              "relations",
+              "corrections",
+              "queries"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "reviewer_id",
+          "timestamp",
+          "method",
+          "independence_declaration",
+          "saw_model_predictions",
+          "labels"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "adjudication": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "source_group",
+    "source",
+    "license",
+    "split",
+    "version",
+    "prefix",
+    "turns",
+    "masks",
+    "labels",
+    "reviews",
+    "adjudication"
+  ],
+  "additionalProperties": false,
+  "title": "Cycle14 contextual review exchange",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "semantic_validation": "Use perception.annotation_review.validate_collection for spans, prefix, references, immutable versions, source splits and review/adjudication provenance."
+}

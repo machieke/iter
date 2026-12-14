@@ -7,6 +7,8 @@ import json
 import os
 import socket
 import socketserver
+import time
+import uuid
 from pathlib import Path
 
 from .atomspace import ARITIES, AtomSpace, canonical, variable
@@ -16,25 +18,69 @@ METHODS = {"query", "apply", "stats", "pln"}
 
 
 class AtomClient:
-    def __init__(self, path, timeout=40):
+    def __init__(self, path, timeout=40, *, deadline=None, trace=None):
         self.path, self.timeout = str(path), timeout
+        self.deadline, self.trace = deadline, trace
 
     def request(self, method, **kwargs):
+        started = time.monotonic()
+        remaining = (
+            self.timeout
+            if self.deadline is None
+            else min(self.timeout, self.deadline - started)
+        )
+        if remaining <= 0:
+            raise TimeoutError("Aggregate native RPC budget exhausted")
+        request_id = uuid.uuid4().hex
         data = (canonical(dict(method=method, arguments=kwargs)) + "\n").encode()
         if len(data) > LIMIT:
             raise ValueError("Socket request exceeds bound")
-        with socket.socket(socket.AF_UNIX) as connection:
-            connection.settimeout(self.timeout)
-            connection.connect(self.path)
-            connection.sendall(data)
-            with connection.makefile("rb") as reader:
-                line = reader.readline(16 * 1024 * 1024)
-        if not line.endswith(b"\n"):
-            raise RuntimeError("Incomplete AtomSpace response")
-        response = json.loads(line)
-        if not response["ok"]:
-            raise RuntimeError(response["error"])
-        return response["result"]
+        end = started + remaining
+        ok = False
+        error = None
+        try:
+            with socket.socket(socket.AF_UNIX) as connection:
+
+                def budget():
+                    left = end - time.monotonic()
+                    if left <= 0:
+                        raise TimeoutError("Aggregate native RPC budget exhausted")
+                    connection.settimeout(left)
+
+                budget()
+                connection.connect(self.path)
+                budget()
+                connection.sendall(data)
+                chunks = bytearray()
+                while not chunks.endswith(b"\n"):
+                    budget()
+                    part = connection.recv(min(65536, 16 * 1024 * 1024 - len(chunks)))
+                    if not part:
+                        raise RuntimeError("Incomplete AtomSpace response")
+                    chunks.extend(part)
+                    if len(chunks) >= 16 * 1024 * 1024:
+                        raise RuntimeError("Oversized AtomSpace response")
+            response = json.loads(chunks)
+            if not response["ok"]:
+                raise RuntimeError(response["error"])
+            ok = True
+            return response["result"]
+        except Exception as failure:
+            error = type(failure).__name__
+            raise
+        finally:
+            if self.trace:
+                self.trace(
+                    dict(
+                        phase="native_rpc",
+                        request_id=request_id,
+                        method=method,
+                        started=started,
+                        seconds=time.monotonic() - started,
+                        ok=ok,
+                        error=error,
+                    )
+                )
 
     def query(self, pattern, template=None, limit=10000):
         return self.request("query", pattern=pattern, template=template, limit=limit)

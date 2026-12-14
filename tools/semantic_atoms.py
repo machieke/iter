@@ -6,6 +6,9 @@ DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, 
 def run(action, payload):
     import json
     import os
+    import time
+
+    started = time.monotonic()
 
     from perception.atom_pipeline import AtomPipeline
     from perception.atom_service import AtomClient
@@ -18,6 +21,24 @@ def run(action, payload):
     options = json.loads(payload)
     if not isinstance(options, dict):
         raise ValueError("Expected a JSON object")
+    if config.get("atomspace", {}).get("cycle14"):
+        from perception.integrated_runtime import tool
+
+        try:
+            result = tool(config, action, options, started + 4.0)
+        except (TimeoutError, ConnectionError) as error:
+            result = dict(
+                status="UNAVAILABLE_DEADLINE",
+                semantic_complete=False,
+                reason=str(error),
+            )
+        except OSError as error:
+            result = dict(
+                status="UNAVAILABLE_SERVICE_OR_CONFIGURATION",
+                semantic_complete=False,
+                reason=str(error),
+            )
+        return json.dumps(result, ensure_ascii=False)
     space = AtomClient(config_path(config, "atom_socket"))
     pipeline_class = AtomPipeline
     if config.get("atomspace", {}).get("cycle11"):

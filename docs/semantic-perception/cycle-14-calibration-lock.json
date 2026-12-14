@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED_ANNOTATION",
+  "reviewed_messages": 0,
+  "reviewed_sequences": 0,
+  "role": {
+    "attachment_margin": 0,
+    "max_heads_per_frame": 32,
+    "max_attachments_per_frame": 8,
+    "calibrated": false
+  },
+  "relation": {
+    "max_predicates": 2,
+    "min_raw_margin": 0,
+    "empty": "UNKNOWN_ABSTAIN",
+    "calibrated_existence": false,
+    "absent_label": "UNKNOWN"
+  },
+  "independent_commitment": {
+    "precision_lower_bound": 0.8,
+    "coverage": 0.2,
+    "confidence": 0.95,
+    "unit": "source/dialogue",
+    "threshold_selection": "calibration/development only",
+    "status": "BLOCKED_ANNOTATION"
+  }
+}

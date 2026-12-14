@@ -525,6 +525,23 @@ class JointPipeline(LazyPipeline):
         )
         return rankings, cost
 
+    def role_candidates(self, rows, head, chosen):
+        alternatives = [
+            r for r in rows if r["head"] == head and set(r["kinds"]) & ENTITY
+        ]
+        return (
+            [r for r in alternatives if r["id"] in chosen]
+            if self.composition == "independent"
+            else alternatives
+        )
+
+    def role_unary(self, row, token, chosen, scores):
+        return (
+            scores.get(row["id"], 0)
+            + 0.25 * (row["id"] in chosen)
+            + float(row["components"] == [[token.idx, token.idx + len(token.text)]])
+        )
+
     def _assertions(self, message, doc, refs, uncertain, speaker):
         _, choices = self.selection(message.message_id)
         chosen = {c[0] for c in choices if c[1] == "SELECTED"}
@@ -538,18 +555,9 @@ class JointPipeline(LazyPipeline):
         groups, role_scores = [], {}
         for head in heads:
             token = doc[head]
-            alternatives = [
-                r for r in rows if r["head"] == head and set(r["kinds"]) & ENTITY
-            ]
-            if self.composition == "independent":
-                alternatives = [r for r in alternatives if r["id"] in chosen]
+            alternatives = self.role_candidates(rows, head, chosen)
             for r in alternatives:
-                role_scores[r["id"]] = (
-                    scores.get(r["id"], 0)
-                    + 0.25 * (r["id"] in chosen)
-                    + 1.0
-                    * (r["components"] == [[token.idx, token.idx + len(token.text)]])
-                )
+                role_scores[r["id"]] = self.role_unary(r, token, chosen, scores)
             groups.append(
                 sorted(alternatives, key=lambda r: (-role_scores[r["id"]], r["id"]))[:8]
             )

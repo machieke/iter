@@ -14,6 +14,11 @@ from pathlib import Path
 # 1. Dynamic execution (worker side, started by invoke_dynamic of utils.metta):
 # --------------------------------------------------------------------
 def dynamic_worker():
+    entered = time.monotonic()
+    try:
+        process_started = int(Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()[19]) / os.sysconf('SC_CLK_TCK')
+    except (OSError, ValueError, IndexError):
+        process_started = entered
     path = Path(sys.argv[2])
     function = sys.argv[3]
     result_path = Path(sys.argv[4])
@@ -52,6 +57,18 @@ def dynamic_worker():
         result_path.write_text(json.dumps(output, ensure_ascii=False))
     except BaseException as error:
         result_path.write_text(json.dumps({"ok": False, "error": f"Result serialization failed: {type(error).__name__}: {error}"}, ensure_ascii=False))
+    trace_path = os.getenv('ITER_DYNAMIC_TRACE')
+    if trace_path:
+        try:
+            record = dict(call_id=payload_path.name, path=str(path), function=function,
+                          action=payload.get('kwargs', {}).get('action') if isinstance(payload.get('kwargs'), dict) else None,
+                          pid=os.getpid(), process_started=process_started, entered=entered,
+                          finished=time.monotonic(), seconds=time.monotonic()-process_started,
+                          import_startup_seconds=entered-process_started, ok=output['ok'])
+            with open(trace_path, 'a') as trace_file:
+                trace_file.write(json.dumps(record)+'\n')
+        except (OSError, ValueError, UnboundLocalError):
+            pass
 
 if len(sys.argv) > 1 and sys.argv[1] == "--invoke":
     dynamic_worker()

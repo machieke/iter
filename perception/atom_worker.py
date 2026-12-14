@@ -206,6 +206,10 @@ def defer(store, message_id, token):
 
 async def run_atom_worker(config, once=False):
     options = config["atomspace"]
+    if options.get("cycle14"):
+        from .integrated_runtime import run_worker
+
+        return await run_worker(config, once)
     if options.get("policy", "fifo") not in {
         "fifo",
         "priority",

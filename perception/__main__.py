@@ -94,8 +94,13 @@ def main():
                         ),
                     },
                 )
-                store.enqueue(message)
-                print(message.message_id)
+                if config.get("atomspace", {}).get("cycle14"):
+                    from .integrated_runtime import enqueue
+
+                    print(json.dumps(enqueue(config, message)))
+                else:
+                    store.enqueue(message)
+                    print(message.message_id)
             else:
                 print(
                     json.dumps(

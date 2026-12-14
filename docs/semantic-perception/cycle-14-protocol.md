@@ -129,3 +129,23 @@ full suite, selected main/load, native replay, selected refits, fresh cache-disa
 inference and corpus hashes. Report reused environment honestly. Retain all failed
 attempts and output provenance. Publish reports/receipts/annotation deliverables,
 verify local/remote/API SHA equality, and finish clean. Keep earlier reports intact.
+
+Pre-fit feature clarification: the additional relation family appends64 fixed
+endpoint/intervening-pool interaction features to the existing398 (462 total), with
+no encoder/projection change. It returns at most two positive-margin predicate
+alternatives per admitted pair, retaining UNKNOWN when neither is positive. This
+fixed descriptive policy is not a calibrated existence or acceptance threshold.
+The frozen single-predicate classifier remains the reference. All alternatives count
+in annotation-relative prediction denominators; matched pair cap remains256.
+
+Pre-final selection clarification: choose the primary research treatment among the
+new role-only and relation-only arms using the registered lexicographic development
+rule. The reference is also eligible for operational retention. Thus a new research
+comparison may be frozen even when neither treatment improves its stage's primary
+metric. The fresh role cohort still tests the development-selected role scorer;
+relation confirmation remains unavailable. Do not equate operational retention of
+the reference with a semantic gain. The integrated component pilot is two development
+sources, followed by all36 exposed regression sources in matched complete native
+profiles; the broader relation development grid uses48 compatible cached source
+features and native proposal readback. This division is explicit, not a claim that
+the cached grid measures full runtime cost.
