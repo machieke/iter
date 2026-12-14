@@ -1,0 +1,262 @@
+{
+  "primary_family": [
+    "mention_precision",
+    "mention_recall",
+    "identity_f1",
+    "argument_f1",
+    "role_f1",
+    "grouping_f1",
+    "candidate_recall",
+    "relation_f1"
+  ],
+  "composition": {
+    "status": "FAIL",
+    "contrasts": {
+      "argument": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 54,
+        "mean": 0.06655126509237676,
+        "lower": -0.003841429209493453,
+        "upper": 0.13728368077629924,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "role": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 54,
+        "mean": 0.007017112327969842,
+        "lower": -0.047547753159387016,
+        "upper": 0.0634408299575543,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": false
+      },
+      "grouping": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 54,
+        "mean": -0.025215968783220247,
+        "lower": -0.10676602271997009,
+        "upper": 0.03243565560360142,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": false
+      }
+    },
+    "cohort": "54 fresh UP source groups; heads only; frame sense not evaluated"
+  },
+  "component_regression": {
+    "role-only": {
+      "mention_precision": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "mention_recall": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "identity_f1": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "candidate_recall": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "relation_f1": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      }
+    },
+    "relation-only": {
+      "mention_precision": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "mention_recall": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "identity_f1": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "candidate_recall": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": true
+      },
+      "relation_f1": {
+        "status": "COMPONENT_DIAGNOSTIC",
+        "groups": 36,
+        "mean": -0.014475249034416696,
+        "lower": -0.023642932364407048,
+        "upper": -0.006786970565386245,
+        "family": 8,
+        "seed": 14,
+        "replicates": 10000,
+        "gain_pass": false,
+        "noninferiority_pass": false
+      }
+    }
+  },
+  "selection_identity": "UNAVAILABLE_FRESH_COHORT",
+  "relation_improvement": "UNAVAILABLE_FRESH_COHORT",
+  "independent_commitment": "BLOCKED_ANNOTATION",
+  "independent_graph_query": "BLOCKED_ANNOTATION",
+  "configuration_parity": "PASS",
+  "native_integrity": "PASS",
+  "annotation_delivery": "PASS",
+  "runtime_recorded_cells": {
+    "idle": {
+      "status": "PASS",
+      "deadline_gate": "PASS",
+      "progress_gate": "PASS",
+      "integrity_gate": "PASS",
+      "runs": 12,
+      "tool_latency": {
+        "n": 120,
+        "p50": 0.761130154132843,
+        "p95": 1.1987923644483087,
+        "max": 1.5514323525130749
+      },
+      "batch_latency": {
+        "n": 12,
+        "p50": 85.65055471193045,
+        "p95": 138.11466926559802,
+        "max": 165.1848423331976
+      },
+      "first_useful": {
+        "n": 12,
+        "p50": 61.24585662223399,
+        "p95": 110.74535924550142,
+        "max": 140.75296165794134
+      },
+      "deadline_misses": 0,
+      "completed": 21,
+      "cancelled": 3,
+      "pending": 0,
+      "failed": 0,
+      "failures": [],
+      "finite_main_completion_gate": "PASS",
+      "scope_of_frozen_progress_gate": "Frozen progress predicate checks native terminal/query state only. The finite-main completion gate additionally requires actual main exit, no batch timeout and all ten planned tool calls."
+    },
+    "loaded": {
+      "status": "FAIL",
+      "deadline_gate": "FAIL",
+      "progress_gate": "PASS",
+      "integrity_gate": "PASS",
+      "runs": 12,
+      "tool_latency": {
+        "n": 118,
+        "p50": 0.9647198533639312,
+        "p95": 1.6809566961601377,
+        "max": 1.7491852603852749
+      },
+      "batch_latency": {
+        "n": 12,
+        "p50": 103.63323744386435,
+        "p95": 178.43421053765334,
+        "max": 243.51654481887817
+      },
+      "first_useful": {
+        "n": 12,
+        "p50": 76.13506090082228,
+        "p95": 147.37609009044235,
+        "max": 218.89109082706273
+      },
+      "deadline_misses": 0,
+      "completed": 21,
+      "cancelled": 3,
+      "pending": 0,
+      "failed": 0,
+      "failures": [
+        11
+      ],
+      "finite_main_completion_gate": "FAIL",
+      "scope_of_frozen_progress_gate": "Frozen progress predicate checks native terminal/query state only. The finite-main completion gate additionally requires actual main exit, no batch timeout and all ten planned tool calls."
+    },
+    "scope": "Finite authored fixtures with scripted transport, all ordinary deadlines 5s; no production reliability or independent task utility inference"
+  },
+  "runtime_all_attempt_progress": "FAIL",
+  "runtime_all_attempt_deadlines": "FAIL_INCOMPLETE_MATRIX",
+  "runtime_interruption": "Original monitor killed idle-restart-1; retained separately. Completed-cell recovery is conditional evidence only.",
+  "resource_accounting": "INCOMPLETE_COUNTER_COVERAGE_AND_MONITOR_INTERRUPTION"
+}

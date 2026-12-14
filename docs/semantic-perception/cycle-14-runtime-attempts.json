@@ -1,0 +1,232 @@
+{
+  "interrupted": [
+    {
+      "cell": {
+        "id": "idle-restart-1",
+        "load": "idle",
+        "scenario": "restart",
+        "warm": false,
+        "repeat": 1
+      },
+      "status": "INTERRUPTED_RESOURCE_MONITOR",
+      "parent_job": {
+        "name": "runtime-matrix",
+        "command": [
+          ".venv-semantic/bin/python",
+          "-m",
+          "experiments.semantic.cycle14_matrix",
+          "--output",
+          ".semantic/cycle-14/runtime-matrix"
+        ],
+        "inference": true,
+        "started_utc": "2026-12-14T08:44:58.848511+00:00",
+        "deadline_epoch": 1797245098.8483086,
+        "revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+        "status": "FAILED",
+        "pid": 3294196,
+        "start_stamp": "984936727",
+        "exit_code": -15,
+        "failure": "CalledProcessError: Command '['du', '-s', '-B1', '/home/purplezky/work/takopi/iter/.semantic/cycle-14']' returned non-zero exit status 1.",
+        "completed_utc": "2026-12-14T09:07:41.101791+00:00",
+        "seconds": 1362.2520280573517,
+        "peak_sampled_rss_bytes": 12897140736,
+        "samples": 1182,
+        "max_sample_gap_seconds": 1.3987045288085938
+      },
+      "result_directory": ".semantic/cycle-14/runtime-matrix/idle-restart-1",
+      "completion_verified": false,
+      "unexpected_execution_failure": true,
+      "recorded_tool_calls": 7,
+      "observed_tool_latency": {
+        "n": 7,
+        "p50": 1.1298689469695091,
+        "p95": 1.4289522659033536,
+        "max": 1.5229161977767944
+      },
+      "observed_tool_deadline_misses": 0,
+      "unavailable_log_occurrences": 1,
+      "transport_errors": 3,
+      "remaining_queue_at_inspection": [
+        [
+          "main-1",
+          "done",
+          null
+        ]
+      ],
+      "log_sha256": "0401df3456d270021e251f27b8adb030c1cd2126bf975470942f643c18b079ae",
+      "scope": "Worker queue reached done before monitor shutdown, but main then observed service unavailability and transport failure. Full trial completion/quality/restart could not be verified. Main process shutdown tail outlived its original parent and is not fully covered by original registered-root counters."
+    }
+  ],
+  "complete_original": 14,
+  "complete_recovery": 10,
+  "recorded_matrix": {
+    "idle": {
+      "status": "PASS",
+      "deadline_gate": "PASS",
+      "progress_gate": "PASS",
+      "integrity_gate": "PASS",
+      "runs": 12,
+      "tool_latency": {
+        "n": 120,
+        "p50": 0.761130154132843,
+        "p95": 1.1987923644483087,
+        "max": 1.5514323525130749
+      },
+      "batch_latency": {
+        "n": 12,
+        "p50": 85.65055471193045,
+        "p95": 138.11466926559802,
+        "max": 165.1848423331976
+      },
+      "first_useful": {
+        "n": 12,
+        "p50": 61.24585662223399,
+        "p95": 110.74535924550142,
+        "max": 140.75296165794134
+      },
+      "deadline_misses": 0,
+      "completed": 21,
+      "cancelled": 3,
+      "pending": 0,
+      "failed": 0,
+      "failures": [],
+      "finite_main_completion_gate": "PASS",
+      "scope_of_frozen_progress_gate": "Frozen progress predicate checks native terminal/query state only. The finite-main completion gate additionally requires actual main exit, no batch timeout and all ten planned tool calls."
+    },
+    "loaded": {
+      "status": "FAIL",
+      "deadline_gate": "FAIL",
+      "progress_gate": "PASS",
+      "integrity_gate": "PASS",
+      "runs": 12,
+      "tool_latency": {
+        "n": 118,
+        "p50": 0.9647198533639312,
+        "p95": 1.6809566961601377,
+        "max": 1.7491852603852749
+      },
+      "batch_latency": {
+        "n": 12,
+        "p50": 103.63323744386435,
+        "p95": 178.43421053765334,
+        "max": 243.51654481887817
+      },
+      "first_useful": {
+        "n": 12,
+        "p50": 76.13506090082228,
+        "p95": 147.37609009044235,
+        "max": 218.89109082706273
+      },
+      "deadline_misses": 0,
+      "completed": 21,
+      "cancelled": 3,
+      "pending": 0,
+      "failed": 0,
+      "failures": [
+        11
+      ],
+      "finite_main_completion_gate": "FAIL",
+      "scope_of_frozen_progress_gate": "Frozen progress predicate checks native terminal/query state only. The finite-main completion gate additionally requires actual main exit, no batch timeout and all ten planned tool calls."
+    },
+    "scope": "Finite authored fixtures with scripted transport, all ordinary deadlines 5s; no production reliability or independent task utility inference"
+  },
+  "failed_cell_outcomes": [
+    {
+      "cell": {
+        "id": "loaded-correction-1",
+        "load": "loaded",
+        "scenario": "correction",
+        "warm": true,
+        "repeat": 1
+      },
+      "result": {
+        "status": "FAIL",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 16.862604754045606,
+        "seconds": 243.51654481887817,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 218.89109082706273,
+        "first_useful_after_ingress_seconds": 41.27891135215759,
+        "tool_calls": 8,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 7,
+        "tool_seconds": [
+          0.8100992310792208,
+          0.8389415964484215,
+          0.9911586530506611,
+          0.8492634519934654,
+          1.6751140020787716,
+          0.8371669109910727,
+          0.8970814719796181,
+          0.9390842895954847
+        ],
+        "all_dynamic_calls": 53,
+        "queue": {
+          "cancelled": 1,
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 11447,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": null,
+        "errors": [
+          "Main batch deadline"
+        ],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    }
+  ],
+  "all_attempt_progress_gate": "FAIL",
+  "all_attempt_deadline_gate": "FAIL_INCOMPLETE_MATRIX",
+  "scope": "Original admitted work was interrupted by monitor; recovery success does not erase this failure. All observed tool deadlines reported separately."
+}

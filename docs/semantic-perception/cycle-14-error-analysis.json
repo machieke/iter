@@ -1,0 +1,1197 @@
+{
+  "fresh_role": {
+    "context-10-0/independent": {
+      "absolute": {
+        "trigger": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.6743430978811094,
+          "lower": 0.557592205434402,
+          "upper": 0.7841595672845673,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "argument": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.521097190252337,
+          "lower": 0.41696039121677597,
+          "upper": 0.6221249183388913,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "role": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.3679864170107248,
+          "lower": 0.2661878193911554,
+          "upper": 0.4740605969467398,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "grouping": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.11022516578072133,
+          "lower": 0.0328318479360146,
+          "upper": 0.21405648107036976,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "micro": {
+        "trigger": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.8347826086956521,
+            "lower": 0.7642276422764228,
+            "upper": 0.9043478260869565
+          },
+          "recall": {
+            "value": 0.6575342465753424,
+            "lower": 0.5972222222222222,
+            "upper": 0.7192982456140351
+          }
+        },
+        "argument": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.625,
+            "lower": 0.5454545454545454,
+            "upper": 0.7052038332826285
+          },
+          "recall": {
+            "value": 0.4909090909090909,
+            "lower": 0.42140415641235984,
+            "upper": 0.5601507659189467
+          }
+        },
+        "role": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.4537037037037037,
+            "lower": 0.3786407766990291,
+            "upper": 0.5307017543859649
+          },
+          "recall": {
+            "value": 0.3563636363636364,
+            "lower": 0.28925475854522414,
+            "upper": 0.42358078602620086
+          }
+        },
+        "grouping": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.13043478260869565,
+            "lower": 0.06060606060606061,
+            "upper": 0.21052631578947367
+          },
+          "recall": {
+            "value": 0.10273972602739725,
+            "lower": 0.04838431590656285,
+            "upper": 0.16233766233766234
+          }
+        }
+      },
+      "gold_arguments": 275,
+      "registered_gold_arguments": 274,
+      "trigger_misses": 50,
+      "attachment_misses": 140,
+      "role_errors": 177,
+      "direction_errors": 16,
+      "unmapped_predictions": 0,
+      "pending_records": 0,
+      "failures": 0
+    },
+    "context-10-0/joint": {
+      "absolute": {
+        "trigger": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.6743430978811094,
+          "lower": 0.557592205434402,
+          "upper": 0.7841595672845673,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "argument": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.521097190252337,
+          "lower": 0.41696039121677597,
+          "upper": 0.6221249183388913,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "role": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.3679864170107248,
+          "lower": 0.2661878193911554,
+          "upper": 0.4740605969467398,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "grouping": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.11022516578072133,
+          "lower": 0.0328318479360146,
+          "upper": 0.21405648107036976,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "micro": {
+        "trigger": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.8347826086956521,
+            "lower": 0.7642276422764228,
+            "upper": 0.9043478260869565
+          },
+          "recall": {
+            "value": 0.6575342465753424,
+            "lower": 0.5972222222222222,
+            "upper": 0.7192982456140351
+          }
+        },
+        "argument": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.625,
+            "lower": 0.5454545454545454,
+            "upper": 0.7052038332826285
+          },
+          "recall": {
+            "value": 0.4909090909090909,
+            "lower": 0.42140415641235984,
+            "upper": 0.5601507659189467
+          }
+        },
+        "role": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.4537037037037037,
+            "lower": 0.3786407766990291,
+            "upper": 0.5307017543859649
+          },
+          "recall": {
+            "value": 0.3563636363636364,
+            "lower": 0.28925475854522414,
+            "upper": 0.42358078602620086
+          }
+        },
+        "grouping": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.13043478260869565,
+            "lower": 0.06060606060606061,
+            "upper": 0.21052631578947367
+          },
+          "recall": {
+            "value": 0.10273972602739725,
+            "lower": 0.04838431590656285,
+            "upper": 0.16233766233766234
+          }
+        }
+      },
+      "gold_arguments": 275,
+      "registered_gold_arguments": 274,
+      "trigger_misses": 50,
+      "attachment_misses": 140,
+      "role_errors": 177,
+      "direction_errors": 16,
+      "unmapped_predictions": 0,
+      "pending_records": 0,
+      "failures": 0
+    },
+    "reference": {
+      "absolute": {
+        "trigger": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.6743430978811094,
+          "lower": 0.557592205434402,
+          "upper": 0.7841595672845673,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "argument": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.45454592515996023,
+          "lower": 0.3485671946129732,
+          "upper": 0.5590653418253014,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "role": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.36096930468275495,
+          "lower": 0.24416106141800584,
+          "upper": 0.481476211816124,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "grouping": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 54,
+          "mean": 0.13544113456394158,
+          "lower": 0.048842069033955,
+          "upper": 0.2478445112189625,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "micro": {
+        "trigger": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.8347826086956521,
+            "lower": 0.7642276422764228,
+            "upper": 0.9043478260869565
+          },
+          "recall": {
+            "value": 0.6575342465753424,
+            "lower": 0.5972222222222222,
+            "upper": 0.7192982456140351
+          }
+        },
+        "argument": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.6751592356687898,
+            "lower": 0.5962703057811753,
+            "upper": 0.7547169811320755
+          },
+          "recall": {
+            "value": 0.38545454545454544,
+            "lower": 0.328125,
+            "upper": 0.4453790686580309
+          }
+        },
+        "role": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.5414012738853503,
+            "lower": 0.4594594594594595,
+            "upper": 0.6206896551724138
+          },
+          "recall": {
+            "value": 0.3090909090909091,
+            "lower": 0.2487958532695375,
+            "upper": 0.37404717447416114
+          }
+        },
+        "grouping": {
+          "groups": 54,
+          "replicates": 10000,
+          "seed": 14,
+          "estimand": "Pooled micro; source bootstrap recomputes counts",
+          "precision": {
+            "value": 0.14782608695652175,
+            "lower": 0.08771929824561403,
+            "upper": 0.21875
+          },
+          "recall": {
+            "value": 0.11643835616438356,
+            "lower": 0.06837474120082816,
+            "upper": 0.17105263157894737
+          }
+        }
+      },
+      "gold_arguments": 275,
+      "registered_gold_arguments": 274,
+      "trigger_misses": 50,
+      "attachment_misses": 169,
+      "role_errors": 190,
+      "direction_errors": 10,
+      "unmapped_predictions": 32,
+      "pending_records": 0,
+      "failures": 0
+    }
+  },
+  "integrated_component_regression": {
+    "reference": {
+      "absolute": {
+        "mention_precision": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3834819149846862,
+          "lower": 0.33318087419836084,
+          "upper": 0.4361361850952486,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "mention_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.8492217143353513,
+          "lower": 0.799372578857563,
+          "upper": 0.8924480457807502,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "identity_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3498554761086344,
+          "lower": 0.26316084299428233,
+          "upper": 0.4385608709980115,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "relation_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.0586585237204941,
+          "lower": 0.037801969570938385,
+          "upper": 0.0836548942306281,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "candidate_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.48162462948183776,
+          "lower": 0.37631960315080887,
+          "upper": 0.591580492441496,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "seconds": {
+        "n": 36,
+        "p50": 61.62814078293741,
+        "p95": 137.4273827956058,
+        "max": 153.39174240082502
+      },
+      "pending_records": 0,
+      "failures": 0,
+      "new_forwards": 38
+    },
+    "role-only": {
+      "absolute": {
+        "mention_precision": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3834819149846862,
+          "lower": 0.33318087419836084,
+          "upper": 0.4361361850952486,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "mention_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.8492217143353513,
+          "lower": 0.799372578857563,
+          "upper": 0.8924480457807502,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "identity_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3498554761086344,
+          "lower": 0.26316084299428233,
+          "upper": 0.4385608709980115,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "relation_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.0586585237204941,
+          "lower": 0.037801969570938385,
+          "upper": 0.0836548942306281,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "candidate_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.48162462948183776,
+          "lower": 0.37631960315080887,
+          "upper": 0.591580492441496,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "seconds": {
+        "n": 36,
+        "p50": 57.395364390686154,
+        "p95": 118.24820079188794,
+        "max": 146.04888477921486
+      },
+      "pending_records": 0,
+      "failures": 0,
+      "new_forwards": 0
+    },
+    "relation-only": {
+      "absolute": {
+        "mention_precision": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3834819149846862,
+          "lower": 0.33318087419836084,
+          "upper": 0.4361361850952486,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "mention_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.8492217143353513,
+          "lower": 0.799372578857563,
+          "upper": 0.8924480457807502,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "identity_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.3498554761086344,
+          "lower": 0.26316084299428233,
+          "upper": 0.4385608709980115,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "relation_f1": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.04418327468607741,
+          "lower": 0.029589617615912684,
+          "upper": 0.06065990994088413,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        },
+        "candidate_recall": {
+          "status": "COMPONENT_DIAGNOSTIC",
+          "groups": 36,
+          "mean": 0.48162462948183776,
+          "lower": 0.37631960315080887,
+          "upper": 0.591580492441496,
+          "family": 8,
+          "seed": 14,
+          "replicates": 10000,
+          "estimand": "Source mean; not a pooled micro interval"
+        }
+      },
+      "seconds": {
+        "n": 36,
+        "p50": 60.707781694829464,
+        "p95": 111.42494892701507,
+        "max": 134.48689882270992
+      },
+      "pending_records": 0,
+      "failures": 0,
+      "new_forwards": 0
+    }
+  },
+  "joint_minus_independent": {
+    "trigger": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 54,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 8,
+      "seed": 14,
+      "replicates": 10000,
+      "gain_pass": false,
+      "noninferiority_pass": true
+    },
+    "argument": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 54,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 8,
+      "seed": 14,
+      "replicates": 10000,
+      "gain_pass": false,
+      "noninferiority_pass": true
+    },
+    "role": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 54,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 8,
+      "seed": 14,
+      "replicates": 10000,
+      "gain_pass": false,
+      "noninferiority_pass": true
+    },
+    "grouping": {
+      "status": "COMPONENT_DIAGNOSTIC",
+      "groups": 54,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "family": 8,
+      "seed": 14,
+      "replicates": 10000,
+      "gain_pass": false,
+      "noninferiority_pass": true
+    }
+  },
+  "relation_oracles": {
+    "relation-development": {
+      "summary": {
+        "evidence-1-0/acceptance-only": {
+          "documents": 48,
+          "macro_f1": 0.2643911601253201,
+          "micro_precision": 0.29250720461095103,
+          "micro_recall": 0.24984615384615386,
+          "tp": 406,
+          "predicted": 1388,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4905505341002465
+        },
+        "evidence-1-0/automatic": {
+          "documents": 48,
+          "macro_f1": 0.04061858064248847,
+          "micro_precision": 0.02188679245283019,
+          "micro_recall": 0.24984615384615386,
+          "tp": 406,
+          "predicted": 18550,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4905505341002465
+        },
+        "evidence-1-0/joint": {
+          "documents": 48,
+          "macro_f1": 0.490557912200964,
+          "micro_precision": 0.5573899371069182,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 1272,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4905505341002465
+        },
+        "evidence-1-0/predicate-only": {
+          "documents": 48,
+          "macro_f1": 0.07357243288360338,
+          "micro_precision": 0.038461538461538464,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 18434,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4905505341002465
+        },
+        "evidence-10-0/acceptance-only": {
+          "documents": 48,
+          "macro_f1": 0.2649679690094866,
+          "micro_precision": 0.2947976878612717,
+          "micro_recall": 0.2510769230769231,
+          "tp": 408,
+          "predicted": 1384,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.49630238290879214
+        },
+        "evidence-10-0/automatic": {
+          "documents": 48,
+          "macro_f1": 0.04067897470189368,
+          "micro_precision": 0.02202191396340476,
+          "micro_recall": 0.2510769230769231,
+          "tp": 408,
+          "predicted": 18527,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.49630238290879214
+        },
+        "evidence-10-0/joint": {
+          "documents": 48,
+          "macro_f1": 0.49077643518368363,
+          "micro_precision": 0.5573899371069182,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 1272,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.49630238290879214
+        },
+        "evidence-10-0/predicate-only": {
+          "documents": 48,
+          "macro_f1": 0.07361836259678987,
+          "micro_precision": 0.038501221830029866,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 18415,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.49630238290879214
+        },
+        "evidence-100-0/acceptance-only": {
+          "documents": 48,
+          "macro_f1": 0.27933005621606516,
+          "micro_precision": 0.3080844865258558,
+          "micro_recall": 0.2603076923076923,
+          "tp": 423,
+          "predicted": 1373,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.5201314708299096
+        },
+        "evidence-100-0/automatic": {
+          "documents": 48,
+          "macro_f1": 0.04276004355983151,
+          "micro_precision": 0.022934287573194535,
+          "micro_recall": 0.2603076923076923,
+          "tp": 423,
+          "predicted": 18444,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.5201314708299096
+        },
+        "evidence-100-0/joint": {
+          "documents": 48,
+          "macro_f1": 0.4937479895959272,
+          "micro_precision": 0.5644904458598726,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 1256,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.5201314708299096
+        },
+        "evidence-100-0/predicate-only": {
+          "documents": 48,
+          "macro_f1": 0.0739674999321569,
+          "micro_precision": 0.038686091558902166,
+          "micro_recall": 0.4363076923076923,
+          "tp": 709,
+          "predicted": 18327,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.5201314708299096
+        },
+        "reference/acceptance-only": {
+          "documents": 48,
+          "macro_f1": 0.2587634354984911,
+          "micro_precision": 0.41562064156206413,
+          "micro_recall": 0.1833846153846154,
+          "tp": 298,
+          "predicted": 717,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4026294165981923
+        },
+        "reference/automatic": {
+          "documents": 48,
+          "macro_f1": 0.05404852532842941,
+          "micro_precision": 0.031922870915907876,
+          "micro_recall": 0.1833846153846154,
+          "tp": 298,
+          "predicted": 9335,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4026294165981923
+        },
+        "reference/joint": {
+          "documents": 48,
+          "macro_f1": 0.5241128342169231,
+          "micro_precision": 1.0,
+          "micro_recall": 0.3396923076923077,
+          "tp": 552,
+          "predicted": 552,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4026294165981923
+        },
+        "reference/predicate-only": {
+          "documents": 48,
+          "macro_f1": 0.10524096540942966,
+          "micro_precision": 0.06019629225736096,
+          "micro_recall": 0.3396923076923077,
+          "tp": 552,
+          "predicted": 9170,
+          "gold": 1625,
+          "candidate_recall": 0.49256831637023657,
+          "positive_accuracy": 0.4026294165981923
+        }
+      },
+      "scope": "Cached matched global plan classification plus actual native proposal publication/readback; complete integrated pipeline separately measured. Exposed final is regression only."
+    },
+    "relations-regression": {
+      "summary": {
+        "evidence-100-0/acceptance-only": {
+          "documents": 36,
+          "macro_f1": 0.25466234265775367,
+          "micro_precision": 0.25565081839438814,
+          "micro_recall": 0.2404692082111437,
+          "tp": 328,
+          "predicted": 1283,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.5417789757412399,
+          "positive_top1_accuracy": 0.4420485175202156
+        },
+        "evidence-100-0/automatic": {
+          "documents": 36,
+          "macro_f1": 0.04394196109094887,
+          "micro_precision": 0.024251386321626617,
+          "micro_recall": 0.2404692082111437,
+          "tp": 328,
+          "predicted": 13525,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.5417789757412399,
+          "positive_top1_accuracy": 0.4420485175202156
+        },
+        "evidence-100-0/joint": {
+          "documents": 36,
+          "macro_f1": 0.46921938850726125,
+          "micro_precision": 0.5379965457685665,
+          "micro_recall": 0.4567448680351906,
+          "tp": 623,
+          "predicted": 1158,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.5417789757412399,
+          "positive_top1_accuracy": 0.4420485175202156
+        },
+        "evidence-100-0/predicate-only": {
+          "documents": 36,
+          "macro_f1": 0.08130675376469616,
+          "micro_precision": 0.046492537313432836,
+          "micro_recall": 0.4567448680351906,
+          "tp": 623,
+          "predicted": 13400,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.5417789757412399,
+          "positive_top1_accuracy": 0.4420485175202156
+        },
+        "reference/acceptance-only": {
+          "documents": 36,
+          "macro_f1": 0.2361430233257541,
+          "micro_precision": 0.3592085235920852,
+          "micro_recall": 0.17302052785923755,
+          "tp": 236,
+          "predicted": 657,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.42407906558849956,
+          "positive_top1_accuracy": 0.42407906558849956
+        },
+        "reference/automatic": {
+          "documents": 36,
+          "macro_f1": 0.05805188966801558,
+          "micro_precision": 0.034412365121026536,
+          "micro_recall": 0.17302052785923755,
+          "tp": 236,
+          "predicted": 6858,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.42407906558849956,
+          "positive_top1_accuracy": 0.42407906558849956
+        },
+        "reference/joint": {
+          "documents": 36,
+          "macro_f1": 0.539003246149321,
+          "micro_precision": 1.0,
+          "micro_recall": 0.3775659824046921,
+          "tp": 515,
+          "predicted": 515,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.42407906558849956,
+          "positive_top1_accuracy": 0.42407906558849956
+        },
+        "reference/predicate-only": {
+          "documents": 36,
+          "macro_f1": 0.12193879457901888,
+          "micro_precision": 0.0766825491363907,
+          "micro_recall": 0.3775659824046921,
+          "tp": 515,
+          "predicted": 6716,
+          "gold": 1364,
+          "candidate_recall": 0.48162462948183776,
+          "positive_accuracy": 0.42407906558849956,
+          "positive_top1_accuracy": 0.42407906558849956
+        }
+      },
+      "scope": "Cached matched global plan classification plus actual native proposal publication/readback; complete integrated pipeline separately measured. Exposed final is regression only."
+    }
+  },
+  "relation_conditional_ranking": {
+    "global/evidence-100-0": {
+      "positive_pairs": 1217,
+      "top1": 0.40427280197206245,
+      "at_most_two_hit": 0.5201314708299096
+    },
+    "global/evidence-100-1": {
+      "positive_pairs": 1217,
+      "top1": 0.3442892358258012,
+      "at_most_two_hit": 0.4494658997534922
+    },
+    "global/evidence-100-2": {
+      "positive_pairs": 1217,
+      "top1": 0.37140509449465897,
+      "at_most_two_hit": 0.47165160230073955
+    },
+    "global/reference": {
+      "positive_pairs": 1217,
+      "top1": 0.4026294165981923,
+      "at_most_two_hit": 0.4026294165981923
+    },
+    "gold/evidence-100-0": {
+      "positive_pairs": 784,
+      "top1": 0.48086734693877553,
+      "at_most_two_hit": 0.5956632653061225
+    },
+    "gold/evidence-100-1": {
+      "positive_pairs": 784,
+      "top1": 0.3979591836734694,
+      "at_most_two_hit": 0.4961734693877551
+    },
+    "gold/evidence-100-2": {
+      "positive_pairs": 784,
+      "top1": 0.4260204081632653,
+      "at_most_two_hit": 0.5331632653061225
+    },
+    "gold/reference": {
+      "positive_pairs": 784,
+      "top1": 0.47959183673469385,
+      "at_most_two_hit": 0.47959183673469385
+    }
+  },
+  "role_seed_stability": {
+    "records": [
+      {
+        "model": "context-10-0",
+        "annotated_candidate_pairs": 640,
+        "positive_pairs": 167,
+        "attachment_correct": 547,
+        "conditional_role_correct": 116,
+        "positive_attachment_recall": 0.8203592814371258
+      },
+      {
+        "model": "context-10-1",
+        "annotated_candidate_pairs": 640,
+        "positive_pairs": 167,
+        "attachment_correct": 541,
+        "conditional_role_correct": 117,
+        "positive_attachment_recall": 0.8203592814371258
+      },
+      {
+        "model": "context-10-2",
+        "annotated_candidate_pairs": 640,
+        "positive_pairs": 167,
+        "attachment_correct": 547,
+        "conditional_role_correct": 112,
+        "positive_attachment_recall": 0.8203592814371258
+      }
+    ],
+    "scope": "Conditional development stability on annotated predicate domains; not automatic trigger or native end-to-end quality. Seeds1/2 never select the primary."
+  },
+  "role_oracle_summary": {
+    "gold-all": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 124,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0
+        },
+        "argument": {
+          "tp": 201,
+          "predicted": 201,
+          "gold": 234,
+          "macro_f1": 0.9115306398394635,
+          "micro_precision": 1.0,
+          "micro_recall": 0.8589743589743589,
+          "micro_f1": 0.9241379310344827
+        },
+        "role": {
+          "tp": 201,
+          "predicted": 201,
+          "gold": 234,
+          "macro_f1": 0.9115306398394635,
+          "micro_precision": 1.0,
+          "micro_recall": 0.8589743589743589,
+          "micro_f1": 0.9241379310344827
+        },
+        "grouping": {
+          "tp": 96,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 0.7675347222222223,
+          "micro_precision": 0.7741935483870968,
+          "micro_recall": 0.7741935483870968,
+          "micro_f1": 0.7741935483870968
+        }
+      }
+    },
+    "gold-labels": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 102,
+          "predicted": 130,
+          "gold": 234,
+          "macro_f1": 0.5205294076897338,
+          "micro_precision": 0.7846153846153846,
+          "micro_recall": 0.4358974358974359,
+          "micro_f1": 0.5604395604395604
+        },
+        "role": {
+          "tp": 102,
+          "predicted": 130,
+          "gold": 234,
+          "macro_f1": 0.5205294076897338,
+          "micro_precision": 0.7846153846153846,
+          "micro_recall": 0.4358974358974359,
+          "micro_f1": 0.5604395604395604
+        },
+        "grouping": {
+          "tp": 16,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.14351851851851852,
+          "micro_precision": 0.17582417582417584,
+          "micro_recall": 0.12903225806451613,
+          "micro_f1": 0.14883720930232558
+        }
+      }
+    },
+    "gold-spans": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 124,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0
+        },
+        "argument": {
+          "tp": 201,
+          "predicted": 201,
+          "gold": 234,
+          "macro_f1": 0.9115306398394635,
+          "micro_precision": 1.0,
+          "micro_recall": 0.8589743589743589,
+          "micro_f1": 0.9241379310344827
+        },
+        "role": {
+          "tp": 60,
+          "predicted": 201,
+          "gold": 234,
+          "macro_f1": 0.2792231597378656,
+          "micro_precision": 0.29850746268656714,
+          "micro_recall": 0.2564102564102564,
+          "micro_f1": 0.27586206896551724
+        },
+        "grouping": {
+          "tp": 25,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 0.19045138888888888,
+          "micro_precision": 0.20161290322580644,
+          "micro_recall": 0.20161290322580644,
+          "micro_f1": 0.20161290322580644
+        }
+      }
+    },
+    "gold-triggers": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 124,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0
+        },
+        "argument": {
+          "tp": 107,
+          "predicted": 122,
+          "gold": 234,
+          "macro_f1": 0.5525380818859079,
+          "micro_precision": 0.8770491803278688,
+          "micro_recall": 0.45726495726495725,
+          "micro_f1": 0.601123595505618
+        },
+        "role": {
+          "tp": 83,
+          "predicted": 122,
+          "gold": 234,
+          "macro_f1": 0.44291125038407647,
+          "micro_precision": 0.680327868852459,
+          "micro_recall": 0.3547008547008547,
+          "micro_f1": 0.46629213483146065
+        },
+        "grouping": {
+          "tp": 27,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 0.18697916666666667,
+          "micro_precision": 0.21774193548387097,
+          "micro_recall": 0.21774193548387097,
+          "micro_f1": 0.21774193548387097
+        }
+      }
+    },
+    "serialized-gold": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 124,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "micro_f1": 1.0
+        },
+        "argument": {
+          "tp": 226,
+          "predicted": 226,
+          "gold": 234,
+          "macro_f1": 0.9887528669104807,
+          "micro_precision": 1.0,
+          "micro_recall": 0.9658119658119658,
+          "micro_f1": 0.9826086956521739
+        },
+        "role": {
+          "tp": 226,
+          "predicted": 226,
+          "gold": 234,
+          "macro_f1": 0.9887528669104807,
+          "micro_precision": 1.0,
+          "micro_recall": 0.9658119658119658,
+          "micro_f1": 0.9826086956521739
+        },
+        "grouping": {
+          "tp": 117,
+          "predicted": 124,
+          "gold": 124,
+          "macro_f1": 0.9444444444444443,
+          "micro_precision": 0.9435483870967742,
+          "micro_recall": 0.9435483870967742,
+          "micro_f1": 0.9435483870967742
+        }
+      }
+    }
+  },
+  "annotation_scope": "UP heads only; frame-specific external ARG labels, no universal agent mapping. ReDocRED positive-only missing labels are not certified negatives. Contextual scope/support/utility remain independently unreviewed."
+}

@@ -1,0 +1,571 @@
+{
+  "frozen_implementation_evaluation_revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+  "published_base": "b943f1379880fb32105060ecd572a5e41ac2e152",
+  "historical_component_revision": "cfe32f08e416c0a25f2dcbb25f991e5605c3c864",
+  "compatibility_repair_revision": "58ac527803e23a166272e42fa19a01fd4f64bd90",
+  "operational_recovery_revisions": [
+    "81756747b796dcf6a331aa838ffb1a806444825f",
+    "3c9ba45a6b0158e565f69f2766cf796737f32cd5"
+  ],
+  "reporting_source_revision": "ab71146d8b8e34e38d3a91c37f3d3e1a116afae1",
+  "frozen_hashes_verified": 395,
+  "changed_frozen_files": [],
+  "tests": [
+    {
+      "job": "baseline-suite",
+      "checkout_revision": "b943f1379880fb32105060ecd572a5e41ac2e152",
+      "passed": 347,
+      "pytest_seconds": 149.4,
+      "supervisor_seconds": 151.5667474232614,
+      "log_sha256": "865f9c7c25c58fcd198b3de757d3ab420df54216f3675800a3e197fd9b66b052"
+    },
+    {
+      "job": "frozen-checkout-suite",
+      "checkout_revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+      "passed": 377,
+      "pytest_seconds": 309.58,
+      "supervisor_seconds": 314.2444711495191,
+      "log_sha256": "90d015bb2c08563dad61a1a188cd404eabd94291d5d350d2c968e58cd2bc5a67"
+    },
+    {
+      "job": "recovery-checkout-suite",
+      "checkout_revision": "3c9ba45a6b0158e565f69f2766cf796737f32cd5",
+      "passed": 380,
+      "pytest_seconds": 340.71,
+      "supervisor_seconds": 344.2443924676627,
+      "log_sha256": "5e5869b8cdc4c95d13bed209dcdaf5e61c3e897aeb9ad4377353a7b0cca38718"
+    }
+  ],
+  "fresh_actual_main": [
+    {
+      "checkout_revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 14.033040123060346,
+        "seconds": 78.2172832749784,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 56.70056779123843,
+        "first_useful_after_ingress_seconds": 30.967050639912486,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.819187244400382,
+          0.8826894629746675,
+          0.7509304005652666,
+          0.8079008664935827,
+          0.9250764604657888,
+          0.6470777932554483,
+          0.6588656716048717,
+          0.6569771524518728,
+          0.7268510349094868,
+          0.6044101919978857
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1201,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "checkout_revision": "99c49f0a036cf2b516ab267a0c027b57882d8ce4",
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 19.86343757621944,
+        "seconds": 96.2521785479039,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 69.9233953282237,
+        "first_useful_after_ingress_seconds": 37.98635959252715,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.7853833958506584,
+          0.7953197732567787,
+          1.1901525054126978,
+          0.9796807318925858,
+          0.7931116726249456,
+          0.7060732152312994,
+          0.643120750784874,
+          0.6739995535463095,
+          0.8171382192522287,
+          0.9037515949457884
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 1583,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    }
+  ],
+  "selected_numerical_refits_and_corpus_reconstruction": {
+    "status": "PASS",
+    "refits": [
+      {
+        "kind": "role selected refit",
+        "drift": 0.0,
+        "features": 188
+      },
+      {
+        "kind": "relation selected refit",
+        "drift": 0.0,
+        "features": 462
+      }
+    ],
+    "corpus_hashes": {
+      "component-corpus.json": "83ba7255c76620b23dc3d9d150b327bd8c7d9c64f0f62e92611b7b51d6d20a07",
+      "component-final-labels.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "component-manifest.json": "dc0910ad272558b8e2d2661443522544f68ead3942139a9dc998902505ad8f68",
+      "role-corpus.json": "3b0aab6e9058daa7da8fb378c5016b8b42eb3630e730055d59c083bc7922eaf7",
+      "role-final-labels.json": "4c9117476ffb9dd405c8dc46d3035a6f81d3a6b900cd7134b70deb7e2cb273b0",
+      "role-manifest.json": "562c8ab24f6b3ecef9f1413565aa31269f6883e5004516214ff6a3630fb13c68"
+    },
+    "scope": "Fresh source checkout, reused pinned environment/assets and exact compatible cached training features, not an independent installation"
+  },
+  "fresh_neural": {
+    "status": "PASS",
+    "fresh_evicted_max_abs": 0.0,
+    "lazy_prefix_parity_max_abs": 0.0,
+    "padding_max_abs": 7.62939453125e-06,
+    "first": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 17.30306406877935,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 17.30251313187182,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reuse": {
+      "forward_calls": 0,
+      "encoded_sequences": 0,
+      "tokens": 0,
+      "seconds": 0.00036801770329475403,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 0,
+        "encoded_sequences": 0,
+        "tokens": 0,
+        "seconds": 7.594935595989227e-05,
+        "cache_reused": true,
+        "cache_bytes": 303104,
+        "evictions": 0
+      }
+    },
+    "fresh": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.21379758417606354,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 0.21336562559008598,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reference": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.4331137128174305,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": false
+    },
+    "forwards": 6,
+    "tokens": 120,
+    "context_cache_bytes": 134217728,
+    "source_token_bound": 8192,
+    "representation": "view-contract:8223d912dce4141d713a33ab51c738e2b92d99f22f9aa7aeb5da5488912c2d2e",
+    "scope": "Fresh process and cache-disabled forwards; cached reuse then explicit token eviction/re-encoding; pinned Late Chunking and float64 pooling; OS cache uncontrolled. No isolated encoding sweep."
+  },
+  "native_parity_receipts": "cycle-14-runtime-parity.json",
+  "annotation": {
+    "queued": {
+      "standalone": 200,
+      "sequence": 100
+    },
+    "target": {
+      "standalone": 200,
+      "sequence": 100
+    },
+    "reviewed": {
+      "standalone": 0,
+      "sequence": 0
+    },
+    "shortfall": {
+      "standalone": 0,
+      "sequence": 0
+    },
+    "independent_quality": "BLOCKED_ANNOTATION",
+    "exclusions": {
+      "prior_exposure": 1524
+    },
+    "next_external_action": "Provide independent blinded human review; held-out quality set needs two reviewers and preserved disagreement/adjudication. No reviewers contacted.",
+    "private_packet": ".semantic/cycle-14/annotation/blind-packet.jsonl",
+    "private_table": ".semantic/cycle-14/annotation/review-table.csv"
+  },
+  "runtime_all_attempt_progress": "FAIL_MONITOR_INTERRUPTION_AND_LOADED_BATCH_TIMEOUT",
+  "engineering_scope": "Fresh detached source checkouts with reused Python environment, runtime/assets and compatible training features; not an independent installation. Additional source-level reports do not change frozen semantics. Actual main uses scripted local transport, not independent generative/task quality.",
+  "publication_verification": "Publication commit is the commit containing this report. Compare local HEAD, fork Git ref and GitHub API; final receipt is private to avoid a self-referential commit hash."
+}

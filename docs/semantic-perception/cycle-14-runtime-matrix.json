@@ -1,0 +1,2093 @@
+{
+  "records": [
+    {
+      "cell": {
+        "id": "idle-ordinary-0",
+        "load": "idle",
+        "scenario": "ordinary",
+        "warm": false,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 15.975863084197044,
+        "seconds": 81.91608509235084,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 59.905596470460296,
+        "first_useful_after_ingress_seconds": 31.76995695196092,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.8220919594168663,
+          0.7404311709105968,
+          0.8458040747791529,
+          0.7750171795487404,
+          0.7161304149776697,
+          0.7545544505119324,
+          0.5966779440641403,
+          0.5389077812433243,
+          0.62348154745996,
+          0.6006357949227095
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1201,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-restart-2",
+        "load": "loaded",
+        "scenario": "restart",
+        "warm": true,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 20.20612389408052,
+        "seconds": 121.59304795227945,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 87.07367035374045,
+        "first_useful_after_ingress_seconds": 45.649086428806186,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.5910978242754936,
+          1.6791353039443493,
+          1.745332220569253,
+          1.5041398350149393,
+          0.9564043767750263,
+          1.041127448901534,
+          0.9752806890755892,
+          1.1940718218684196,
+          1.3852326590567827,
+          1.6905033513903618
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2347,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-multiturn-2",
+        "load": "idle",
+        "scenario": "multiturn",
+        "warm": true,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 15.05893462896347,
+        "seconds": 92.43136171810329,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 67.76983965002,
+        "first_useful_after_ingress_seconds": 34.26295302435756,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.7701241765171289,
+          0.8873136751353741,
+          0.8568508680909872,
+          0.81045912951231,
+          0.8253469653427601,
+          0.8471973426640034,
+          0.6824579797685146,
+          0.6395221166312695,
+          0.914679603651166,
+          0.870533537119627
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 3
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 3485,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-ordinary-0",
+        "load": "loaded",
+        "scenario": "ordinary",
+        "warm": false,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 20.944847343489528,
+        "seconds": 96.50271774455905,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 71.29155361838639,
+        "first_useful_after_ingress_seconds": 38.07415642589331,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.726876700296998,
+          1.7312886957079172,
+          1.5276300758123398,
+          1.7491852603852749,
+          1.009164571762085,
+          0.8969837166368961,
+          0.8763276264071465,
+          1.6792719922959805,
+          1.0632490571588278,
+          0.5889356005936861
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1201,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-multiturn-2",
+        "load": "loaded",
+        "scenario": "multiturn",
+        "warm": true,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 16.85052434913814,
+        "seconds": 110.61295028589666,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 80.49778649769723,
+        "first_useful_after_ingress_seconds": 40.36700231768191,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.1851371824741364,
+          1.4293880816549063,
+          1.523140523582697,
+          0.8084416091442108,
+          0.7509643994271755,
+          0.9132031966000795,
+          1.1802377477288246,
+          1.0816298872232437,
+          1.2722855880856514,
+          0.8297181539237499
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 3
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 3485,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-restart-2",
+        "load": "idle",
+        "scenario": "restart",
+        "warm": true,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 13.931199219077826,
+        "seconds": 83.06043322011828,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 60.38812627829611,
+        "first_useful_after_ingress_seconds": 30.85899145156145,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.9831147566437721,
+          0.9576683789491653,
+          0.8868149779736996,
+          0.7914254516363144,
+          0.8917667884379625,
+          0.6750690415501595,
+          0.6667244676500559,
+          0.7022131029516459,
+          0.8255582712590694,
+          0.6172706447541714
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2342,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-multiturn-0",
+        "load": "loaded",
+        "scenario": "multiturn",
+        "warm": true,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 17.491910142824054,
+        "seconds": 94.97194225527346,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 71.08241882361472,
+        "first_useful_after_ingress_seconds": 31.704998096451163,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.9529719091951847,
+          1.263478135690093,
+          0.9801277406513691,
+          0.6346595641225576,
+          0.6930763833224773,
+          1.2412568870931864,
+          1.0489638075232506,
+          0.6119438838213682,
+          0.589052140712738,
+          0.8810086958110332
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 3
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 3486,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-ordinary-1",
+        "load": "idle",
+        "scenario": "ordinary",
+        "warm": true,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 11.953589033335447,
+        "seconds": 70.96601884625852,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 52.68960033543408,
+        "first_useful_after_ingress_seconds": 25.049483861774206,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.6973638217896223,
+          0.5633883252739906,
+          0.5810304451733828,
+          0.6461643129587173,
+          0.6177305839955807,
+          0.6023847386240959,
+          0.5543256681412458,
+          0.58879504352808,
+          0.6344000920653343,
+          0.5415526852011681
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2325,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-restart-0",
+        "load": "loaded",
+        "scenario": "restart",
+        "warm": true,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 14.936182096600533,
+        "seconds": 91.38435062021017,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 78.92674490064383,
+        "first_useful_after_ingress_seconds": 46.763088811188936,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.5609282050281763,
+          1.641491511836648,
+          1.2652623690664768,
+          0.7470530159771442,
+          0.9242562688887119,
+          1.3886945843696594,
+          0.8473299574106932,
+          0.8014875687658787,
+          0.9807940050959587,
+          0.6809333972632885
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2357,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-correction-0",
+        "load": "idle",
+        "scenario": "correction",
+        "warm": false,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 10.922211900353432,
+        "seconds": 64.7128417622298,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 46.29029091447592,
+        "first_useful_after_ingress_seconds": 24.1994854118675,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.7120805084705353,
+          0.6656146813184023,
+          0.6050489749759436,
+          0.5456428602337837,
+          0.7588206678628922,
+          0.5521824546158314,
+          0.5209496412426233,
+          0.6495484244078398,
+          0.7732208035886288,
+          0.4390638303011656
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 1742,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-ordinary-2",
+        "load": "loaded",
+        "scenario": "ordinary",
+        "warm": false,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 14.259942516684532,
+        "seconds": 77.23443410359323,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 56.46363525278866,
+        "first_useful_after_ingress_seconds": 30.31658529303968,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.7288186177611351,
+          0.6915741916745901,
+          1.027801264077425,
+          0.7537349592894316,
+          0.5368277672678232,
+          0.5732176564633846,
+          0.8312178645282984,
+          0.5326270759105682,
+          0.6273283716291189,
+          0.9678367301821709
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1201,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-ordinary-1",
+        "load": "loaded",
+        "scenario": "ordinary",
+        "warm": true,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 13.006770312786102,
+        "seconds": 80.22324933670461,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 58.17121228761971,
+        "first_useful_after_ingress_seconds": 29.58074745722115,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.4411145318299532,
+          0.9306243006139994,
+          0.6511930637061596,
+          0.5524237398058176,
+          0.905400276184082,
+          1.3311871699988842,
+          0.6969574447721243,
+          0.6905196588486433,
+          1.1721734311431646,
+          0.6874990984797478
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2325,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-multiturn-1",
+        "load": "idle",
+        "scenario": "multiturn",
+        "warm": false,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 11.012542238458991,
+        "seconds": 88.24067620374262,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 61.3823759239167,
+        "first_useful_after_ingress_seconds": 38.84274766780436,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.9339190069586039,
+          1.3473162855952978,
+          1.005449516698718,
+          0.7881248407065868,
+          0.7204474397003651,
+          0.8991779871284962,
+          0.8753262236714363,
+          1.0202220976352692,
+          1.0112895797938108,
+          0.7513985317200422
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 2362,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-restart-1",
+        "load": "loaded",
+        "scenario": "restart",
+        "warm": false,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 22.732668267562985,
+        "seconds": 125.18502794392407,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 88.8638167604804,
+        "first_useful_after_ingress_seconds": 53.4946840852499,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.2709958348423243,
+          1.0411048382520676,
+          1.7426125202327967,
+          1.0692512094974518,
+          1.4552155956625938,
+          0.836380735039711,
+          0.7969212885946035,
+          1.0149385035037994,
+          0.8607430309057236,
+          1.294072363525629
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1236,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-restart-1",
+        "load": "idle",
+        "scenario": "restart",
+        "warm": false,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 15.719425283372402,
+        "seconds": 94.68884685635567,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 68.37864687666297,
+        "first_useful_after_ingress_seconds": 39.81936746276915,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.8852525558322668,
+          1.1079028211534023,
+          1.1953177731484175,
+          0.7720933500677347,
+          1.0396662391722202,
+          0.8386332113295794,
+          0.7748556639999151,
+          0.7014883048832417,
+          0.7628066949546337,
+          0.6783636771142483
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1226,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-ordinary-2",
+        "load": "idle",
+        "scenario": "ordinary",
+        "warm": false,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "ordinary",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 15.882632000371814,
+        "seconds": 96.52291917614639,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 67.39693121798337,
+        "first_useful_after_ingress_seconds": 39.25073308311403,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.8551928829401731,
+          1.1933599952608347,
+          0.9526067562401295,
+          1.0204256195574999,
+          0.8465084042400122,
+          0.8094300348311663,
+          0.7437890525907278,
+          0.662217041477561,
+          0.7273836955428123,
+          0.7904595267027617
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 1201,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-restart-0",
+        "load": "idle",
+        "scenario": "restart",
+        "warm": true,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "restart",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 16.707414278760552,
+        "seconds": 115.96634584665298,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 86.19368454441428,
+        "first_useful_after_ingress_seconds": 47.36881858482957,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.264809599146247,
+          1.2932406403124332,
+          1.4652385041117668,
+          1.2689818069338799,
+          1.5514323525130749,
+          1.0312574561685324,
+          0.8231542222201824,
+          0.9221047330647707,
+          0.8991980571299791,
+          0.6466623153537512
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56
+        ],
+        "native_trace_records": 2361,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-correction-0",
+        "load": "loaded",
+        "scenario": "correction",
+        "warm": false,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 23.31730641424656,
+        "seconds": 120.37293277680874,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 83.75137063488364,
+        "first_useful_after_ingress_seconds": 47.57144038379192,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.4412379637360573,
+          0.9616029765456915,
+          0.9556219521909952,
+          0.9258395880460739,
+          1.7147390991449356,
+          1.3351641595363617,
+          1.3446290642023087,
+          1.0988946966826916,
+          1.5236749835312366,
+          1.0331479795277119
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 1574,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-correction-2",
+        "load": "idle",
+        "scenario": "correction",
+        "warm": false,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": false,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 15.308646511286497,
+        "seconds": 81.84444425441325,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 59.54765479452908,
+        "first_useful_after_ingress_seconds": 31.690349768847227,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.8678460586816072,
+          1.0884081292897463,
+          0.8791456948965788,
+          0.6828556973487139,
+          0.6727447062730789,
+          0.6963396947830915,
+          0.7075099926441908,
+          0.638113709166646,
+          0.6606163084506989,
+          0.6436040848493576
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 1523,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-correction-1",
+        "load": "idle",
+        "scenario": "correction",
+        "warm": true,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 14.269679825752974,
+        "seconds": 165.1848423331976,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 140.75296165794134,
+        "first_useful_after_ingress_seconds": 30.447745414450765,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.7594536133110523,
+          0.858402768149972,
+          0.9931500479578972,
+          0.6357701290398836,
+          0.7309232801198959,
+          0.6159275472164154,
+          0.6841886136680841,
+          0.7756960168480873,
+          0.8335108999162912,
+          0.6876582894474268
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 11580,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-multiturn-1",
+        "load": "loaded",
+        "scenario": "multiturn",
+        "warm": false,
+        "repeat": 1
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 17.59496562741697,
+        "seconds": 102.6604883801192,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 71.47940867953002,
+        "first_useful_after_ingress_seconds": 41.79157486371696,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.9093802124261856,
+          1.273733925074339,
+          1.4973269514739513,
+          0.8354248590767384,
+          0.9171763639897108,
+          0.859149532392621,
+          0.881347943097353,
+          0.8502591475844383,
+          1.2831871528178453,
+          0.924401443451643
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 2361,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-correction-2",
+        "load": "loaded",
+        "scenario": "correction",
+        "warm": false,
+        "repeat": 2
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": false,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 17.96876154281199,
+        "seconds": 104.60598650760949,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 73.34337690100074,
+        "first_useful_after_ingress_seconds": 43.42448467947543,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          1.1993248108774424,
+          1.5352668818086386,
+          1.4793039709329605,
+          1.4072382152080536,
+          0.8511402774602175,
+          0.8159507159143686,
+          0.7671304568648338,
+          0.8672316260635853,
+          1.2416127994656563,
+          0.8422297164797783
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "cancelled": 1,
+          "done": 1
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 1490,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Fresh worker process/model/parser and feature cache; OS cache uncontrolled"
+      }
+    },
+    {
+      "cell": {
+        "id": "loaded-correction-1",
+        "load": "loaded",
+        "scenario": "correction",
+        "warm": true,
+        "repeat": 1
+      },
+      "result": {
+        "status": "FAIL",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "loaded",
+        "warm": true,
+        "scenario": "correction",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 2,
+        "startup_seconds": 16.862604754045606,
+        "seconds": 243.51654481887817,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 218.89109082706273,
+        "first_useful_after_ingress_seconds": 41.27891135215759,
+        "tool_calls": 8,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ],
+        "response_count": 7,
+        "tool_seconds": [
+          0.8100992310792208,
+          0.8389415964484215,
+          0.9911586530506611,
+          0.8492634519934654,
+          1.6751140020787716,
+          0.8371669109910727,
+          0.8970814719796181,
+          0.9390842895954847
+        ],
+        "all_dynamic_calls": 53,
+        "queue": {
+          "cancelled": 1,
+          "done": 2
+        },
+        "expected_terminal": {
+          "main-1": "cancelled",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "cancelled",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          1226,
+          50
+        ],
+        "native_trace_records": 11447,
+        "claims": 2,
+        "restart_exact": true,
+        "main_exit_code": null,
+        "errors": [
+          "Main batch deadline"
+        ],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    },
+    {
+      "cell": {
+        "id": "idle-multiturn-0",
+        "load": "idle",
+        "scenario": "multiturn",
+        "warm": true,
+        "repeat": 0
+      },
+      "result": {
+        "status": "PASS",
+        "profile_id": "executed-profile-v14:c472d7f1783de6fbf1812d9bd1b43e59311197842f5d702dd5eb11b6bb189af1",
+        "load": "idle",
+        "warm": true,
+        "scenario": "multiturn",
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "background_cpu_processes": 0,
+        "startup_seconds": 13.716739390045404,
+        "seconds": 83.0167894512415,
+        "batch_budget_seconds": 240,
+        "first_useful_supported_query_seconds": 61.109337320551276,
+        "first_useful_after_ingress_seconds": 30.8940197955817,
+        "tool_calls": 10,
+        "tool_deadline_misses": 0,
+        "unexpected_unavailability": 0,
+        "supported_query_quality_exact": true,
+        "expected_predicates": [
+          "predicate:inspect",
+          "predicate:overheat",
+          "predicate:repair"
+        ],
+        "response_count": 9,
+        "tool_seconds": [
+          0.6569302156567574,
+          0.8337698318064213,
+          0.9183426797389984,
+          0.7923207655549049,
+          0.6741396114230156,
+          0.6049350965768099,
+          0.6907462887465954,
+          0.6395898889750242,
+          0.7108479291200638,
+          0.5918400026857853
+        ],
+        "all_dynamic_calls": 60,
+        "queue": {
+          "done": 3
+        },
+        "expected_terminal": {
+          "main-1": "done",
+          "main-2": "done",
+          "warmup": "done"
+        },
+        "terminal_exact": true,
+        "correction_in_flight": true,
+        "job_receipts": [
+          {
+            "message_id": "warmup",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-1",
+            "status": "done",
+            "error": null
+          },
+          {
+            "message_id": "main-2",
+            "status": "done",
+            "error": null
+          }
+        ],
+        "message_characters": [
+          56,
+          50
+        ],
+        "native_trace_records": 3486,
+        "claims": 4,
+        "restart_exact": true,
+        "main_exit_code": 0,
+        "errors": [],
+        "actual_entrypoint": "iter.metta !(main)",
+        "scripted_transport": true,
+        "live_generative_quality": false,
+        "entrypoint_sha256": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d",
+        "runtime_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+        "easypy_revision": "acf15c3fac8aaac573cb9cb1b570313fde5fd9a9",
+        "cache_scope": "Warm process/parser and same-text contextual cache after separate warmup"
+      }
+    }
+  ],
+  "scope": "One recorded outcome per locked cell after recovery, including failed finite-batch outcomes; original interrupted attempt retained separately, not erased"
+}
