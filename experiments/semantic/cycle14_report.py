@@ -208,11 +208,26 @@ def matrix():
     assert [r["cell"] for r in records] == lock["order"]
     result = dict(
         records=records,
-        scope="One completed observation per locked cell after recovery; original interrupted attempt retained separately, not erased",
+        scope="One recorded outcome per locked cell after recovery, including failed finite-batch outcomes; original interrupted attempt retained separately, not erased",
     )
     save(ROOT / "runtime-matrix-merged.json", result)
     public("runtime-matrix", result)
     conditional = runtime(ROOT / "runtime-matrix-merged.json")
+    for load in ["idle", "loaded"]:
+        outcomes = [r["result"] for r in records if r["cell"]["load"] == load]
+        conditional[load]["finite_main_completion_gate"] = (
+            "PASS"
+            if all(
+                r.get("main_exit_code") == 0
+                and not r.get("errors")
+                and r.get("tool_calls") == 10
+                for r in outcomes
+            )
+            else "FAIL"
+        )
+        conditional[load]["scope_of_frozen_progress_gate"] = (
+            "Frozen progress predicate checks native terminal/query state only. The finite-main completion gate additionally requires actual main exit, no batch timeout and all ten planned tool calls."
+        )
     interrupted_cell = lock["order"][len(original)]
     interrupted = dict(
         cell=interrupted_cell,
@@ -249,10 +264,7 @@ def matrix():
         )
         if attempt == "interrupted":
             recorded_tools = [
-                x
-                for x in dynamic
-                if x["path"].endswith("tools/semantic_atoms.py")
-                and x["function"] == "run"
+                x for x in dynamic if "/tools/" in x["path"] and x["function"] == "run"
             ]
             log = (path / "main.log").read_text()
             with sqlite3.connect(f"file:{path}/queue.sqlite3?mode=ro", uri=True) as db:
@@ -342,9 +354,12 @@ def matrix():
             interrupted=[interrupted],
             complete_original=len(original),
             complete_recovery=len(recovered),
-            completed_matrix=conditional,
+            recorded_matrix=conditional,
+            failed_cell_outcomes=[
+                r for r in records if r["result"]["status"] != "PASS"
+            ],
             all_attempt_progress_gate="FAIL",
-            all_attempt_deadline_gate="INCOMPLETE_ATTEMPT",
+            all_attempt_deadline_gate="FAIL_INCOMPLETE_MATRIX",
             scope="Original admitted work was interrupted by monitor; recovery success does not erase this failure. All observed tool deadlines reported separately.",
         ),
     )
@@ -463,9 +478,9 @@ def evidence():
         configuration_parity="PASS",
         native_integrity="PASS",
         annotation_delivery="PASS",
-        runtime_completed_trials=runtime_result,
+        runtime_recorded_cells=runtime_result,
         runtime_all_attempt_progress="FAIL",
-        runtime_all_attempt_deadlines="INCOMPLETE_ATTEMPT",
+        runtime_all_attempt_deadlines="FAIL_INCOMPLETE_MATRIX",
         runtime_interruption="Original monitor killed idle-restart-1; retained separately. Completed-cell recovery is conditional evidence only.",
         resource_accounting="INCOMPLETE_COUNTER_COVERAGE_AND_MONITOR_INTERRUPTION",
     )

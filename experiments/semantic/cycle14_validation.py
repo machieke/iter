@@ -71,7 +71,7 @@ def run():
             fresh_neural=neural,
             native_parity_receipts="cycle-14-runtime-parity.json",
             annotation=annotation,
-            runtime_all_attempt_progress="FAIL_MONITOR_INTERRUPTION",
+            runtime_all_attempt_progress="FAIL_MONITOR_INTERRUPTION_AND_LOADED_BATCH_TIMEOUT",
             engineering_scope="Fresh detached source checkouts with reused Python environment, runtime/assets and compatible training features; not an independent installation. Additional source-level reports do not change frozen semantics. Actual main uses scripted local transport, not independent generative/task quality.",
             publication_verification="Publication commit is the commit containing this report. Compare local HEAD, fork Git ref and GitHub API; final receipt is private to avoid a self-referential commit hash.",
         ),

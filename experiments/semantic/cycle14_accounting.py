@@ -117,6 +117,9 @@ def jobs_and_resources():
             attempts=attempts,
             failures=[a for a in attempts if a["status"] == "FAILED"],
             all_attempts_retained=True,
+            runtime_trial_failures=read(DOCS / "cycle-14-runtime-attempts.json")[
+                "failed_cell_outcomes"
+            ],
             invalidated_diagnostic_outputs=[
                 dict(
                     job="supplemental-native-error-audit-empty-composition",

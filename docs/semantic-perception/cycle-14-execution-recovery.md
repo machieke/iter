@@ -65,3 +65,12 @@ field as kinds; those invalid character counts are retained in a separately name
 private output and excluded from reports. The replacement reads kinds from native
 REGISTRATION metadata and reuses only the independently matched relation records.
 These are reporting repairs, not changes to automatic semantic behavior or scores.
+
+The resumed `loaded-correction-1` trial reached the unchanged240-second main-loop
+batch deadline: native warmup and corrected-source jobs reached their expected
+terminal states, but only8 of10 planned tool calls completed. Its result is FAIL;
+no further attempt is substituted. The frozen gate helper's progress predicate
+checks native terminal/query state, so it alone passes that narrower condition.
+The report also requires the already specified complete actual main execution:
+clean exit, no batch timeout and all ten tool calls. That finite-main gate fails.
+Both the original frozen predicate and this stricter execution outcome are reported.
