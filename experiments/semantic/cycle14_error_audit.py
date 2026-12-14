@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from perception.atomspace import AtomSpace, variable as V
+from perception.registration_lattice import ENTITY
 from .cycle14_common import ROOT, cohort
 from .cycle14_relations import load_cache, predicted_set
 from .cycle14_runtime import RUNTIME
@@ -182,7 +183,17 @@ def component_types(output):
             ROOT / directory / "stores" / f"{local_index}-reference", RUNTIME
         ) as space:
             occurrences = space.atoms("Occurrence")
+            kinds = {
+                a[3]: set(a[4][2])
+                for a in space.atoms("Proposal")
+                if a[2] == "REGISTRATION"
+            }
             registered = {tuple(a[3][0]) for a in occurrences if len(a[3]) == 1}
+            entity_registered = {
+                tuple(a[3][0])
+                for a in occurrences
+                if len(a[3]) == 1 and kinds.get(a[1], set()) & ENTITY
+            }
             chosen = {
                 tuple(a[3][0])
                 for a in occurrences
@@ -201,6 +212,8 @@ def component_types(output):
                             gold=len(spans),
                             registered=len(spans & registered),
                             selected=len(spans & chosen),
+                            entity_registered=len(spans & entity_registered),
+                            entity_selected=len(spans & chosen & entity_registered),
                         )
                         for typ, spans in by_type.items()
                     },

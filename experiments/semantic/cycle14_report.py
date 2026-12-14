@@ -354,7 +354,7 @@ def matrix():
 def errors(role, comp):
     keys = ["trigger", "argument", "role", "grouping"]
     role_stats = {}
-    for arm in {r["arm"] for r in role["records"]}:
+    for arm in sorted({r["arm"] for r in role["records"]}):
         rs = [r for r in role["records"] if r["arm"] == arm]
         role_stats[arm] = dict(
             absolute={k: macro(rs, lambda r, k=k: r[k]["f1"]) for k in keys},
@@ -398,7 +398,7 @@ def errors(role, comp):
     endpoint = read(ROOT / "relation-endpoint-stability-matched-rank/results.json")
     conditional = {}
     for plan in ["global", "gold"]:
-        for model in {r["model"] for r in endpoint["records"]}:
+        for model in sorted({r["model"] for r in endpoint["records"]}):
             rows = [
                 r
                 for r in endpoint["records"]
