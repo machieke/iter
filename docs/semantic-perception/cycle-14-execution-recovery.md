@@ -51,3 +51,17 @@ journals. The legacy adapter collapses repeated roles to one nearest head when
 EVENT_FRAME metadata is absent. The supplemental reader checks every native
 Participants head without changing that adapter, the frozen scores, or their
 denominators. It is an error diagnosis, not a new selected treatment.
+
+Post-freeze reporting additionally checks the actual RETIRED_SUPPORT tombstones
+and informative PLN premises before/after withdrawal. The frozen fault harness
+looked for a nonexistent RETIRED_EVIDENCE label and tested an absent direct_evidence
+field, so those two reporting assertions were insufficient. Saved native atoms and
+the actual PLN results support the corrected checks; frozen outputs remain intact.
+
+The source-type diagnostic first assumed every source emitted a role-local view;
+four development sources had no automatic composition. The corrected report keeps
+that absence explicit. A subsequent diagnostic read the Occurrence offset-convention
+field as kinds; those invalid character counts are retained in a separately named
+private output and excluded from reports. The replacement reads kinds from native
+REGISTRATION metadata and reuses only the independently matched relation records.
+These are reporting repairs, not changes to automatic semantic behavior or scores.

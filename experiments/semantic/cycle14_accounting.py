@@ -117,6 +117,14 @@ def jobs_and_resources():
             attempts=attempts,
             failures=[a for a in attempts if a["status"] == "FAILED"],
             all_attempts_retained=True,
+            invalidated_diagnostic_outputs=[
+                dict(
+                    job="supplemental-native-error-audit-empty-composition",
+                    original_path=".semantic/cycle-14/native-error-audit-kind-field-invalid.json",
+                    reason="Role-kind reporting read Occurrence's offset convention instead of REGISTRATION metadata; character counts invalid. Relation metrics independently matched and were reused. Repaired role diagnostic queries typed REGISTRATION kinds; all original data retained.",
+                    replacement_job="supplemental-native-error-audit-registration-kinds",
+                )
+            ],
             resource_contract_complete=False,
             scope="Immutable supervisor attempts; repaired attempts do not replace failed evidence",
         ),

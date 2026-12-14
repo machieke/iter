@@ -14,8 +14,13 @@ from .cycle9_evaluate import prf
 from .cycle4_corpus import save
 
 
-def run(output):
-    result = dict(relations=[], role_admission=[])
+def run(output, reuse_relations=None):
+    result = dict(
+        relations=json.loads(Path(reuse_relations).read_text())["relations"]
+        if reuse_relations
+        else [],
+        role_admission=[],
+    )
     selected = json.loads(
         Path("docs/semantic-perception/cycle-14-selection.json").read_text()
     )["relation"]["model"]
@@ -23,6 +28,8 @@ def run(output):
         ("development", "relation-development"),
         ("regression", "relations-regression"),
     ]:
+        if reuse_relations:
+            continue
         _, mapping = load_cache(split)
         original = json.loads((ROOT / directory / "results.json").read_text())
         recorded = {(r["id"], r["arm"]): r for r in original["records"]}
@@ -103,6 +110,8 @@ def run(output):
         ) as space:
             occurrences = space.atoms("Occurrence")
             proposals = space.atoms("Proposal")
+            metadata = {a[3]: a[4] for a in proposals if a[2] == "REGISTRATION"}
+            assert all(isinstance(v[2], list) for v in metadata.values())
             active = {a[1] for a in space.atoms("Active")}
             snapshots = [
                 a for a in proposals if a[2] == "SELECTION_SNAPSHOT" and a[1] in active
@@ -117,7 +126,7 @@ def run(output):
             activated = {a[3] for a in proposals if a[2] == "ROLE_ACTIVATION"}
             kinds = defaultdict(Counter)
             for a in occurrences:
-                for kind in a[5]:
+                for kind in metadata[a[1]][2]:
                     kinds[kind]["registered"] += 1
                     kinds[kind]["global_selected"] += a[1] in selected
                     kinds[kind]["role_selected"] += a[1] in role_selected
@@ -137,7 +146,7 @@ def run(output):
                         global_selected=any(a[1] in selected for a in matches),
                         role_selected=any(a[1] in role_selected for a in matches),
                         role_activated=any(a[1] in activated for a in matches),
-                        kinds=sorted({k for a in matches for k in a[5]}),
+                        kinds=sorted({k for a in matches for k in metadata[a[1]][2]}),
                     )
                 )
             result["role_admission"].append(
@@ -155,7 +164,64 @@ def run(output):
     save(Path(output), result)
 
 
+def component_types(output):
+    records = []
+    for index, row in enumerate(cohort("regression")):
+        directory = (
+            "components-regression"
+            if index < 9
+            else f"components-regression-shard-{index // 9}"
+        )
+        local_index = index % 9
+        record = json.loads(
+            (ROOT / directory / "records" / f"{local_index}-reference.json").read_text()
+        )
+        assert record["id"] == row["id"]
+        selected = set(record["selection_ids"])
+        with AtomSpace(
+            ROOT / directory / "stores" / f"{local_index}-reference", RUNTIME
+        ) as space:
+            occurrences = space.atoms("Occurrence")
+            registered = {tuple(a[3][0]) for a in occurrences if len(a[3]) == 1}
+            chosen = {
+                tuple(a[3][0])
+                for a in occurrences
+                if len(a[3]) == 1 and a[1] in selected
+            }
+            by_type = defaultdict(set)
+            for cluster in row["labels"]["clusters"]:
+                for mention in cluster["mentions"]:
+                    by_type[mention["type"]].add((mention["start"], mention["end"]))
+            records.append(
+                dict(
+                    id=row["id"],
+                    source=row["source"],
+                    types={
+                        typ: dict(
+                            gold=len(spans),
+                            registered=len(spans & registered),
+                            selected=len(spans & chosen),
+                        )
+                        for typ, spans in by_type.items()
+                    },
+                )
+            )
+    save(
+        Path(output),
+        dict(
+            records=records,
+            scope="Post-freeze exposed-regression type audit; exact gold spans and native registered/selected IDs. Measures attention suppression, not truth. No retuning.",
+        ),
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True)
-    run(parser.parse_args().output)
+    parser.add_argument("--reuse-relations")
+    parser.add_argument("--component-types", action="store_true")
+    args = parser.parse_args()
+    if args.component_types:
+        component_types(args.output)
+    else:
+        run(args.output, args.reuse_relations)

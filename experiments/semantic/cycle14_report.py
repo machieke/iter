@@ -7,6 +7,7 @@ Partitions are selected by the committed recovery contract, never by scores.
 import argparse
 import hashlib
 import json
+import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -246,6 +247,30 @@ def matrix():
             if (path / "dynamic-trace.jsonl").exists()
             else []
         )
+        if attempt == "interrupted":
+            recorded_tools = [
+                x
+                for x in dynamic
+                if x["path"].endswith("tools/semantic_atoms.py")
+                and x["function"] == "run"
+            ]
+            log = (path / "main.log").read_text()
+            with sqlite3.connect(f"file:{path}/queue.sqlite3?mode=ro", uri=True) as db:
+                terminal = db.execute(
+                    "select message_id,status,error from jobs"
+                ).fetchall()
+            interrupted.update(
+                recorded_tool_calls=len(recorded_tools),
+                observed_tool_latency=latency([x["seconds"] for x in recorded_tools]),
+                observed_tool_deadline_misses=sum(
+                    x["seconds"] >= 5 for x in recorded_tools
+                ),
+                unavailable_log_occurrences=log.count("UNAVAILABLE_DEADLINE"),
+                transport_errors=log.count("APIConnectionError"),
+                remaining_queue_at_inspection=terminal,
+                log_sha256=digest(path / "main.log"),
+                scope="Worker queue reached done before monitor shutdown, but main then observed service unavailability and transport failure. Full trial completion/quality/restart could not be verified. Main process shutdown tail outlived its original parent and is not fully covered by original registered-root counters.",
+            )
         for row in dynamic:
             row["path"] = str(Path(row["path"]).relative_to(path.resolve()))
             call_rows.append(dict(cell=cell, attempt=attempt, **row))
@@ -389,6 +414,8 @@ def errors(role, comp):
             )
     oracle = read(ROOT / "role-oracles-serialization-repair/results.json")
     public("role-oracles", oracle)
+    public("native-error-audit", read(ROOT / "native-error-audit.json"))
+    public("type-suppression", read(ROOT / "type-suppression.json"))
     public("gold-readback-audit", read(ROOT / "gold-readback-audit.json"))
     public(
         "relation-oracles",
@@ -440,6 +467,7 @@ def evidence():
         runtime_all_attempt_progress="FAIL",
         runtime_all_attempt_deadlines="INCOMPLETE_ATTEMPT",
         runtime_interruption="Original monitor killed idle-restart-1; retained separately. Completed-cell recovery is conditional evidence only.",
+        resource_accounting="INCOMPLETE_COUNTER_COVERAGE_AND_MONITOR_INTERRUPTION",
     )
     public("gates", gates)
 
