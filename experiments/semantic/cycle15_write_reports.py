@@ -21,6 +21,7 @@ def public(name):
 
 
 def write(name, value):
+    value = dict(value, data_notice="cycle-15-data-notice.md")
     (P / f"cycle-15-{name}.json").write_text(json.dumps(value, indent=2) + "\n")
 
 
@@ -189,7 +190,7 @@ def main():
             messages=20,
             sequences=10,
             reviewed=0,
-            private_bundle=str(R / "annotation-pilot-private.zip"),
+            private_bundle=str(R / "annotation-pilot-coordinator-v2.zip"),
         ),
     }
     write("gates", gates)
@@ -280,13 +281,13 @@ Warm correction retains the original long warmup input and in-flight cancellatio
 
 Published baseline: 380 tests. Frozen and post-correction detached checkouts: 386 tests each, reusing pinned assets/environment. Worker/offline parity compares 649 native atoms under only transaction-hash/operational-timing exclusions. Fresh/evicted inference drift is zero; padding drift 7.63e-6 meets its separate 1e-5 tolerance. Matched-width refits have zero drift; the retained Cycle 14 model refit has maximum parameter drift 3.10e-13 and raw-score drift 1.62e-14, within 1e-10. Cancellation, stale versions, lost durable-publication acknowledgement/replay, exact restart/rebuild and escaped-child cleanup after monitoring loss pass.
 
-All failed/interrupted attempts remain in the census ({len(unexpected)} unintended failed supervisor jobs, plus the intentional monitor-loss target). They include the missing pilot output directory, relation tuple normalization, seven overlong hypothesis publications in each of two early attempts, transient vector-rename monitoring failure, deliberate recovery termination, relative fixture path and journal-owner contention. Schema 3 publishes complete per-frame hypotheses in lossless 32,000-character chunks under unchanged native limits; the primary development comparison is rerun in full. No failed cell is silently omitted from the attempt history. Semantic failures remain separate from process success.
+All failed/interrupted attempts remain in the census ({len(unexpected)} failed/interrupted supervisor jobs outside the planned fault, plus the intentional monitor-loss target). They include the missing pilot output directory, relation tuple normalization, seven overlong hypothesis publications in each of two early attempts, transient vector-rename monitoring failure, deliberate recovery termination, relative fixture path and journal-owner contention. Schema 3 publishes complete per-frame hypotheses in lossless 32,000-character chunks under unchanged native limits; the primary development comparison is rerun in full. No failed cell is silently omitted from the attempt history. Semantic failures remain separate from process success.
 
 Absolute windows begin 2026-12-15 08:09:32.935 UTC: neural deadline 12:09:32.935, numerical 16:09:32.935; neither resets. Limits are 16 GiB RSS, 6 GiB new artifacts, minimum 20 GiB free disk, five-second maximum sampling gap and two inference threads. Peak registered RSS {resource["maximum_registered_rss"] / 2**30:.3f} GiB, maximum sampled new artifacts {resource["maximum_new_artifacts"] / 2**30:.3f} GiB, minimum free disk {resource["minimum_free_disk"] / 2**30:.3f} GiB and maximum retained gap {resource["maximum_sampling_gap"]:.3f}s. Sampled CPU is approximate and includes controlled load; missing final tails, early CPU samples and unsupervised lightweight report bookkeeping are explicit. Interrupted neural tails are lower bounds, never zero-filled. Per-operation native timings, forwards/tokens, fit costs and solver expansion counts are retained; isolated offline pooling/readout/assignment wall-time counters were not retained, so end-to-end arm times are not presented as isolated inference benchmarks. Paid API/GPU spend is $0, not zero local cost.
 
 The immutable 300-dialogue MultiWOZ packet is unchanged. A private blinded pilot supplies 20 messages, 10 sequences, prefix-specific text/forms, instructions, provenance/license and adjudication templates. Attribution cues are absent in the tentative pilot coverage audit; unsupported/genuinely unresolved coverage requires human review. Coverage tags are sampling aids, not gold. No reviewers were contacted and reviewed counts remain zero. Calibration, selective commitment, independent graph/query quality and real task utility remain `BLOCKED_ANNOTATION`. The next human action is assignment of blinded prefixes and return of completed immutable forms; no final labels were used for selection.
 
-Evidence: [gates](cycle-15-gates.json), [role comparisons](cycle-15-role-comparisons.json), [regression](cycle-15-role-regression.json), [mechanisms](cycle-15-mechanisms-development.json), [relations](cycle-15-relation-comparisons.json), [runtime attempts](cycle-15-runtime-attempts.json), [timing breakdown](cycle-15-runtime-breakdown.json), [delivery](cycle-15-structured-main-checkpoints.json), [validation](cycle-15-validation.json), [resources](cycle-15-resource-ledger.json), [failures](cycle-15-failure-census.json), [review handoff](cycle-15-annotation-handoff.json), [reproduction](cycle-15-reproduction.md).
+Evidence: [gates](cycle-15-gates.json), [role comparisons](cycle-15-role-comparisons.json), [regression](cycle-15-role-regression.json), [mechanisms](cycle-15-mechanisms-development.json), [relations](cycle-15-relation-comparisons.json), [runtime attempts](cycle-15-runtime-attempts.json), [timing breakdown](cycle-15-runtime-breakdown.json), [delivery](cycle-15-structured-main-checkpoints.json), [validation](cycle-15-validation.json), [resources](cycle-15-resource-ledger.json), [neural costs](cycle-15-neural-cost-ledger.json), [data attribution](cycle-15-data-notice.md), [failures](cycle-15-failure-census.json), [review handoff](cycle-15-annotation-handoff.json), [reproduction](cycle-15-reproduction.md).
 """
     (P / "cycle-15-results.md").write_text(results)
     package = """# Cycle 15 package matrix
@@ -320,7 +321,7 @@ The main matrix has only loaded ordinary and loaded warm correction, three repet
 
 The absolute resource windows are historical immutable run state. Job/output names cannot be reused, and no existing timer may be reset to retry. A separately authorized future research run needs its own declared windows/output root. This report does not imply that archived commands remain admissible after their deadlines.
 
-Private corpus text, token arrays, weights, annotation forms and native journals stay outside Git. The review handoff is `.semantic/cycle-15/annotation-pilot/REVIEW_GUIDE.md` and `.semantic/cycle-15/annotation-pilot-private.zip`; it contains training/development only. Preserve the master packet hash and sealed final split. Exact import commands are in the guide; reviewed counts remain zero until independent forms arrive.
+Private corpus text, token arrays, weights, annotation forms and native journals stay outside Git. The review handoff is `.semantic/cycle-15/annotation-pilot/REVIEW_GUIDE.md` and `.semantic/cycle-15/annotation-pilot-coordinator-v2.zip`; it contains training/development only. Preserve the master packet hash and sealed final split. Exact import commands are in the guide; reviewed counts remain zero until independent forms arrive.
 
 Tests were run with `.venv-semantic/bin/python -m pytest -q` from each detached checkout. Changed modules pass Ruff; a broad scan also exposed two pre-existing unused imports in unrelated historical modules, left unchanged. Deterministic raw-score tolerance is 1e-10, encoder padding 1e-5. Native parity excludes only declared transaction hashes and OPERATION_COST telemetry, never hypotheses, scope, participants or evidence.
 

@@ -1,0 +1,3249 @@
+{
+  "records": [
+    {
+      "id": "redocred:251a0d5bc5f76b68ad07caea7afbf1a3edd1d1e522724e52f7ed70db34002af0",
+      "source": "9904bf02f38a6c72e4a433c13fe6900da50c1a3073cfd23e652d5a3ab3522aa0",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 14,
+        "predicted": 219,
+        "gold": 40,
+        "precision": 0.0639269406392694,
+        "recall": 0.35,
+        "f1": 0.1081081081081081
+      },
+      "native_metric": {
+        "tp": 14,
+        "predicted": 220,
+        "gold": 40,
+        "precision": 0.06363636363636363,
+        "recall": 0.35,
+        "f1": 0.1076923076923077
+      },
+      "enriched_metric": {
+        "tp": 14,
+        "predicted": 220,
+        "gold": 40,
+        "precision": 0.06363636363636363,
+        "recall": 0.35,
+        "f1": 0.1076923076923077
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.3322676295501878e-15,
+      "label_changes": 32,
+      "cached_rows_missing_dependency": 127,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "777b3fef12d67e94eaff47d4a4b718ddbf6c3d3a44e058997b42c0ced5f089e2"
+    },
+    {
+      "id": "redocred:251a0d5bc5f76b68ad07caea7afbf1a3edd1d1e522724e52f7ed70db34002af0",
+      "source": "9904bf02f38a6c72e4a433c13fe6900da50c1a3073cfd23e652d5a3ab3522aa0",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 19,
+        "predicted": 443,
+        "gold": 40,
+        "precision": 0.04288939051918736,
+        "recall": 0.475,
+        "f1": 0.07867494824016563
+      },
+      "native_metric": {
+        "tp": 20,
+        "predicted": 443,
+        "gold": 40,
+        "precision": 0.045146726862302484,
+        "recall": 0.5,
+        "f1": 0.08281573498964803
+      },
+      "enriched_metric": {
+        "tp": 20,
+        "predicted": 443,
+        "gold": 40,
+        "precision": 0.045146726862302484,
+        "recall": 0.5,
+        "f1": 0.08281573498964803
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 9.992007221626409e-16,
+      "label_changes": 58,
+      "cached_rows_missing_dependency": 127,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "d1a94c81b0867e24083f438d0cfd86659062251bfe08cff4b5bdae276a4f75f1"
+    },
+    {
+      "id": "redocred:1f2f1339b4d46b4e48a2b79d95ddfaacf7e40cc3c6783896ef1739ea460b607a",
+      "source": "997a99d9fc71cc4a69704408c1aa8a7372f16ec767494b8791e3536ad42fb1d7",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 8,
+        "predicted": 188,
+        "gold": 31,
+        "precision": 0.0425531914893617,
+        "recall": 0.25806451612903225,
+        "f1": 0.0730593607305936
+      },
+      "native_metric": {
+        "tp": 8,
+        "predicted": 187,
+        "gold": 31,
+        "precision": 0.0427807486631016,
+        "recall": 0.25806451612903225,
+        "f1": 0.07339449541284404
+      },
+      "enriched_metric": {
+        "tp": 8,
+        "predicted": 187,
+        "gold": 31,
+        "precision": 0.0427807486631016,
+        "recall": 0.25806451612903225,
+        "f1": 0.07339449541284404
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 42,
+      "cached_rows_missing_dependency": 328,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "5e34465dc26050f0555f1a4342636130c26c7d9e5111e4b1a444fa5073fbfcb7"
+    },
+    {
+      "id": "redocred:1f2f1339b4d46b4e48a2b79d95ddfaacf7e40cc3c6783896ef1739ea460b607a",
+      "source": "997a99d9fc71cc4a69704408c1aa8a7372f16ec767494b8791e3536ad42fb1d7",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 10,
+        "predicted": 370,
+        "gold": 31,
+        "precision": 0.02702702702702703,
+        "recall": 0.3225806451612903,
+        "f1": 0.04987531172069825
+      },
+      "native_metric": {
+        "tp": 10,
+        "predicted": 381,
+        "gold": 31,
+        "precision": 0.026246719160104987,
+        "recall": 0.3225806451612903,
+        "f1": 0.048543689320388356
+      },
+      "enriched_metric": {
+        "tp": 10,
+        "predicted": 381,
+        "gold": 31,
+        "precision": 0.026246719160104987,
+        "recall": 0.3225806451612903,
+        "f1": 0.048543689320388356
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 85,
+      "cached_rows_missing_dependency": 328,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "4e9e20d9c10097b5c7d231077ed763a6df98b20549f2c8831c79edb115f90dbe"
+    },
+    {
+      "id": "redocred:45185e03518876ea9d233aaa8047b070a216a63dd44206e6b4903d7990f6ea6c",
+      "source": "9706767a9435e5215371aa04600d34c6d0b1f11af82ce0ff28d0be51ec4aaaa1",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 167,
+        "gold": 31,
+        "precision": 0.023952095808383235,
+        "recall": 0.12903225806451613,
+        "f1": 0.04040404040404041
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 169,
+        "gold": 31,
+        "precision": 0.023668639053254437,
+        "recall": 0.12903225806451613,
+        "f1": 0.039999999999999994
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 169,
+        "gold": 31,
+        "precision": 0.023668639053254437,
+        "recall": 0.12903225806451613,
+        "f1": 0.039999999999999994
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.326672684688674e-16,
+      "label_changes": 21,
+      "cached_rows_missing_dependency": 172,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "475190494cb9def6447c6ac76037fd141019ea49a97db3c35c9742b6ac676467"
+    },
+    {
+      "id": "redocred:45185e03518876ea9d233aaa8047b070a216a63dd44206e6b4903d7990f6ea6c",
+      "source": "9706767a9435e5215371aa04600d34c6d0b1f11af82ce0ff28d0be51ec4aaaa1",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 6,
+        "predicted": 339,
+        "gold": 31,
+        "precision": 0.017699115044247787,
+        "recall": 0.1935483870967742,
+        "f1": 0.032432432432432434
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 336,
+        "gold": 31,
+        "precision": 0.017857142857142856,
+        "recall": 0.1935483870967742,
+        "f1": 0.0326975476839237
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 336,
+        "gold": 31,
+        "precision": 0.017857142857142856,
+        "recall": 0.1935483870967742,
+        "f1": 0.0326975476839237
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.5543122344752192e-15,
+      "label_changes": 63,
+      "cached_rows_missing_dependency": 172,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "442e69ed61f4ce83fb2841d69f11310e7cd61870ad28f35fc07ac5fabb596a31"
+    },
+    {
+      "id": "redocred:1447020b01d3989a183b1380acab6c45b6b3fbce7edf5f57cc18f8511b6ed907",
+      "source": "8c277ab22a15db44ecb41e8a4447eddfe904d43ab6e6a666d99b7a5ca78cf983",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 107,
+        "gold": 27,
+        "precision": 0.037383177570093455,
+        "recall": 0.14814814814814814,
+        "f1": 0.05970149253731343
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 111,
+        "gold": 27,
+        "precision": 0.036036036036036036,
+        "recall": 0.14814814814814814,
+        "f1": 0.057971014492753624
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 111,
+        "gold": 27,
+        "precision": 0.036036036036036036,
+        "recall": 0.14814814814814814,
+        "f1": 0.057971014492753624
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1102230246251565e-15,
+      "label_changes": 22,
+      "cached_rows_missing_dependency": 181,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "3b88ef58d68713c42239c02c4be6026115108fca6e324a9cd93e5705faa7b771"
+    },
+    {
+      "id": "redocred:1447020b01d3989a183b1380acab6c45b6b3fbce7edf5f57cc18f8511b6ed907",
+      "source": "8c277ab22a15db44ecb41e8a4447eddfe904d43ab6e6a666d99b7a5ca78cf983",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 249,
+        "gold": 27,
+        "precision": 0.01606425702811245,
+        "recall": 0.14814814814814814,
+        "f1": 0.028985507246376805
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 253,
+        "gold": 27,
+        "precision": 0.015810276679841896,
+        "recall": 0.14814814814814814,
+        "f1": 0.028571428571428567
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 253,
+        "gold": 27,
+        "precision": 0.015810276679841896,
+        "recall": 0.14814814814814814,
+        "f1": 0.028571428571428567
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1102230246251565e-15,
+      "label_changes": 86,
+      "cached_rows_missing_dependency": 181,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "d60e0f8ad24c6fe71843c1d3cf29d5bc309d390da03d4d1cc418e8ea4bf7dbb4"
+    },
+    {
+      "id": "redocred:d8ac50a8d7431457fa612bc675d0307b22d7cfad43d140931c5ea982fbf58f87",
+      "source": "74560569528e5fa4f3c2b9445b9db39b616dde923056f87a98d5b6720a4102e1",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 0,
+        "predicted": 31,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_metric": {
+        "tp": 0,
+        "predicted": 35,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "enriched_metric": {
+        "tp": 0,
+        "predicted": 35,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.38378239159465e-16,
+      "label_changes": 66,
+      "cached_rows_missing_dependency": 134,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "53fb0951c09bbff4246c0b9a7aecf567dc3636c97f0c1df3b26a0421af7c5216"
+    },
+    {
+      "id": "redocred:d8ac50a8d7431457fa612bc675d0307b22d7cfad43d140931c5ea982fbf58f87",
+      "source": "74560569528e5fa4f3c2b9445b9db39b616dde923056f87a98d5b6720a4102e1",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 0,
+        "predicted": 53,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_metric": {
+        "tp": 0,
+        "predicted": 54,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "enriched_metric": {
+        "tp": 0,
+        "predicted": 54,
+        "gold": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.245004513516506e-16,
+      "label_changes": 97,
+      "cached_rows_missing_dependency": 134,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "8df4cd11f505fffbdd67e0d30096bfbed86d967921a609d96b43186cd4bec442"
+    },
+    {
+      "id": "redocred:09105f968964ed8b279c279665ac0668c17d3787e129e759f5ab02ded921f557",
+      "source": "6697c2f6f5262a7489bea8260395f3343dc723c5f1d2ffc401bde878f2009278",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 0,
+        "predicted": 227,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_metric": {
+        "tp": 0,
+        "predicted": 231,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "enriched_metric": {
+        "tp": 0,
+        "predicted": 231,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.106226635438361e-16,
+      "label_changes": 55,
+      "cached_rows_missing_dependency": 76,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "9d2495137c4c646fecfd0271675a298998fb35e2228eeeda888e0201264ec301"
+    },
+    {
+      "id": "redocred:09105f968964ed8b279c279665ac0668c17d3787e129e759f5ab02ded921f557",
+      "source": "6697c2f6f5262a7489bea8260395f3343dc723c5f1d2ffc401bde878f2009278",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 0,
+        "predicted": 439,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_metric": {
+        "tp": 0,
+        "predicted": 451,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "enriched_metric": {
+        "tp": 0,
+        "predicted": 451,
+        "gold": 93,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.0245584642661925e-16,
+      "label_changes": 99,
+      "cached_rows_missing_dependency": 76,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "2863bb16427035f5961d8feabb012c7b66541a29c1e47cc42a220d012ca6a82a"
+    },
+    {
+      "id": "redocred:28159e75fd6b1a560cf3cfd1e7a65211abe1abc4cc964561fedef060158f85be",
+      "source": "32682c590386099926d94db3aedd84a761d0076dbabb54690072a7316789e982",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 216,
+        "gold": 60,
+        "precision": 0.032407407407407406,
+        "recall": 0.11666666666666667,
+        "f1": 0.05072463768115942
+      },
+      "native_metric": {
+        "tp": 10,
+        "predicted": 221,
+        "gold": 60,
+        "precision": 0.04524886877828054,
+        "recall": 0.16666666666666666,
+        "f1": 0.07117437722419928
+      },
+      "enriched_metric": {
+        "tp": 10,
+        "predicted": 221,
+        "gold": 60,
+        "precision": 0.04524886877828054,
+        "recall": 0.16666666666666666,
+        "f1": 0.07117437722419928
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 45,
+      "cached_rows_missing_dependency": 107,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "4f3f55b42002f5b5f9eb2b2a5e237bc15f8b27aeb0a7519a778128863dd32ff2"
+    },
+    {
+      "id": "redocred:28159e75fd6b1a560cf3cfd1e7a65211abe1abc4cc964561fedef060158f85be",
+      "source": "32682c590386099926d94db3aedd84a761d0076dbabb54690072a7316789e982",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 14,
+        "predicted": 436,
+        "gold": 60,
+        "precision": 0.03211009174311927,
+        "recall": 0.23333333333333334,
+        "f1": 0.05645161290322581
+      },
+      "native_metric": {
+        "tp": 15,
+        "predicted": 440,
+        "gold": 60,
+        "precision": 0.03409090909090909,
+        "recall": 0.25,
+        "f1": 0.060000000000000005
+      },
+      "enriched_metric": {
+        "tp": 15,
+        "predicted": 440,
+        "gold": 60,
+        "precision": 0.03409090909090909,
+        "recall": 0.25,
+        "f1": 0.060000000000000005
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.661338147750939e-16,
+      "label_changes": 41,
+      "cached_rows_missing_dependency": 107,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "609cd79d84ef8b649b9f39298bed91c7b3190dcc7d1f711744cc06c3a74a623b"
+    },
+    {
+      "id": "redocred:bd46aafafd5c4c51a560898c18acc59fafb4b1f84a7a67c7c91ce72bf176da31",
+      "source": "0927e66d26e9ee286aeaa36775368cc47ca6e5b9002aa39f9a53bab8840becff",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 156,
+        "gold": 23,
+        "precision": 0.019230769230769232,
+        "recall": 0.13043478260869565,
+        "f1": 0.0335195530726257
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 158,
+        "gold": 23,
+        "precision": 0.0189873417721519,
+        "recall": 0.13043478260869565,
+        "f1": 0.03314917127071823
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 158,
+        "gold": 23,
+        "precision": 0.0189873417721519,
+        "recall": 0.13043478260869565,
+        "f1": 0.03314917127071823
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.304512053934559e-15,
+      "label_changes": 22,
+      "cached_rows_missing_dependency": 108,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "850bdd92c7e2fe42c9633e849ecc6f97c0000de1083ab57d89ec08840d605558"
+    },
+    {
+      "id": "redocred:bd46aafafd5c4c51a560898c18acc59fafb4b1f84a7a67c7c91ce72bf176da31",
+      "source": "0927e66d26e9ee286aeaa36775368cc47ca6e5b9002aa39f9a53bab8840becff",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 303,
+        "gold": 23,
+        "precision": 0.006600660066006601,
+        "recall": 0.08695652173913043,
+        "f1": 0.012269938650306749
+      },
+      "native_metric": {
+        "tp": 2,
+        "predicted": 310,
+        "gold": 23,
+        "precision": 0.0064516129032258064,
+        "recall": 0.08695652173913043,
+        "f1": 0.012012012012012012
+      },
+      "enriched_metric": {
+        "tp": 2,
+        "predicted": 310,
+        "gold": 23,
+        "precision": 0.0064516129032258064,
+        "recall": 0.08695652173913043,
+        "f1": 0.012012012012012012
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 65,
+      "cached_rows_missing_dependency": 108,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "73c124ff5c482c3d595e8713f34a604daa7175d627eefdc6f5bb7e9e22329344"
+    },
+    {
+      "id": "redocred:1f37affb44b49b678a8ed6f8d26ac4adb01102d414598ff2e95d3246163d5b73",
+      "source": "65ee5db244a432d625c4a3be1af44ace1619436cfa9f05dd5fffb4cd6e44503a",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 235,
+        "gold": 52,
+        "precision": 0.01702127659574468,
+        "recall": 0.07692307692307693,
+        "f1": 0.027874564459930317
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 226,
+        "gold": 52,
+        "precision": 0.017699115044247787,
+        "recall": 0.07692307692307693,
+        "f1": 0.02877697841726619
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 226,
+        "gold": 52,
+        "precision": 0.017699115044247787,
+        "recall": 0.07692307692307693,
+        "f1": 0.02877697841726619
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 80,
+      "cached_rows_missing_dependency": 128,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "3617e4b6fba21cb8954b8b8ab0c0a8dc765231a66cab1ac2ada379f92342586a"
+    },
+    {
+      "id": "redocred:1f37affb44b49b678a8ed6f8d26ac4adb01102d414598ff2e95d3246163d5b73",
+      "source": "65ee5db244a432d625c4a3be1af44ace1619436cfa9f05dd5fffb4cd6e44503a",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 446,
+        "gold": 52,
+        "precision": 0.011210762331838564,
+        "recall": 0.09615384615384616,
+        "f1": 0.020080321285140562
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 440,
+        "gold": 52,
+        "precision": 0.013636363636363636,
+        "recall": 0.11538461538461539,
+        "f1": 0.024390243902439025
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 440,
+        "gold": 52,
+        "precision": 0.013636363636363636,
+        "recall": 0.11538461538461539,
+        "f1": 0.024390243902439025
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.38378239159465e-16,
+      "label_changes": 113,
+      "cached_rows_missing_dependency": 128,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7c84f0d7d6174c12c7fcd401fd343bed907740db460520247f184b49b4bf1268"
+    },
+    {
+      "id": "redocred:de920098daab2d05098440f6a0ec55ba467cbed1d655ae843d96e752e8413e60",
+      "source": "ee2af92297f8fe9d3fc61f1cfc421d4166e748812a3c471ef982a89ed4396125",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 174,
+        "gold": 63,
+        "precision": 0.040229885057471264,
+        "recall": 0.1111111111111111,
+        "f1": 0.05907172995780591
+      },
+      "native_metric": {
+        "tp": 8,
+        "predicted": 183,
+        "gold": 63,
+        "precision": 0.04371584699453552,
+        "recall": 0.12698412698412698,
+        "f1": 0.06504065040650407
+      },
+      "enriched_metric": {
+        "tp": 8,
+        "predicted": 183,
+        "gold": 63,
+        "precision": 0.04371584699453552,
+        "recall": 0.12698412698412698,
+        "f1": 0.06504065040650407
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.106226635438361e-16,
+      "label_changes": 52,
+      "cached_rows_missing_dependency": 165,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "65d6b61486aebd5049c2dfac2ad73f74593f9d6627c53711019e4d5bd11e3dda"
+    },
+    {
+      "id": "redocred:de920098daab2d05098440f6a0ec55ba467cbed1d655ae843d96e752e8413e60",
+      "source": "ee2af92297f8fe9d3fc61f1cfc421d4166e748812a3c471ef982a89ed4396125",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 11,
+        "predicted": 342,
+        "gold": 63,
+        "precision": 0.03216374269005848,
+        "recall": 0.1746031746031746,
+        "f1": 0.05432098765432099
+      },
+      "native_metric": {
+        "tp": 10,
+        "predicted": 348,
+        "gold": 63,
+        "precision": 0.028735632183908046,
+        "recall": 0.15873015873015872,
+        "f1": 0.048661800486618
+      },
+      "enriched_metric": {
+        "tp": 10,
+        "predicted": 348,
+        "gold": 63,
+        "precision": 0.028735632183908046,
+        "recall": 0.15873015873015872,
+        "f1": 0.048661800486618
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.440892098500626e-16,
+      "label_changes": 73,
+      "cached_rows_missing_dependency": 165,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7fac1b58050118404d64594126f78aa17e5ba7015eb615d6fb60831071c127e2"
+    },
+    {
+      "id": "redocred:3654c0b22bd4ad0ec2e3da6ecaed7569d1dc9013f37942f33913844eb1b6aaf5",
+      "source": "958035cfa175ffc40ad2437f2810899787da09e980f1686ac929a4fd5c143026",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 214,
+        "gold": 40,
+        "precision": 0.018691588785046728,
+        "recall": 0.1,
+        "f1": 0.03149606299212598
+      },
+      "native_metric": {
+        "tp": 5,
+        "predicted": 209,
+        "gold": 40,
+        "precision": 0.023923444976076555,
+        "recall": 0.125,
+        "f1": 0.04016064257028112
+      },
+      "enriched_metric": {
+        "tp": 5,
+        "predicted": 209,
+        "gold": 40,
+        "precision": 0.023923444976076555,
+        "recall": 0.125,
+        "f1": 0.04016064257028112
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.996003610813204e-16,
+      "label_changes": 33,
+      "cached_rows_missing_dependency": 143,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "0222257ffa2eea2f5c55098f38a45232ed92234bdcc38c8cb83163e79fcf6566"
+    },
+    {
+      "id": "redocred:3654c0b22bd4ad0ec2e3da6ecaed7569d1dc9013f37942f33913844eb1b6aaf5",
+      "source": "958035cfa175ffc40ad2437f2810899787da09e980f1686ac929a4fd5c143026",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 414,
+        "gold": 40,
+        "precision": 0.016908212560386472,
+        "recall": 0.175,
+        "f1": 0.030837004405286344
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 414,
+        "gold": 40,
+        "precision": 0.014492753623188406,
+        "recall": 0.15,
+        "f1": 0.02643171806167401
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 414,
+        "gold": 40,
+        "precision": 0.014492753623188406,
+        "recall": 0.15,
+        "f1": 0.02643171806167401
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.273559366969494e-16,
+      "label_changes": 43,
+      "cached_rows_missing_dependency": 143,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "3734eec660da97fee7fee102bfdaa048fb0c489c77d58eda442deb49d4c2f828"
+    },
+    {
+      "id": "redocred:3d93296d8f9fcf5da8b02533032decdd6c82bb20bee9a0bc406e602275b87033",
+      "source": "61a4339abe0859bd7ff8e3daba80eb71f422bfa6592176e9fbad4b7694fee8b1",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 4,
+        "predicted": 171,
+        "gold": 43,
+        "precision": 0.023391812865497075,
+        "recall": 0.09302325581395349,
+        "f1": 0.03738317757009346
+      },
+      "native_metric": {
+        "tp": 5,
+        "predicted": 173,
+        "gold": 43,
+        "precision": 0.028901734104046242,
+        "recall": 0.11627906976744186,
+        "f1": 0.046296296296296294
+      },
+      "enriched_metric": {
+        "tp": 5,
+        "predicted": 173,
+        "gold": 43,
+        "precision": 0.028901734104046242,
+        "recall": 0.11627906976744186,
+        "f1": 0.046296296296296294
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 86,
+      "cached_rows_missing_dependency": 214,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "d5ea2da22c22caf8552826d207fded5e3735c2e22c2cc47d592cff97ea66294a"
+    },
+    {
+      "id": "redocred:3d93296d8f9fcf5da8b02533032decdd6c82bb20bee9a0bc406e602275b87033",
+      "source": "61a4339abe0859bd7ff8e3daba80eb71f422bfa6592176e9fbad4b7694fee8b1",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 8,
+        "predicted": 330,
+        "gold": 43,
+        "precision": 0.024242424242424242,
+        "recall": 0.18604651162790697,
+        "f1": 0.04289544235924933
+      },
+      "native_metric": {
+        "tp": 8,
+        "predicted": 335,
+        "gold": 43,
+        "precision": 0.023880597014925373,
+        "recall": 0.18604651162790697,
+        "f1": 0.04232804232804233
+      },
+      "enriched_metric": {
+        "tp": 8,
+        "predicted": 335,
+        "gold": 43,
+        "precision": 0.023880597014925373,
+        "recall": 0.18604651162790697,
+        "f1": 0.04232804232804233
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.38378239159465e-16,
+      "label_changes": 116,
+      "cached_rows_missing_dependency": 214,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "f48e306365c6f513c0a722ff7a4e4c67b2225aeedaa6a179a7991665aa04616e"
+    },
+    {
+      "id": "redocred:26d38989b97685432de35f171cac216b3712035088e5cf3036be7e4c05e74586",
+      "source": "e0d177684869461a99a2a349af46cedb067a2035e06aea02a355c1c5c7077f6f",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 160,
+        "gold": 42,
+        "precision": 0.03125,
+        "recall": 0.11904761904761904,
+        "f1": 0.04950495049504951
+      },
+      "native_metric": {
+        "tp": 5,
+        "predicted": 169,
+        "gold": 42,
+        "precision": 0.029585798816568046,
+        "recall": 0.11904761904761904,
+        "f1": 0.04739336492890994
+      },
+      "enriched_metric": {
+        "tp": 5,
+        "predicted": 169,
+        "gold": 42,
+        "precision": 0.029585798816568046,
+        "recall": 0.11904761904761904,
+        "f1": 0.04739336492890994
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.3877787807814457e-15,
+      "label_changes": 43,
+      "cached_rows_missing_dependency": 177,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "77b6ca266b97c92fc8f16c1955d628c1cc461b456c10f6d5b9874d90bc76696a"
+    },
+    {
+      "id": "redocred:26d38989b97685432de35f171cac216b3712035088e5cf3036be7e4c05e74586",
+      "source": "e0d177684869461a99a2a349af46cedb067a2035e06aea02a355c1c5c7077f6f",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 309,
+        "gold": 42,
+        "precision": 0.022653721682847898,
+        "recall": 0.16666666666666666,
+        "f1": 0.039886039886039885
+      },
+      "native_metric": {
+        "tp": 7,
+        "predicted": 318,
+        "gold": 42,
+        "precision": 0.0220125786163522,
+        "recall": 0.16666666666666666,
+        "f1": 0.03888888888888889
+      },
+      "enriched_metric": {
+        "tp": 7,
+        "predicted": 318,
+        "gold": 42,
+        "precision": 0.0220125786163522,
+        "recall": 0.16666666666666666,
+        "f1": 0.03888888888888889
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1934897514720433e-15,
+      "label_changes": 68,
+      "cached_rows_missing_dependency": 177,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "1751106abe226d7eeb736f46b1d60292c53b7fccd83513cf3428f2cc664206dc"
+    },
+    {
+      "id": "redocred:214b6da87b47b0db284921dbe9d88df09817c728c2f9e6543fcce49800b68f39",
+      "source": "f28a0bcc2b7aa031cc45bda1ac8b835ea9ef4ca400d1d36c93d25cc701f315f6",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 20,
+        "predicted": 220,
+        "gold": 54,
+        "precision": 0.09090909090909091,
+        "recall": 0.37037037037037035,
+        "f1": 0.145985401459854
+      },
+      "native_metric": {
+        "tp": 19,
+        "predicted": 219,
+        "gold": 54,
+        "precision": 0.0867579908675799,
+        "recall": 0.35185185185185186,
+        "f1": 0.13919413919413917
+      },
+      "enriched_metric": {
+        "tp": 19,
+        "predicted": 219,
+        "gold": 54,
+        "precision": 0.0867579908675799,
+        "recall": 0.35185185185185186,
+        "f1": 0.13919413919413917
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.661338147750939e-16,
+      "label_changes": 23,
+      "cached_rows_missing_dependency": 113,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "a8f76e12489d7b839e3f3a4e2336adfc6cfe1000aec653a55d75db3e64a27f26"
+    },
+    {
+      "id": "redocred:214b6da87b47b0db284921dbe9d88df09817c728c2f9e6543fcce49800b68f39",
+      "source": "f28a0bcc2b7aa031cc45bda1ac8b835ea9ef4ca400d1d36c93d25cc701f315f6",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 27,
+        "predicted": 441,
+        "gold": 54,
+        "precision": 0.061224489795918366,
+        "recall": 0.5,
+        "f1": 0.1090909090909091
+      },
+      "native_metric": {
+        "tp": 27,
+        "predicted": 445,
+        "gold": 54,
+        "precision": 0.060674157303370786,
+        "recall": 0.5,
+        "f1": 0.10821643286573146
+      },
+      "enriched_metric": {
+        "tp": 27,
+        "predicted": 445,
+        "gold": 54,
+        "precision": 0.060674157303370786,
+        "recall": 0.5,
+        "f1": 0.10821643286573146
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.996003610813204e-16,
+      "label_changes": 44,
+      "cached_rows_missing_dependency": 113,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "1c9b8dbcb67806b4621d3d3370b93597c79de14098d58fe0933ea43757b5305d"
+    },
+    {
+      "id": "redocred:2d321f8d483f4a87e0729c294d7638b9b1b89986d88df9878d30cc33947e7df0",
+      "source": "3d3d5ccc9d30e180746602aaa1e2773790639efc12a551854dc7cf9eb421d899",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 16,
+        "predicted": 219,
+        "gold": 35,
+        "precision": 0.0730593607305936,
+        "recall": 0.45714285714285713,
+        "f1": 0.12598425196850394
+      },
+      "native_metric": {
+        "tp": 16,
+        "predicted": 221,
+        "gold": 35,
+        "precision": 0.07239819004524888,
+        "recall": 0.45714285714285713,
+        "f1": 0.125
+      },
+      "enriched_metric": {
+        "tp": 16,
+        "predicted": 221,
+        "gold": 35,
+        "precision": 0.07239819004524888,
+        "recall": 0.45714285714285713,
+        "f1": 0.125
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.2212453270876722e-15,
+      "label_changes": 40,
+      "cached_rows_missing_dependency": 173,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "d6fc42553c11badc4730d2707b5a3489b79fc0d3499937aeaa4f1ec95a0a8ad2"
+    },
+    {
+      "id": "redocred:2d321f8d483f4a87e0729c294d7638b9b1b89986d88df9878d30cc33947e7df0",
+      "source": "3d3d5ccc9d30e180746602aaa1e2773790639efc12a551854dc7cf9eb421d899",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 22,
+        "predicted": 436,
+        "gold": 35,
+        "precision": 0.05045871559633028,
+        "recall": 0.6285714285714286,
+        "f1": 0.09341825902335456
+      },
+      "native_metric": {
+        "tp": 22,
+        "predicted": 432,
+        "gold": 35,
+        "precision": 0.05092592592592592,
+        "recall": 0.6285714285714286,
+        "f1": 0.09421841541755889
+      },
+      "enriched_metric": {
+        "tp": 22,
+        "predicted": 432,
+        "gold": 35,
+        "precision": 0.05092592592592592,
+        "recall": 0.6285714285714286,
+        "f1": 0.09421841541755889
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.2212453270876722e-15,
+      "label_changes": 81,
+      "cached_rows_missing_dependency": 173,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "02a9310f652d924bf1949ee30a5b7ea7b6d33942d805bd840d631df14b514bfa"
+    },
+    {
+      "id": "redocred:1b783394c04ce2ffbc8be75b88a04a769e4664072e596afd38792c280e03a6e0",
+      "source": "5fe31b487399cbe493320a428d1b370d29290b6e420297b11c4b729caaf3ab37",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 6,
+        "predicted": 190,
+        "gold": 66,
+        "precision": 0.031578947368421054,
+        "recall": 0.09090909090909091,
+        "f1": 0.046875
+      },
+      "native_metric": {
+        "tp": 7,
+        "predicted": 194,
+        "gold": 66,
+        "precision": 0.03608247422680412,
+        "recall": 0.10606060606060606,
+        "f1": 0.05384615384615384
+      },
+      "enriched_metric": {
+        "tp": 7,
+        "predicted": 194,
+        "gold": 66,
+        "precision": 0.03608247422680412,
+        "recall": 0.10606060606060606,
+        "f1": 0.05384615384615384
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.3322676295501878e-15,
+      "label_changes": 43,
+      "cached_rows_missing_dependency": 215,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "737de3549bcb32aaa370ba2ea1102b8a703669ff295521483f5e4be4c5213750"
+    },
+    {
+      "id": "redocred:1b783394c04ce2ffbc8be75b88a04a769e4664072e596afd38792c280e03a6e0",
+      "source": "5fe31b487399cbe493320a428d1b370d29290b6e420297b11c4b729caaf3ab37",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 12,
+        "predicted": 371,
+        "gold": 66,
+        "precision": 0.03234501347708895,
+        "recall": 0.18181818181818182,
+        "f1": 0.05491990846681922
+      },
+      "native_metric": {
+        "tp": 12,
+        "predicted": 370,
+        "gold": 66,
+        "precision": 0.032432432432432434,
+        "recall": 0.18181818181818182,
+        "f1": 0.05504587155963303
+      },
+      "enriched_metric": {
+        "tp": 12,
+        "predicted": 370,
+        "gold": 66,
+        "precision": 0.032432432432432434,
+        "recall": 0.18181818181818182,
+        "f1": 0.05504587155963303
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 81,
+      "cached_rows_missing_dependency": 215,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "80dd12f6371b2283834c7ed1655342fc2d9848667d6fe9b60a13b349cf958360"
+    },
+    {
+      "id": "redocred:c2486263b118b996de6dbe5ca4f8717b54df5000332324229cebeb54683bfda5",
+      "source": "8ddf289018bf19ba1c69416234b8091f761b1010b958f62982eb580c21e43568",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 13,
+        "predicted": 149,
+        "gold": 19,
+        "precision": 0.087248322147651,
+        "recall": 0.6842105263157895,
+        "f1": 0.15476190476190477
+      },
+      "native_metric": {
+        "tp": 14,
+        "predicted": 148,
+        "gold": 19,
+        "precision": 0.0945945945945946,
+        "recall": 0.7368421052631579,
+        "f1": 0.16766467065868262
+      },
+      "enriched_metric": {
+        "tp": 14,
+        "predicted": 148,
+        "gold": 19,
+        "precision": 0.0945945945945946,
+        "recall": 0.7368421052631579,
+        "f1": 0.16766467065868262
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 47,
+      "cached_rows_missing_dependency": 125,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "dcbffbccb0eb6b95711ffb205ab09541e8e7618318c3681f888b48e005e02fe7"
+    },
+    {
+      "id": "redocred:c2486263b118b996de6dbe5ca4f8717b54df5000332324229cebeb54683bfda5",
+      "source": "8ddf289018bf19ba1c69416234b8091f761b1010b958f62982eb580c21e43568",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 15,
+        "predicted": 295,
+        "gold": 19,
+        "precision": 0.05084745762711865,
+        "recall": 0.7894736842105263,
+        "f1": 0.09554140127388537
+      },
+      "native_metric": {
+        "tp": 15,
+        "predicted": 296,
+        "gold": 19,
+        "precision": 0.05067567567567568,
+        "recall": 0.7894736842105263,
+        "f1": 0.09523809523809523
+      },
+      "enriched_metric": {
+        "tp": 15,
+        "predicted": 296,
+        "gold": 19,
+        "precision": 0.05067567567567568,
+        "recall": 0.7894736842105263,
+        "f1": 0.09523809523809523
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 9.992007221626409e-16,
+      "label_changes": 59,
+      "cached_rows_missing_dependency": 125,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "e4f1bfb6b29d6caefc95eb17149e736700a800d02d90666dc43e550359f4312e"
+    },
+    {
+      "id": "redocred:f84b50b0fc18b823f72e3527625a1a4bdfc404b233d62c6cb66370bd17dfb1b0",
+      "source": "844ef8f4c897751497754ae2d370a7876d10949eacd257f9f075bda8314f0701",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 226,
+        "gold": 21,
+        "precision": 0.01327433628318584,
+        "recall": 0.14285714285714285,
+        "f1": 0.024291497975708502
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 233,
+        "gold": 21,
+        "precision": 0.012875536480686695,
+        "recall": 0.14285714285714285,
+        "f1": 0.023622047244094488
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 233,
+        "gold": 21,
+        "precision": 0.012875536480686695,
+        "recall": 0.14285714285714285,
+        "f1": 0.023622047244094488
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 52,
+      "cached_rows_missing_dependency": 95,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "399838025f3dd7341a17ec323c70a41d1dbaeaa99aa692749a8c00cfbd2d2ead"
+    },
+    {
+      "id": "redocred:f84b50b0fc18b823f72e3527625a1a4bdfc404b233d62c6cb66370bd17dfb1b0",
+      "source": "844ef8f4c897751497754ae2d370a7876d10949eacd257f9f075bda8314f0701",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 427,
+        "gold": 21,
+        "precision": 0.0117096018735363,
+        "recall": 0.23809523809523808,
+        "f1": 0.022321428571428572
+      },
+      "native_metric": {
+        "tp": 5,
+        "predicted": 441,
+        "gold": 21,
+        "precision": 0.011337868480725623,
+        "recall": 0.23809523809523808,
+        "f1": 0.021645021645021644
+      },
+      "enriched_metric": {
+        "tp": 5,
+        "predicted": 441,
+        "gold": 21,
+        "precision": 0.011337868480725623,
+        "recall": 0.23809523809523808,
+        "f1": 0.021645021645021644
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 87,
+      "cached_rows_missing_dependency": 95,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "e5b717e3739cb802781612cbfb719f83c9ca7fe8619f5af4772af0e8050eca22"
+    },
+    {
+      "id": "redocred:1dd66ab917e2eead75a4c678621b9bb907de765b824da30a0d472801ac486a4f",
+      "source": "aa1e53628050a63abbaec98c15a53d234daaaece8d901950cc36ab5b29870693",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 192,
+        "gold": 45,
+        "precision": 0.010416666666666666,
+        "recall": 0.044444444444444446,
+        "f1": 0.01687763713080169
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 185,
+        "gold": 45,
+        "precision": 0.016216216216216217,
+        "recall": 0.06666666666666667,
+        "f1": 0.026086956521739132
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 185,
+        "gold": 45,
+        "precision": 0.016216216216216217,
+        "recall": 0.06666666666666667,
+        "f1": 0.026086956521739132
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.326672684688674e-16,
+      "label_changes": 57,
+      "cached_rows_missing_dependency": 200,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "f75b3b3aa08d745377853b1f8891ca6dbdc13fb05385a882c38038ef45585312"
+    },
+    {
+      "id": "redocred:1dd66ab917e2eead75a4c678621b9bb907de765b824da30a0d472801ac486a4f",
+      "source": "aa1e53628050a63abbaec98c15a53d234daaaece8d901950cc36ab5b29870693",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 376,
+        "gold": 45,
+        "precision": 0.005319148936170213,
+        "recall": 0.044444444444444446,
+        "f1": 0.009501187648456057
+      },
+      "native_metric": {
+        "tp": 2,
+        "predicted": 375,
+        "gold": 45,
+        "precision": 0.005333333333333333,
+        "recall": 0.044444444444444446,
+        "f1": 0.009523809523809523
+      },
+      "enriched_metric": {
+        "tp": 2,
+        "predicted": 375,
+        "gold": 45,
+        "precision": 0.005333333333333333,
+        "recall": 0.044444444444444446,
+        "f1": 0.009523809523809523
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.27675647831893e-15,
+      "label_changes": 102,
+      "cached_rows_missing_dependency": 200,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "805b904e12e3fcf6fbf0f104aff29d42128028df5c9dad2cdc051a9c3720af01"
+    },
+    {
+      "id": "redocred:9737d8d69c511d3700bb10e9f7ccb81a59e90db1068dba51120d902a2997f920",
+      "source": "07da6be50ebddcd62d9999475ca4c446c3ec000518d3734aa9b0bcfb21409fa3",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 19,
+        "predicted": 167,
+        "gold": 60,
+        "precision": 0.11377245508982035,
+        "recall": 0.31666666666666665,
+        "f1": 0.1674008810572687
+      },
+      "native_metric": {
+        "tp": 17,
+        "predicted": 165,
+        "gold": 60,
+        "precision": 0.10303030303030303,
+        "recall": 0.2833333333333333,
+        "f1": 0.1511111111111111
+      },
+      "enriched_metric": {
+        "tp": 17,
+        "predicted": 165,
+        "gold": 60,
+        "precision": 0.10303030303030303,
+        "recall": 0.2833333333333333,
+        "f1": 0.1511111111111111
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 45,
+      "cached_rows_missing_dependency": 95,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "672e9c9b44bf1429dd0edb73f0ef0f3d656febff25080c0bacc85179e336ea34"
+    },
+    {
+      "id": "redocred:9737d8d69c511d3700bb10e9f7ccb81a59e90db1068dba51120d902a2997f920",
+      "source": "07da6be50ebddcd62d9999475ca4c446c3ec000518d3734aa9b0bcfb21409fa3",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 20,
+        "predicted": 314,
+        "gold": 60,
+        "precision": 0.06369426751592357,
+        "recall": 0.3333333333333333,
+        "f1": 0.10695187165775401
+      },
+      "native_metric": {
+        "tp": 21,
+        "predicted": 322,
+        "gold": 60,
+        "precision": 0.06521739130434782,
+        "recall": 0.35,
+        "f1": 0.10994764397905758
+      },
+      "enriched_metric": {
+        "tp": 21,
+        "predicted": 322,
+        "gold": 60,
+        "precision": 0.06521739130434782,
+        "recall": 0.35,
+        "f1": 0.10994764397905758
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 73,
+      "cached_rows_missing_dependency": 95,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "3043c70db9f91ece3771e57ef8e18342e3cf497decdf8ae28ffce80b46eb4969"
+    },
+    {
+      "id": "redocred:51375319aeff30bd5cc17373aa79c41bbf0a0b88138edde8268f21550a84f77b",
+      "source": "11b279eece4d08aa40eef7daf15d13994e27d7c4a48eebd7db17543a952843ae",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 244,
+        "gold": 39,
+        "precision": 0.028688524590163935,
+        "recall": 0.1794871794871795,
+        "f1": 0.04946996466431095
+      },
+      "native_metric": {
+        "tp": 7,
+        "predicted": 243,
+        "gold": 39,
+        "precision": 0.02880658436213992,
+        "recall": 0.1794871794871795,
+        "f1": 0.04964539007092199
+      },
+      "enriched_metric": {
+        "tp": 7,
+        "predicted": 243,
+        "gold": 39,
+        "precision": 0.02880658436213992,
+        "recall": 0.1794871794871795,
+        "f1": 0.04964539007092199
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1102230246251565e-15,
+      "label_changes": 50,
+      "cached_rows_missing_dependency": 122,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "a3a3e14cd9cf11527808fbdad33f3ceb4c6b38b07a28650952e54f18560be639"
+    },
+    {
+      "id": "redocred:51375319aeff30bd5cc17373aa79c41bbf0a0b88138edde8268f21550a84f77b",
+      "source": "11b279eece4d08aa40eef7daf15d13994e27d7c4a48eebd7db17543a952843ae",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 14,
+        "predicted": 484,
+        "gold": 39,
+        "precision": 0.028925619834710745,
+        "recall": 0.358974358974359,
+        "f1": 0.05353728489483747
+      },
+      "native_metric": {
+        "tp": 13,
+        "predicted": 483,
+        "gold": 39,
+        "precision": 0.026915113871635612,
+        "recall": 0.3333333333333333,
+        "f1": 0.04980842911877395
+      },
+      "enriched_metric": {
+        "tp": 13,
+        "predicted": 483,
+        "gold": 39,
+        "precision": 0.026915113871635612,
+        "recall": 0.3333333333333333,
+        "f1": 0.04980842911877395
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.326672684688674e-16,
+      "label_changes": 85,
+      "cached_rows_missing_dependency": 122,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "fe7b3cd217f8efc5a7752adeed1a5cc6dd0ce3a4ad51729f687d15ad92285a4c"
+    },
+    {
+      "id": "redocred:4efb135714fd13a304fa030b07c2d700fe8d86e0aee6915fba4c0dc3d1540dd5",
+      "source": "3c6f39d6c1922af705e95ce8f4fb6f63fd86de79cd44d5de72164b38ef25a2b9",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 158,
+        "gold": 13,
+        "precision": 0.012658227848101266,
+        "recall": 0.15384615384615385,
+        "f1": 0.023391812865497075
+      },
+      "native_metric": {
+        "tp": 2,
+        "predicted": 160,
+        "gold": 13,
+        "precision": 0.0125,
+        "recall": 0.15384615384615385,
+        "f1": 0.023121387283236993
+      },
+      "enriched_metric": {
+        "tp": 2,
+        "predicted": 160,
+        "gold": 13,
+        "precision": 0.0125,
+        "recall": 0.15384615384615385,
+        "f1": 0.023121387283236993
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.440892098500626e-16,
+      "label_changes": 80,
+      "cached_rows_missing_dependency": 128,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "21c1067f5ff9fa88af9d99aeea4bdf336f43f02c06c199ccca0d7d1e3f855dcf"
+    },
+    {
+      "id": "redocred:4efb135714fd13a304fa030b07c2d700fe8d86e0aee6915fba4c0dc3d1540dd5",
+      "source": "3c6f39d6c1922af705e95ce8f4fb6f63fd86de79cd44d5de72164b38ef25a2b9",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 298,
+        "gold": 13,
+        "precision": 0.010067114093959731,
+        "recall": 0.23076923076923078,
+        "f1": 0.019292604501607715
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 289,
+        "gold": 13,
+        "precision": 0.010380622837370242,
+        "recall": 0.23076923076923078,
+        "f1": 0.01986754966887417
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 289,
+        "gold": 13,
+        "precision": 0.010380622837370242,
+        "recall": 0.23076923076923078,
+        "f1": 0.01986754966887417
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.996003610813204e-16,
+      "label_changes": 98,
+      "cached_rows_missing_dependency": 128,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "68a85545fa7cae663bf865297a1360a12ad29471065e80e2dfa0e96a7aed5ce0"
+    },
+    {
+      "id": "redocred:45565f901592bb897bae5111ba610ac87ab1d29d7f6a3e3725d7fb374733604d",
+      "source": "5349439a2d9d8e36eb72c14249699441dc90600b2a14d32de523c0595bee6eb8",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 1,
+        "predicted": 240,
+        "gold": 19,
+        "precision": 0.004166666666666667,
+        "recall": 0.05263157894736842,
+        "f1": 0.007722007722007721
+      },
+      "native_metric": {
+        "tp": 1,
+        "predicted": 240,
+        "gold": 19,
+        "precision": 0.004166666666666667,
+        "recall": 0.05263157894736842,
+        "f1": 0.007722007722007721
+      },
+      "enriched_metric": {
+        "tp": 1,
+        "predicted": 240,
+        "gold": 19,
+        "precision": 0.004166666666666667,
+        "recall": 0.05263157894736842,
+        "f1": 0.007722007722007721
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 40,
+      "cached_rows_missing_dependency": 107,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "2bb582c9d818b28557be7d107f59eec315fca2784ce632686a12fc62b1e6cc23"
+    },
+    {
+      "id": "redocred:45565f901592bb897bae5111ba610ac87ab1d29d7f6a3e3725d7fb374733604d",
+      "source": "5349439a2d9d8e36eb72c14249699441dc90600b2a14d32de523c0595bee6eb8",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 470,
+        "gold": 19,
+        "precision": 0.006382978723404255,
+        "recall": 0.15789473684210525,
+        "f1": 0.012269938650306745
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 459,
+        "gold": 19,
+        "precision": 0.006535947712418301,
+        "recall": 0.15789473684210525,
+        "f1": 0.012552301255230125
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 459,
+        "gold": 19,
+        "precision": 0.006535947712418301,
+        "recall": 0.15789473684210525,
+        "f1": 0.012552301255230125
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 72,
+      "cached_rows_missing_dependency": 107,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "6bef23cbaa23e137de6be1ccce230acc3c812ddf9b58d5bedcd400206828b8b5"
+    },
+    {
+      "id": "redocred:e6641bceaf962de7ea37708554e73a1c3c1cf54d42379601a7ec02849bbafbba",
+      "source": "e237bec1c0138fd78f6b996e0120b98f45d0b3a4e6c22789c4e9a102a7a60a46",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 1,
+        "predicted": 216,
+        "gold": 8,
+        "precision": 0.004629629629629629,
+        "recall": 0.125,
+        "f1": 0.008928571428571428
+      },
+      "native_metric": {
+        "tp": 1,
+        "predicted": 216,
+        "gold": 8,
+        "precision": 0.004629629629629629,
+        "recall": 0.125,
+        "f1": 0.008928571428571428
+      },
+      "enriched_metric": {
+        "tp": 1,
+        "predicted": 216,
+        "gold": 8,
+        "precision": 0.004629629629629629,
+        "recall": 0.125,
+        "f1": 0.008928571428571428
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.216449660063518e-16,
+      "label_changes": 14,
+      "cached_rows_missing_dependency": 121,
+      "changed_feature_columns": [
+        391,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "7df7035e258614f8c6df16060273280db371ea405efa5b39f973ffec1c10d41f"
+    },
+    {
+      "id": "redocred:e6641bceaf962de7ea37708554e73a1c3c1cf54d42379601a7ec02849bbafbba",
+      "source": "e237bec1c0138fd78f6b996e0120b98f45d0b3a4e6c22789c4e9a102a7a60a46",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 6,
+        "predicted": 428,
+        "gold": 8,
+        "precision": 0.014018691588785047,
+        "recall": 0.75,
+        "f1": 0.027522935779816515
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 427,
+        "gold": 8,
+        "precision": 0.01405152224824356,
+        "recall": 0.75,
+        "f1": 0.027586206896551724
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 427,
+        "gold": 8,
+        "precision": 0.01405152224824356,
+        "recall": 0.75,
+        "f1": 0.027586206896551724
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 26,
+      "cached_rows_missing_dependency": 121,
+      "changed_feature_columns": [
+        391,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "9c7a4cd608609111e3033c1605a3867a0901cc5bbbc17bc8a1dba70dd73f35fd"
+    },
+    {
+      "id": "redocred:984a1affbc0cc9dc5e2e2e0beba2e65d53cadc31dc571ed7659bd795209b0642",
+      "source": "81be4a3c7e7f53b6706eae34421f9083d06b33bd7ebc89c84a6436d15a619777",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 214,
+        "gold": 59,
+        "precision": 0.014018691588785047,
+        "recall": 0.05084745762711865,
+        "f1": 0.021978021978021976
+      },
+      "native_metric": {
+        "tp": 2,
+        "predicted": 218,
+        "gold": 59,
+        "precision": 0.009174311926605505,
+        "recall": 0.03389830508474576,
+        "f1": 0.014440433212996389
+      },
+      "enriched_metric": {
+        "tp": 2,
+        "predicted": 218,
+        "gold": 59,
+        "precision": 0.009174311926605505,
+        "recall": 0.03389830508474576,
+        "f1": 0.014440433212996389
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 3.885780586188048e-16,
+      "label_changes": 39,
+      "cached_rows_missing_dependency": 134,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 2,
+      "original_record_sha256": "1ecbd4dc3bc6a4afa39cdaa29078ecf1840401a530e1df799b9994bf53bdd413"
+    },
+    {
+      "id": "redocred:984a1affbc0cc9dc5e2e2e0beba2e65d53cadc31dc571ed7659bd795209b0642",
+      "source": "81be4a3c7e7f53b6706eae34421f9083d06b33bd7ebc89c84a6436d15a619777",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 415,
+        "gold": 59,
+        "precision": 0.012048192771084338,
+        "recall": 0.0847457627118644,
+        "f1": 0.021097046413502112
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 424,
+        "gold": 59,
+        "precision": 0.009433962264150943,
+        "recall": 0.06779661016949153,
+        "f1": 0.016563146997929604
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 424,
+        "gold": 59,
+        "precision": 0.009433962264150943,
+        "recall": 0.06779661016949153,
+        "f1": 0.016563146997929604
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.440892098500626e-16,
+      "label_changes": 71,
+      "cached_rows_missing_dependency": 134,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 2,
+      "original_record_sha256": "6e2eb702265eaa5531cd21d419a640996b218745c1080ac855aa6449a67cf5a8"
+    },
+    {
+      "id": "redocred:5b1b3f793b689fa30458f458c15f43a01d1bd34ce816f644621eb7fcbb148d05",
+      "source": "987426b21267194c55d65f4071203f69a5a5dc1205d34525d3dc4bb68a133b68",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 22,
+        "predicted": 154,
+        "gold": 34,
+        "precision": 0.14285714285714285,
+        "recall": 0.6470588235294118,
+        "f1": 0.23404255319148934
+      },
+      "native_metric": {
+        "tp": 20,
+        "predicted": 153,
+        "gold": 34,
+        "precision": 0.13071895424836602,
+        "recall": 0.5882352941176471,
+        "f1": 0.21390374331550804
+      },
+      "enriched_metric": {
+        "tp": 20,
+        "predicted": 153,
+        "gold": 34,
+        "precision": 0.13071895424836602,
+        "recall": 0.5882352941176471,
+        "f1": 0.21390374331550804
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.5543122344752192e-15,
+      "label_changes": 11,
+      "cached_rows_missing_dependency": 84,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7875c6bd550ffec14e72aa564de4d569abbab53466553cce064ef2bc630d0bfa"
+    },
+    {
+      "id": "redocred:5b1b3f793b689fa30458f458c15f43a01d1bd34ce816f644621eb7fcbb148d05",
+      "source": "987426b21267194c55d65f4071203f69a5a5dc1205d34525d3dc4bb68a133b68",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 26,
+        "predicted": 313,
+        "gold": 34,
+        "precision": 0.08306709265175719,
+        "recall": 0.7647058823529411,
+        "f1": 0.14985590778097982
+      },
+      "native_metric": {
+        "tp": 25,
+        "predicted": 322,
+        "gold": 34,
+        "precision": 0.07763975155279502,
+        "recall": 0.7352941176470589,
+        "f1": 0.1404494382022472
+      },
+      "enriched_metric": {
+        "tp": 25,
+        "predicted": 322,
+        "gold": 34,
+        "precision": 0.07763975155279502,
+        "recall": 0.7352941176470589,
+        "f1": 0.1404494382022472
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.3322676295501878e-15,
+      "label_changes": 36,
+      "cached_rows_missing_dependency": 84,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "52a90d91f4d14ff4f1c96aa4cd9ca0223fa1bfa4a8a09e46eab788782f28d877"
+    },
+    {
+      "id": "redocred:2fa760d3ef7d7a95111a7515ea7264e059a26334b00060bf06a9e583a8b30944",
+      "source": "2b1a7de4ef1ad09a687bba2baf6388141274a2f10a7a7b4bccec24095679ec96",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 10,
+        "predicted": 161,
+        "gold": 69,
+        "precision": 0.062111801242236024,
+        "recall": 0.14492753623188406,
+        "f1": 0.08695652173913043
+      },
+      "native_metric": {
+        "tp": 10,
+        "predicted": 159,
+        "gold": 69,
+        "precision": 0.06289308176100629,
+        "recall": 0.14492753623188406,
+        "f1": 0.08771929824561404
+      },
+      "enriched_metric": {
+        "tp": 10,
+        "predicted": 159,
+        "gold": 69,
+        "precision": 0.06289308176100629,
+        "recall": 0.14492753623188406,
+        "f1": 0.08771929824561404
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.5543122344752192e-15,
+      "label_changes": 38,
+      "cached_rows_missing_dependency": 133,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "41a5fe375d5f6c25f082f3f713f462f5318f28bbb62bceb650935d963656a0b0"
+    },
+    {
+      "id": "redocred:2fa760d3ef7d7a95111a7515ea7264e059a26334b00060bf06a9e583a8b30944",
+      "source": "2b1a7de4ef1ad09a687bba2baf6388141274a2f10a7a7b4bccec24095679ec96",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 12,
+        "predicted": 285,
+        "gold": 69,
+        "precision": 0.042105263157894736,
+        "recall": 0.17391304347826086,
+        "f1": 0.06779661016949153
+      },
+      "native_metric": {
+        "tp": 12,
+        "predicted": 292,
+        "gold": 69,
+        "precision": 0.0410958904109589,
+        "recall": 0.17391304347826086,
+        "f1": 0.0664819944598338
+      },
+      "enriched_metric": {
+        "tp": 12,
+        "predicted": 292,
+        "gold": 69,
+        "precision": 0.0410958904109589,
+        "recall": 0.17391304347826086,
+        "f1": 0.0664819944598338
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.216449660063518e-16,
+      "label_changes": 42,
+      "cached_rows_missing_dependency": 133,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "cc09a78c1e43d8fc4b98d6e261ec16bab50ab4c74e3e2e39e08085144d5e9d58"
+    },
+    {
+      "id": "redocred:be10a1ca8992094a20250660179c304a6a3a47ef72aee0c960877e8a01744c49",
+      "source": "c9cb30130cb23d03f08bf8a821ea65f470298b2feda45166fa7174cd1f3a0055",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 0,
+        "predicted": 158,
+        "gold": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_metric": {
+        "tp": 0,
+        "predicted": 166,
+        "gold": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "enriched_metric": {
+        "tp": 0,
+        "predicted": 166,
+        "gold": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.2212453270876722e-15,
+      "label_changes": 33,
+      "cached_rows_missing_dependency": 115,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "5f25a52987d184e4d32641f3ca8e8d404a51eb79b0e6f037a5ed788574ae86a6"
+    },
+    {
+      "id": "redocred:be10a1ca8992094a20250660179c304a6a3a47ef72aee0c960877e8a01744c49",
+      "source": "c9cb30130cb23d03f08bf8a821ea65f470298b2feda45166fa7174cd1f3a0055",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 1,
+        "predicted": 324,
+        "gold": 5,
+        "precision": 0.0030864197530864196,
+        "recall": 0.2,
+        "f1": 0.006079027355623099
+      },
+      "native_metric": {
+        "tp": 1,
+        "predicted": 330,
+        "gold": 5,
+        "precision": 0.0030303030303030303,
+        "recall": 0.2,
+        "f1": 0.005970149253731343
+      },
+      "enriched_metric": {
+        "tp": 1,
+        "predicted": 330,
+        "gold": 5,
+        "precision": 0.0030303030303030303,
+        "recall": 0.2,
+        "f1": 0.005970149253731343
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 76,
+      "cached_rows_missing_dependency": 115,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "36b91a06f4a0af5bdb5efa4da6e7764edc55f31362b2dd3f29812dcb30e4dd0b"
+    },
+    {
+      "id": "redocred:914bb2319a389ed5d31f3b5faac5ffbb7de1b8ff064f988bdfa100d8e3ed7f1e",
+      "source": "0580ca2a65cee10990e4cf0e0e5625f3cad0c3162aa8aafa126f62c12f77553e",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 6,
+        "predicted": 139,
+        "gold": 39,
+        "precision": 0.04316546762589928,
+        "recall": 0.15384615384615385,
+        "f1": 0.06741573033707865
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 141,
+        "gold": 39,
+        "precision": 0.0425531914893617,
+        "recall": 0.15384615384615385,
+        "f1": 0.06666666666666667
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 141,
+        "gold": 39,
+        "precision": 0.0425531914893617,
+        "recall": 0.15384615384615385,
+        "f1": 0.06666666666666667
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 16,
+      "cached_rows_missing_dependency": 183,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7e9692ea241d1023ae274725c0efd5c18b4a0fcf0ba6fcaab602df476f6144e1"
+    },
+    {
+      "id": "redocred:914bb2319a389ed5d31f3b5faac5ffbb7de1b8ff064f988bdfa100d8e3ed7f1e",
+      "source": "0580ca2a65cee10990e4cf0e0e5625f3cad0c3162aa8aafa126f62c12f77553e",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 8,
+        "predicted": 283,
+        "gold": 39,
+        "precision": 0.028268551236749116,
+        "recall": 0.20512820512820512,
+        "f1": 0.049689440993788817
+      },
+      "native_metric": {
+        "tp": 8,
+        "predicted": 278,
+        "gold": 39,
+        "precision": 0.02877697841726619,
+        "recall": 0.20512820512820512,
+        "f1": 0.05047318611987382
+      },
+      "enriched_metric": {
+        "tp": 8,
+        "predicted": 278,
+        "gold": 39,
+        "precision": 0.02877697841726619,
+        "recall": 0.20512820512820512,
+        "f1": 0.05047318611987382
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.661338147750939e-16,
+      "label_changes": 44,
+      "cached_rows_missing_dependency": 183,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "b655f9d7db2f4faf4b2ebac3254539d60629026da765eb84d7a60199743f8442"
+    },
+    {
+      "id": "redocred:430b3cc19ce7ed4d9e5d8781e744072300c9722acd6500d1c56e27523db57a65",
+      "source": "0fed816635ca73d5919fd9d1b49cfc1548c709ef25562e97704c33a376703ccc",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 6,
+        "predicted": 243,
+        "gold": 38,
+        "precision": 0.024691358024691357,
+        "recall": 0.15789473684210525,
+        "f1": 0.042704626334519574
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 242,
+        "gold": 38,
+        "precision": 0.024793388429752067,
+        "recall": 0.15789473684210525,
+        "f1": 0.04285714285714286
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 242,
+        "gold": 38,
+        "precision": 0.024793388429752067,
+        "recall": 0.15789473684210525,
+        "f1": 0.04285714285714286
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 4.440892098500626e-16,
+      "label_changes": 23,
+      "cached_rows_missing_dependency": 170,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "d31ba61e4325e950c7ecdbec04782cdac87f640a08287ad8ad50514b8f5c27a0"
+    },
+    {
+      "id": "redocred:430b3cc19ce7ed4d9e5d8781e744072300c9722acd6500d1c56e27523db57a65",
+      "source": "0fed816635ca73d5919fd9d1b49cfc1548c709ef25562e97704c33a376703ccc",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 8,
+        "predicted": 487,
+        "gold": 38,
+        "precision": 0.01642710472279261,
+        "recall": 0.21052631578947367,
+        "f1": 0.03047619047619048
+      },
+      "native_metric": {
+        "tp": 10,
+        "predicted": 485,
+        "gold": 38,
+        "precision": 0.020618556701030927,
+        "recall": 0.2631578947368421,
+        "f1": 0.03824091778202677
+      },
+      "enriched_metric": {
+        "tp": 10,
+        "predicted": 485,
+        "gold": 38,
+        "precision": 0.020618556701030927,
+        "recall": 0.2631578947368421,
+        "f1": 0.03824091778202677
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 59,
+      "cached_rows_missing_dependency": 170,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "2c8c66ffcf401038958695a4f77641dbff4498279dba717c887213f748b615c8"
+    },
+    {
+      "id": "redocred:41bb2de639891d9b6aefe9f3f395b654233aa7fefa7c1887038667c75741c5f7",
+      "source": "6d7eacd1c4e917b4d9f07ac20a86b956743781832e2ee19681e45fafcdd77882",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 1,
+        "predicted": 238,
+        "gold": 32,
+        "precision": 0.004201680672268907,
+        "recall": 0.03125,
+        "f1": 0.007407407407407408
+      },
+      "native_metric": {
+        "tp": 1,
+        "predicted": 237,
+        "gold": 32,
+        "precision": 0.004219409282700422,
+        "recall": 0.03125,
+        "f1": 0.007434944237918215
+      },
+      "enriched_metric": {
+        "tp": 1,
+        "predicted": 237,
+        "gold": 32,
+        "precision": 0.004219409282700422,
+        "recall": 0.03125,
+        "f1": 0.007434944237918215
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 62,
+      "cached_rows_missing_dependency": 191,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "d0cf2737526752f027a4739ebf7a0bb8ee2cb7ef51795f30479fbc8a13db0cf6"
+    },
+    {
+      "id": "redocred:41bb2de639891d9b6aefe9f3f395b654233aa7fefa7c1887038667c75741c5f7",
+      "source": "6d7eacd1c4e917b4d9f07ac20a86b956743781832e2ee19681e45fafcdd77882",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 471,
+        "gold": 32,
+        "precision": 0.004246284501061571,
+        "recall": 0.0625,
+        "f1": 0.007952286282306162
+      },
+      "native_metric": {
+        "tp": 1,
+        "predicted": 473,
+        "gold": 32,
+        "precision": 0.0021141649048625794,
+        "recall": 0.03125,
+        "f1": 0.0039603960396039604
+      },
+      "enriched_metric": {
+        "tp": 1,
+        "predicted": 473,
+        "gold": 32,
+        "precision": 0.0021141649048625794,
+        "recall": 0.03125,
+        "f1": 0.0039603960396039604
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 92,
+      "cached_rows_missing_dependency": 191,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7b24af363ee48e987b5153af37fabcd84efa60e2ba7a71c92881f2237e6b4b38"
+    },
+    {
+      "id": "redocred:4430e0ce9f610bb35ac4f1a5cb63edbe8875c2c8875fcec0324f3f5af20d8cc3",
+      "source": "6f03b4e94a1313aa393ea48f0afb791ce8de9222887c1e1d252a47bd4e255cf5",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 8,
+        "predicted": 200,
+        "gold": 23,
+        "precision": 0.04,
+        "recall": 0.34782608695652173,
+        "f1": 0.07174887892376683
+      },
+      "native_metric": {
+        "tp": 9,
+        "predicted": 200,
+        "gold": 23,
+        "precision": 0.045,
+        "recall": 0.391304347826087,
+        "f1": 0.08071748878923767
+      },
+      "enriched_metric": {
+        "tp": 9,
+        "predicted": 200,
+        "gold": 23,
+        "precision": 0.045,
+        "recall": 0.391304347826087,
+        "f1": 0.08071748878923767
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1657341758564144e-15,
+      "label_changes": 11,
+      "cached_rows_missing_dependency": 112,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "6e1f59cd2f06f8ae82da82f9214e8f899e7d6635cb73903dcbb2041c0e54ca0b"
+    },
+    {
+      "id": "redocred:4430e0ce9f610bb35ac4f1a5cb63edbe8875c2c8875fcec0324f3f5af20d8cc3",
+      "source": "6f03b4e94a1313aa393ea48f0afb791ce8de9222887c1e1d252a47bd4e255cf5",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 12,
+        "predicted": 397,
+        "gold": 23,
+        "precision": 0.030226700251889168,
+        "recall": 0.5217391304347826,
+        "f1": 0.05714285714285715
+      },
+      "native_metric": {
+        "tp": 14,
+        "predicted": 400,
+        "gold": 23,
+        "precision": 0.035,
+        "recall": 0.6086956521739131,
+        "f1": 0.06619385342789598
+      },
+      "enriched_metric": {
+        "tp": 14,
+        "predicted": 400,
+        "gold": 23,
+        "precision": 0.035,
+        "recall": 0.6086956521739131,
+        "f1": 0.06619385342789598
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1102230246251565e-15,
+      "label_changes": 38,
+      "cached_rows_missing_dependency": 112,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "0497a6b692786ab20eb1cf91692cc3c02ad8e470b06f8668eb621716878f8fa0"
+    },
+    {
+      "id": "redocred:01ecf7923a4edefa009924fd3cd48ea1f329435a09ae5df42981dde32b4c6289",
+      "source": "043bb247d890dd7caab4dd4a1927a43113581643e60d7d634e06f141db6d3a7f",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 195,
+        "gold": 68,
+        "precision": 0.035897435897435895,
+        "recall": 0.10294117647058823,
+        "f1": 0.05323193916349809
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 201,
+        "gold": 68,
+        "precision": 0.029850746268656716,
+        "recall": 0.08823529411764706,
+        "f1": 0.0446096654275093
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 201,
+        "gold": 68,
+        "precision": 0.029850746268656716,
+        "recall": 0.08823529411764706,
+        "f1": 0.0446096654275093
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 21,
+      "cached_rows_missing_dependency": 243,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "866d0dfc288cdb7cb32d1329222022175d233bfd6a57fbc3b18abbb6ff940e43"
+    },
+    {
+      "id": "redocred:01ecf7923a4edefa009924fd3cd48ea1f329435a09ae5df42981dde32b4c6289",
+      "source": "043bb247d890dd7caab4dd4a1927a43113581643e60d7d634e06f141db6d3a7f",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 7,
+        "predicted": 384,
+        "gold": 68,
+        "precision": 0.018229166666666668,
+        "recall": 0.10294117647058823,
+        "f1": 0.030973451327433628
+      },
+      "native_metric": {
+        "tp": 8,
+        "predicted": 389,
+        "gold": 68,
+        "precision": 0.02056555269922879,
+        "recall": 0.11764705882352941,
+        "f1": 0.03501094091903719
+      },
+      "enriched_metric": {
+        "tp": 8,
+        "predicted": 389,
+        "gold": 68,
+        "precision": 0.02056555269922879,
+        "recall": 0.11764705882352941,
+        "f1": 0.03501094091903719
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 7.771561172376096e-16,
+      "label_changes": 47,
+      "cached_rows_missing_dependency": 243,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "30789dadef1df2983b416fa4d7041546f35ffdedf5d2595e8e9b76a59cbd4e99"
+    },
+    {
+      "id": "redocred:0cd97a710dee1f3d53b42d34c1214cb5ffb75374402797330f89e2ba5726fbcb",
+      "source": "726b56077eeab48832cfe2a02720fe747d9909d97054a977e0384124190eb2df",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 12,
+        "predicted": 202,
+        "gold": 26,
+        "precision": 0.0594059405940594,
+        "recall": 0.46153846153846156,
+        "f1": 0.10526315789473685
+      },
+      "native_metric": {
+        "tp": 13,
+        "predicted": 207,
+        "gold": 26,
+        "precision": 0.06280193236714976,
+        "recall": 0.5,
+        "f1": 0.11158798283261802
+      },
+      "enriched_metric": {
+        "tp": 13,
+        "predicted": 207,
+        "gold": 26,
+        "precision": 0.06280193236714976,
+        "recall": 0.5,
+        "f1": 0.11158798283261802
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 1.1102230246251565e-15,
+      "label_changes": 30,
+      "cached_rows_missing_dependency": 103,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "4790eb9af0b4ef805ca5bfda43a2511ab778758f58ba704a65f4f50c69b32df7"
+    },
+    {
+      "id": "redocred:0cd97a710dee1f3d53b42d34c1214cb5ffb75374402797330f89e2ba5726fbcb",
+      "source": "726b56077eeab48832cfe2a02720fe747d9909d97054a977e0384124190eb2df",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 17,
+        "predicted": 421,
+        "gold": 26,
+        "precision": 0.040380047505938245,
+        "recall": 0.6538461538461539,
+        "f1": 0.0760626398210291
+      },
+      "native_metric": {
+        "tp": 18,
+        "predicted": 424,
+        "gold": 26,
+        "precision": 0.04245283018867924,
+        "recall": 0.6923076923076923,
+        "f1": 0.07999999999999999
+      },
+      "enriched_metric": {
+        "tp": 18,
+        "predicted": 424,
+        "gold": 26,
+        "precision": 0.04245283018867924,
+        "recall": 0.6923076923076923,
+        "f1": 0.07999999999999999
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.881784197001252e-16,
+      "label_changes": 62,
+      "cached_rows_missing_dependency": 103,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "7d95b181f61410d5662ba620ad994a07362fddce3156de17c369085dd4f220ee"
+    },
+    {
+      "id": "redocred:ef885202914749beb71fe2eb48e2bd445e0725c0906b19f3e5f0c85f11f9462f",
+      "source": "f34f5acaf141b5e1fa311afb32ad234ca11202430455bffa45e32a6625530065",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 2,
+        "predicted": 256,
+        "gold": 22,
+        "precision": 0.0078125,
+        "recall": 0.09090909090909091,
+        "f1": 0.014388489208633094
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 256,
+        "gold": 22,
+        "precision": 0.01171875,
+        "recall": 0.13636363636363635,
+        "f1": 0.02158273381294964
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 256,
+        "gold": 22,
+        "precision": 0.01171875,
+        "recall": 0.13636363636363635,
+        "f1": 0.02158273381294964
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 8.326672684688674e-16,
+      "label_changes": 23,
+      "cached_rows_missing_dependency": 310,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "17a0147e87785e6a78d5b038a2d3082ece4806915b26c3478e2b008a78ffac23"
+    },
+    {
+      "id": "redocred:ef885202914749beb71fe2eb48e2bd445e0725c0906b19f3e5f0c85f11f9462f",
+      "source": "f34f5acaf141b5e1fa311afb32ad234ca11202430455bffa45e32a6625530065",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 3,
+        "predicted": 512,
+        "gold": 22,
+        "precision": 0.005859375,
+        "recall": 0.13636363636363635,
+        "f1": 0.011235955056179775
+      },
+      "native_metric": {
+        "tp": 3,
+        "predicted": 512,
+        "gold": 22,
+        "precision": 0.005859375,
+        "recall": 0.13636363636363635,
+        "f1": 0.011235955056179775
+      },
+      "enriched_metric": {
+        "tp": 3,
+        "predicted": 512,
+        "gold": 22,
+        "precision": 0.005859375,
+        "recall": 0.13636363636363635,
+        "f1": 0.011235955056179775
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 9.298117831235686e-16,
+      "label_changes": 40,
+      "cached_rows_missing_dependency": 310,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 1,
+      "original_record_sha256": "d33dcfab432b95e787924043be68e73a111c520ab2c55413cdab03b947942e62"
+    },
+    {
+      "id": "redocred:df05ca607c36b9a2024964b9434765c48f288fd5850acd6e58cab794739fa84e",
+      "source": "7007b3bcfb63089092cb7e976ae94e2affc98e438153a637e1ec4065bc6d3688",
+      "arm": "reference",
+      "pairs_equal": true,
+      "native_slots": 256,
+      "cached_slots": 256,
+      "enriched_slots": 256,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 212,
+        "gold": 25,
+        "precision": 0.02358490566037736,
+        "recall": 0.2,
+        "f1": 0.042194092827004225
+      },
+      "native_metric": {
+        "tp": 4,
+        "predicted": 216,
+        "gold": 25,
+        "precision": 0.018518518518518517,
+        "recall": 0.16,
+        "f1": 0.03319502074688797
+      },
+      "enriched_metric": {
+        "tp": 4,
+        "predicted": 216,
+        "gold": 25,
+        "precision": 0.018518518518518517,
+        "recall": 0.16,
+        "f1": 0.03319502074688797
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 5.551115123125783e-16,
+      "label_changes": 43,
+      "cached_rows_missing_dependency": 114,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "806dc0b0fc7ee000cba0f7eacbdd8d422769e24baff243caf0792eaa5e37dda7"
+    },
+    {
+      "id": "redocred:df05ca607c36b9a2024964b9434765c48f288fd5850acd6e58cab794739fa84e",
+      "source": "7007b3bcfb63089092cb7e976ae94e2affc98e438153a637e1ec4065bc6d3688",
+      "arm": "relation-only",
+      "pairs_equal": true,
+      "native_slots": 512,
+      "cached_slots": 512,
+      "enriched_slots": 512,
+      "cached_metric": {
+        "tp": 5,
+        "predicted": 420,
+        "gold": 25,
+        "precision": 0.011904761904761904,
+        "recall": 0.2,
+        "f1": 0.02247191011235955
+      },
+      "native_metric": {
+        "tp": 6,
+        "predicted": 419,
+        "gold": 25,
+        "precision": 0.014319809069212411,
+        "recall": 0.24,
+        "f1": 0.02702702702702703
+      },
+      "enriched_metric": {
+        "tp": 6,
+        "predicted": 419,
+        "gold": 25,
+        "precision": 0.014319809069212411,
+        "recall": 0.24,
+        "f1": 0.02702702702702703
+      },
+      "native_reproduced_labels": true,
+      "score_max_abs": 6.661338147750939e-16,
+      "label_changes": 47,
+      "cached_rows_missing_dependency": 114,
+      "changed_feature_columns": [
+        390,
+        391,
+        396,
+        397
+      ],
+      "discontinuous_endpoint_projection_changes": 0,
+      "original_record_sha256": "a2c95962ab55a552f2402dfde094156a283c3da10fef61f74befe38e20f8ed2b"
+    }
+  ],
+  "summary": {
+    "records": 72,
+    "pairs_equal": true,
+    "exact_labels": true,
+    "max_abs": 1.5543122344752192e-15
+  },
+  "forwards": 0,
+  "explanation": "Cached global endpoint rows omit dependency flags; integrated PredicateEvidence/EvidencePredicate populate them before feature construction. Native projection also requires a single exact component. Both differences are quantified, never silently excluded. Historical output budgets remain historical; C15 matched-budget diagnostics are separate.",
+  "data_notice": "cycle-15-data-notice.md"
+}

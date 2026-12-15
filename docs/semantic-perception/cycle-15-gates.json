@@ -1,0 +1,148 @@
+{
+  "readback_fidelity": {
+    "status": "PASS_NATIVE_STRUCTURE",
+    "development_exact": 48,
+    "regression_structured_exact": 54,
+    "component_projection_exact_sources": 101,
+    "component_projection_sources": 102,
+    "projection_losses": 1,
+    "note": "All native structures/annotated rolesets and literal UNKNOWN scope retained. One gold head does not map to a parser token; its attachment/role and affected frame remain misses in component denominators."
+  },
+  "argument_ledger": {
+    "status": "PASS",
+    "development_triples": 234,
+    "regression_triples": 275,
+    "composition_cap_causal_losses": 0
+  },
+  "admission_improvement": {
+    "status": "UNAVAILABLE_FRESH_COHORT",
+    "development_macro_gain": 0.16533564814814816,
+    "development_adjusted_interval": [
+      0.09104518022486788,
+      0.2520585730820106
+    ],
+    "regression": {
+      "macro": {
+        "reference": 0.573182887071776,
+        "treatment": 0.7215571362793584,
+        "difference": 0.14837424920758235,
+        "difference_interval": [
+          0.09452061333728,
+          0.20851797631380933
+        ],
+        "reference_interval": [
+          0.45999750815028595,
+          0.6779670864115306
+        ],
+        "treatment_interval": [
+          0.5924286760050649,
+          0.8318219678469677
+        ]
+      },
+      "micro": {
+        "reference": 0.5745454545454546,
+        "treatment": 0.76,
+        "difference": 0.18545454545454543,
+        "difference_interval": [
+          0.12915123041958898,
+          0.23214313356921706
+        ],
+        "reference_interval": [
+          0.49049280548721386,
+          0.6590921578421576
+        ],
+        "treatment_interval": [
+          0.6753907068062828,
+          0.8345323741007195
+        ]
+      },
+      "sources": 54,
+      "replicates": 10000,
+      "seed": 15,
+      "family": 5,
+      "status": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
+      "unit": "source"
+    },
+    "reason": "No untouched source population; exposed estimates are exploratory/regression."
+  },
+  "complete_frame_quality": {
+    "status": "UNAVAILABLE_FRESH_COHORT",
+    "development_new_treatments": "No candidate beat the strongest frozen control",
+    "selected_equals_comparator": true,
+    "semantic_gain_established": false
+  },
+  "width_assignment_comparability": {
+    "status": "PASS_MATCHED_COMPARISON",
+    "training_rows": 19591,
+    "training_source_groups": 253,
+    "matched_assignment_frames": 182,
+    "changed_assignments": 13,
+    "small_exact_cases": 44,
+    "maximum_beam_gap": 0,
+    "claim": "Negative/limited development evidence; no complete-frame improvement from joint assignment."
+  },
+  "relations": {
+    "status": "PASS_DIAGNOSTIC",
+    "matched_budget": 256,
+    "integrated_cache_reconciled_records": 72,
+    "maximum_score_drift": 1.5543122344752192e-15,
+    "fresh_confirmation": "UNAVAILABLE_FRESH_COHORT",
+    "support_calibration": "BLOCKED_ANNOTATION"
+  },
+  "structured_native_answers": {
+    "status": "FAIL",
+    "selected_frozen_receipt_passes": 0,
+    "cases": 12,
+    "correction_provenance_audit": "PASS after explicit checker-only amendment",
+    "native_correct_main_runs": 3,
+    "complete_delivered_main_runs": 0,
+    "reason": "Generic UNKNOWN roles coexist with external labels; shared/coordinated arguments and pronoun resolution remain incomplete. Main output truncation prevents complete JSON delivery."
+  },
+  "runtime_completion": {
+    "status": "PASS",
+    "planned": 12,
+    "passed": 12,
+    "tool_calls": 120,
+    "maximum_tool_seconds": 1.1272129323333502,
+    "maximum_charged_batch_seconds": 134.70919422246516,
+    "boundary_seconds": 240
+  },
+  "native_integrity_parity": {
+    "status": "PASS",
+    "worker_offline_atoms": 649,
+    "development_global_identity_equal": 48,
+    "regression_global_identity_equal": 54,
+    "commit_faults": {
+      "status": "PASS",
+      "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+      "cancel_before_publish": true,
+      "lost_ack_replayed": true,
+      "stale_version_rejected": true,
+      "restart_exact": true,
+      "rebuild_exact": true,
+      "replay_exact": true,
+      "forwards": 3,
+      "exclusions": [
+        "Delta transaction hashes",
+        "Proposal OPERATION_COST telemetry"
+      ]
+    },
+    "neural_fresh_evicted_max_abs": 0.0,
+    "padding_max_abs": 7.62939453125e-06
+  },
+  "independent_semantic_quality": {
+    "status": "BLOCKED_ANNOTATION",
+    "reviewed_messages": 0,
+    "reviewed_sequences": 0,
+    "graph_query_utility": "Not measured",
+    "selective_commitment_calibration": "Not measured"
+  },
+  "annotation_handoff": {
+    "status": "PASS_HANDOFF_ONLY",
+    "messages": 20,
+    "sequences": 10,
+    "reviewed": 0,
+    "private_bundle": ".semantic/cycle-15/annotation-pilot-coordinator-v2.zip"
+  },
+  "data_notice": "cycle-15-data-notice.md"
+}

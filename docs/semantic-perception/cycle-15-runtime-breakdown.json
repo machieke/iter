@@ -1,0 +1,1614 @@
+{
+  "records": [
+    {
+      "cell": "ref-ordinary-0",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 13.34446314163506,
+        "main_launch": 13.347796501591802,
+        "main_exit": 69.3157708607614,
+        "native_terminal_check": 69.31674497760832
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04759363643825054,
+          "maximum_seconds": 0.04759363643825054
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 12.205079419538379,
+          "maximum_seconds": 12.205079419538379
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.835914496332407,
+          "maximum_seconds": 0.835914496332407
+        },
+        "native_rpc": {
+          "count": 1218,
+          "sum_seconds": 4.0590069983154535,
+          "maximum_seconds": 0.03820554539561272
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 13.117069022729993,
+          "maximum_seconds": 13.117069022729993
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.3559470735490322,
+          "maximum_seconds": 0.3216764312237501
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 3.1946479454636574,
+          "maximum_seconds": 1.630898529663682
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 5.319416109472513,
+          "maximum_seconds": 3.471896655857563
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.16967510432004929,
+          "maximum_seconds": 0.0460718534886837
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 1.630898529663682
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.2962879613041878
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 0.27788577415049076
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.3052983395755291
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.11987270973622799
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 0.5381204523146152
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.026284178718924522
+        }
+      },
+      "trace_sha256": "9a8464d1dd4b53d45efc41e519ad3c95ae3a412785e15993c9f564e2e9354d5c",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 5.86093544960022,
+          "import_startup_seconds": 5.741435306146741
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.47295511327684,
+          "import_startup_seconds": 12.459890868514776
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 5.820328839123249,
+          "import_startup_seconds": 5.8157995250076056
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.445898104459047,
+          "import_startup_seconds": 5.792229447513819
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.188285605981946,
+          "import_startup_seconds": 5.512793976813555
+        }
+      }
+    },
+    {
+      "cell": "sel-ordinary-0",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.859290493652225,
+        "main_launch": 12.87196927703917,
+        "main_exit": 69.8338676430285,
+        "native_terminal_check": 69.83480725437403
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.052294397726655006,
+          "maximum_seconds": 0.052294397726655006
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.342851627618074,
+          "maximum_seconds": 11.342851627618074
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 1.0861245226114988,
+          "maximum_seconds": 1.0861245226114988
+        },
+        "native_rpc": {
+          "count": 1220,
+          "sum_seconds": 5.02288113348186,
+          "maximum_seconds": 0.057163333520293236
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.498135261237621,
+          "maximum_seconds": 12.498135261237621
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.3255804032087326,
+          "maximum_seconds": 0.23166321590542793
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 4.068056480959058,
+          "maximum_seconds": 1.8122317008674145
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 6.316190177574754,
+          "maximum_seconds": 3.373724799603224
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.21556159295141697,
+          "maximum_seconds": 0.055099526420235634
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 1.8122317008674145
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.15904241427779198
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 0.44151116348803043
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.3402836546301842
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.18614612147212029
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 1.10959929600358
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.01924213021993637
+        }
+      },
+      "trace_sha256": "469ee4f8db8958fca525483d1e0c720f146c2f43cb435ee08a4e4be0c099619b",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 5.761460930109024,
+          "import_startup_seconds": 5.6786995604634285
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.652031563222408,
+          "import_startup_seconds": 12.639124479144812
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.119746319949627,
+          "import_startup_seconds": 6.1151054464280605
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.959152268245816,
+          "import_startup_seconds": 6.174252221360803
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.2600988280028105,
+          "import_startup_seconds": 5.6323240380734205
+        }
+      }
+    },
+    {
+      "cell": "ref-correction-0",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.662368828430772,
+        "warmup_admission_started": 12.662369335070252,
+        "warmup_durable_admission": 12.66845377534628,
+        "warmup_completed": 70.7240629941225,
+        "main_launch": 70.72930929623544,
+        "main_exit": 131.50273114815354,
+        "native_terminal_check": 131.50364077463746
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.047442102804780006,
+          "maximum_seconds": 0.047442102804780006
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.105108220130205,
+          "maximum_seconds": 11.105108220130205
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 1.2080994620919228,
+          "maximum_seconds": 1.2080994620919228
+        },
+        "native_rpc": {
+          "count": 10944,
+          "sum_seconds": 66.55722740665078,
+          "maximum_seconds": 0.20213987864553928
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.37788617797196,
+          "maximum_seconds": 12.37788617797196
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 3.440939102321863,
+          "maximum_seconds": 0.6195329669862986
+        },
+        "operation_prepare": {
+          "count": 793,
+          "sum_seconds": 46.57736598327756,
+          "maximum_seconds": 1.3858427237719297
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 70.17747440747917,
+          "maximum_seconds": 4.447965174913406
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.6372151542454958,
+          "maximum_seconds": 0.11766442470252514
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.482422372326255
+        },
+        "represent": {
+          "count": 337,
+          "seconds": 14.409120708703995
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 6.5873929262161255
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 5.4525491036474705
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 17.172517569735646
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.46018463373184204
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.013178668916225433
+        }
+      },
+      "trace_sha256": "de2ce599bdf09065185ee7b045c432967b9e604a3160e5e8059921d74fb5caff",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 58.055609218776226,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 52.24963964521885
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 57.83974034525454,
+      "warmup_wait_outside_progress_seconds": 0.2158688735216856,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.3858427237719297
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 11.394229501485825
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 5.658100610598922
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 4.205683862790465
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 16.612432532012463
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 5.739440396428108,
+          "import_startup_seconds": 5.60021335631609
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 13.160996854305267,
+          "import_startup_seconds": 13.148883372545242
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.095498960465193,
+          "import_startup_seconds": 6.090967267751694
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.668373009189963,
+          "import_startup_seconds": 5.993465261533856
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.494028195738792,
+          "import_startup_seconds": 6.121970422565937
+        }
+      }
+    },
+    {
+      "cell": "sel-correction-0",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.23492831364274,
+        "warmup_admission_started": 12.23492943122983,
+        "warmup_durable_admission": 12.24028130993247,
+        "warmup_completed": 71.97454903647304,
+        "main_launch": 71.98403993807733,
+        "main_exit": 134.70768131315708,
+        "native_terminal_check": 134.70919422246516
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04651311784982681,
+          "maximum_seconds": 0.04651311784982681
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.057605369016528,
+          "maximum_seconds": 11.057605369016528
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.7929968386888504,
+          "maximum_seconds": 0.7929968386888504
+        },
+        "native_rpc": {
+          "count": 11012,
+          "sum_seconds": 68.53231524117291,
+          "maximum_seconds": 0.21645816043019295
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 11.913195928558707,
+          "maximum_seconds": 11.913195928558707
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 4.0132452845573425,
+          "maximum_seconds": 1.0604085344821215
+        },
+        "operation_prepare": {
+          "count": 799,
+          "sum_seconds": 47.70607340708375,
+          "maximum_seconds": 1.2323807124048471
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 72.00847624056041,
+          "maximum_seconds": 4.810158967971802
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.7830574996769428,
+          "maximum_seconds": 0.24064011499285698
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.719737494364381
+        },
+        "represent": {
+          "count": 343,
+          "seconds": 14.810495736077428
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 8.35314230248332
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 4.3210853692144156
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 17.275397397577763
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.15447242744266987
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.07174267992377281
+        }
+      },
+      "trace_sha256": "5b259346bb29061a7aecfb8b4c488e13668902a13c1e052dc91d0d3bba977583",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 59.734267726540565,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 54.1061038505286
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 59.50701046921313,
+      "warmup_wait_outside_progress_seconds": 0.2272572573274374,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.2323807124048471
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 12.102965438738465
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 6.31178748421371
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 4.095504060387611
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 16.64866963773966
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.76979361474514,
+          "import_startup_seconds": 6.607376994565129
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.51986707188189,
+          "import_startup_seconds": 12.507577266544104
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.2501574624329805,
+          "import_startup_seconds": 6.245339438319206
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 7.041787523776293,
+          "import_startup_seconds": 6.230827156454325
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.642670933157206,
+          "import_startup_seconds": 6.193808199837804
+        }
+      }
+    },
+    {
+      "cell": "ref-ordinary-1",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.610241685062647,
+        "main_launch": 12.612162360921502,
+        "main_exit": 69.15951798856258,
+        "native_terminal_check": 69.16048734076321
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04514005035161972,
+          "maximum_seconds": 0.04514005035161972
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.174648823216558,
+          "maximum_seconds": 11.174648823216558
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 1.1455947440117598,
+          "maximum_seconds": 1.1455947440117598
+        },
+        "native_rpc": {
+          "count": 1218,
+          "sum_seconds": 6.307850247249007,
+          "maximum_seconds": 0.0472111813724041
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.385128362104297,
+          "maximum_seconds": 12.385128362104297
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.6617772597819567,
+          "maximum_seconds": 0.339444138109684
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 3.5557466242462397,
+          "maximum_seconds": 0.7575115486979485
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 6.557693840935826,
+          "maximum_seconds": 3.190570430830121
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.6802918054163456,
+          "maximum_seconds": 0.3076300211250782
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 0.7575115486979485
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.2987973242998123
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 0.3904989417642355
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.15695114247500896
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.04924718849360943
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 1.8448101598769426
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.057930318638682365
+        }
+      },
+      "trace_sha256": "f5c2f623bdc20554bde93144f3264154f0ea55ce5bb724c982b1c8b90b6cd2c6",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.117264533415437,
+          "import_startup_seconds": 6.037200134247541
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.092596305534244,
+          "import_startup_seconds": 12.080360634252429
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 5.51829863153398,
+          "import_startup_seconds": 5.513782419264317
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.545874824747443,
+          "import_startup_seconds": 5.869085034355521
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.78014836832881,
+          "import_startup_seconds": 6.091798974201083
+        }
+      }
+    },
+    {
+      "cell": "sel-ordinary-1",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 11.863928293809295,
+        "main_launch": 11.868929518386722,
+        "main_exit": 68.87793393991888,
+        "native_terminal_check": 68.87880373187363
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.05268317833542824,
+          "maximum_seconds": 0.05268317833542824
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 10.869125140830874,
+          "maximum_seconds": 10.869125140830874
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.7208897657692432,
+          "maximum_seconds": 0.7208897657692432
+        },
+        "native_rpc": {
+          "count": 1220,
+          "sum_seconds": 6.416677508503199,
+          "maximum_seconds": 0.052753299474716187
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 11.662057481706142,
+          "maximum_seconds": 11.662057481706142
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.18880659714341164,
+          "maximum_seconds": 0.16497549042105675
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 4.426212379708886,
+          "maximum_seconds": 1.024478267878294
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 6.965595815330744,
+          "maximum_seconds": 3.490262195467949
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.14788841642439365,
+          "maximum_seconds": 0.043831152841448784
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 1.024478267878294
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.3769657202064991
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 0.49573482386767864
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.37882474064826965
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.24367867968976498
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 1.8718554731458426
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.03467467427253723
+        }
+      },
+      "trace_sha256": "ca98aff5321d0672376b087a2a97f1b28186e89b0db9e432bbaea7c770caab99",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.7414115983992815,
+          "import_startup_seconds": 6.675811894237995
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.17749759927392,
+          "import_startup_seconds": 12.165327925235033
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 5.899143537506461,
+          "import_startup_seconds": 5.894948795437813
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.384338203817606,
+          "import_startup_seconds": 5.662541706115007
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.761052189394832,
+          "import_startup_seconds": 5.875252468511462
+        }
+      }
+    },
+    {
+      "cell": "ref-correction-1",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.064024779945612,
+        "warmup_admission_started": 12.064025934785604,
+        "warmup_durable_admission": 12.068751320242882,
+        "warmup_completed": 69.02492945082486,
+        "main_launch": 69.02850438840687,
+        "main_exit": 130.9226148277521,
+        "native_terminal_check": 130.9234904497862
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04542146995663643,
+          "maximum_seconds": 0.04542146995663643
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 10.964190071448684,
+          "maximum_seconds": 10.964190071448684
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.7965909726917744,
+          "maximum_seconds": 0.7965909726917744
+        },
+        "native_rpc": {
+          "count": 10804,
+          "sum_seconds": 64.40312867611647,
+          "maximum_seconds": 0.2421567253768444
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 11.825245771557093,
+          "maximum_seconds": 11.825245771557093
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 3.0567079950124025,
+          "maximum_seconds": 0.6971173249185085
+        },
+        "operation_prepare": {
+          "count": 780,
+          "sum_seconds": 45.96951792575419,
+          "maximum_seconds": 1.4092575963586569
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 67.92837486974895,
+          "maximum_seconds": 4.999152198433876
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.4553738087415695,
+          "maximum_seconds": 0.07265659980475903
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.5161077305674553
+        },
+        "represent": {
+          "count": 324,
+          "seconds": 14.874997956678271
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 6.634943027049303
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 5.435997013002634
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 16.377933096140623
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.11414149217307568
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.015397610142827034
+        }
+      },
+      "trace_sha256": "3516748c5440f540e05d328a25d6ee3802eef339fc9a0425206c5a9099ca80b9",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 56.956178130581975,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 51.17658149637282
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 56.751099744811654,
+      "warmup_wait_outside_progress_seconds": 0.2050783857703209,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.4092575963586569
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 11.426391396671534
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 5.764279657974839
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 5.168842980638146
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 15.7963762935251
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 5.496658908203244,
+          "import_startup_seconds": 5.383456336334348
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.830096462741494,
+          "import_startup_seconds": 12.81724702194333
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 7.2496351189911366,
+          "import_startup_seconds": 7.244439655914903
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.716033544391394,
+          "import_startup_seconds": 5.983989762142301
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.3783031310886145,
+          "import_startup_seconds": 6.100505853071809
+        }
+      }
+    },
+    {
+      "cell": "sel-correction-1",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 11.795424772426486,
+        "warmup_admission_started": 11.79542575404048,
+        "warmup_durable_admission": 11.798787891864777,
+        "warmup_completed": 69.55600383132696,
+        "main_launch": 69.57293055951595,
+        "main_exit": 129.28171805292368,
+        "native_terminal_check": 129.28255255147815
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.05420586094260216,
+          "maximum_seconds": 0.05420586094260216
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 10.286366110667586,
+          "maximum_seconds": 10.286366110667586
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 1.126503236591816,
+          "maximum_seconds": 1.126503236591816
+        },
+        "native_rpc": {
+          "count": 10836,
+          "sum_seconds": 65.07476709969342,
+          "maximum_seconds": 0.20028093829751015
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 11.481374004855752,
+          "maximum_seconds": 11.481374004855752
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 3.2945975195616484,
+          "maximum_seconds": 0.5537448301911354
+        },
+        "operation_prepare": {
+          "count": 783,
+          "sum_seconds": 45.985994674265385,
+          "maximum_seconds": 1.2517267800867558
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 68.71446763910353,
+          "maximum_seconds": 4.07725878059864
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.5031644981354475,
+          "maximum_seconds": 0.07859879173338413
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.3667782600969076
+        },
+        "represent": {
+          "count": 327,
+          "seconds": 14.086848819628358
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 7.073614403605461
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 4.239659244194627
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 17.665946630761027
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.5306468345224857
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.022500481456518173
+        }
+      },
+      "trace_sha256": "b7184a52192ec3db7bba4db99bb882c853989a0bd6b176e8e7ef63018c686862",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 57.757215939462185,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 52.054107746109366
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 57.54296720586717,
+      "warmup_wait_outside_progress_seconds": 0.21424873359501362,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.2517267800867558
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 11.22414113767445
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 6.486053278669715
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 4.0761725921183825
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 16.548942238092422
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.216544566676021,
+          "import_startup_seconds": 6.067700071260333
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 11.776803934946656,
+          "import_startup_seconds": 11.76443137601018
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.076761810109019,
+          "import_startup_seconds": 6.07230756804347
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.5183772053569555,
+          "import_startup_seconds": 5.879976954311132
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.375916577875614,
+          "import_startup_seconds": 6.087964542210102
+        }
+      }
+    },
+    {
+      "cell": "ref-ordinary-2",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.390723142772913,
+        "main_launch": 12.407154750078917,
+        "main_exit": 68.91210726089776,
+        "native_terminal_check": 68.9133408293128
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04707734286785126,
+          "maximum_seconds": 0.04707734286785126
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.184234645217657,
+          "maximum_seconds": 11.184234645217657
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.8845841083675623,
+          "maximum_seconds": 0.8845841083675623
+        },
+        "native_rpc": {
+          "count": 1218,
+          "sum_seconds": 5.832887388765812,
+          "maximum_seconds": 0.0702734924852848
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.138282572850585,
+          "maximum_seconds": 12.138282572850585
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.23910188116133213,
+          "maximum_seconds": 0.11385317705571651
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 3.3599915709346533,
+          "maximum_seconds": 0.5581919606775045
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 5.690313624218106,
+          "maximum_seconds": 2.9750984366983175
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.47685432620346546,
+          "maximum_seconds": 0.21619984693825245
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 0.5581919606775045
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.2863880228251219
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 0.35482311248779297
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.24770596250891685
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.05489642918109894
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 1.8437165077775717
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.014269575476646423
+        }
+      },
+      "trace_sha256": "056f8059ecd05891c77d04a4bebe4f76b9787eee1e1ef80f999996aebade4776",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 5.790185945108533,
+          "import_startup_seconds": 5.7327289916574955
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 11.494540311396122,
+          "import_startup_seconds": 11.483107129111886
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 5.960773756727576,
+          "import_startup_seconds": 5.955808786675334
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.861528005450964,
+          "import_startup_seconds": 6.082990074530244
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.006888534873724,
+          "import_startup_seconds": 6.2407028172165155
+        }
+      }
+    },
+    {
+      "cell": "sel-ordinary-2",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.823371505364776,
+        "main_launch": 12.825198477134109,
+        "main_exit": 69.97710628807545,
+        "native_terminal_check": 69.97793871350586
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.05268190614879131,
+          "maximum_seconds": 0.05268190614879131
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.61609567143023,
+          "maximum_seconds": 11.61609567143023
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.9109090063720942,
+          "maximum_seconds": 0.9109090063720942
+        },
+        "native_rpc": {
+          "count": 1220,
+          "sum_seconds": 5.659124696627259,
+          "maximum_seconds": 0.043291011825203896
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.597564812749624,
+          "maximum_seconds": 12.597564812749624
+        },
+        "registration": {
+          "count": 3,
+          "sum_seconds": 0.11027623526751995,
+          "maximum_seconds": 0.07665713876485825
+        },
+        "operation_prepare": {
+          "count": 70,
+          "sum_seconds": 3.898582523688674,
+          "maximum_seconds": 1.129460008814931
+        },
+        "progress": {
+          "count": 3,
+          "sum_seconds": 6.23781075514853,
+          "maximum_seconds": 4.168648919090629
+        },
+        "operation_completed": {
+          "count": 7,
+          "sum_seconds": 0.17862659692764282,
+          "maximum_seconds": 0.04596279188990593
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 1,
+          "seconds": 1.129460008814931
+        },
+        "represent": {
+          "count": 13,
+          "seconds": 0.1420009694993496
+        },
+        "candidates": {
+          "count": 13,
+          "seconds": 1.0763650052249432
+        },
+        "identity": {
+          "count": 13,
+          "seconds": 0.6239959858357906
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.24816504679620266
+        },
+        "relations": {
+          "count": 26,
+          "seconds": 0.6528017297387123
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.025793777778744698
+        }
+      },
+      "trace_sha256": "5bbe6417c45f4bd48f41868a61439fcdaa675ddaa50a149d78ee545189bc3d19",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.036146782338619,
+          "import_startup_seconds": 5.979110835120082
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.233546368777752,
+          "import_startup_seconds": 12.220377940684557
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.044263299554586,
+          "import_startup_seconds": 6.039251770824194
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.645094685256481,
+          "import_startup_seconds": 5.826937522739172
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.532710030674934,
+          "import_startup_seconds": 5.75789544172585
+        }
+      }
+    },
+    {
+      "cell": "ref-correction-2",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 13.25834896042943,
+        "warmup_admission_started": 13.258349731564522,
+        "warmup_durable_admission": 13.26231742464006,
+        "warmup_completed": 70.29431408084929,
+        "main_launch": 70.29942532628775,
+        "main_exit": 130.27003296092153,
+        "native_terminal_check": 130.27086767181754
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.04591887444257736,
+          "maximum_seconds": 0.04591887444257736
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.82564409635961,
+          "maximum_seconds": 11.82564409635961
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 1.0875323135405779,
+          "maximum_seconds": 1.0875323135405779
+        },
+        "native_rpc": {
+          "count": 10793,
+          "sum_seconds": 64.94302584603429,
+          "maximum_seconds": 0.19699624925851822
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.987840140238404,
+          "maximum_seconds": 12.987840140238404
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 3.2469574566930532,
+          "maximum_seconds": 0.7274994123727083
+        },
+        "operation_prepare": {
+          "count": 779,
+          "sum_seconds": 45.81141927279532,
+          "maximum_seconds": 1.2222491335123777
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 68.52677805162966,
+          "maximum_seconds": 5.631358800455928
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.5199634321033955,
+          "maximum_seconds": 0.081008430570364
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.3065629303455353
+        },
+        "represent": {
+          "count": 323,
+          "seconds": 14.736975213512778
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 5.995870433747768
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 4.398073356598616
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 17.50242404267192
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.8375542908906937
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.033959005028009415
+        }
+      },
+      "trace_sha256": "10d2c2da8be36227e5be4ecbd3a701939434c3039da6edfb78e69779e4a7a56f",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 57.03199665620923,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 51.45400866866112
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 56.85639566928148,
+      "warmup_wait_outside_progress_seconds": 0.17560098692774773,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.2222491335123777
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 11.786666648462415
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 5.513160064816475
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 4.048550855368376
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 16.642608802765608
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.390636716037989,
+          "import_startup_seconds": 6.280467802658677
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.13321778923273,
+          "import_startup_seconds": 12.120544489473104
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 6.17609229683876,
+          "import_startup_seconds": 6.171462316066027
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 6.128463922068477,
+          "import_startup_seconds": 5.409963838756084
+        },
+        "run": {
+          "count": 10,
+          "seconds": 7.6729666739702225,
+          "import_startup_seconds": 6.435806900262833
+        }
+      }
+    },
+    {
+      "cell": "sel-correction-2",
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 12.599366497248411,
+        "warmup_admission_started": 12.599367134273052,
+        "warmup_durable_admission": 12.603277564048767,
+        "warmup_completed": 70.80191228725016,
+        "main_launch": 70.80500909872353,
+        "main_exit": 133.39073120988905,
+        "native_terminal_check": 133.39153055101633
+      },
+      "phase_counters": {
+        "worker_process_ready": {
+          "count": 1,
+          "sum_seconds": 0.055226219817996025,
+          "maximum_seconds": 0.055226219817996025
+        },
+        "model_ready": {
+          "count": 1,
+          "sum_seconds": 11.22501982562244,
+          "maximum_seconds": 11.22501982562244
+        },
+        "parser_ready": {
+          "count": 1,
+          "sum_seconds": 0.9559340011328459,
+          "maximum_seconds": 0.9559340011328459
+        },
+        "native_rpc": {
+          "count": 10847,
+          "sum_seconds": 63.51614629663527,
+          "maximum_seconds": 0.20663080550730228
+        },
+        "startup": {
+          "count": 1,
+          "sum_seconds": 12.254098303616047,
+          "maximum_seconds": 12.254098303616047
+        },
+        "registration": {
+          "count": 27,
+          "sum_seconds": 3.5390928387641907,
+          "maximum_seconds": 0.7543953843414783
+        },
+        "operation_prepare": {
+          "count": 784,
+          "sum_seconds": 44.411114286631346,
+          "maximum_seconds": 1.8496872298419476
+        },
+        "progress": {
+          "count": 27,
+          "sum_seconds": 67.27701131813228,
+          "maximum_seconds": 4.857617469504476
+        },
+        "operation_completed": {
+          "count": 11,
+          "sum_seconds": 0.7233870197087526,
+          "maximum_seconds": 0.24358918145298958
+        }
+      },
+      "operation_preparation": {
+        "select": {
+          "count": 3,
+          "seconds": 2.513733284547925
+        },
+        "represent": {
+          "count": 328,
+          "seconds": 13.879768094047904
+        },
+        "candidates": {
+          "count": 76,
+          "seconds": 6.818624887615442
+        },
+        "identity": {
+          "count": 76,
+          "seconds": 4.3180770222097635
+        },
+        "relations": {
+          "count": 297,
+          "seconds": 16.803127510473132
+        },
+        "compose": {
+          "count": 2,
+          "seconds": 0.0597710981965065
+        },
+        "infer": {
+          "count": 2,
+          "seconds": 0.018012389540672302
+        }
+      },
+      "trace_sha256": "b69d302115b1e781a56291f6c2ce850808841a13dfd5e7b1aeec9eccb7838b97",
+      "accounting": "Phase sums overlap (preparation includes RPC/encoding); do not add them. Warmup wait is end minus durable admission, including work and harness polling. Complete total retains startup/warmup/main. Cleanup tail is separately charged wall time.",
+      "warmup_wait_seconds": 58.198634723201394,
+      "warmup_native_rpc": {
+        "count": 9087,
+        "seconds": 51.91427830979228
+      },
+      "warmup_neural": {
+        "forwards": 1,
+        "tokens": 280
+      },
+      "warmup_progress_seconds": 57.9820415712893,
+      "warmup_wait_outside_progress_seconds": 0.21659315191209316,
+      "warmup_operations": {
+        "select": {
+          "count": 1,
+          "seconds": 1.8496872298419476
+        },
+        "represent": {
+          "count": 278,
+          "seconds": 11.324744176119566
+        },
+        "candidates": {
+          "count": 64,
+          "seconds": 6.253824464976788
+        },
+        "identity": {
+          "count": 64,
+          "seconds": 4.170284980908036
+        },
+        "relations": {
+          "count": 269,
+          "seconds": 16.234847294166684
+        }
+      },
+      "main_dynamic_calls": {
+        "receive": {
+          "count": 10,
+          "seconds": 6.137977957725525,
+          "import_startup_seconds": 6.006173711270094
+        },
+        "__tool_metadata__": {
+          "count": 20,
+          "seconds": 12.800679881125689,
+          "import_startup_seconds": 12.787312539294362
+        },
+        "__description__": {
+          "count": 10,
+          "seconds": 7.26970430649817,
+          "import_startup_seconds": 7.2646416537463665
+        },
+        "transform": {
+          "count": 10,
+          "seconds": 7.143329432234168,
+          "import_startup_seconds": 6.308186899870634
+        },
+        "run": {
+          "count": 10,
+          "seconds": 6.970168286934495,
+          "import_startup_seconds": 5.644558914005756
+        }
+      }
+    }
+  ],
+  "missing": "Exact token CPU kernel timing and subsecond process exit tails are unavailable; sampled CPU and native preparation/RPC counters are reported.",
+  "data_notice": "cycle-15-data-notice.md"
+}

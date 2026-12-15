@@ -1,0 +1,4387 @@
+{
+  "records": [
+    {
+      "cell": "ref-ordinary-0",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937346.1023408,
+          "seconds": 0.03358440101146698,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937350.76314352,
+          "seconds": 0.03647029213607311,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937354.884884177,
+          "seconds": 0.0224527046084404,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937359.37671174,
+          "seconds": 0.02475562132894993,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937363.474536886,
+          "seconds": 0.03553672134876251,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937368.402024915,
+          "seconds": 0.037584252655506134,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937372.76900504,
+          "seconds": 0.04447087645530701,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937377.002661724,
+          "seconds": 0.02978363260626793,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937381.393735584,
+          "seconds": 0.03461808152496815,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937386.145305043,
+          "seconds": 0.013900255784392357,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "7f39f9c23cdbe644dc2232e17329070f3d9822ba9956bd7265c6968a39c48fd6",
+      "artifact_sha256": "e90356877db835926c01f0353987b3f2bab2161abe5330b94be701011f249093",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-ordinary-0/structured-checkpoints.json",
+      "availability": 33.21081380546093,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937368.364439825,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "16f5d835e61a62875ee3da57da14b74e529d87b7cc19f7fa021f2a48d7e8e780"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937376.972877156,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "c0b2574b7d4a4d0f7d8e9836181580fd4903ce80da6d6cfeba773c9dd184b1b6"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-ordinary-0",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937416.906149972,
+          "seconds": 0.06245093420147896,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937421.354178127,
+          "seconds": 0.03236977197229862,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937425.528770018,
+          "seconds": 0.03664982505142689,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937429.894279651,
+          "seconds": 0.1138329990208149,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937434.548070451,
+          "seconds": 0.08361065201461315,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937439.424814455,
+          "seconds": 0.038417184725403786,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937443.970236748,
+          "seconds": 0.025064043700695038,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937448.779210076,
+          "seconds": 0.02477532997727394,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937453.17844094,
+          "seconds": 0.046178920194506645,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937457.741459206,
+          "seconds": 0.025011997669935226,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "2b46c61f8217737ee59897474dc8fb145d09d84989a95299738c81e490e0dc98",
+      "artifact_sha256": "0d04f81b0600966a5f84a849f0011443a174a46ed2e4478ec934d647343effd0",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-ordinary-0/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937439.386396164,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "5004594ac282df975361ab8eeefef620da41b9a60ae5acec9f02cb648fc1b741"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937448.754434004,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "35e204d54eab4d5682068ce1e91835f3b320996cdfd336a01d30ca0784f12131"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "ref-correction-0",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937546.53219965,
+          "seconds": 0.31701293028891087,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937551.447570948,
+          "seconds": 0.2711478341370821,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937556.54319156,
+          "seconds": 0.2654104959219694,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937561.685969085,
+          "seconds": 0.212108064442873,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937566.980373608,
+          "seconds": 0.23733246512711048,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937572.151501566,
+          "seconds": 0.27880530431866646,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937576.700316684,
+          "seconds": 0.29936423152685165,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937581.91261136,
+          "seconds": 0.2725699543952942,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937586.47972132,
+          "seconds": 0.24172600731253624,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937591.192192905,
+          "seconds": 0.3133910186588764,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "0a6898d69bf892ae555981c8eda4a30b588ec02b42cb70717ce76a697865d5ed",
+      "artifact_sha256": "fa718d40338071d775c1efacad4cef1ae73941bd167f6f90ce7ea1d1deb2d482",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-correction-0/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937571.872695424,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "b4ef29e315555cc9d4c520f2ed9f78e057cdfcfc953123b56b7606a91f7ea1d4"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9937576.400951246,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "bf5466201bc8884ef325a7d96c5f7c4bfbf3926a982c51ff5752e02c36cf0bc0"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937581.640040256,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "f80b3ea43eb04b59c04f6a4c170b8bc3da3bd16bbc0b28fd46f74ea6690c0fe5"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-correction-0",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937683.483543621,
+          "seconds": 0.2586691677570343,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937689.213081528,
+          "seconds": 0.37379063852131367,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937694.54773924,
+          "seconds": 0.3752492815256119,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937698.537188925,
+          "seconds": 0.2813438195735216,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937704.075777732,
+          "seconds": 0.18002695590257645,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937709.452066233,
+          "seconds": 0.2052212432026863,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937714.460291415,
+          "seconds": 0.3122409749776125,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937719.040880075,
+          "seconds": 0.2879794966429472,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937723.731880827,
+          "seconds": 0.27120810002088547,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937729.217129616,
+          "seconds": 0.2238195464015007,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "9c37767fea9b5b80c1a02a256a9e139bdb47a3dac7a127189919c742f8cc635e",
+      "artifact_sha256": "50af62e761704fa9074e529948cec404859d08133da1876135a73dc2943c198f",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-correction-0/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937709.246843155,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "9b2e240b04d43b7255c2875191636e6f461fd5b3a7d5ff23dc795a97ad31ceb1"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9937714.148049517,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "6f4ba7a5f250f5ab036416b058d25fe821d0c2484ac63bd8e2b47d34c355dce3"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937718.752899552,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "739038f1403319e7162a79e3ceaff7a7f2bc754ae99a1394b1244ba100bf7aca"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "ref-ordinary-1",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937761.636665765,
+          "seconds": 0.17050682567059994,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937766.759743435,
+          "seconds": 0.0313344057649374,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937771.234159812,
+          "seconds": 0.026992574334144592,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937774.91807597,
+          "seconds": 0.03621927089989185,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937779.412661757,
+          "seconds": 0.07223224453628063,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937783.820615392,
+          "seconds": 0.02652808092534542,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937788.301307008,
+          "seconds": 0.03978966735303402,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937793.075802049,
+          "seconds": 0.03654235973954201,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937797.411851477,
+          "seconds": 0.025121549144387245,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937802.085718827,
+          "seconds": 0.08712117560207844,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "7f39f9c23cdbe644dc2232e17329070f3d9822ba9956bd7265c6968a39c48fd6",
+      "artifact_sha256": "59cfbdaa93bdbdc1f78117091984856e0860b9658f5158539e8e4d77f99997c2",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-ordinary-1/structured-checkpoints.json",
+      "availability": 27.416752001270652,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937783.794086525,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "9ecc720065689dea7d30266c77b1328a4be66730e0978a0542a59be990fd52d7"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937793.039258607,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "1ad6ac850c9d015bf6ef8604913bab330d7079d808b67be61e465f94af92bac0"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-ordinary-1",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937831.51666104,
+          "seconds": 0.0507783442735672,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937836.828771316,
+          "seconds": 0.037378111854195595,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937841.907857705,
+          "seconds": 0.04344997741281986,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937846.873804107,
+          "seconds": 0.04008600674569607,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937850.552763168,
+          "seconds": 0.033640939742326736,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937854.67276326,
+          "seconds": 0.033005550503730774,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937858.95533168,
+          "seconds": 0.02684464119374752,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937863.963760477,
+          "seconds": 0.02132144570350647,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9937868.50712519,
+          "seconds": 0.034080129116773605,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9937873.215232836,
+          "seconds": 0.02992413379251957,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "2b46c61f8217737ee59897474dc8fb145d09d84989a95299738c81e490e0dc98",
+      "artifact_sha256": "383bc73d0af9729653c1f4c7a55c38be1324f8409ccf7eb7c80fa60035fcbcb1",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-ordinary-1/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937854.639756989,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "55854fb5a6f606e119556ec8b6df76c287c949d5116b827b36f2ff512946dbf7"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937863.94243829,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "803a8c3a675d05f46789a3d43f96488b3df47ced564566967dc38a51264904a1"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "ref-correction-1",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9937960.493075134,
+          "seconds": 0.29465241730213165,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9937965.573912716,
+          "seconds": 0.2768374253064394,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9937970.480143083,
+          "seconds": 0.2980524320155382,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9937975.808972199,
+          "seconds": 0.20924964919686317,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9937980.755282452,
+          "seconds": 0.244511803612113,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9937985.439373491,
+          "seconds": 0.17504329979419708,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9937990.37224236,
+          "seconds": 0.2053970117121935,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9937995.46914455,
+          "seconds": 0.2200494445860386,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938000.392641531,
+          "seconds": 0.3042519688606262,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938005.373159263,
+          "seconds": 0.4959987737238407,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "0a6898d69bf892ae555981c8eda4a30b588ec02b42cb70717ce76a697865d5ed",
+      "artifact_sha256": "12ece4cdd7386c50fb12731856d106641f41e85888101a7b53c4bea9204915ff",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-correction-1/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9937985.264329843,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "cb1b887d3111ba9a5d0d98b2ed789b76c1b042f94f2d99622a8649bdb8804fa9"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9937990.16684464,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "31a9433f21e5fc133a584f8b906ea5146454d84dad081c17691ebc82e3bb0873"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9937995.249094453,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "96a68a05222741843684f1519b425e058a2de08a25dd85c8cd86833f03d5897c"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-correction-1",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9938096.0328942,
+          "seconds": 0.40455831214785576,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9938101.321724946,
+          "seconds": 0.3330653514713049,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9938106.197041934,
+          "seconds": 0.2711275964975357,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9938111.189272992,
+          "seconds": 0.15681886300444603,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9938115.848509705,
+          "seconds": 0.25613309256732464,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9938120.41852426,
+          "seconds": 0.21413540467619896,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9938125.215780592,
+          "seconds": 0.21952648647129536,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9938130.463466773,
+          "seconds": 0.2409563735127449,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938134.400374137,
+          "seconds": 0.27572090923786163,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938139.497278718,
+          "seconds": 0.19664760865271091,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "9c37767fea9b5b80c1a02a256a9e139bdb47a3dac7a127189919c742f8cc635e",
+      "artifact_sha256": "c0bef85d5841a114a3f249eb5a2176c8b14f5e3c63a746f8adc607b635cc1cc6",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-correction-1/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9938120.204387976,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "6d00aaaa6ee7faea477979c23b157d2b52ccb91181a20e6f9eeaa642bfb43e52"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9938124.996253118,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "d0f4e7e40c3259b256f5698f51155b3b480953214d50b356bfdc3aff036c6ca7"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9938130.222509364,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "5c9b3578a210a7d67f594270dc2c7905e7023e2b809655b569abed3a44e53c44"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "ref-ordinary-2",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9938172.45308399,
+          "seconds": 0.27009008824825287,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9938177.095777836,
+          "seconds": 0.034286780282855034,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9938181.47535678,
+          "seconds": 0.025630587711930275,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9938186.127950396,
+          "seconds": 0.02623737044632435,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9938190.88785758,
+          "seconds": 0.026198461651802063,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9938195.709321871,
+          "seconds": 0.02417074143886566,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9938199.882759012,
+          "seconds": 0.013915851712226868,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9938204.1245229,
+          "seconds": 0.04841526411473751,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938208.708808633,
+          "seconds": 0.092311080545187,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938212.932240764,
+          "seconds": 0.013807293027639389,
+          "prefix": "main-1",
+          "check": {
+            "correct": true,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": true,
+                "missing": []
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "7f39f9c23cdbe644dc2232e17329070f3d9822ba9956bd7265c6968a39c48fd6",
+      "artifact_sha256": "fa1a207f977ab2af8a9680f5e29be66abb692e6df7c0eb87e2962425cf3f00ba",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-ordinary-2/structured-checkpoints.json",
+      "availability": 27.552046405151486,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9938195.685150504,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "1409d1e833583373ca63d6eac0fa372d8450e37c559d3dc55ff00e535b37f602"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9938204.076106753,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4980 (char 4979)",
+          "sha256": "f03d0f3ab6ab724872516f55e68a41122749a386abe7eb431dd5d1dcc8c5f7e5"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-ordinary-2",
+      "expected": [
+        {
+          "message": "main-1",
+          "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                4,
+                12
+              ],
+              "message": "main-1"
+            },
+            {
+              "role": "patient",
+              "head": [
+                26,
+                32
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            13,
+            21
+          ]
+        },
+        {
+          "message": "main-1",
+          "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "head": [
+                38,
+                44
+              ],
+              "message": "main-1"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            45,
+            55
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9938243.39078789,
+          "seconds": 0.0733778364956379,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9938247.91790623,
+          "seconds": 0.026068419218063354,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9938252.404730313,
+          "seconds": 0.04114007577300072,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9938256.753727967,
+          "seconds": 0.03028489276766777,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9938261.3869856,
+          "seconds": 0.17457112669944763,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9938266.071241468,
+          "seconds": 0.025432512164115906,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9938270.86539375,
+          "seconds": 0.04023878648877144,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9938275.640026337,
+          "seconds": 0.028668267652392387,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938280.042161295,
+          "seconds": 0.027837101370096207,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938284.403516447,
+          "seconds": 0.04708703234791756,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:participant:[38, 44]",
+                  "unresolved_required_participant:participant",
+                  "participant_collection:participant"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "2b46c61f8217737ee59897474dc8fb145d09d84989a95299738c81e490e0dc98",
+      "artifact_sha256": "eb3640d44f8da6a6e265962e172a064b9276991c8f74cc92fb9ef15ce001c37d",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-ordinary-2/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9938266.045808269,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "8f8ad6f6b7fe2194881e5324ee6d489e774237f2a05a9a9eb8606aa4aaae5407"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9938275.61135728,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4932 (char 4931)",
+          "sha256": "be373e06628c27634888e8058e6c47f3c60149bad0abf95448622af0d573f3d5"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "ref-correction-2",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9938372.363468688,
+          "seconds": 0.3316871114075184,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9938377.17444552,
+          "seconds": 0.21386778727173805,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9938382.104200894,
+          "seconds": 0.26942596957087517,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9938386.79110991,
+          "seconds": 0.26706615276634693,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9938391.456075964,
+          "seconds": 0.25299206748604774,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9938396.32483666,
+          "seconds": 0.26225472800433636,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9938401.370644499,
+          "seconds": 0.24586162716150284,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9938406.247460676,
+          "seconds": 0.2224688958376646,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938411.01070406,
+          "seconds": 0.303948275744915,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938416.005394155,
+          "seconds": 0.260443739593029,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": true,
+                "missing": []
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "participant_collection:agent"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "0a6898d69bf892ae555981c8eda4a30b588ec02b42cb70717ce76a697865d5ed",
+      "artifact_sha256": "80621f03ea1781e385a88bb0174d8c861a13ec4bb6fcb759429c02b2c9069fc3",
+      "private_artifact": ".semantic/cycle-15/runtime/ref-correction-2/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9938396.062580915,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "5bda6013715ecb6fdc377bf544ee90e9a3a1512f6f65bb6fab05139220875d73"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9938401.124781724,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "cc478157d377ab09eb0576f68f6fd6710bb12439bfbeb31afc81f1449cff750b"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9938406.024990957,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4946 (char 4945)",
+          "sha256": "55dfb6a204e227aba6e46bfc64de5dedc644e2cd0196127a645d7935a275c25e"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    },
+    {
+      "cell": "sel-correction-2",
+      "expected": [
+        {
+          "message": "main-2",
+          "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                20,
+                26
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            6,
+            15
+          ]
+        },
+        {
+          "message": "main-2",
+          "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "head": [
+                0,
+                5
+              ],
+              "message": "main-2"
+            },
+            {
+              "role": "patient",
+              "head": [
+                45,
+                49
+              ],
+              "message": "main-2"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "context": "main-loop",
+          "trigger": [
+            32,
+            40
+          ]
+        }
+      ],
+      "native": [
+        {
+          "index": 0,
+          "monotonic": 9938507.199680312,
+          "seconds": 0.2744287718087435,
+          "prefix": "main-1",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:eb203fbe589a49bb1bde527748fb42910e4f4e830617098cfa7b65e53f496cb0",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              },
+              {
+                "event": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648",
+                "correct": false,
+                "missing": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "monotonic": 9938512.366735758,
+          "seconds": 0.2662842944264412,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "monotonic": 9938517.467970816,
+          "seconds": 0.2670791670680046,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "monotonic": 9938522.218390139,
+          "seconds": 0.32737460173666477,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "monotonic": 9938527.329284508,
+          "seconds": 0.24298091977834702,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "monotonic": 9938532.679664953,
+          "seconds": 0.24924190901219845,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "monotonic": 9938537.808840197,
+          "seconds": 0.20791222900152206,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "monotonic": 9938543.295750275,
+          "seconds": 0.25818074494600296,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "monotonic": 9938548.428863758,
+          "seconds": 0.15497577749192715,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "monotonic": 9938553.443271037,
+          "seconds": 0.1882793866097927,
+          "prefix": "main-2",
+          "check": {
+            "correct": false,
+            "records": [
+              {
+                "event": "event-v1:3aecce3f1d140649b69cbd56478cf74bf6d9f55aec9e20639f62bc133a531108",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "unresolved_required_participant:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              },
+              {
+                "event": "event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+                "correct": false,
+                "missing": [
+                  "resolution",
+                  "binding:agent:[0, 5]",
+                  "unresolved_required_participant:agent",
+                  "participant_collection:agent",
+                  "unresolved_required_participant:patient"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "delivered": [],
+      "final_native_answer_sha256": "9c37767fea9b5b80c1a02a256a9e139bdb47a3dac7a127189919c742f8cc635e",
+      "artifact_sha256": "a1954a6d8653669e95448da085e89f21ca86aa2b58bafc350e43c39db7eaeeb8",
+      "private_artifact": ".semantic/cycle-15/runtime/sel-correction-2/structured-checkpoints.json",
+      "availability": null,
+      "delivery": null,
+      "actual_tool_answer_envelopes": [
+        {
+          "call_id": "call-4",
+          "first_observed_monotonic": 9938532.430422269,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "31270646ad06aab929285a3e24e29e2d4a64ce5d846fc57cd6b38a7fc597e8f6"
+        },
+        {
+          "call_id": "call-5",
+          "first_observed_monotonic": 9938537.600927182,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "bb49b60f16ed002953140bb56291c0767679178bd7de844e04ba1c10047d75e2"
+        },
+        {
+          "call_id": "call-6",
+          "first_observed_monotonic": 9938543.037568577,
+          "characters": 5038,
+          "truncated": true,
+          "parse_error": "Unterminated string starting at: line 1 column 4994 (char 4993)",
+          "sha256": "3ebca3e4c6b14aa6fb2a6fd6aa6aaa2394a51cde4f562d6ab132f232abcd4944"
+        }
+      ],
+      "transport_limit": 5000,
+      "delivery_diagnosis": "Actual iter.metta MAX_TOOL_OUTPUT_CHARS=5000 truncates JSON; absence of a parsed complete answer is a delivery failure, not missing native evidence. Output limit and frozen main harness are unchanged."
+    }
+  ],
+  "scope": "Authored same-prefix fixtures through actual Iter main with deterministic local transport; not independent labels or live generative quality",
+  "data_notice": "cycle-15-data-notice.md"
+}

@@ -9,3 +9,5 @@ Opt-in profile schema 3 (`executed-profile-v15`; schema 2 retained for the histo
 Transaction hashes and operational timing are the only rebuild exclusions. Participant, hypothesis, scope, evidence or profile differences cannot be hidden. Profile schema 1 and historical Cycle 14 result/lock files retain their meaning.
 
 Schema 3 publishes one current-frame hypothesis per composition operation using lossless 32,000-character chunks (`role-assignments-v15.1`). Native size limits remain unchanged. The reader exposes ANNOTATED_FRAME_V15 rolesets for gold serialization and PRON/native-identity alternatives for explicit unresolved status. Hypotheses include historical alternatives and are not restricted to active Support; active answers are.
+
+The full native answer contract and actual main transport are separate boundaries. The fixed Iter main output limit is 5,000 characters; Cycle 15 actual-main trials retain truncation as a failed structured delivery rather than treating predicate substrings as answers. Complete native hypotheses remain preserved; no participant, scope or evidence field is dropped to manufacture a delivery pass.

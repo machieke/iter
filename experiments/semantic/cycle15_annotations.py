@@ -99,7 +99,7 @@ def run():
     guide = (PUBLIC / "cycle-14-annotation-guide.md").read_text()
     introduction = """# Blinded pilot review handoff — Cycle 15
 
-This folder can be copied to an independent reviewer. It contains 20 standalone messages and 10 sequences from the existing training/development packet, with no model output or proposed gold. All come from MultiWOZ2.2 task-oriented dialogues. No review has been completed.
+This is a coordinator bundle. Do not send the whole folder or archive to a reviewer; distribute only the assigned visible prefix as instructed below. It contains 20 standalone messages and 10 sequences from the existing training/development packet, with no model output or proposed gold. All come from MultiWOZ2.2 task-oriented dialogues. No review has been completed.
 
 Coordinator: assign one item/prefix at a time from `prefixes/`. Deliver its `.txt` and matching `.jsonl` only. Do not send future prefix files, the full `turns.csv`, or the full form to someone scoring an earlier prefix. Lock the earlier first pass before supplying clarification. `review-form.jsonl` is the exact full-prefix form for these 30 source groups; earlier-prefix forms are immutable derivatives and do not change the original packet/split. Never overwrite the master packet.
 

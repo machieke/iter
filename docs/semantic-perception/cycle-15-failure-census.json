@@ -1,0 +1,614 @@
+{
+  "jobs": [
+    {
+      "name": "monitor-loss-target",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "/home/purplezky/work/takopi/iter/.semantic/cycle-15/monitor-fault/child.py",
+        "/home/purplezky/work/takopi/iter/.semantic/cycle-15/monitor-fault/escaped.pid"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T08:55:51.503413+00:00",
+      "deadline_epoch": 1797324981.5031524,
+      "revision": "eed3ddc03b1ea5802917bc207818962dede7ab69",
+      "status": "FAILED",
+      "pid": 243538,
+      "start_stamp": "993641994",
+      "exit_code": -15,
+      "failure": "OSError: authored observation loss",
+      "completed_utc": "2026-12-15T08:55:53.952615+00:00",
+      "seconds": 2.437324780970812,
+      "peak_sampled_rss_bytes": 2180911104,
+      "samples": 2,
+      "max_sample_gap_seconds": 1.169076919555664,
+      "expected_fault": true,
+      "diagnostic": "Nonzero exit or interruption; private log retained",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "regression-mechanisms",
+      "command": [
+        "taskset",
+        "-c",
+        "4-5",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_mechanisms",
+        "--split",
+        "regression15",
+        "--output",
+        ".semantic/cycle-15/regression-mechanisms"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T09:06:48.114856+00:00",
+      "deadline_epoch": 1797326208.1146073,
+      "revision": "abd09fd9e18a0af94b09058de379733dfb3cbaf8",
+      "status": "FAILED",
+      "pid": 256607,
+      "start_stamp": "993707654",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T09:06:51.771392+00:00",
+      "seconds": 3.6549545768648386,
+      "peak_sampled_rss_bytes": 738721792,
+      "samples": 3,
+      "max_sample_gap_seconds": 1.25777268409729,
+      "expected_fault": false,
+      "diagnostic": "RuntimeError: Another AtomSpace owner holds this journal",
+      "log_sha256": "534894a3638e7b477ba0c16d7141d4eb9c8062f9f8ed2546c7a1dd6a326d11b6"
+    },
+    {
+      "name": "relation-development",
+      "command": [
+        "taskset",
+        "-c",
+        "4-5",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_relations",
+        "--split",
+        "development",
+        "--output",
+        ".semantic/cycle-15/relation-development"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T08:25:03.938792+00:00",
+      "deadline_epoch": 1797324303.9386427,
+      "revision": "323589654785f6044dd871d8133b7b564ae1707d",
+      "status": "FAILED",
+      "pid": 206979,
+      "start_stamp": "993457236",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T08:25:06.101409+00:00",
+      "seconds": 2.160601107403636,
+      "peak_sampled_rss_bytes": 2155569152,
+      "samples": 2,
+      "max_sample_gap_seconds": 1.0952823162078857,
+      "expected_fault": false,
+      "diagnostic": "Nonzero exit or interruption; private log retained",
+      "log_sha256": "e83b2371f26d64372142aa0270238559f9c50b9c53bdbce800c938650afdd74f"
+    },
+    {
+      "name": "role-development-independent",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_roles",
+        "--phase",
+        "independent",
+        "--output",
+        ".semantic/cycle-15/development-independent"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T08:24:11.760170+00:00",
+      "deadline_epoch": 1797326651.7600048,
+      "revision": "323589654785f6044dd871d8133b7b564ae1707d",
+      "status": "FAILED",
+      "pid": 206151,
+      "start_stamp": "993452019",
+      "exit_code": -15,
+      "failure": "FileNotFoundError: [Errno 2] No such file or directory: '/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/2d76984801a62550140d6bcc0cdcb6faaaca275634b5f6325d5b0a577f11c7f4.tmp'",
+      "completed_utc": "2026-12-15T08:32:48.836927+00:00",
+      "seconds": 517.0754423961043,
+      "peak_sampled_rss_bytes": 4186808320,
+      "samples": 474,
+      "max_sample_gap_seconds": 1.1767666339874268,
+      "expected_fault": false,
+      "diagnostic": "Nonzero exit or interruption; private log retained",
+      "log_sha256": "40600e8b92b599b97f3c9e82acd9c24480dabb211b74e32383e2f450540d2213"
+    },
+    {
+      "name": "role-development-resume",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_roles",
+        "--phase",
+        "independent",
+        "--resume-from",
+        ".semantic/cycle-15/development-independent",
+        "--output",
+        ".semantic/cycle-15/development-independent-recovery"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T08:33:41.754119+00:00",
+      "deadline_epoch": 1797325421.7539682,
+      "revision": "b64b3c9983ca97573290ff811a5e8d38f2c09d43",
+      "status": "FAILED",
+      "pid": 222876,
+      "start_stamp": "993509018",
+      "exit_code": -15,
+      "failure": null,
+      "completed_utc": "2026-12-15T08:35:41.868275+00:00",
+      "seconds": 120.11279456876218,
+      "peak_sampled_rss_bytes": 2870222848,
+      "samples": 108,
+      "max_sample_gap_seconds": 1.1886157989501953,
+      "expected_fault": false,
+      "diagnostic": "Nonzero exit or interruption; private log retained",
+      "log_sha256": "eac80e71f5b3fe15ffe441bdf1b6cb2577612420e4125dfe382924d71b1f49c4"
+    },
+    {
+      "name": "role-native-pilot",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_roles",
+        "--phase",
+        "independent",
+        "--limit",
+        "2",
+        "--output",
+        ".semantic/cycle-15/development-pilot"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T08:23:11.930205+00:00",
+      "deadline_epoch": 1797323591.9300554,
+      "revision": "d08eb920c51c2c183e686c142ea7ba7218912b40",
+      "status": "FAILED",
+      "pid": 205334,
+      "start_stamp": "993446036",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T08:23:12.988920+00:00",
+      "seconds": 1.057410268113017,
+      "peak_sampled_rss_bytes": 13115392,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.05622291564941406,
+      "expected_fault": false,
+      "diagnostic": "FileNotFoundError: [Errno 2] No such file or directory: '.semantic/cycle-15/development-pilot/profiles/admission-only.json.tmp'",
+      "log_sha256": "e5b75a30c69403ef788cc151be341cb2c2c93068d368a7c1c5e6d53b5549b99a"
+    },
+    {
+      "name": "selected-structured-fixtures",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle15_runtime",
+        "--output",
+        ".semantic/cycle-15/structured-selected",
+        "--profile",
+        ".semantic/cycle-15/frozen-profiles/context-10-0-independent.json"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T09:06:49.281437+00:00",
+      "deadline_epoch": 1797326209.2812114,
+      "revision": "abd09fd9e18a0af94b09058de379733dfb3cbaf8",
+      "status": "FAILED",
+      "pid": 256618,
+      "start_stamp": "993707771",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T09:06:50.470377+00:00",
+      "seconds": 1.1871885117143393,
+      "peak_sampled_rss_bytes": 581529600,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.18612957000732422,
+      "expected_fault": false,
+      "diagnostic": "RuntimeError: Fixture worker startup",
+      "log_sha256": "ef3891571654822d0d17b3a9bf3302430fbc80bcb365bc2ebd30f56fa85c13b3"
+    }
+  ],
+  "native_attempts": [
+    {
+      "attempt": "development-pilot",
+      "cells": 0,
+      "reused_cells": 0,
+      "known_forwards": 0,
+      "failed_cells": [],
+      "incomplete_counter_tail": false
+    },
+    {
+      "attempt": "development-pilot-recovery",
+      "cells": 14,
+      "reused_cells": 0,
+      "known_forwards": 2,
+      "failed_cells": [],
+      "incomplete_counter_tail": false
+    },
+    {
+      "attempt": "development-independent",
+      "cells": 231,
+      "reused_cells": 0,
+      "known_forwards": 33,
+      "failed_cells": [
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-1-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "admission-only",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-10-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-100-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-10-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-1-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-100-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        }
+      ],
+      "incomplete_counter_tail": true
+    },
+    {
+      "attempt": "development-independent-recovery",
+      "cells": 233,
+      "reused_cells": 224,
+      "known_forwards": 2,
+      "failed_cells": [
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-1-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "admission-only",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-10-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-100-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "compressed-10-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-1-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        },
+        {
+          "id": "up-ewt:1b32583456656f226ddd7a2e96076763d021af656121e5b8f2bd21a10e2c4bb2",
+          "arm": "full-100-0/independent",
+          "failure": "ValueError: String length limit",
+          "pending": 30
+        }
+      ],
+      "incomplete_counter_tail": true
+    },
+    {
+      "attempt": "development-independent-v151",
+      "cells": 336,
+      "reused_cells": 0,
+      "known_forwards": 48,
+      "failed_cells": [],
+      "incomplete_counter_tail": false
+    },
+    {
+      "attempt": "development-joint-v151",
+      "cells": 96,
+      "reused_cells": 0,
+      "known_forwards": 48,
+      "failed_cells": [],
+      "incomplete_counter_tail": false
+    },
+    {
+      "attempt": "roles-regression15",
+      "cells": 54,
+      "reused_cells": 0,
+      "known_forwards": 54,
+      "failed_cells": [],
+      "incomplete_counter_tail": false
+    }
+  ],
+  "monitor_observations": [
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325410.9644284,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/c7f1d9076bd266c2af9f07d60e4f7eb30e9e4e93ad5f6cc82bd32ff8d44ae53f.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/c7f1d9076bd266c2af9f07d60e4f7eb30e9e4e93ad5f6cc82bd32ff8d44ae53f.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325433.4644346,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f7bdb97b53ceecd08d4b0077f506bdefdaa6652781f30e86a60b210c80f9a401.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f7bdb97b53ceecd08d4b0077f506bdefdaa6652781f30e86a60b210c80f9a401.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325433.4677296,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/850a6f4a24835fc62a40708d9bb027097946be3a893b05f6cbf2345a1fd5ca85.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/850a6f4a24835fc62a40708d9bb027097946be3a893b05f6cbf2345a1fd5ca85.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325541.1382904,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f0281541c1b92d7a9e3baf741809de9b74a9783001de5f9f35c89afc5dd778bb.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f0281541c1b92d7a9e3baf741809de9b74a9783001de5f9f35c89afc5dd778bb.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325541.1416347,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f4de2d5656268ebf65beade77434261753bb9e1b46be9b8abe5fefb03786ff08.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f4de2d5656268ebf65beade77434261753bb9e1b46be9b8abe5fefb03786ff08.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797325543.482961,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/e9dcc9bacfa29246e0adb55fe48afe8f64f1c2d704fa9c4e2cfea2fae7e00d7c.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/e9dcc9bacfa29246e0adb55fe48afe8f64f1c2d704fa9c4e2cfea2fae7e00d7c.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "monitor-loss-target",
+      "operation": "injected_monitor_loss",
+      "error": "OSError: authored observation loss",
+      "policy": "fail lease and terminate observed descendants"
+    },
+    {
+      "job": "relation-cache-reconciliation",
+      "epoch": 1797325527.3516743,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/4ebc971814dcf9e1f86791e61f94e3d805ae862e91b48c8cab853671eec068cb.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/4ebc971814dcf9e1f86791e61f94e3d805ae862e91b48c8cab853671eec068cb.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "relation-development-recovery",
+      "epoch": 1797323154.119365,
+      "operation": "disk_scan",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/e6b17d83255da0f956f77bb2bb65b0f4f75ea663aed9bec678effcb4bf35d118.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 1,
+      "policy": "restart entire scan once; repeated loss fails"
+    },
+    {
+      "job": "relation-regression",
+      "epoch": 1797325410.9235435,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/baa00db5cc8866e451e7a4fed8ddf4c4f5ffc1c74c8e3667c87610f1ae4bf90b.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/baa00db5cc8866e451e7a4fed8ddf4c4f5ffc1c74c8e3667c87610f1ae4bf90b.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "relation-regression",
+      "epoch": 1797325435.4892664,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/3939ffdf3ad6552ade378a983032fe76bb64bb9dadf3bd07040bd8589ef2f63c.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/3939ffdf3ad6552ade378a983032fe76bb64bb9dadf3bd07040bd8589ef2f63c.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "relation-regression",
+      "epoch": 1797325435.4933903,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/642f49bef261149b0289c984ff3f258bdff447fbdbb607f9d7cc8a44154c1293.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/642f49bef261149b0289c984ff3f258bdff447fbdbb607f9d7cc8a44154c1293.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "role-development-independent",
+      "epoch": 1797323565.4436162,
+      "operation": "disk_scan",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/e9d4039ca19be5b3c4e846a3bf2d6933c9b5c02c367d3770f2ebc1c1bdab3a6e.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 1,
+      "policy": "restart entire scan once; repeated loss fails"
+    },
+    {
+      "job": "role-development-independent",
+      "epoch": 1797323568.7675471,
+      "operation": "disk_scan",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f9d6a38a28c4e7f6c3793031bdce2dd8aa1dc070c2a0397386b51c6d43c0edf7.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 1,
+      "policy": "restart entire scan once; repeated loss fails"
+    },
+    {
+      "job": "role-development-independent",
+      "epoch": 1797323568.7727466,
+      "operation": "disk_scan",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/2d76984801a62550140d6bcc0cdcb6faaaca275634b5f6325d5b0a577f11c7f4.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 2,
+      "policy": "restart entire scan once; repeated loss fails"
+    },
+    {
+      "job": "role-development-v151",
+      "epoch": 1797324620.316664,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f2de59e8f0c384c53e5b19e00452507d79c5ea6cb6c56e79bb078ac47028b8ec.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f2de59e8f0c384c53e5b19e00452507d79c5ea6cb6c56e79bb078ac47028b8ec.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "role-development-v151",
+      "epoch": 1797324620.3190837,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f4821e8eb3e1cc736333c9e887e381d79d8e0b171653603b2ef168e147ecdf9e.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f4821e8eb3e1cc736333c9e887e381d79d8e0b171653603b2ef168e147ecdf9e.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325410.9285748,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/631958f1014531f54633a816f26b59153621200499fd2e1bac55e181259b09a7.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/631958f1014531f54633a816f26b59153621200499fd2e1bac55e181259b09a7.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325433.4637315,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f7bdb97b53ceecd08d4b0077f506bdefdaa6652781f30e86a60b210c80f9a401.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/f7bdb97b53ceecd08d4b0077f506bdefdaa6652781f30e86a60b210c80f9a401.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325433.4675999,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/850a6f4a24835fc62a40708d9bb027097946be3a893b05f6cbf2345a1fd5ca85.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/850a6f4a24835fc62a40708d9bb027097946be3a893b05f6cbf2345a1fd5ca85.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325437.0453503,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/c8235032641e34a5f676355784177d90c63c37f7a725a760016bef3bcb75bb17.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/c8235032641e34a5f676355784177d90c63c37f7a725a760016bef3bcb75bb17.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325443.970436,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/7591b555f192cabcc54a64d4e2fe03b8696fe88b6976c55c9f83eb2d3beb5efd.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/7591b555f192cabcc54a64d4e2fe03b8696fe88b6976c55c9f83eb2d3beb5efd.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325445.0710437,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/869e12f12fc458d6312ff1d82280f342a31914f14b316d7083a939574ecf24ea.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/869e12f12fc458d6312ff1d82280f342a31914f14b316d7083a939574ecf24ea.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "roles-regression15",
+      "epoch": 1797325543.5430014,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/5bfcd32c7aaba1444aa28441537f45dec9609d51527cedcd2131e3c6ea6ce7a4.tmp",
+      "replacement": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/5bfcd32c7aaba1444aa28441537f45dec9609d51527cedcd2131e3c6ea6ce7a4.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "structured-reference-preflight",
+      "epoch": 1797323481.2413166,
+      "operation": "disk_scan",
+      "path": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/native-views/c13a5a3ea5af95ce2c04acaad58243cea509a5c6ec01e2854e164a3c05bf404b.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 1,
+      "policy": "restart entire scan once; repeated loss fails"
+    }
+  ],
+  "policy": "Every attempt retained; schema3 fresh reruns are primary. Intentional monitor fault is expected. Failed semantic fixtures/runtime are reported separately from supervisor exit status.",
+  "data_notice": "cycle-15-data-notice.md"
+}

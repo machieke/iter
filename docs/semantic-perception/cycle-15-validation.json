@@ -1,0 +1,552 @@
+{
+  "baseline_revision": "1e31771663d97d7bea89ddf5238a141cf2b51b28",
+  "baseline_tests": 380,
+  "frozen_revision": "abd09fd9e18a0af94b09058de379733dfb3cbaf8",
+  "frozen_tests": 386,
+  "compatibility_revision": "7263b44e0107a082ea412e455545ae56c0e95e2a",
+  "compatibility_tests": 386,
+  "compatibility_suite": {
+    "name": "published-compatibility-suite",
+    "command": [
+      "taskset",
+      "-c",
+      "0-3",
+      ".venv-semantic/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "inference": false,
+    "started_utc": "2026-12-15T09:32:07.626144+00:00",
+    "deadline_epoch": 1797327727.6259809,
+    "revision": "7263b44e0107a082ea412e455545ae56c0e95e2a",
+    "status": "COMPLETED",
+    "pid": 361204,
+    "start_stamp": "993859605",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-15T09:34:41.255863+00:00",
+    "seconds": 153.62815907225013,
+    "peak_sampled_rss_bytes": 634900480,
+    "samples": 132,
+    "max_sample_gap_seconds": 1.249967336654663
+  },
+  "source_checkout_scope": "Detached clean source checkouts with reused pinned environment/assets, not an independent installation",
+  "selected_profile": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+  "native_parity": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+    "startup_seconds": 13.594896035268903,
+    "completion_seconds": 16.812948789447546,
+    "claims": 2,
+    "runtime_atoms": 649,
+    "offline_atoms": 649,
+    "parity": true,
+    "fresh_offline_forwards": 1,
+    "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+  },
+  "neural": {
+    "status": "PASS",
+    "fresh_evicted_max_abs": 0.0,
+    "lazy_prefix_parity_max_abs": 0.0,
+    "padding_max_abs": 7.62939453125e-06,
+    "first": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 12.134632654488087,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 12.13404443487525,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reuse": {
+      "forward_calls": 0,
+      "encoded_sequences": 0,
+      "tokens": 0,
+      "seconds": 0.00043433718383312225,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 0,
+        "encoded_sequences": 0,
+        "tokens": 0,
+        "seconds": 8.875690400600433e-05,
+        "cache_reused": true,
+        "cache_bytes": 303104,
+        "evictions": 0
+      }
+    },
+    "fresh": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.2285306118428707,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 0.22812564484775066,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reference": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.21676580235362053,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": false
+    },
+    "forwards": 6,
+    "tokens": 120,
+    "context_cache_bytes": 134217728,
+    "source_token_bound": 8192,
+    "representation": "view-contract:8223d912dce4141d713a33ab51c738e2b92d99f22f9aa7aeb5da5488912c2d2e",
+    "scope": "Fresh process and cache-disabled forwards; cached reuse then explicit token eviction/re-encoding; pinned Late Chunking and float64 pooling; OS cache uncontrolled. No isolated encoding sweep."
+  },
+  "numerical": {
+    "status": "PASS",
+    "refits": [
+      {
+        "model": "compressed-1-0",
+        "parameter_drift": 0.0,
+        "raw_score_drift": 0.0,
+        "dimensions": 188,
+        "contract_equal": true
+      },
+      {
+        "model": "full-100-0",
+        "parameter_drift": 0.0,
+        "raw_score_drift": 0.0,
+        "dimensions": 4156,
+        "contract_equal": true
+      }
+    ],
+    "source_corpus_hashes": {
+      ".semantic/cycle-14/role-corpus.json": "3b0aab6e9058daa7da8fb378c5016b8b42eb3630e730055d59c083bc7922eaf7",
+      ".semantic/cycle-14/role-final-labels.json": "4c9117476ffb9dd405c8dc46d3035a6f81d3a6b900cd7134b70deb7e2cb273b0",
+      ".semantic/cycle-14/role-manifest.json": "562c8ab24f6b3ecef9f1413565aa31269f6883e5004516214ff6a3630fb13c68",
+      ".semantic/cycle-14/component-corpus.json": "83ba7255c76620b23dc3d9d150b327bd8c7d9c64f0f62e92611b7b51d6d20a07",
+      ".semantic/cycle-14/component-final-labels.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      ".semantic/cycle-14/component-manifest.json": "dc0910ad272558b8e2d2661443522544f68ead3942139a9dc998902505ad8f68",
+      ".semantic/cycle-11/sources/up-english/en_ewt-up-train.conllu": "7be88e3ba470f65277582f05fa596805dd095a23477142a75db7f0f5190d5355",
+      ".semantic/cycle-11/sources/up-english/en_ewt-up-dev.conllu": "70588297850e6ce287d220dc1c24f4511268eb7c9000b9aa93ab9d2a56224c6a",
+      ".semantic/cycle-11/sources/up-english/en_ewt-up-test.conllu": "f511b4b39cf9525945fbb89660757b401d339d2deee805a36c3b4fc9ea2cd8b7"
+    },
+    "execution_revision": "abd09fd9e18a0af94b09058de379733dfb3cbaf8",
+    "scope": "Fresh source checkout; reused pinned environment, assets and identical cached training rows. No independent installation."
+  },
+  "retained_profile_refit": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+    "model_sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55",
+    "feature_sha256": "e1c31805b1d3f4143d0cc2b2e4336e96ea3c1d694c5ae444c1d863731aa2bec8",
+    "labels_sha256": "3a4d2a3289a0947cb66a383a4f8ebe10e23acf15a8fa8c3f128b0a492a96d119",
+    "rows": 8808,
+    "source_groups": 250,
+    "dimensions": 188,
+    "parameter_max_abs": 3.0955793484110927e-13,
+    "raw_score_max_abs": 1.6112111644872584e-14,
+    "implementation_path": "/tmp/iter-cycle15-frozen/perception/role_evidence.py",
+    "implementation_sha256": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+    "audit_source_sha256": "adae1cbb47fef0c974e2d1ff796add12a8c2c97cf0747deb03381b5cb49b5bed",
+    "scope": "Supplemental refit of the retained Cycle14 profile, using its original entity-candidate training rows. New-width refits were already verified separately; no refit replaces frozen weights."
+  },
+  "commit_faults": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+    "cancel_before_publish": true,
+    "lost_ack_replayed": true,
+    "stale_version_rejected": true,
+    "restart_exact": true,
+    "rebuild_exact": true,
+    "replay_exact": true,
+    "forwards": 3,
+    "exclusions": [
+      "Delta transaction hashes",
+      "Proposal OPERATION_COST telemetry"
+    ]
+  },
+  "monitor_fault": {
+    "status": "PASS",
+    "target_job": {
+      "name": "monitor-loss-target",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "/home/purplezky/work/takopi/iter/.semantic/cycle-15/monitor-fault/child.py",
+        "/home/purplezky/work/takopi/iter/.semantic/cycle-15/monitor-fault/escaped.pid"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T08:55:51.503413+00:00",
+      "deadline_epoch": 1797324981.5031524,
+      "revision": "eed3ddc03b1ea5802917bc207818962dede7ab69",
+      "status": "FAILED",
+      "pid": 243538,
+      "start_stamp": "993641994",
+      "exit_code": -15,
+      "failure": "OSError: authored observation loss",
+      "completed_utc": "2026-12-15T08:55:53.952615+00:00",
+      "seconds": 2.437324780970812,
+      "peak_sampled_rss_bytes": 2180911104,
+      "samples": 2,
+      "max_sample_gap_seconds": 1.169076919555664
+    },
+    "cleanup": {
+      "known_children": 2,
+      "term_sent": [
+        243539
+      ],
+      "kill_sent": [],
+      "remaining": [],
+      "policy": "PID/start-time guarded cleanup of observed own descendants, including separate sessions; final CPU tail incomplete"
+    },
+    "escaped_child_pid": 243539,
+    "escaped_child_state": null,
+    "lease_healthy": false,
+    "wrapper_exit": 1,
+    "wrapper_stderr": "Traceback (most recent call last):\n  File \"/home/purplezky/work/takopi/iter/.semantic/cycle-15/monitor-fault/inject.py\", line 12, in <module>\n    s.main()\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle15_supervise.py\", line 152, in main\n    engine.run(root, a.name, command, a.inference, min(a.timeout, available))\n  File \"/home/purplezky/work/takopi/iter/experiments/semantic/cycle8_resources.py\", line 222, in run\n    raise RuntimeError(f\"Job {name} failed; preserved {old}\")\nRuntimeError: Job monitor-loss-target failed; preserved /home/purplezky/work/takopi/iter/.semantic/cycle-15/jobs/monitor-loss-target.json\n",
+    "scope": "Injected monitoring loss after two real samples; observed child escapes process group and must be terminated by PID/start-time guarded cleanup"
+  },
+  "correction_audit": {
+    "status": "PASS",
+    "records": [
+      {
+        "attempt": "structured-reference-preflight",
+        "original_case_passed": true,
+        "corrected_dependency_check": true,
+        "evidence_ids": [
+          "evidence:c06a06b5733fdb52785259bbee3890517312c88979762d3f3e778c133714aad2",
+          "evidence:faec608a399ad55a479d3138ee729708557f27531823180edd90f2aa68422bbc",
+          "registration-evidence:343e50d15ed51c5055e77438d1e3442bd1971d55732b406ae09c084d8d87c5a5",
+          "registration-evidence:345f690ac89ba0dce5774208e52e1eb4c8407a51c7bd0f46d94894b4c0875bc4",
+          "registration-evidence:3e2158797dedb2c3ae4ebc65dedeb25d15325485942d30b26a80f9af412a72ec",
+          "registration-evidence:5326643ec2259c1a173b133dabbdb57093e6b3fc8803fcb4cf0fff8d9fa0fe1c",
+          "registration-evidence:6284514299e7cdef9fe155f9ba3e943b67b31a6a49460a77ab54ea36b28aefbb",
+          "registration-evidence:6f820217aaa76cfef96a094f7cc5152cb340c4c526f00c4eebff0878f511282a",
+          "registration-evidence:74fb7609102cf02168b57d0f3bc758d77b636c7478f8f06e39235a1329b9799f",
+          "registration-evidence:99165b4d1ac9b9cabd26577a258e54df36e9e6efa1cf3881dff4de40d2d4219f",
+          "registration-evidence:9a38f4dcf4ae9acf1983f514b2da737b0d7faf064039170565b3a95c9176c33b",
+          "registration-evidence:9e54d8daff2e0ee3d8e3ed6e291375b9d2b772a7d52a3d3602bee96637628319",
+          "registration-evidence:c69e167707bfbcc4256c3accb9176230953e3d6105ea56d4ba1d77e5dae5b1a5",
+          "registration-evidence:f22f41dbaf90f9aec8afa0bd33637d305f4244ecb424b197f906936ce10f46c5",
+          "registration-evidence:f66961614180e5daf483226bc6fd93c28fd42c6ce5f3040c83b0368ee488d7a5"
+        ],
+        "native_support_source_groups": [
+          "source-observation:100fc01b85092777304a586c5f283c21c8bd7aeb942c65dbb22d7bfa2ce3a85d"
+        ],
+        "before_premises": 1,
+        "after_premises": 0,
+        "before_stamps": [
+          1,
+          2,
+          "source-observation:100fc01b85092777304a586c5f283c21c8bd7aeb942c65dbb22d7bfa2ce3a85d"
+        ],
+        "after_stamps": [],
+        "original_results_sha256": "751bd5e9c82f92c28f4977e8cc61b5943b6df2225e11c9ee7195cc45324f4bc9",
+        "native_unchanged": true
+      },
+      {
+        "attempt": "structured-selected-recovery",
+        "original_case_passed": false,
+        "corrected_dependency_check": true,
+        "evidence_ids": [
+          "evidence:c34b4bfce4f1c4c7264d9642d269088ccd12d03e6edc4b5250d3693a26b93471",
+          "evidence:c429402d4c56b8452f57260797cb997d80d542abe207ba706d3e5f358dd579ed",
+          "registration-evidence:343e50d15ed51c5055e77438d1e3442bd1971d55732b406ae09c084d8d87c5a5",
+          "registration-evidence:345f690ac89ba0dce5774208e52e1eb4c8407a51c7bd0f46d94894b4c0875bc4",
+          "registration-evidence:3e2158797dedb2c3ae4ebc65dedeb25d15325485942d30b26a80f9af412a72ec",
+          "registration-evidence:5326643ec2259c1a173b133dabbdb57093e6b3fc8803fcb4cf0fff8d9fa0fe1c",
+          "registration-evidence:6284514299e7cdef9fe155f9ba3e943b67b31a6a49460a77ab54ea36b28aefbb",
+          "registration-evidence:6f820217aaa76cfef96a094f7cc5152cb340c4c526f00c4eebff0878f511282a",
+          "registration-evidence:74fb7609102cf02168b57d0f3bc758d77b636c7478f8f06e39235a1329b9799f",
+          "registration-evidence:99165b4d1ac9b9cabd26577a258e54df36e9e6efa1cf3881dff4de40d2d4219f",
+          "registration-evidence:9a38f4dcf4ae9acf1983f514b2da737b0d7faf064039170565b3a95c9176c33b",
+          "registration-evidence:9e54d8daff2e0ee3d8e3ed6e291375b9d2b772a7d52a3d3602bee96637628319",
+          "registration-evidence:c69e167707bfbcc4256c3accb9176230953e3d6105ea56d4ba1d77e5dae5b1a5",
+          "registration-evidence:f22f41dbaf90f9aec8afa0bd33637d305f4244ecb424b197f906936ce10f46c5",
+          "registration-evidence:f66961614180e5daf483226bc6fd93c28fd42c6ce5f3040c83b0368ee488d7a5"
+        ],
+        "native_support_source_groups": [
+          "source-observation:100fc01b85092777304a586c5f283c21c8bd7aeb942c65dbb22d7bfa2ce3a85d"
+        ],
+        "before_premises": 1,
+        "after_premises": 0,
+        "before_stamps": [
+          1,
+          2,
+          "source-observation:100fc01b85092777304a586c5f283c21c8bd7aeb942c65dbb22d7bfa2ce3a85d"
+        ],
+        "after_stamps": [],
+        "original_results_sha256": "183710cb9fc52db5059de9d8e56999a03143a18628d884e7e12524059aceba9a",
+        "native_unchanged": true
+      }
+    ],
+    "audit_source_sha256": "2644ffae33305efee01ca9fcf3161782b1f1af3aadd7f406d29d6457768668cb",
+    "amendment": "The frozen fixture compared Evidence IDs directly with PLN provenance stamps. Native Support joins those IDs to source-observation groups; PLN correctly stamps the groups. This read-only audit follows the native join and preserves the original failing receipt. It changes no answer, component score, model, selected profile, or overall failed structured-answer gate."
+  },
+  "publication_receipt": ".semantic/cycle-15/publication.json",
+  "publication": "Git and API comparison recorded after final commit; no self-referential commit hash embedded here",
+  "data_notice": "cycle-15-data-notice.md"
+}

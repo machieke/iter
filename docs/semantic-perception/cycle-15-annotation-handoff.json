@@ -2142,7 +2142,7 @@
   "next_human_action": "Assign prefix-isolated pilot files to independent reviewers; return actual blinded first-pass forms, then double-review/adjudicate the sealed final set. No contact authorized/performed.",
   "private_handoff": ".semantic/cycle-15/annotation-pilot",
   "files": {
-    "REVIEW_GUIDE.md": "dcd681236bcceda8bd4d40536bdeec714ca66f85e8ee88d20a03ca9a31dacc58",
+    "REVIEW_GUIDE.md": "8eed32c37797a769b97efadee12050718d58c597fc2f72b7d2a4561516bf2dad",
     "UPSTREAM_README.md": "a9b2c9bb4ca61fdf1eb64a3c5d421271b14ffcc45029852fd26c71ca32302c9e",
     "LICENSE": "d84d5c0261e1cfc4b4f10f16497feb217800ae6bf89240ee5622a75f659f5124",
     "adjudication-template.json": "7c79725d1005349d1b7420514d1b4f65db433fddbcd066c76e9256e826d2b418",
@@ -2486,5 +2486,22 @@
     "prefixes/item-20/prefix-01.txt": "23909624e9083a990e2681eeb60b9a6218d1508983ba78e00388920c00eb2c02",
     "prefixes/item-06/prefix-01.jsonl": "1bba34dfc5d593bf9e8c6788ac03db26a8f14dfb1ce86abd9cf29ba10523ddaf",
     "prefixes/item-06/prefix-01.txt": "8c57ea5e35b068fa44164074a7e21799eeb185bc71578eb6ad9fdf7febf01efd"
+  },
+  "private_archive": {
+    "path": ".semantic/cycle-15/annotation-pilot-coordinator-v2.zip",
+    "sha256": "04add0503602c4ba31ac857c5734320419fdf5e90bd74c48087d1388cda70835",
+    "bytes": 374409,
+    "scope": "Coordinator only; distribute individual prefix text and matching form, never the whole archive"
+  },
+  "initial_private_archive": {
+    "path": ".semantic/cycle-15/annotation-pilot-private.zip",
+    "sha256": "b732d8abfea162e87063d62e4f34d2365f7b97b2d444ccd3b3f23aa1244d000e",
+    "bytes": 374377,
+    "scope": "Private coordinator bundle; reviewer receives only the assigned visible prefix as instructed in REVIEW_GUIDE.md"
+  },
+  "guide_amendment": {
+    "scope": "Clarify coordinator-only packaging; no item, prefix, form, split or label changed",
+    "initial_sha256": "dcd681236bcceda8bd4d40536bdeec714ca66f85e8ee88d20a03ca9a31dacc58",
+    "current_sha256": "8eed32c37797a769b97efadee12050718d58c597fc2f72b7d2a4561516bf2dad"
   }
 }

@@ -33,6 +33,7 @@ def redact(value):
 
 
 def write(name, value):
+    value = dict(value, data_notice="cycle-15-data-notice.md")
     (PUBLIC / ("cycle-15-" + name + ".json")).write_text(
         json.dumps(redact(value), indent=2) + "\n"
     )

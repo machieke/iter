@@ -1,0 +1,707 @@
+{
+  "role_attempts": [
+    {
+      "attempt": "development-pilot-recovery",
+      "completed_cells": 14,
+      "reused_cells": 0,
+      "forwards": 2,
+      "tokens": 31,
+      "incomplete_tail": false,
+      "journal_transactions": 2128,
+      "native_operation_seconds": {
+        "select": {
+          "count": 14,
+          "seconds": 8.471412876620889
+        },
+        "represent": {
+          "count": 203,
+          "seconds": 1.562158903107047
+        },
+        "candidates": {
+          "count": 203,
+          "seconds": 2.25295271538198
+        },
+        "identity": {
+          "count": 203,
+          "seconds": 2.137529442086816
+        },
+        "compose": {
+          "count": 21,
+          "seconds": 0.8632550537586212
+        },
+        "relations": {
+          "count": 357,
+          "seconds": 4.4290115516632795
+        },
+        "infer": {
+          "count": 21,
+          "seconds": 0.1824878342449665
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    },
+    {
+      "attempt": "development-independent",
+      "completed_cells": 231,
+      "reused_cells": 0,
+      "forwards": 33,
+      "tokens": null,
+      "incomplete_tail": true,
+      "journal_transactions": 47578,
+      "native_operation_seconds": {
+        "select": {
+          "count": 231,
+          "seconds": 24.47859894298017
+        },
+        "represent": {
+          "count": 3829,
+          "seconds": 32.64676309749484
+        },
+        "candidates": {
+          "count": 3829,
+          "seconds": 52.53747175820172
+        },
+        "identity": {
+          "count": 3829,
+          "seconds": 46.39601267501712
+        },
+        "compose": {
+          "count": 385,
+          "seconds": 19.230831682682037
+        },
+        "relations": {
+          "count": 10605,
+          "seconds": 160.09802901558578
+        },
+        "infer": {
+          "count": 385,
+          "seconds": 3.525923954322934
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    },
+    {
+      "attempt": "development-independent-recovery",
+      "completed_cells": 233,
+      "reused_cells": 224,
+      "forwards": 2,
+      "tokens": null,
+      "incomplete_tail": true,
+      "journal_transactions": 3191,
+      "native_operation_seconds": {
+        "select": {
+          "count": 10,
+          "seconds": 8.840232314541936
+        },
+        "represent": {
+          "count": 465,
+          "seconds": 5.066276628524065
+        },
+        "candidates": {
+          "count": 465,
+          "seconds": 8.471509022638202
+        },
+        "identity": {
+          "count": 465,
+          "seconds": 7.794027592986822
+        },
+        "compose": {
+          "count": 9,
+          "seconds": 0.4239747188985348
+        },
+        "relations": {
+          "count": 145,
+          "seconds": 2.0891516637057066
+        },
+        "infer": {
+          "count": 6,
+          "seconds": 0.05344276688992977
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    },
+    {
+      "attempt": "development-independent-v151",
+      "completed_cells": 336,
+      "reused_cells": 0,
+      "forwards": 48,
+      "tokens": 850,
+      "incomplete_tail": false,
+      "journal_transactions": 80920,
+      "native_operation_seconds": {
+        "select": {
+          "count": 336,
+          "seconds": 30.820231271907687
+        },
+        "represent": {
+          "count": 5754,
+          "seconds": 48.54906322993338
+        },
+        "candidates": {
+          "count": 5754,
+          "seconds": 78.2308763768524
+        },
+        "identity": {
+          "count": 5754,
+          "seconds": 69.79521402344108
+        },
+        "compose": {
+          "count": 637,
+          "seconds": 31.714160019531846
+        },
+        "relations": {
+          "count": 20580,
+          "seconds": 322.81202361546457
+        },
+        "infer": {
+          "count": 637,
+          "seconds": 6.286295587196946
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    },
+    {
+      "attempt": "development-joint-v151",
+      "completed_cells": 96,
+      "reused_cells": 0,
+      "forwards": 48,
+      "tokens": 850,
+      "incomplete_tail": false,
+      "journal_transactions": 23120,
+      "native_operation_seconds": {
+        "select": {
+          "count": 96,
+          "seconds": 21.614257112145424
+        },
+        "represent": {
+          "count": 1644,
+          "seconds": 14.166630970314145
+        },
+        "candidates": {
+          "count": 1644,
+          "seconds": 22.458326702937484
+        },
+        "identity": {
+          "count": 1644,
+          "seconds": 20.7080287784338
+        },
+        "compose": {
+          "count": 182,
+          "seconds": 10.49130055308342
+        },
+        "relations": {
+          "count": 5880,
+          "seconds": 93.99802323058248
+        },
+        "infer": {
+          "count": 182,
+          "seconds": 1.7951996475458145
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    },
+    {
+      "attempt": "roles-regression15",
+      "completed_cells": 54,
+      "reused_cells": 0,
+      "forwards": 54,
+      "tokens": 957,
+      "incomplete_tail": false,
+      "journal_transactions": 12098,
+      "native_operation_seconds": {
+        "select": {
+          "count": 54,
+          "seconds": 31.453324548900127
+        },
+        "represent": {
+          "count": 925,
+          "seconds": 8.511416425928473
+        },
+        "candidates": {
+          "count": 925,
+          "seconds": 13.718406464904547
+        },
+        "identity": {
+          "count": 925,
+          "seconds": 12.360688595101237
+        },
+        "relations": {
+          "count": 2828,
+          "seconds": 44.76677330955863
+        },
+        "compose": {
+          "count": 115,
+          "seconds": 4.617916202172637
+        },
+        "infer": {
+          "count": 115,
+          "seconds": 1.2901768535375595
+        }
+      },
+      "native_query_rpc_count": null,
+      "missing": "Offline run() detail receipts and standalone pooling/readout/assignment wall time were not retained; operation elapsed totals and solver expansions are available. Interrupted tails remain unknown."
+    }
+  ],
+  "worker_attempts": [
+    {
+      "attempt": "structured-reference-preflight",
+      "forwards": 12,
+      "tokens": 121,
+      "native_rpc_count": 7746,
+      "native_rpc_seconds": 11.822629325091839,
+      "rpc_errors": 0,
+      "preparation_count": 496,
+      "trace_sha256": "c57c1cd79bc9a56bd7836db9a7ef00e87e3573f4bd0c5e55ee44f2887ad69ae2"
+    },
+    {
+      "attempt": "structured-selected-recovery",
+      "forwards": 12,
+      "tokens": 121,
+      "native_rpc_count": 7766,
+      "native_rpc_seconds": 12.828616527840495,
+      "rpc_errors": 0,
+      "preparation_count": 496,
+      "trace_sha256": "1dbaa5c10589b88da5adfacec177225dfab6548bd4defb92d6e246dbe4d6ffe4"
+    },
+    {
+      "attempt": "frozen-parity",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1042,
+      "native_rpc_seconds": 2.023002529516816,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "9155bd9cddd0ce22d53a75197ef5fda88448c81dc17e3f4a18ea688499a6eb6a"
+    },
+    {
+      "attempt": "sel-correction-0",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 11012,
+      "native_rpc_seconds": 68.53231524117291,
+      "rpc_errors": 0,
+      "preparation_count": 799,
+      "trace_sha256": "5b259346bb29061a7aecfb8b4c488e13668902a13c1e052dc91d0d3bba977583"
+    },
+    {
+      "attempt": "ref-correction-1",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 10804,
+      "native_rpc_seconds": 64.40312867611647,
+      "rpc_errors": 0,
+      "preparation_count": 780,
+      "trace_sha256": "3516748c5440f540e05d328a25d6ee3802eef339fc9a0425206c5a9099ca80b9"
+    },
+    {
+      "attempt": "ref-ordinary-1",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1218,
+      "native_rpc_seconds": 6.307850247249007,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "f5c2f623bdc20554bde93144f3264154f0ea55ce5bb724c982b1c8b90b6cd2c6"
+    },
+    {
+      "attempt": "ref-correction-2",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 10793,
+      "native_rpc_seconds": 64.94302584603429,
+      "rpc_errors": 0,
+      "preparation_count": 779,
+      "trace_sha256": "10d2c2da8be36227e5be4ecbd3a701939434c3039da6edfb78e69779e4a7a56f"
+    },
+    {
+      "attempt": "sel-ordinary-0",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1220,
+      "native_rpc_seconds": 5.02288113348186,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "469ee4f8db8958fca525483d1e0c720f146c2f43cb435ee08a4e4be0c099619b"
+    },
+    {
+      "attempt": "ref-correction-0",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 10944,
+      "native_rpc_seconds": 66.55722740665078,
+      "rpc_errors": 0,
+      "preparation_count": 793,
+      "trace_sha256": "de2ce599bdf09065185ee7b045c432967b9e604a3160e5e8059921d74fb5caff"
+    },
+    {
+      "attempt": "sel-ordinary-2",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1220,
+      "native_rpc_seconds": 5.659124696627259,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "5bbe6417c45f4bd48f41868a61439fcdaa675ddaa50a149d78ee545189bc3d19"
+    },
+    {
+      "attempt": "sel-ordinary-1",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1220,
+      "native_rpc_seconds": 6.416677508503199,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "ca98aff5321d0672376b087a2a97f1b28186e89b0db9e432bbaea7c770caab99"
+    },
+    {
+      "attempt": "sel-correction-2",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 10847,
+      "native_rpc_seconds": 63.51614629663527,
+      "rpc_errors": 0,
+      "preparation_count": 784,
+      "trace_sha256": "b69d302115b1e781a56291f6c2ce850808841a13dfd5e7b1aeec9eccb7838b97"
+    },
+    {
+      "attempt": "ref-ordinary-2",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1218,
+      "native_rpc_seconds": 5.832887388765812,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "056f8059ecd05891c77d04a4bebe4f76b9787eee1e1ef80f999996aebade4776"
+    },
+    {
+      "attempt": "ref-ordinary-0",
+      "forwards": 1,
+      "tokens": 15,
+      "native_rpc_count": 1218,
+      "native_rpc_seconds": 4.0590069983154535,
+      "rpc_errors": 0,
+      "preparation_count": 70,
+      "trace_sha256": "9a8464d1dd4b53d45efc41e519ad3c95ae3a412785e15993c9f564e2e9354d5c"
+    },
+    {
+      "attempt": "sel-correction-1",
+      "forwards": 2,
+      "tokens": 294,
+      "native_rpc_count": 10836,
+      "native_rpc_seconds": 65.07476709969342,
+      "rpc_errors": 0,
+      "preparation_count": 783,
+      "trace_sha256": "b7184a52192ec3db7bba4db99bb882c853989a0bd6b176e8e7ef63018c686862"
+    }
+  ],
+  "additional_forwards": {
+    "neural_verification": 6,
+    "fault_verification": 3,
+    "offline_parity": 1
+  },
+  "known_forwards_lower_bound": 240,
+  "feature_preparation": {
+    "rows": 19591,
+    "widths": [
+      188,
+      4156
+    ],
+    "matrix_bytes": 680826432,
+    "peak_rss_forecast_bytes": 4884314072,
+    "feature_parameters": {
+      "compressed": 6048,
+      "full": 133024
+    },
+    "solve": "float64 positive-ridge primal LAPACK solve; train-only mean/std floor .05; same attachment weighting and positive-role targets",
+    "expected_fit_seconds_upper": 900,
+    "forwards": 0,
+    "source_hash": "d0fb2616dbb28086a9ae33ee8328ed55037ccbee32b6e4ef1f75b6785a7408ea",
+    "row_hash": "da637446e313761757392e21582b8b9a74c85027708ce27d99e3922c3e2d275a",
+    "label_hash": "c2b82f681739ad49a96e9ab38e268b88edf6a491c574b5b91224c73c94ab4079",
+    "stability_seeds": "0 primary; optional 1/2 not admitted to preserve runtime/verification reserve",
+    "feature_seconds": 3.5957241859287024,
+    "arrays": {
+      "compressed": "2833356bf7538e267f87a5070f1e38a5d7bf662843c3bf172ac6ac8dea4267eb",
+      "full": "cd51d3f0e58fc3c6e5ae1b25e136cb641fa918ea230486fa962f49e59104d81d"
+    },
+    "labels_sha256": "aa209bd5ff44cbdddf83aad400a55a7c36893cca55f097e1ecb2b79ee16d1c64"
+  },
+  "fits": {
+    "fits": {
+      "compressed-1-0": {
+        "path": ".semantic/cycle-15/role-fits/compressed-1-0.npz",
+        "sha256": "8c4ad8b0e8d3018cca920f48e79542031941bf4cb3f1bc63a936ae027dab6fb5",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:d1c96498ce9bd7222e114b281a090b896f98e8254d2d0348c37bdfc4e22661f4",
+        "width": "compressed",
+        "dimensions": 188,
+        "parameters": 6048,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 0.6606426239013672,
+        "regularization": 1,
+        "seed": 0
+      },
+      "compressed-10-0": {
+        "path": ".semantic/cycle-15/role-fits/compressed-10-0.npz",
+        "sha256": "feb91dd2ce6fcd8dfa40ba0a82b144e2bf23e7afa6689b7495fa9cebcc926ba2",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:b3ac17fcf408292f6c7006057c372e4c16121ee7696734cd8c3036db6956de81",
+        "width": "compressed",
+        "dimensions": 188,
+        "parameters": 6048,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 0.2915871385484934,
+        "regularization": 10,
+        "seed": 0
+      },
+      "compressed-100-0": {
+        "path": ".semantic/cycle-15/role-fits/compressed-100-0.npz",
+        "sha256": "c0b80ef13a6a5da6fb2a01f0aacadb6a97c0cb9af1ff8f05599d6336aae32d8f",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:2163f9fa0fce6c0c3c3fb50a9d994126b8328be7074d2650c5be06974b6c3205",
+        "width": "compressed",
+        "dimensions": 188,
+        "parameters": 6048,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 0.17930387519299984,
+        "regularization": 100,
+        "seed": 0
+      },
+      "full-1-0": {
+        "path": ".semantic/cycle-15/role-fits/full-1-0.npz",
+        "sha256": "1c23e9492a9ee4391743b4d820717f79f00bd480be31627ca82300262f363bde",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:f7c98186a9a8bfe459264bc9c90d8bcad29ac36fd3087210f2feadbdc70e4513",
+        "width": "full",
+        "dimensions": 4156,
+        "parameters": 133024,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 20.674996422603726,
+        "regularization": 1,
+        "seed": 0
+      },
+      "full-10-0": {
+        "path": ".semantic/cycle-15/role-fits/full-10-0.npz",
+        "sha256": "832a19946067bddf4b0dc71653d1822e3ce419151193704d85da0f995c49759c",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:8acc6265e134da44cef5a8ac786703a24ad3f6569820e0662133091ef7c60c68",
+        "width": "full",
+        "dimensions": 4156,
+        "parameters": 133024,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 18.834887573495507,
+        "regularization": 10,
+        "seed": 0
+      },
+      "full-100-0": {
+        "path": ".semantic/cycle-15/role-fits/full-100-0.npz",
+        "sha256": "feac0ee316f055d83c4e0220942f620038a9d58ff57700f7f1ee5cbac870bf00",
+        "contract": "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8:d96692196bc6fbb6008af4ec652e1b876e4ec680d1d579a44ce9a52ab1409aa8",
+        "width": "full",
+        "dimensions": 4156,
+        "parameters": 133024,
+        "classes": [
+          "ARG0",
+          "ARG1",
+          "ARG2",
+          "ARG3",
+          "ARG4",
+          "ARGM-ADJ",
+          "ARGM-ADV",
+          "ARGM-CAU",
+          "ARGM-CXN",
+          "ARGM-DIR",
+          "ARGM-DIS",
+          "ARGM-EXT",
+          "ARGM-GOL",
+          "ARGM-LOC",
+          "ARGM-LVB",
+          "ARGM-MNR",
+          "ARGM-MOD",
+          "ARGM-NEG",
+          "ARGM-PRD",
+          "ARGM-PRP",
+          "ARGM-PRR",
+          "ARGM-REC",
+          "ARGM-TMP",
+          "C-ARG1",
+          "C-ARG2",
+          "C-ARGM-CXN",
+          "R-ARG0",
+          "R-ARG1",
+          "R-ARGM-ADV",
+          "R-ARGM-CAU",
+          "R-ARGM-LOC"
+        ],
+        "seconds": 18.706375604495406,
+        "regularization": 100,
+        "seed": 0
+      }
+    },
+    "cache_receipt_sha256": "04b1a941d614df63d24e6edcf1dd749ddd2c40e756c30b04be3634c8d6ee5308",
+    "training_rows": 19591,
+    "forwards": 0
+  },
+  "missing": "Interrupted operation tails and unit-test forward counters unavailable; failed startup before model use is not inferred as measured compute zero. Report generation and bookkeeping CPU are not independently sampled. No isolated latency claim from ordered shared-encoder development arms.",
+  "data_notice": "cycle-15-data-notice.md"
+}
