@@ -15,8 +15,14 @@ class IntegratedPipeline(JointPipeline):
         super().__init__(*args, **kwargs)
         if profile["effective"]["role_local"]["scorer"] != "frozen":
             from .role_evidence import RoleScorer
+            from .role_decisions import RoleReadout
 
-            self.role_scorer = RoleScorer.load(profile["paths"]["role"])
+            cls = (
+                RoleReadout
+                if profile["effective"]["schema_version"] == 2
+                else RoleScorer
+            )
+            self.role_scorer = cls.load(profile["paths"]["role"])
         self.composition = profile["effective"]["role_local"]["assignment"]
         if "relation_evidence" in profile["paths"]:
             from .relation_evidence import EvidencePredicate
@@ -75,6 +81,12 @@ class IntegratedPipeline(JointPipeline):
         return atoms, remove
 
     def prepare_operation(self, message, work, budget):
+        if (
+            self.profile["effective"]["schema_version"] == 2
+            and self.role_scorer is not None
+            and work[3] == "compose"
+        ):
+            return self._prepare_role15(message, work, budget)
         if self.role_scorer is not None and work[3] == "compose":
             from .role_evidence import token_rows, candidates, features
             from .composition import event_frames
@@ -152,6 +164,106 @@ class IntegratedPipeline(JointPipeline):
                 self._current_role_key = None
         return super().prepare_operation(message, work, budget)
 
+    def _prepare_role15(self, message, work, budget):
+        from .role_decisions import candidates, features, assign
+        from .role_evidence import token_rows
+        from .composition import event_frames
+        from .atomspace import canonical
+
+        policy = self.profile["effective"]["role_local"]
+        key = identity("role-frame-cache-v15", message.content, self.profile["id"])
+        if key not in self._role_frames:
+            doc = self.extractor.parse(message)
+            frames, _ = event_frames(doc)
+            rows = self.rows(message.message_id)
+            pairs = [
+                (f["trigger"], h)
+                for f in frames
+                for h in candidates(doc, rows, f["trigger"], policy["candidates"])
+            ]
+            vectors = self.encoder.encode(message.content, token_rows(doc), budget)[0][
+                "mean-prefix"
+            ]
+            x = features(doc, pairs, vectors, self.role_scorer.width)
+            scores = self.role_scorer.alternatives(x)
+            historical = self.role_scorer.predict(x)
+            decisions, by_trigger = {}, {}
+            for (trigger, head), e, old in zip(pairs, scores, historical):
+                by_trigger.setdefault(trigger, []).append((head, e, old))
+            learned, records = [], []
+            for frame in frames:
+                trigger = frame["trigger"]
+                values = by_trigger.get(trigger, [])
+                heads = [v[0] for v in values]
+                if policy["decision"] == "historical":
+                    kept = sorted(
+                        (v for v in values if v[2][1] > 0),
+                        key=lambda v: (-v[2][1], v[0]),
+                    )[:8]
+                    roles = [("external:" + v[2][0], v[0]) for v in kept]
+                    alternatives = []
+                    receipt = dict(
+                        solver="historical-positive-top8",
+                        admitted_heads=len(heads),
+                        output_heads=len(kept),
+                    )
+                else:
+                    best, alternatives, receipt = assign(
+                        doc,
+                        trigger,
+                        heads,
+                        [v[1] for v in values],
+                        policy["assignment"],
+                    )
+                    roles = [
+                        ("external:" + label, h)
+                        for h, c in zip(heads, best)
+                        for label in c["roles"]
+                    ]
+                learned.append(dict(frame, roles=roles))
+                decisions[trigger] = [
+                    (h, old[0], old[1], old[2]) for h, _, old in values
+                ]
+                records.append(
+                    dict(
+                        trigger=trigger,
+                        heads=heads,
+                        evidence=[e for _, e, _ in values],
+                        selected_roles=roles,
+                        alternatives=alternatives,
+                        receipt=receipt,
+                    )
+                )
+            self._role_frames[key] = (learned, decisions, records)
+            while len(self._role_frames) > 8:
+                self._role_frames.pop(next(iter(self._role_frames)))
+        self._current_role_key = key
+        try:
+            # Call the base composer directly: Cycle14's head filter must not rerun.
+            ticket = JointPipeline.prepare_operation(self, message, work, budget)
+            record = dict(
+                contract="role-assignments-v15",
+                profile=self.profile["id"],
+                source_version=self.version(message.message_id),
+                context=message.conversation_id,
+                model=self.role_scorer.contract,
+                frames=self._role_frames[key][2],
+                evidence_kind="SOURCE_OCCURRENCES_AND_UNCALIBRATED_MODEL_SCORES",
+            )
+            ticket["add"].append(
+                [
+                    "Proposal",
+                    identity("role-assignments-v15", work, self.profile["id"]),
+                    "ROLE_ASSIGNMENTS_V15",
+                    message.message_id,
+                    canonical(record),
+                    "HYPOTHESES_NOT_SUPPORT",
+                ]
+            )
+            return ticket
+        finally:
+            self._current_role_key = None
+
     def _event_frames(self, doc):
         key = getattr(self, "_current_role_key", None)
         if key is not None:
@@ -169,7 +281,13 @@ class IntegratedPipeline(JointPipeline):
             return super().role_candidates(rows, head, chosen)
         from .registration_lattice import ENTITY
 
-        return [r for r in rows if r["head"] == head and set(r["kinds"]) & ENTITY]
+        broad = (
+            self.profile["effective"].get("schema_version") == 2
+            and self.profile["effective"]["role_local"]["candidates"] == "registered"
+        )
+        return [
+            r for r in rows if r["head"] == head and (broad or set(r["kinds"]) & ENTITY)
+        ]
 
     def role_unary(self, row, token, chosen, scores):
         key = getattr(self, "_current_role_key", None)
@@ -184,6 +302,13 @@ class IntegratedPipeline(JointPipeline):
             ),
             0.0,
         )
+        if (
+            self.profile["effective"]["schema_version"] == 2
+            and self.profile["effective"]["role_local"]["decision"] == "alternatives"
+        ):
+            # The role-level decision already chose attachment. Span binding must
+            # preserve it even when the joint role score rescues a negative unary.
+            evidence = 1.0
         return evidence + float(
             row["components"] == [[token.idx, token.idx + len(token.text)]]
         )

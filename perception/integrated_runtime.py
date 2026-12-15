@@ -290,6 +290,10 @@ def tool(config, action, options, deadline):
         result = space.stats()
     elif action == "claims":
         result = read.current_claims(context)
+    elif action == "answers":
+        from .native_answers import answers
+
+        result = answers(space, context)
     elif action == "paths":
         result = read.contextual_paths(context)
     elif action in {"frames", "normalized"}:

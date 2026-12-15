@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "1e31771663d97d7bea89ddf5238a141cf2b51b28",
+  "baseline_tests": 380,
+  "baseline_test_seconds": 148.77,
+  "source_hashes": {
+    "perception/native_answers.py": "b3da0ec004eaa713732d51e43b964eb91daf781dd7c42dbb52fe9be413bc7332",
+    "perception/role_decisions.py": "247188503fff7d15090b50086a515ab5c70431604985c62ee48eecbc0b7f9c5d",
+    "perception/integrated_grounding.py": "f8b4a25d9af9842cc0a5f6454e88d7b7e165b643f18c8f3a2be76041b3d7d26b",
+    "perception/integrated_profile.py": "a2faa7f06a34df4dd8bf11a84142f62b1914dc80625e7f0a318232f8ccbd3a6d",
+    "experiments/semantic/cycle15_gates.py": "a350e625429cea57fe4a951a4d39a2add81d2db1be85f8d82560ca7554aefd90",
+    "experiments/semantic/cycle15_fits.py": "bc64f11f4f72ac59c5e74a05237ad6d45f8a2f97a08e44ef9d0f01137ac472d3"
+  },
+  "candidates": [
+    "entity",
+    "registered"
+  ],
+  "scope": "same_sentence",
+  "head_cap": 32,
+  "output_cap": 8,
+  "widths": [
+    188,
+    4156
+  ],
+  "regularizations": [
+    1,
+    10,
+    100
+  ],
+  "primary_seed": 0,
+  "threshold": 0,
+  "default_enabled": false,
+  "promotion_enabled": false,
+  "final_access": false
+}

@@ -129,7 +129,12 @@ def load_profile(config):
         requested,
         {"schema_version", "name", "pipeline", "role_local", "encoder", "artifacts"},
     )
-    if requested["schema_version"] != 1 or not requested["name"].startswith("cycle14-"):
+    cycle15 = requested["schema_version"] == 2 and requested["name"].startswith(
+        "cycle15-"
+    )
+    if not cycle15 and (
+        requested["schema_version"] != 1 or not requested["name"].startswith("cycle14-")
+    ):
         raise ValueError("CONFIGURATION: unknown profile schema/name")
     keys(requested["pipeline"], PIPELINE)
     if requested["pipeline"] != PIPELINE:
@@ -137,15 +142,29 @@ def load_profile(config):
     keys(requested["encoder"], ENCODER)
     if requested["encoder"] != ENCODER:
         raise ValueError("CONFIGURATION: incompatible representation/encoder")
-    keys(requested["role_local"], {"selector", "budget", "scorer", "assignment"})
+    keys(
+        requested["role_local"],
+        {"selector", "budget", "scorer", "assignment"}
+        | ({"candidates", "head_cap", "output_cap", "decision"} if cycle15 else set()),
+    )
     role = requested["role_local"]
     if (
         role["selector"] != "syntax"
         or role["budget"] != 64
-        or role["scorer"] not in {"frozen", "syntax", "contextual"}
+        or role["scorer"]
+        not in (
+            {"contextual", "full"} if cycle15 else {"frozen", "syntax", "contextual"}
+        )
         or role["assignment"] not in {"independent", "joint"}
     ):
         raise ValueError("CONFIGURATION: unknown role-local contract")
+    if cycle15 and (
+        role["candidates"] not in {"entity", "registered"}
+        or role["head_cap"] != 32
+        or role["output_cap"] != 8
+        or role["decision"] not in {"historical", "alternatives"}
+    ):
+        raise ValueError("CONFIGURATION: unsupported Cycle15 admission/assignment")
     required = {"selector", "predicate", "encoder"} | (
         {"role"} if role["scorer"] != "frozen" else set()
     )
@@ -196,14 +215,21 @@ def load_profile(config):
                 ):
                     raise ValueError("CONFIGURATION: predicate dimensions/mode")
                 if key == "role":
-                    width = 188 if role["scorer"] == "contextual" else 60
+                    width = (
+                        4156
+                        if role["scorer"] == "full"
+                        else 188
+                        if role["scorer"] == "contextual"
+                        else 60
+                    )
                     if (
                         data["mean"].shape != (width,)
                         or data["scale"].shape != (width,)
                         or data["weight"].shape != (width + 1, len(data["classes"]))
                         or data["attach_weight"].shape != (width + 1,)
                         or not np.isfinite(data["attach_weight"]).all()
-                        or bool(data["contextual"]) != (role["scorer"] == "contextual")
+                        or bool(data["contextual"])
+                        != (role["scorer"] in {"contextual", "full"})
                     ):
                         raise ValueError("CONFIGURATION: role dimensions/context")
                 if key == "relation_evidence" and (
@@ -222,7 +248,9 @@ def load_profile(config):
     effective = copy.deepcopy(requested)
     for key, entry in effective["artifacts"].items():
         entry.pop("path")
-    profile_id = identity("executed-profile-v14", effective)
+    profile_id = identity(
+        "executed-profile-v15" if cycle15 else "executed-profile-v14", effective
+    )
     return dict(
         id=profile_id, effective=effective, paths=paths, requested_path=str(location)
     )

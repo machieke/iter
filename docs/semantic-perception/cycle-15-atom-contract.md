@@ -1,0 +1,9 @@
+# Native answer and role hypothesis contract, version 15
+
+`native-answers-v15` queries existing Proposition + Assertion + Support + Active evidence through the native AtomSpace. It preserves the exact expression, event ID, predicate direction, ordered per-role participant collections, every referenced occurrence/component, source message, assertion/proposition IDs, speaker, polarity, modality, time, attribution, quotation and evidence. Unknown required fields remain unknown. Competing hypotheses are separate from coexisting participants and cannot provide Support. Readback changes no native predicted atoms.
+
+The UP adapter explicitly projects exact token heads and uses declared EVENT_FRAME bindings when present. Without metadata it retains all native participants instead of choosing one nearest span per role. This component projection does not replace the lossless structured contract; full/discontinuous spans and nested expressions remain available there. Generic role-to-PropBank mappings are inherited evaluation heuristics, not universal linguistic identities. UP does not independently annotate scope/world truth.
+
+Opt-in profile schema 2 (`executed-profile-v15`) pins candidate policy, 32-head/eight-output budgets, feature width and historical/alternative decision mode alongside unchanged encoder/global policies. `ROLE_ASSIGNMENTS_V15` is a source-version/context/profile/model qualified Proposal containing all candidate evidence, label choices, final roles, alternative assignments and solver receipts. It is `HYPOTHESES_NOT_SUPPORT`. Existing source-interpretation Assertion/Support semantics are unchanged. Version guards invalidate stale publication; correction retains history and withdraws active support.
+
+Transaction hashes and operational timing are the only rebuild exclusions. Participant, hypothesis, scope, evidence or profile differences cannot be hidden. Profile schema 1 and historical Cycle 14 result/lock files retain their meaning.

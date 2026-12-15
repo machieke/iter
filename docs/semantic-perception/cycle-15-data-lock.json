@@ -1,0 +1,45 @@
+{
+  "status": "UNAVAILABLE_FRESH_COHORT",
+  "target": 96,
+  "minimum": 30,
+  "role": {
+    "untouched_groups": 0,
+    "test_groups": 316,
+    "row_exclusions": {
+      "exposed_source": 2062,
+      "missing_annotation": 15
+    },
+    "untouched_source_hashes": [],
+    "source_sha256": "f511b4b39cf9525945fbb89660757b401d339d2deee805a36c3b4fc9ea2cd8b7"
+  },
+  "relation": {
+    "untouched_groups": 0,
+    "exposed_test_groups": 500,
+    "pinned_audit_sha256": "04733222db1619311ed5c5dfc2c61530066aa61ef10b84edb9895f70423ff7ae"
+  },
+  "train": 256,
+  "calibration": 48,
+  "development": 48,
+  "role_regression15": 54,
+  "relation_regression": 36,
+  "policy": "Reuse C14 train/calibration/development unchanged; all historical finals regression only. No final labels opened for this audit.",
+  "prior_corpus_hashes": {
+    ".semantic/cycle-11/role-corpus.json": "f618e6c35e0af1cbc37af01b7fbda5725f8ab82d71dd462c32244eb4ca5a781e",
+    ".semantic/cycle-12/role-corpus.json": "7665cdfef22d2e142abf20640072d28107faaad8ef6c36aa2ed262e16d0458e8",
+    ".semantic/cycle-13/role-corpus.json": "32ab21118c84443c265b596090fa61cd7127fbdeaa5955c81fb2a660a3dbc0a2",
+    ".semantic/cycle-14/role-corpus.json": "3b0aab6e9058daa7da8fb378c5016b8b42eb3630e730055d59c083bc7922eaf7"
+  },
+  "reused_artifacts": {
+    ".semantic/cycle-14/role-corpus.json": "3b0aab6e9058daa7da8fb378c5016b8b42eb3630e730055d59c083bc7922eaf7",
+    ".semantic/cycle-14/role-final-labels.json": "4c9117476ffb9dd405c8dc46d3035a6f81d3a6b900cd7134b70deb7e2cb273b0",
+    ".semantic/cycle-14/role-manifest.json": "562c8ab24f6b3ecef9f1413565aa31269f6883e5004516214ff6a3630fb13c68",
+    ".semantic/cycle-14/component-corpus.json": "83ba7255c76620b23dc3d9d150b327bd8c7d9c64f0f62e92611b7b51d6d20a07",
+    ".semantic/cycle-14/component-final-labels.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".semantic/cycle-14/component-manifest.json": "dc0910ad272558b8e2d2661443522544f68ead3942139a9dc998902505ad8f68"
+  },
+  "annotation": {
+    "reviewed_messages": 0,
+    "reviewed_sequences": 0,
+    "status": "BLOCKED_ANNOTATION"
+  }
+}

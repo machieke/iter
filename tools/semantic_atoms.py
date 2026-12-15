@@ -1,6 +1,6 @@
 """Read actual contextual atoms from the opt-in local PeTTa service."""
 
-DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, frames, normalized, paths, history, occurrences, selected, unselected, query, evidence, attention, refine, or pln; payload: JSON object. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
+DESCRIPTION = "Query experimental contextual AtomSpace. action: status, claims, answers, frames, normalized, paths, history, occurrences, selected, unselected, query, evidence, attention, refine, or pln; payload: JSON object. answers returns complete source-qualified native event bindings, scope and active evidence. Claims are revisable observations, not verified facts. refine schedules bounded worker progress."
 
 
 def run(action, payload):
