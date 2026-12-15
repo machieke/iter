@@ -6,6 +6,8 @@ import os
 import signal
 import stat
 import time
+import hashlib
+import subprocess
 from pathlib import Path
 from . import cycle8_resources as engine
 from .cycle14_supervise import cpu_sample
@@ -103,6 +105,25 @@ def main():
     if a.cwd:
         os.chdir(a.cwd)
     command = a.command[1:] if a.command[:1] == ["--"] else a.command
+    source_files = [
+        *Path("perception").glob("*.py"),
+        *Path("experiments/semantic").glob("cycle15*.py"),
+        Path("tools/semantic_atoms.py"),
+        Path("utils.py"),
+        Path("iter.metta"),
+    ]
+    save(
+        jobs / (a.name + ".sources.receipt"),
+        dict(
+            source_hashes={
+                str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files
+            },
+            worktree_status=subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True
+            ),
+            captured_before_launch=True,
+        ),
+    )
     try:
         engine.run(root, a.name, command, a.inference, min(a.timeout, available))
     finally:

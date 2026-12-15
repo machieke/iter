@@ -561,7 +561,8 @@ class JointPipeline(LazyPipeline):
             groups.append(
                 sorted(alternatives, key=lambda r: (-role_scores[r["id"]], r["id"]))[:8]
             )
-        assigned, receipt = role_assignment(groups, role_scores, self.composition)
+        span_method = getattr(self, "span_composition", self.composition)
+        assigned, receipt = role_assignment(groups, role_scores, span_method)
         extra.append(
             [
                 "Proposal",
@@ -630,7 +631,7 @@ class JointPipeline(LazyPipeline):
                         head,
                         [r["id"] for r in ranked],
                         "UNKNOWN",
-                        self.composition,
+                        span_method,
                     ],
                     "NOT_INDEPENDENT_SUPPORT",
                 ],

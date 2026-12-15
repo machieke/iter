@@ -24,6 +24,11 @@ class IntegratedPipeline(JointPipeline):
             )
             self.role_scorer = cls.load(profile["paths"]["role"])
         self.composition = profile["effective"]["role_local"]["assignment"]
+        if (
+            profile["effective"]["schema_version"] == 2
+            and profile["effective"]["role_local"]["decision"] == "alternatives"
+        ):
+            self.span_composition = "independent"
         if "relation_evidence" in profile["paths"]:
             from .relation_evidence import EvidencePredicate
 
