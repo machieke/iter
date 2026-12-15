@@ -470,7 +470,9 @@ async def run_worker(config, once=False):
         client = AtomClient(
             config_path(config, "atom_socket"),
             timeout=3,
-            trace=lambda r: trace(config, **r),
+            trace=lambda r: trace(
+                config, job_id=getattr(client, "current_job", None), **r
+            ),
         )
         pipeline, profile = build_pipeline(client, config)
         prepare_operation = pipeline.prepare_operation
@@ -502,12 +504,44 @@ async def run_worker(config, once=False):
                 )
 
         pipeline.prepare_operation = traced_prepare
+        register = pipeline.register
+
+        def traced_register(message, budget):
+            began = time.monotonic()
+            ok = False
+            try:
+                result = register(message, budget)
+                ok = True
+                return result
+            finally:
+                trace(
+                    config,
+                    phase="registration",
+                    job_id=message.message_id,
+                    started=began,
+                    seconds=time.monotonic() - began,
+                    ok=ok,
+                )
+
+        pipeline.register = traced_register
         # Startup is separately measured and charged; no per-tool model loading.
+        trace(config, phase="worker_process_ready", seconds=time.monotonic() - start)
+        began = time.monotonic()
         pipeline.encoder.load()
+        trace(
+            config, phase="model_ready", started=began, seconds=time.monotonic() - began
+        )
+        began = time.monotonic()
         pipeline.extractor.parse(
             Message(
                 "startup", "internal", "runtime", "0", "A worker starts.", "startup", {}
             )
+        )
+        trace(
+            config,
+            phase="parser_ready",
+            started=began,
+            seconds=time.monotonic() - began,
         )
         publish_profile(client, profile)
         client.apply("contextual-seeds-v1", seed_atoms())
@@ -567,6 +601,7 @@ async def run_worker(config, once=False):
                 continue
             last[message.conversation_id] = time.monotonic()
             mid = message.message_id
+            client.current_job = mid
             slices[mid] = slices.get(mid, 0) + 1
             before = pipeline.work(mid)
             count_before = len(before)

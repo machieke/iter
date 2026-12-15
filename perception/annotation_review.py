@@ -372,6 +372,30 @@ def evaluate_graph(space, row, turn_messages, reviewed=True, projections=None):
                     )
                 )
                 continue
+            if expectation.get("contract") == "native-answers-v15":
+                result = evaluate_structured_projection(
+                    space,
+                    row,
+                    turn_messages,
+                    expectation,
+                    supported=item.get("support") == "supported",
+                )
+                records.append(
+                    dict(id=item["id"], section=section, scored=True, **result)
+                )
+                continue
+            if item.get("support") == "supported":
+                records.append(
+                    dict(
+                        id=item["id"],
+                        section=section,
+                        scored=True,
+                        correct=False,
+                        status="PROJECTION_LOSS",
+                        projection_loss="Supported relationships require native-answers-v15 active evidence and complete scope projection",
+                    )
+                )
+                continue
             if not isinstance(expectation.get("pattern"), list) or not isinstance(
                 expectation.get("acceptable_answers"), list
             ):
@@ -405,6 +429,70 @@ def evaluate_graph(space, row, turn_messages, reviewed=True, projections=None):
         projection_losses=sum(bool(r.get("projection_loss")) for r in records),
         records=records,
         queries=evaluate_native(space, row, reviewed, turn_messages),
+    )
+
+
+def evaluate_structured_projection(
+    space, row, turn_messages, expectation, supported=False
+):
+    """Separate post-review adapter; blind labels and partial masks are immutable."""
+    from .native_answers import answers
+    from .atomspace import canonical
+
+    validate_native_prefix(space, row, turn_messages)
+    fields = expectation.get("required_fields", [])
+    required = {
+        "event",
+        "predicate",
+        "bindings",
+        "attribution",
+        "polarity",
+        "modality",
+        "time",
+        "active_evidence",
+        "resolution",
+    }
+    if (
+        not isinstance(fields, list)
+        or not fields
+        or (supported and not required <= set(fields))
+    ):
+        return dict(
+            correct=False,
+            status="PROJECTION_LOSS",
+            projection_loss="Required structured fields or supported scope/evidence omitted",
+        )
+    messages = space.atoms("Message")
+    contexts = {m[2] for m in messages if m[1] in set(turn_messages.values())}
+    values = [a for context in contexts for a in answers(space, context)["answers"]]
+    select = expectation.get("select", {})
+    values = [a for a in values if all(a.get(k) == v for k, v in select.items())]
+    loss = any(
+        any(k not in a for k in fields) or (supported and not a["active_evidence"])
+        for a in values
+    )
+    actual = [{k: a.get(k, "UNSUPPORTED_FIELD") for k in fields} for a in values]
+    acceptable = expectation.get("acceptable_answers", [])
+    valid = all(
+        isinstance(option, list)
+        and all(isinstance(a, dict) and set(a) == set(fields) for a in option)
+        for option in acceptable
+    )
+    correct = bool(
+        valid
+        and acceptable
+        and not loss
+        and any(
+            sorted(map(canonical, actual)) == sorted(map(canonical, v))
+            for v in acceptable
+        )
+    )
+    return dict(
+        correct=correct,
+        status="EVALUATED",
+        actual=actual,
+        contract="native-answers-v15",
+        **({"projection_loss": "Unsupported required field"} if loss else {}),
     )
 
 

@@ -15,6 +15,9 @@ CONTRACT = "native-answers-v15"
 
 def answers(space, context):
     occurrences = {a[1]: a for a in space.atoms("Occurrence")}
+    annotations = defaultdict(set)
+    for atom in space.atoms("Annotation"):
+        annotations[atom[1]].add(atom[2])
     evidence = {a[1]: a for a in space.atoms("Evidence")}
     references = defaultdict(list)
     for atom in space.atoms("Reference"):
@@ -25,12 +28,18 @@ def answers(space, context):
                     occurrence=own[1],
                     message=own[2],
                     components=own[3],
-                    kinds=own[5],
+                    kinds=sorted(annotations[own[1]])
+                    if annotations[own[1]]
+                    else own[5],
                     binding=atom[3],
                 )
             )
     messages = {a[1]: a for a in space.atoms("Message") if a[2] == context}
-    proposals = [p for p in space.atoms("Proposal") if p[3] in messages]
+    own_ids = {oid for oid, o in occurrences.items() if o[2] in messages}
+    proposals = [
+        p for p in space.atoms("Proposal") if p[3] in messages or p[3] in own_ids
+    ]
+    identity_bindings = {p[3]: p for p in proposals if p[2] == "IDENTITY_BINDING"}
     hypotheses = [
         p
         for p in proposals
@@ -43,8 +52,10 @@ def answers(space, context):
             "PREDICATE_ALTERNATIVES",
             "UNRESOLVED_REFERENCE",
             "JOINT_ASSIGNMENT",
+            "IDENTITY_BINDING",
         }
     ]
+    hypotheses.extend(a for a in space.atoms("Hypothesis") if a[6] in messages)
     result = []
     for claim in AtomPipeline(space).current_claims(context):
         expr, assertion = claim["expression"], claim["assertion"]
@@ -77,6 +88,22 @@ def answers(space, context):
         ev = evidence.get(eid)
         own = occurrences.get(ev[3]) if ev else None
         unresolved = any(b["participant"] == "UNKNOWN" for b in bindings)
+        for binding in bindings:
+            binding["identity_alternatives"] = [
+                h
+                for h in hypotheses
+                if h[0] == "Hypothesis"
+                and any(h[2] == o["occurrence"] for o in binding["occurrences"])
+            ]
+            pronouns = [o for o in binding["occurrences"] if "PRON" in o["kinds"]]
+            if pronouns and not str(binding["participant"]).startswith("speaker:"):
+                unresolved = unresolved or any(
+                    identity_bindings.get(
+                        o["occurrence"], [None, None, None, None, [None, "UNRESOLVED"]]
+                    )[4][1]
+                    == "UNRESOLVED"
+                    for o in pronouns
+                )
         result.append(
             dict(
                 contract=CONTRACT,
@@ -98,7 +125,15 @@ def answers(space, context):
                 resolution="UNRESOLVED"
                 if unresolved
                 else "SOURCE_QUALIFIED_INTERPRETATION",
-                hypotheses=[p for p in hypotheses if p[3] == assertion[2]],
+                hypotheses=[
+                    p
+                    for p in hypotheses
+                    if (
+                        p[6] == assertion[2]
+                        if p[0] == "Hypothesis"
+                        else p[3] == assertion[2] or p[3] in own_ids
+                    )
+                ],
             )
         )
     return dict(
