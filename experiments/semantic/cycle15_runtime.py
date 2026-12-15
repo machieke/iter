@@ -211,6 +211,17 @@ def main_expectations(scenario):
     ]
 
 
+def derivation_withdrawn(before, after, source_groups):
+    """PLN stamps native Support source groups, not per-assertion Evidence IDs."""
+    return (
+        before.get("premises", 0) > 0
+        and bool(set(source_groups).intersection(before.get("stamps", [])))
+        and after.get("premises") == 0
+        and after.get("answer") == "()"
+        and not after.get("stamps")
+    )
+
+
 def fixtures(output, profile=None):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -560,14 +571,11 @@ def fixtures(output, profile=None):
                 active = {a[1] for a in space.atoms("Active")}
                 derived_before = (pln_before or {}).get("result", {})
                 derived_after = (pln_after or {}).get("result", {})
-                derivation_withdrawn = (
-                    derived_before.get("premises", 0) > 0
-                    and bool(
-                        old_evidence.intersection(derived_before.get("stamps", []))
-                    )
-                    and derived_after.get("premises") == 0
-                    and derived_after.get("answer") == "()"
-                    and not derived_after.get("stamps")
+                source_groups = {
+                    a[4] for a in space.atoms("Support") if a[1] in old_evidence
+                }
+                derived_withdrawal = derivation_withdrawn(
+                    derived_before, derived_after, source_groups
                 )
                 history = all(
                     any(a[1] == e for a in space.atoms("Evidence"))
@@ -583,11 +591,13 @@ def fixtures(output, profile=None):
                         withdrawn=not old_evidence & active,
                         unrelated_preserved=same,
                         history_preserved=history,
-                        derivation_withdrawn=derivation_withdrawn,
+                        derivation_withdrawn=derived_withdrawal,
+                        source_groups=sorted(source_groups),
+                        correction_contract="support-source-group-v15.1",
                         passed=not old_evidence & active
                         and same
                         and history
-                        and derivation_withdrawn,
+                        and derived_withdrawal,
                     )
                 )
                 snapshot = sorted(map(canonical, space.atoms()))

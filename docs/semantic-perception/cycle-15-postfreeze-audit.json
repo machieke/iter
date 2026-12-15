@@ -1,0 +1,12 @@
+{
+  "frozen_revision": "abd09fd9e18a0af94b09058de379733dfb3cbaf8",
+  "changed_file": "experiments/semantic/cycle15_runtime.py",
+  "frozen_sha256": "518a05a2427d5e252d87e450c190ede92ec3688e2fa9a036cd346c320356a02f",
+  "corrected_sha256": "c1d80168eb18f348c56b483bcc6d23051cc830f865487e62ccd4b2d2a2595b34",
+  "scope": "Fixture dependency checker only; no model, native semantics, answer checker, component projection or actual-main decision changed. Runtime matrix continues from the immutable frozen checkout.",
+  "reason": "PLN stamps Support source-observation groups; the frozen strict fixture compared them directly with Evidence IDs. Corrected checker follows the native Support join.",
+  "validation": ".semantic/cycle-15/corrected-provenance-verification.json",
+  "original_receipts_preserved": true,
+  "structured_gate": "FAIL unchanged",
+  "supplemental_selected_refit": ".semantic/cycle-15/retained-profile-numerical/results.json"
+}
