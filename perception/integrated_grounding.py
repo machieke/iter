@@ -233,6 +233,9 @@ class IntegratedPipeline(JointPipeline):
                     dict(
                         trigger=trigger,
                         heads=heads,
+                        occurrence_ids=[
+                            [r["id"] for r in rows if r.get("head") == h] for h in heads
+                        ],
                         evidence=[e for _, e, _ in values],
                         selected_roles=roles,
                         alternatives=alternatives,
@@ -252,18 +255,35 @@ class IntegratedPipeline(JointPipeline):
                 source_version=self.version(message.message_id),
                 context=message.conversation_id,
                 model=self.role_scorer.contract,
-                frames=self._role_frames[key][2],
+                frames=[
+                    dict(
+                        frame,
+                        receipt={
+                            k: v for k, v in frame["receipt"].items() if k != "seconds"
+                        },
+                    )
+                    for frame in self._role_frames[key][2]
+                ],
                 evidence_kind="SOURCE_OCCURRENCES_AND_UNCALIBRATED_MODEL_SCORES",
             )
             ticket["add"].append(
                 [
                     "Proposal",
-                    identity("role-assignments-v15", work, self.profile["id"]),
+                    identity(
+                        "role-assignments-v15",
+                        message.message_id,
+                        self.version(message.message_id),
+                        self.profile["id"],
+                    ),
                     "ROLE_ASSIGNMENTS_V15",
                     message.message_id,
                     canonical(record),
                     "HYPOTHESES_NOT_SUPPORT",
                 ]
+            )
+            ticket["detail"]["role_decision_seconds"] = sum(
+                frame["receipt"].get("seconds", 0)
+                for frame in self._role_frames[key][2]
             )
             return ticket
         finally:
