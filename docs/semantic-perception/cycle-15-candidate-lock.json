@@ -1,0 +1,40 @@
+{
+  "policies": [
+    "entity",
+    "registered"
+  ],
+  "scope": "same_sentence",
+  "ranking": "absolute token distance then token index",
+  "head_cap": 32,
+  "output_cap": 8,
+  "global_policy": {
+    "selection": "high-recall",
+    "span_budget": 512,
+    "selector": "greedy",
+    "selected_budget": 64,
+    "selection_factor": 0.25,
+    "composition": "joint",
+    "identity_policy": "selected",
+    "antecedent_limit": 16,
+    "relation_policy": "global",
+    "neighborhood_budget": 256,
+    "neighborhood_fanout": 16,
+    "policy": "fifo",
+    "feedback": true,
+    "use_priors": false,
+    "predicate_features": "linear"
+  },
+  "role_policy": {
+    "selector": "syntax",
+    "budget": 64,
+    "scorer": "contextual",
+    "assignment": "independent"
+  },
+  "composition_cap": 16,
+  "composition_scope": "current trigger/view",
+  "composition_causal_losses_on_learned_path": 0,
+  "exact_limit": 4096,
+  "beam_width": 8,
+  "alternatives": "top two role labels, unattached/unresolved, coexisting top-two option if both scores>.5",
+  "higher_cap_diagnostic": false
+}

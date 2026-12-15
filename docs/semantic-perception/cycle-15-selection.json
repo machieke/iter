@@ -1,0 +1,749 @@
+{
+  "selected": "context-10-0/independent",
+  "comparator": "context-10-0/independent",
+  "operational_reference": "reference",
+  "selected_profile": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/frozen-profiles/context-10-0-independent.json",
+  "profile_id": "executed-profile-v14:11727d81a0a79d7bc430c3f624174aba93f910a4f6def89d6bc209eeff80081b",
+  "profiles": {
+    "reference": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/frozen-profiles/reference.json",
+    "context-10-0/independent": "/home/purplezky/work/takopi/iter/.semantic/cycle-15/frozen-profiles/context-10-0-independent.json"
+  },
+  "base": "1e31771663d97d7bea89ddf5238a141cf2b51b28",
+  "selection_source_revision": "f988b69aa8aa3e01ff3149de64d38bad0899c823",
+  "source_hashes": {
+    "perception/worker.py": "770bc83ff36af2c81451403ebb9fd45164669f8a0bc8d8d9a443a485bfcbd207",
+    "perception/joint_grounding.py": "0820564f422e0313561135908ba9a2d2cab6dcdf157655f96fe68ab8178c7f3c",
+    "perception/relation_encoder.py": "06a04659f9bcf24dfda0a727f64bef94b66fa650287b861a95a19f482813a844",
+    "perception/registration_lattice.py": "62f04efd967d6274214c858c8af6812e8a61bc76162740d274097bb75604580c",
+    "perception/relation_evidence.py": "6a32b30112a71f3f0fada2c0a9469d6693fd949eefff134c26591e837f30e8e3",
+    "perception/native_answers.py": "df73a4943b0257c0df7220d6fbd15d9858698db0bba0a5b562a87b9f6fdf3af6",
+    "perception/independent_encoder.py": "519005dd8b4fced429eb1ef382cb66f1f5c4318069314edf2bd7d48cb1481d1e",
+    "perception/memory.py": "a43f35be817c2ddc0f5d19136e168e189b732fb9e36a07d3c58075844f3eaf3c",
+    "perception/atom_worker.py": "b58c8a7fa44dc6b471f493241ef01cff973b60647d7bb3f2a5987581a0c565b7",
+    "perception/context.py": "88367714d340da60a1eec5e0a5c91bf73b526edb8e990c179874c651aedb88be",
+    "perception/experience.py": "a5adf08e889d21d1010ea19c4160586598295a8c16b434ac3450533e31e29b87",
+    "perception/readout.py": "cffcd25054539d89b42e444d16b987c88f508fa66b512153b38786e32d7570c8",
+    "perception/contracts.py": "18f91152057e57d16ef3ba838cc3c5ac87e301420801a1a982202f4525daed8c",
+    "perception/constrained_observations.py": "77c7adac8ca873fbf38e450b2330bdf4974544b7b28641e34fe0a58d6c16e7e9",
+    "perception/event_relation_encoder.py": "f8b5f91d852b0ee7070d6b7a0e2c3c2c6687dbe86e05d8aa8076717b4fbd0f21",
+    "perception/evidence.py": "2feb6c3eecd751dbace85416e887262a8a41f6858fd7a90ef656c0b7444248d2",
+    "perception/annotation_review.py": "b5364f563b9249b0b18a998f72e869e5c7f409daea90f08af00a3455e188172c",
+    "perception/atom_pipeline.py": "d908807039a37ed296a7918fb760835afaec29293bf98a4afde87f9b90be7bd1",
+    "perception/atom_views.py": "b95309bf0295b19ee160408d93761637de0d9c19096dd0d387016c568fed02d8",
+    "perception/evaluation.py": "72b313189cc29cf53bf07b1a571f3fd7fcdddda963867ab4935825f9b48fae19",
+    "perception/joint_identity.py": "483f5b7d24a4d757bef7c3a5454f45bbd21fc4d082c1b9f3257c3a385269475a",
+    "perception/atom_lattice.py": "f696461a8431527827e5b482a4dc47838fbd696e9f0875d8191f19873e930045",
+    "perception/integrated_profile.py": "f352108d36f8575c3eef5ed7ba99476030e3cc843315009084da4be6dd7aa3f6",
+    "perception/indexed_ledger.py": "1afe1a7af3b4fe1f2bc9fc904f23fbc9b65f87bac35fa26a0f841fd328b9fcd9",
+    "perception/scheduling.py": "e8fe45b947087aef2c56246c74e998bee373ef60e6ccc5223f2205cf51c99593",
+    "perception/identity_ranking.py": "e45be3f89ec2ebbb349dae57b08e7fab2d9d3b3498c5906089d42582a9f6c8e5",
+    "perception/integrated_grounding.py": "ffb851d413511660dbe333cbad53715b7da46a9a0749b5f4af3f8f2ac13509ee",
+    "perception/learned_coreference.py": "f8a91f88abd577be336d00695aa09e226f0d8b8ebf8a9ab55c634b8088d98076",
+    "perception/active.py": "7840cde9a0e1234e5d1fc9ae53fcd25b4c8e5d4abe8296612deea87dea05748a",
+    "perception/transfer.py": "e42f6faa34c62ab4e23818112eaf4281b90541618f951b8056e9f2ecfb6bbf34",
+    "perception/alignment.py": "89befbc375589e55989056a21acf6a41253cce0abfde9dae7ed47d7d7ec5b74d",
+    "perception/metric_learning.py": "ae330aa08826fae67e975d4ab8cc3b7351f2e08657057b9ca89a580d40223b94",
+    "perception/late_chunking.py": "aa7e08917f845a49c7fe71b09bc14ad05c356c9eea175380db24a9947410b655",
+    "perception/composition.py": "fcd948c95890ddd5d98df30b1ad80bcc39e625924ca85cdeee8024641cbbe4f2",
+    "perception/__init__.py": "a41cef52af9c0adf574d02e29d868ab46389b7ce2c5dfda07ed3b47be3e092e2",
+    "perception/atom_service.py": "10c0ce22b244c4799439abe3e061e154f630cc679ba54ac4f490dd635412edbf",
+    "perception/semantic_neighborhoods.py": "1f3ed26453991b1c45d298f2534598ebe78e209197897a57e906a3598f1ea9d8",
+    "perception/factor_graph.py": "bac649e0aaf2575a60ed479d046c8ba24c3cc705d2a0c7fe858d3ba2bd056d6e",
+    "perception/integrated_runtime.py": "da343d4669a2aace6f9486e797289cd6825407e8fe7e7c2d973aab200aff9416",
+    "perception/providers.py": "cfeecc35a0b18ee8c08029eb52f9df6397b6db92ba7a4a3143f58c5ddcdf5b55",
+    "perception/atomspace.py": "333995ee7b8e90449745ca60dc30196b25fc6468514543bf682092e470d3333c",
+    "perception/candidate_calibration.py": "e2ae69f0a5cafa7a65f62e38277acc45726438ce8a585c0148a742785cdcb23c",
+    "perception/lazy_encoder.py": "2dee0c9d1427d99615974f0ef958a61e40e24d50e2ddb09c7e2c08c4cbc2b81a",
+    "perception/joint_constraints.py": "233e409710f89b96e42615c4121c7d1ab1810545276c251fe09134da3e5198b9",
+    "perception/semantic_selection.py": "24a6644ab0bfdf75be01a3c06304ca162ca19a4eb86f681354d19c4babd82f71",
+    "perception/event_relations.py": "d4484afc71a4171245538a90384ee5cc18c78c0c0742100017cc14608214e5a1",
+    "perception/role_evidence.py": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+    "perception/__main__.py": "002bc83d27e3b136187e34a9ca64bc64dfb85b870513fe29fa6301d6913a9d81",
+    "perception/context_attention.py": "e7721dce26ff6f19da08e52e6d6771d6c9150dc0fe41a5891dc73a445d988ed4",
+    "perception/context_relations.py": "07e9c9152a1f2bc0fa805b1dc284c8ac630356a97b0b0cfcc9fa8d6f489eb8c8",
+    "perception/derived.py": "f94bfd94782a010a0595555655983140d3ebb200ec42609641ca79f4a53608da",
+    "perception/representations.py": "9be12c67ebc4737d7a2c9c14c50bbe8e842707cacb27ff0d2ff3389b1bc43b6d",
+    "perception/lazy_grounding.py": "1e4f29e2c6f46378cbeff971464c77527a560f2a9a1860b8026ec67dffad4845",
+    "perception/candidate.py": "e70c557a311974f94620de24dab74a3b503eddefd6239eb0867ad8e81fb3e6dd",
+    "perception/pipeline.py": "03ed7bd56b4f2e7572881f18f63ae40f9cf235f119c74bf8507797204013d69d",
+    "perception/journal.py": "3eee42b4d2740dd8bd02907238323667cbacecd1a80d14a79e74fc37ad81f1bf",
+    "perception/anytime.py": "a45f225e9f29b881f41626b485761bcef994af2730fd7707648941b5719c9cba",
+    "perception/contextual.py": "9bcd9447de8f21d75883cc09b644a95f6d135f45297d5de1ee7f26f24705a344",
+    "perception/spectral.py": "f3db17809c58dc7e841b1dc6ea8682405ad17ac29919399a6c1176b151f907ae",
+    "perception/encoders.py": "420fac90442c249ec4c230e3de363ea84c123124a77121af3755346b65027852",
+    "perception/structured_observations.py": "baa517062916854fbe048add5b51ee27e66bad4cbf318ae7b8b9d698e3df2e2c",
+    "perception/paired_checkpoint.py": "a3e33aaee82605e596f6cf1089f8af6e5e44444db0c0a03fe6c31971729beace",
+    "perception/registration_relations.py": "72341bd715bf94f2b0972f4227348f4d93536c6c1d4a6bed5e0e78b80177f002",
+    "perception/concept_memory.py": "61bf2687f6ed06545403ff1b565004e51a0068e09c29ef3374b0f3cb0ee54a43",
+    "perception/integration.py": "e852b47c6edfca165a4458a55254e177d11b7acd7e94cc280587e0cb574ce957",
+    "perception/observations.py": "45a464af418fe6e335982a1ec224f529ab7afb6f4081d3ed9cc827a411e2fdd1",
+    "perception/calibration.py": "0b7fb3a1b0f3399bdc40e02f472e355dda789e25165f29d3bd78953728b02a14",
+    "perception/pln.py": "80742585eb78b6c82c7697b57c3dc2d5b556f9a6a234eaba966954607ce724a5",
+    "perception/role_decisions.py": "330e6fda994d61dd0eae9803ab69800898a0b9b1b9fe5957a7b24d6386a96673",
+    "perception/joint_relations.py": "6c0dfaa641a598069b5fcf2ff4a011f58894dd3b18c5495f7d1a6b0df933eba6",
+    "perception/storage.py": "86933a71eaeef9e2287a751b76d74d93047c43644b9cc4486231530a9cabe223",
+    "experiments/semantic/cycle15_mechanisms.py": "c6b83ec79bdc5a442f804113878eeba01f1a8f04bb13b927ddc46113ff5c09f2",
+    "experiments/semantic/cycle15_data.py": "51201893e8ecae3d21063f9f95eaeb646733f82a01096a21c25914077e843bd7",
+    "experiments/semantic/cycle15_fits.py": "bc64f11f4f72ac59c5e74a05237ad6d45f8a2f97a08e44ef9d0f01137ac472d3",
+    "experiments/semantic/cycle15_reconcile.py": "d13fdda1fd23aff89aa7e2aa9f6511e0cc91379f2f61e6512ac8aedf23656274",
+    "experiments/semantic/cycle15_select.py": "9c5bee7840425961cdc3686e02b778080c462c041047ece5134543bbe8cf4644",
+    "experiments/semantic/cycle15_matrix.py": "fbf047db1165f9784070411ff19fd3ea9e68f62e33f276d1ef4f1f3e551be2bc",
+    "experiments/semantic/cycle15_audit.py": "c641fd28ef2b668984d4c0acccd1c727e7333a46b722ba826301b62ba349d0c6",
+    "experiments/semantic/cycle15_verify.py": "e0b2388d58e82115b1ebd37ad00c1c0f54475b51b22e82526271c5fa88dcc451",
+    "experiments/semantic/cycle15_agent.py": "72883aa739b723cbe08dfdf5ed7c293b6fa47a414e6e76c5e7a05ad97de58e52",
+    "experiments/semantic/cycle15_supervise.py": "9b5470cee5a6e8b65259560168d1503ce70240cc5a42fed394f2e87805c4643a",
+    "experiments/semantic/cycle15_annotations.py": "7e6e4aee0497e0c29497246d5b9998c60f443434ccc09b19fdecd0909db39977",
+    "experiments/semantic/cycle15_runtime.py": "518a05a2427d5e252d87e450c190ede92ec3688e2fa9a036cd346c320356a02f",
+    "experiments/semantic/cycle15_common.py": "0db9a2b7853fea091d7c0efa74dcba4524ac5c21da6287b83cd29a413e09fa7a",
+    "experiments/semantic/cycle15_roles.py": "6711c11790beeca2fa45178dc82b70e7217f1a8cacdc0de1bd67346a3ac84e24",
+    "experiments/semantic/cycle15_relations.py": "982db245494615854e29a2be66f2b6ce0fe07cfdcab3ba0e7c4b3bb8bb258be4",
+    "experiments/semantic/cycle15_gates.py": "a350e625429cea57fe4a951a4d39a2add81d2db1be85f8d82560ca7554aefd90",
+    "tools/semantic_atoms.py": "da79b85d346246a69b0e4e50d5caf89d80fc7e59e78425fe01344de247a73950",
+    "utils.py": "6f56ec739ee221f7867e61e75c0e90cf03f20fe11473076ab2889e0e14e9bc9d",
+    "iter.metta": "82360788866b403cea20bfd85194abdc902a995a7376d79f63bdaab86290464d"
+  },
+  "profile_hashes": {
+    "reference": "c36a6513f5c24dce7adf67142826e0e89055eb7e5575273b76c53b60aa26667b",
+    "context-10-0/independent": "080a1df886a31e3d753c7067a738bd3c7f33cd69685a22c34891364a112a5ac2"
+  },
+  "gates": {
+    "seed": 15,
+    "bootstrap_replicates": 10000,
+    "source_minimum": 30,
+    "alpha": 0.05,
+    "family": [
+      "usable_attachment_recall",
+      "argument_f1",
+      "role_f1",
+      "grouping_f1",
+      "relation_f1"
+    ],
+    "correction": "Bonferroni two-sided .05/5",
+    "admission_gain": 0.05,
+    "grouping_gain": 0.05,
+    "noninferiority_margin": 0.02,
+    "tool_seconds": 5,
+    "batch_seconds": 240,
+    "runtime_repetitions": 3,
+    "runtime_cells": [
+      "loaded-ordinary",
+      "loaded-warm-correction"
+    ],
+    "exact_limit": 4096,
+    "beam_width": 8,
+    "candidate_cap": 32,
+    "output_cap": 8,
+    "selective_precision_lower": 0.8,
+    "selective_coverage": 0.2,
+    "independent_gain": 0.05
+  },
+  "summary": {
+    "admission-only": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 158,
+          "predicted": 346,
+          "gold": 234,
+          "macro_f1": 0.5199157263233226,
+          "micro_precision": 0.45664739884393063,
+          "micro_recall": 0.6752136752136753,
+          "micro_f1": 0.5448275862068965
+        },
+        "role": {
+          "tp": 96,
+          "predicted": 346,
+          "gold": 234,
+          "macro_f1": 0.3314747264002678,
+          "micro_precision": 0.2774566473988439,
+          "micro_recall": 0.41025641025641024,
+          "micro_f1": 0.3310344827586207
+        },
+        "grouping": {
+          "tp": 4,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.049999999999999996,
+          "micro_precision": 0.04395604395604396,
+          "micro_recall": 0.03225806451612903,
+          "micro_f1": 0.037209302325581395
+        }
+      },
+      "seconds": 140.46051065437496
+    },
+    "compressed-1-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 162,
+          "predicted": 362,
+          "gold": 234,
+          "macro_f1": 0.5243773622884285,
+          "micro_precision": 0.44751381215469616,
+          "micro_recall": 0.6923076923076923,
+          "micro_f1": 0.5436241610738255
+        },
+        "role": {
+          "tp": 114,
+          "predicted": 366,
+          "gold": 234,
+          "macro_f1": 0.3701487596922921,
+          "micro_precision": 0.3114754098360656,
+          "micro_recall": 0.48717948717948717,
+          "micro_f1": 0.38
+        },
+        "grouping": {
+          "tp": 6,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.06319444444444444,
+          "micro_precision": 0.06593406593406594,
+          "micro_recall": 0.04838709677419355,
+          "micro_f1": 0.05581395348837209
+        }
+      },
+      "seconds": 120.49681069329381
+    },
+    "compressed-1-0/joint": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 163,
+          "predicted": 362,
+          "gold": 234,
+          "macro_f1": 0.5254190289550952,
+          "micro_precision": 0.45027624309392267,
+          "micro_recall": 0.6965811965811965,
+          "micro_f1": 0.5469798657718121
+        },
+        "role": {
+          "tp": 116,
+          "predicted": 366,
+          "gold": 234,
+          "macro_f1": 0.3741260324195648,
+          "micro_precision": 0.31693989071038253,
+          "micro_recall": 0.49572649572649574,
+          "micro_f1": 0.38666666666666666
+        },
+        "grouping": {
+          "tp": 6,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.06319444444444444,
+          "micro_precision": 0.06593406593406594,
+          "micro_recall": 0.04838709677419355,
+          "micro_f1": 0.05581395348837209
+        }
+      },
+      "seconds": 143.11278120428324
+    },
+    "compressed-10-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 162,
+          "predicted": 355,
+          "gold": 234,
+          "macro_f1": 0.5250874813293529,
+          "micro_precision": 0.4563380281690141,
+          "micro_recall": 0.6923076923076923,
+          "micro_f1": 0.5500848896434635
+        },
+        "role": {
+          "tp": 112,
+          "predicted": 359,
+          "gold": 234,
+          "macro_f1": 0.3660860348777341,
+          "micro_precision": 0.31197771587743733,
+          "micro_recall": 0.47863247863247865,
+          "micro_f1": 0.3777403035413153
+        },
+        "grouping": {
+          "tp": 5,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.05277777777777778,
+          "micro_precision": 0.054945054945054944,
+          "micro_recall": 0.04032258064516129,
+          "micro_f1": 0.046511627906976744
+        }
+      },
+      "seconds": 123.42703533917665
+    },
+    "compressed-100-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 163,
+          "predicted": 357,
+          "gold": 234,
+          "macro_f1": 0.5241954485686332,
+          "micro_precision": 0.4565826330532213,
+          "micro_recall": 0.6965811965811965,
+          "micro_f1": 0.5516074450084603
+        },
+        "role": {
+          "tp": 112,
+          "predicted": 360,
+          "gold": 234,
+          "macro_f1": 0.35931857723107646,
+          "micro_precision": 0.3111111111111111,
+          "micro_recall": 0.47863247863247865,
+          "micro_f1": 0.3771043771043771
+        },
+        "grouping": {
+          "tp": 5,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.05277777777777778,
+          "micro_precision": 0.054945054945054944,
+          "micro_recall": 0.04032258064516129,
+          "micro_f1": 0.046511627906976744
+        }
+      },
+      "seconds": 121.74292574822903
+    },
+    "context-10-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 122,
+          "predicted": 187,
+          "gold": 234,
+          "macro_f1": 0.5361030173530174,
+          "micro_precision": 0.6524064171122995,
+          "micro_recall": 0.5213675213675214,
+          "micro_f1": 0.5795724465558195
+        },
+        "role": {
+          "tp": 88,
+          "predicted": 187,
+          "gold": 234,
+          "macro_f1": 0.39685597966847963,
+          "micro_precision": 0.47058823529411764,
+          "micro_recall": 0.37606837606837606,
+          "micro_f1": 0.4180522565320665
+        },
+        "grouping": {
+          "tp": 14,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.134375,
+          "micro_precision": 0.15384615384615385,
+          "micro_recall": 0.11290322580645161,
+          "micro_f1": 0.13023255813953488
+        }
+      },
+      "seconds": 0
+    },
+    "full-1-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 104,
+          "predicted": 256,
+          "gold": 234,
+          "macro_f1": 0.3703143135177179,
+          "micro_precision": 0.40625,
+          "micro_recall": 0.4444444444444444,
+          "micro_f1": 0.42448979591836733
+        },
+        "role": {
+          "tp": 56,
+          "predicted": 377,
+          "gold": 234,
+          "macro_f1": 0.15588366483004215,
+          "micro_precision": 0.14854111405835543,
+          "micro_recall": 0.23931623931623933,
+          "micro_f1": 0.18330605564648117
+        },
+        "grouping": {
+          "tp": 2,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.015277777777777779,
+          "micro_precision": 0.02197802197802198,
+          "micro_recall": 0.016129032258064516,
+          "micro_f1": 0.018604651162790697
+        }
+      },
+      "seconds": 121.93409704044461
+    },
+    "full-10-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 127,
+          "predicted": 276,
+          "gold": 234,
+          "macro_f1": 0.434105729241499,
+          "micro_precision": 0.4601449275362319,
+          "micro_recall": 0.5427350427350427,
+          "micro_f1": 0.4980392156862745
+        },
+        "role": {
+          "tp": 87,
+          "predicted": 321,
+          "gold": 234,
+          "macro_f1": 0.26387187850729515,
+          "micro_precision": 0.27102803738317754,
+          "micro_recall": 0.3717948717948718,
+          "micro_f1": 0.31351351351351353
+        },
+        "grouping": {
+          "tp": 5,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.034111952861952864,
+          "micro_precision": 0.054945054945054944,
+          "micro_recall": 0.04032258064516129,
+          "micro_f1": 0.046511627906976744
+        }
+      },
+      "seconds": 123.26225372217596
+    },
+    "full-100-0/independent": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 144,
+          "predicted": 275,
+          "gold": 234,
+          "macro_f1": 0.5163834004367093,
+          "micro_precision": 0.5236363636363637,
+          "micro_recall": 0.6153846153846154,
+          "micro_f1": 0.5658153241650294
+        },
+        "role": {
+          "tp": 107,
+          "predicted": 286,
+          "gold": 234,
+          "macro_f1": 0.36508273562385823,
+          "micro_precision": 0.3741258741258741,
+          "micro_recall": 0.45726495726495725,
+          "micro_f1": 0.4115384615384615
+        },
+        "grouping": {
+          "tp": 9,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.08726851851851851,
+          "micro_precision": 0.0989010989010989,
+          "micro_recall": 0.07258064516129033,
+          "micro_f1": 0.08372093023255814
+        }
+      },
+      "seconds": 124.22237555868924
+    },
+    "full-100-0/joint": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 143,
+          "predicted": 275,
+          "gold": 234,
+          "macro_f1": 0.5136056226589315,
+          "micro_precision": 0.52,
+          "micro_recall": 0.6111111111111112,
+          "micro_f1": 0.5618860510805501
+        },
+        "role": {
+          "tp": 107,
+          "predicted": 286,
+          "gold": 234,
+          "macro_f1": 0.3703647221558448,
+          "micro_precision": 0.3741258741258741,
+          "micro_recall": 0.45726495726495725,
+          "micro_f1": 0.4115384615384615
+        },
+        "grouping": {
+          "tp": 9,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.08726851851851851,
+          "micro_precision": 0.0989010989010989,
+          "micro_recall": 0.07258064516129033,
+          "micro_f1": 0.08372093023255814
+        }
+      },
+      "seconds": 127.05073069408536
+    },
+    "reference": {
+      "documents": 48,
+      "failures": 0,
+      "metrics": {
+        "trigger": {
+          "tp": 80,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.7211219336219337,
+          "micro_precision": 0.8791208791208791,
+          "micro_recall": 0.6451612903225806,
+          "micro_f1": 0.7441860465116279
+        },
+        "argument": {
+          "tp": 103,
+          "predicted": 132,
+          "gold": 234,
+          "macro_f1": 0.5244480584833845,
+          "micro_precision": 0.7803030303030303,
+          "micro_recall": 0.44017094017094016,
+          "micro_f1": 0.5628415300546448
+        },
+        "role": {
+          "tp": 84,
+          "predicted": 132,
+          "gold": 234,
+          "macro_f1": 0.4368367693095954,
+          "micro_precision": 0.6363636363636364,
+          "micro_recall": 0.358974358974359,
+          "micro_f1": 0.45901639344262296
+        },
+        "grouping": {
+          "tp": 13,
+          "predicted": 91,
+          "gold": 124,
+          "macro_f1": 0.11956018518518519,
+          "micro_precision": 0.14285714285714285,
+          "micro_recall": 0.10483870967741936,
+          "micro_f1": 0.12093023255813953
+        }
+      },
+      "seconds": 0
+    }
+  },
+  "development_statistics": {
+    "argument": {
+      "macro": {
+        "reference": 0.5361030173530174,
+        "treatment": 0.5361030173530174,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.4251531373718873,
+          0.638122852263477
+        ],
+        "treatment_interval": [
+          0.4251531373718873,
+          0.638122852263477
+        ]
+      },
+      "micro": {
+        "reference": 0.5795724465558195,
+        "treatment": 0.5795724465558195,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.49896002753145613,
+          0.6536800205444272
+        ],
+        "treatment_interval": [
+          0.49896002753145613,
+          0.6536800205444272
+        ]
+      },
+      "sources": 48,
+      "replicates": 10000,
+      "seed": 15,
+      "family": 5,
+      "status": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
+      "unit": "source"
+    },
+    "role": {
+      "macro": {
+        "reference": 0.3968559796684797,
+        "treatment": 0.3968559796684797,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.2965826228169978,
+          0.4994016909016907
+        ],
+        "treatment_interval": [
+          0.2965826228169978,
+          0.4994016909016907
+        ]
+      },
+      "micro": {
+        "reference": 0.4180522565320665,
+        "treatment": 0.4180522565320665,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.3381639743642983,
+          0.4972386908601395
+        ],
+        "treatment_interval": [
+          0.3381639743642983,
+          0.4972386908601395
+        ]
+      },
+      "sources": 48,
+      "replicates": 10000,
+      "seed": 15,
+      "family": 5,
+      "status": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
+      "unit": "source"
+    },
+    "grouping": {
+      "macro": {
+        "reference": 0.134375,
+        "treatment": 0.134375,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.05312326388888889,
+          0.23159895833333308
+        ],
+        "treatment_interval": [
+          0.05312326388888889,
+          0.23159895833333308
+        ]
+      },
+      "micro": {
+        "reference": 0.13023255813953488,
+        "treatment": 0.13023255813953488,
+        "difference": 0.0,
+        "difference_interval": [
+          0.0,
+          0.0
+        ],
+        "reference_interval": [
+          0.055774687810024724,
+          0.21941050218287342
+        ],
+        "treatment_interval": [
+          0.055774687810024724,
+          0.21941050218287342
+        ]
+      },
+      "sources": 48,
+      "replicates": 10000,
+      "seed": 15,
+      "family": 5,
+      "status": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
+      "unit": "source"
+    }
+  },
+  "selection_rule": "Development grouping, argument/role point NI -2pp, no native failures; role F1/fewer stages/cost ties. Strongest declared frozen comparator by corrected grouping.",
+  "fresh_confirmation": "UNAVAILABLE_FRESH_COHORT",
+  "calibration": "BLOCKED_ANNOTATION",
+  "default_enabled": false,
+  "promotion_enabled": false,
+  "semantic_scope": "UP predicate/head components; authored full-scope answer gate is separate and may fail even when source-qualified component publication completes."
+}
