@@ -94,6 +94,8 @@ def profiles(output, phase):
 def run(phase, output, limit=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    (output / "profiles").mkdir()
+    (output / "records").mkdir()
     paths = profiles(output, phase)
     split = "regression15" if phase == "final" else "development"
     data = cohort(split)
