@@ -40,6 +40,9 @@ def answers(space, context):
         p for p in space.atoms("Proposal") if p[3] in messages or p[3] in own_ids
     ]
     identity_bindings = {p[3]: p for p in proposals if p[2] == "IDENTITY_BINDING"}
+    annotated_frames = {
+        p[4][0]: p[4] for p in proposals if p[2] == "ANNOTATED_FRAME_V15"
+    }
     hypotheses = [
         p
         for p in proposals
@@ -108,6 +111,9 @@ def answers(space, context):
             dict(
                 contract=CONTRACT,
                 event=role(expr, "event"),
+                annotated_roleset=annotated_frames.get(
+                    role(expr, "event"), [None, None]
+                )[1],
                 predicate=expr[1],
                 expression=expr,
                 bindings=bindings,

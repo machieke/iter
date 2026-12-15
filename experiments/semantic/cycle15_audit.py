@@ -21,6 +21,30 @@ from .cycle9_evaluate import prf
 NAMES = ["trigger", "argument", "role", "grouping"]
 
 
+def serialize15(space, msg, gold):
+    serialize(space, msg, gold)
+    # Explicit migration of the legacy generic-predicate oracle: retain the
+    # frame-specific annotation as a versioned native field, separate from truth.
+    space.apply(
+        identity("gold-frame-contract-v15", msg.message_id),
+        [
+            [
+                "Proposal",
+                identity("gold-frame-v15", msg.message_id, i),
+                "ANNOTATED_FRAME_V15",
+                msg.message_id,
+                [
+                    identity("gold-event", msg.message_id, i),
+                    event.get("roleset", "UNKNOWN"),
+                    event["trigger"],
+                ],
+                "ANNOTATION_ORACLE_ONLY",
+            ]
+            for i, event in enumerate(gold["events"])
+        ],
+    )
+
+
 def ledger(row, doc, registered, model, vectors, actual):
     frames, _ = event_frames(doc)
     triggers = {f["trigger"] for f in frames}
@@ -185,7 +209,7 @@ def run(split, output):
                         )
                     )
         with AtomSpace(output / "gold" / str(index), RUNTIME) as space:
-            serialize(space, msg, row["labels"])
+            serialize15(space, msg, row["labels"])
             actual = role_readback(space, msg, doc)
             full = answers(space, msg.conversation_id)
             projection_losses = [
@@ -202,15 +226,48 @@ def run(split, output):
                 actual == expected
                 and {a["event"] for a in full["answers"]} == wanted_events
             )
+            by_event = {a["event"]: a for a in full["answers"]}
+            field_fidelity = []
+            for i, event in enumerate(row["labels"]["events"]):
+                answer = by_event.get(identity("gold-event", msg.message_id, i), {})
+                wanted = sorted(
+                    ("external:" + a["role"], tuple(a["head"]))
+                    for a in event["arguments"]
+                )
+                got = sorted(
+                    (b["role"], tuple(o["components"][0]))
+                    for b in answer.get("bindings", [])
+                    for o in b["occurrences"]
+                )
+                field_fidelity.append(
+                    bool(answer)
+                    and wanted == got
+                    and answer.get("annotated_roleset")
+                    == event.get("roleset", "UNKNOWN")
+                    and bool(answer.get("active_evidence"))
+                    and answer.get("evidence_occurrence", [None, None, None, None])[3]
+                    == [event["trigger"]]
+                    and all(
+                        answer.get(k) == "UNKNOWN"
+                        for k in [
+                            "polarity",
+                            "modality",
+                            "time",
+                            "attribution",
+                            "quotation",
+                        ]
+                    )
+                )
             gold_results.append(
                 dict(
                     id=row["id"],
                     source=row["source"],
                     exact=exact,
+                    structured_fields_exact=all(field_fidelity),
+                    frame_field_checks=field_fidelity,
                     metrics={k: prf(p, g) for k, p, g in zip(NAMES, actual, expected)},
                     projection_losses=projection_losses,
                     unsupported_annotation_fields=[
-                        "roleset (legacy serializer generic predicate)",
                         "original full argument span (not annotated)",
                     ],
                     scope_mask="UP scope unannotated; literal UNKNOWN retained, not scored as supported scope",

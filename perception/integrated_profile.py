@@ -129,7 +129,7 @@ def load_profile(config):
         requested,
         {"schema_version", "name", "pipeline", "role_local", "encoder", "artifacts"},
     )
-    cycle15 = requested["schema_version"] == 2 and requested["name"].startswith(
+    cycle15 = requested["schema_version"] in {2, 3} and requested["name"].startswith(
         "cycle15-"
     )
     if not cycle15 and (

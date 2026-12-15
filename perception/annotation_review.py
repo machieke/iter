@@ -235,7 +235,7 @@ def blind_prefix(row, prefix):
     return validate(view)
 
 
-def evaluate_native(space, row, reviewed=True, turn_messages=None):
+def evaluate_native(space, row, reviewed=True, turn_messages=None, projections=None):
     """Evaluate reviewed native query expectations at this exact online prefix.
 
     Review queries carry structural native patterns and acceptable sets of bindings;
@@ -254,8 +254,37 @@ def evaluate_native(space, row, reviewed=True, turn_messages=None):
 
     records = []
     for q in row["labels"]["queries"]:
+        projection = (projections or {}).get(q["id"])
+        if projection and projection.get("contract") == "native-answers-v15":
+            if turn_messages is None:
+                raise ValueError("Structured queries require exact prefix mapping")
+            records.append(
+                dict(
+                    id=q["id"],
+                    scored=True,
+                    **evaluate_structured_projection(
+                        space,
+                        row,
+                        turn_messages,
+                        projection,
+                        supported=q["status"] == "supported",
+                    ),
+                )
+            )
+            continue
         if q["status"] == "unresolved":
             records.append(dict(id=q["id"], status="UNRESOLVED", scored=False))
+            continue
+        if q["status"] == "supported":
+            records.append(
+                dict(
+                    id=q["id"],
+                    scored=True,
+                    correct=False,
+                    status="PROJECTION_LOSS",
+                    projection_loss="Supported query needs structured active-evidence/scope projection",
+                )
+            )
             continue
         actual = space.query(q["pattern"], q.get("template"), 4096)
 
@@ -428,7 +457,7 @@ def evaluate_graph(space, row, turn_messages, reviewed=True, projections=None):
         ),
         projection_losses=sum(bool(r.get("projection_loss")) for r in records),
         records=records,
-        queries=evaluate_native(space, row, reviewed, turn_messages),
+        queries=evaluate_native(space, row, reviewed, turn_messages, projections),
     )
 
 

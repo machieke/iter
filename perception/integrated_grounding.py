@@ -19,13 +19,13 @@ class IntegratedPipeline(JointPipeline):
 
             cls = (
                 RoleReadout
-                if profile["effective"]["schema_version"] == 2
+                if profile["effective"]["schema_version"] in {2, 3}
                 else RoleScorer
             )
             self.role_scorer = cls.load(profile["paths"]["role"])
         self.composition = profile["effective"]["role_local"]["assignment"]
         if (
-            profile["effective"]["schema_version"] == 2
+            profile["effective"]["schema_version"] in {2, 3}
             and profile["effective"]["role_local"]["decision"] == "alternatives"
         ):
             self.span_composition = "independent"
@@ -87,7 +87,7 @@ class IntegratedPipeline(JointPipeline):
 
     def prepare_operation(self, message, work, budget):
         if (
-            self.profile["effective"]["schema_version"] == 2
+            self.profile["effective"]["schema_version"] in {2, 3}
             and self.role_scorer is not None
             and work[3] == "compose"
         ):
@@ -266,6 +266,21 @@ class IntegratedPipeline(JointPipeline):
                 ],
                 evidence_kind="SOURCE_OCCURRENCES_AND_UNCALIBRATED_MODEL_SCORES",
             )
+            publication_key = None
+            payload = canonical(record)
+            if self.profile["effective"]["schema_version"] == 3:
+                from .role_decisions import pack_hypothesis
+
+                publication_key = next(
+                    r["head"]
+                    for r in self.rows(message.message_id)
+                    if r["id"] == work[1]
+                )
+                record["contract"] = "role-assignments-v15.1"
+                record["frames"] = [
+                    f for f in record["frames"] if f["trigger"] == publication_key
+                ]
+                payload = pack_hypothesis(record)
             ticket["add"].append(
                 [
                     "Proposal",
@@ -274,10 +289,11 @@ class IntegratedPipeline(JointPipeline):
                         message.message_id,
                         self.version(message.message_id),
                         self.profile["id"],
+                        *([publication_key] if publication_key is not None else []),
                     ),
                     "ROLE_ASSIGNMENTS_V15",
                     message.message_id,
-                    canonical(record),
+                    payload,
                     "HYPOTHESES_NOT_SUPPORT",
                 ]
             )
@@ -307,7 +323,7 @@ class IntegratedPipeline(JointPipeline):
         from .registration_lattice import ENTITY
 
         broad = (
-            self.profile["effective"].get("schema_version") == 2
+            self.profile["effective"].get("schema_version") in {2, 3}
             and self.profile["effective"]["role_local"]["candidates"] == "registered"
         )
         return [
@@ -328,7 +344,7 @@ class IntegratedPipeline(JointPipeline):
             0.0,
         )
         if (
-            self.profile["effective"]["schema_version"] == 2
+            self.profile["effective"]["schema_version"] in {2, 3}
             and self.profile["effective"]["role_local"]["decision"] == "alternatives"
         ):
             # The role-level decision already chose attachment. Span binding must

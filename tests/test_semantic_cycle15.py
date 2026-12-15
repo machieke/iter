@@ -166,3 +166,32 @@ def test_monitor_scan_failure_is_observed_and_not_zero(monkeypatch, tmp_path):
     with pytest.raises(FileNotFoundError):
         disk_bytes(tmp_path, events.append)
     assert events and "injected monitor loss" in events[0]["error"]
+
+
+def test_large_role_hypotheses_roundtrip_without_raising_native_string_limit(tmp_path):
+    from perception.role_decisions import pack_hypothesis, unpack_hypothesis
+
+    record = dict(
+        contract="role-assignments-v15.1",
+        frames=[dict(trigger=i, alternatives=["x" * 1000] * 8) for i in range(12)],
+    )
+    payload = pack_hypothesis(record)
+    assert len(payload[1]) > 1
+    with AtomSpace(tmp_path / "native", RUNTIME) as space:
+        space.apply(
+            "hypothesis",
+            [
+                [
+                    "Proposal",
+                    "large",
+                    "ROLE_ASSIGNMENTS_V15",
+                    "m",
+                    payload,
+                    "HYPOTHESES_NOT_SUPPORT",
+                ]
+            ],
+        )
+        assert unpack_hypothesis(space.atoms("Proposal")[0][4]) == record
+        assert not space.atoms("Support")
+    with AtomSpace(tmp_path / "native", RUNTIME) as space:
+        assert unpack_hypothesis(space.atoms("Proposal")[0][4]) == record

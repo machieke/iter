@@ -11,6 +11,7 @@ from perception.registration_lattice import RegistrationLattice
 from perception.lazy_encoder import LazyContextEncoder
 from perception.integrated_profile import build_pipeline, publish_profile
 from perception.native_answers import role_readback
+from perception.role_decisions import unpack_hypothesis
 from perception.scheduling import Budget
 from .cycle15_common import ROOT, OLD, PUBLIC, cohort, message
 from .cycle14_runtime import configuration, RUNTIME
@@ -31,9 +32,10 @@ def profiles(output, phase):
     if phase == "independent":
         names = list(fits)
     elif phase == "joint":
-        summary = json.loads(
-            (ROOT / "development-independent/results.json").read_text()
-        )["summary"]
+        independent = ROOT / "development-independent-v151/results.json"
+        if not independent.exists():
+            independent = ROOT / "development-independent/results.json"
+        summary = json.loads(independent.read_text())["summary"]
         names = [
             max(
                 (n for n in fits if n.startswith(width)),
@@ -54,7 +56,7 @@ def profiles(output, phase):
     for name in names:
         model = fits[name]
         row = copy.deepcopy(template)
-        row["schema_version"] = 2
+        row["schema_version"] = 3
         row["name"] = "cycle15-" + name + "-" + phase
         row["role_local"].update(
             scorer="full" if model["width"] == "full" else "contextual",
@@ -70,7 +72,7 @@ def profiles(output, phase):
         values[name + "/" + phase] = row
     if phase == "independent":
         row = copy.deepcopy(template)
-        row["schema_version"] = 2
+        row["schema_version"] = 3
         row["name"] = "cycle15-admission-only"
         row["role_local"].update(
             scorer="contextual",
@@ -154,7 +156,7 @@ def run(phase, output, limit=None, resume_from=None):
                 actual = role_readback(space, msg, doc)
                 proposals = space.atoms("Proposal")
                 assignments = [
-                    json.loads(a[4])
+                    unpack_hypothesis(a[4])
                     for a in proposals
                     if a[2] == "ROLE_ASSIGNMENTS_V15"
                 ]

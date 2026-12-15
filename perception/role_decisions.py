@@ -1,6 +1,7 @@
 """Version 15 matched head admission, native-width features and bounded roles."""
 
 import itertools
+import json
 import math
 import time
 import numpy as np
@@ -9,6 +10,29 @@ from .role_evidence import RoleScorer, features as compressed_features
 from .registration_lattice import ENTITY
 
 CONTRACT = "role-decisions-v15:head32:same-sentence:output8:top2:exact4096:beam8"
+
+
+def pack_hypothesis(record):
+    """Lossless native string chunks below the existing 65536-character limit."""
+    from .atomspace import canonical
+
+    encoded = canonical(record)
+    return [
+        "JSON_ROLE_ASSIGNMENTS_V15_1",
+        [encoded[i : i + 32000] for i in range(0, len(encoded), 32000)],
+    ]
+
+
+def unpack_hypothesis(value):
+    if isinstance(value, str):
+        return json.loads(value)
+    if (
+        not isinstance(value, list)
+        or len(value) != 2
+        or value[0] != "JSON_ROLE_ASSIGNMENTS_V15_1"
+    ):
+        raise ValueError("Unknown native role hypothesis encoding")
+    return json.loads("".join(value[1]))
 
 
 def candidates(doc, registered, trigger, policy="registered"):
