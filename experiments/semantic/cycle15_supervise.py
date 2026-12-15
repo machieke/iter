@@ -21,7 +21,31 @@ def disk_bytes(root, observe=lambda event: None):
         try:
             while pending:
                 path = pending.pop()
-                info = path.lstat()
+                try:
+                    info = path.lstat()
+                except FileNotFoundError as error:
+                    # The pinned vector publisher atomically renames <sha>.tmp
+                    # to <sha>.npy. Observe the replacement inode, never zero.
+                    if (
+                        path.suffix != ".tmp"
+                        or len(path.stem) != 64
+                        or any(c not in "0123456789abcdef" for c in path.stem)
+                    ):
+                        raise
+                    replacement = path.with_suffix(".npy")
+                    info = replacement.lstat()
+                    observe(
+                        dict(
+                            epoch=time.time(),
+                            operation="atomic_vector_rename_reconciled",
+                            path=str(path),
+                            replacement=str(replacement),
+                            error=repr(error),
+                            allocated_blocks=info.st_blocks,
+                            policy="Count observed replacement inode, deduplicate inode; missing replacement fails/retries",
+                        )
+                    )
+                    path = replacement
                 key = (info.st_dev, info.st_ino)
                 if key in seen:
                     continue

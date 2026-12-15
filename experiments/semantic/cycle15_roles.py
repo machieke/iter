@@ -91,7 +91,7 @@ def profiles(output, phase):
     return paths
 
 
-def run(phase, output, limit=None):
+def run(phase, output, limit=None, resume_from=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     (output / "profiles").mkdir()
@@ -105,11 +105,36 @@ def run(phase, output, limit=None):
         ".semantic/cycle-4/models/1", ROOT / "native-views", ROOT, verification=True
     )
     records = []
+    prior = {}
+    if resume_from:
+        resume_from = Path(resume_from)
+        for file in (resume_from / "records").glob("*.json"):
+            record = json.loads(file.read_text())
+            if not record["failure"] and not record["pending"]:
+                prior[(record["id"], record["arm"])] = (record, file)
     for index, row in enumerate(data):
         msg = message(row)
         doc, registered, _, _ = ex.extract(msg)
         gold = gold_sets(row["labels"])
         for arm, path in paths.items():
+            if (row["id"], arm) in prior:
+                record, file = prior[(row["id"], arm)]
+                with AtomSpace(
+                    resume_from / "stores" / file.stem, RUNTIME
+                ) as old_space:
+                    corrected = role_readback(old_space, msg, doc)
+                    assert all(
+                        record[k] == prf(pred, want)
+                        for k, pred, want in zip(NAMES, corrected, gold)
+                    ), "Readback changed; invalidate rather than mix estimates"
+                record = dict(
+                    record,
+                    reused_completed_cell=str(file),
+                    corrected_reader_reverified=True,
+                )
+                records.append(record)
+                save(output / "records" / file.name, record)
+                continue
             started = time.monotonic()
             before = enc.forward_calls
             failure = None
@@ -214,5 +239,6 @@ if __name__ == "__main__":
     p.add_argument("--phase", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--limit", type=int)
+    p.add_argument("--resume-from")
     a = p.parse_args()
-    run(a.phase, a.output, a.limit)
+    run(a.phase, a.output, a.limit, a.resume_from)
