@@ -1,9 +1,1966 @@
 {
-  "trials": [],
-  "core_trials": 0,
-  "journeys": 0,
-  "runtime_pass": 0,
-  "native_correct": 0,
-  "faithful": 0,
-  "useful": 0
+  "trials": [
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 1.3431457672268152,
+      "charged_completion_seconds": 94.84801501967013,
+      "native_complete_seconds": 94.83790581487119,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 41.82902321405709,
+      "first_native_correct_seconds": 36.53318279609084,
+      "first_faithful_delivered_seconds": 72.95022531971335,
+      "first_useful_delivered_seconds": 72.93794466368854,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 14.912281692028046,
+        "main_launch": 14.914224833250046,
+        "fixed_query_wait_started": 51.864896420389414,
+        "fixed_query_wait_completed": 51.86495659314096,
+        "main_exit": 94.83736970461905,
+        "native_terminal": 94.83790581487119,
+        "final_native_probe": 94.84801501967013,
+        "cleanup_completed": 95.36686909943819
+      },
+      "seconds": 95.37560331262648,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-1-ordinary-reference",
+      "receipt_sha256": "a09dbf7c7d77229ba02a8fff1c45ab8c973ddab2395686982bbbdba33420796a",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 1.2681945245712996,
+      "charged_completion_seconds": 97.11582645215094,
+      "native_complete_seconds": 97.10452472418547,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 35.86385603621602,
+      "first_native_correct_seconds": 35.86385603621602,
+      "first_faithful_delivered_seconds": 73.69482930749655,
+      "first_useful_delivered_seconds": 73.68382700532675,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 14.226238111034036,
+        "main_launch": 14.228030871599913,
+        "fixed_query_wait_started": 52.411904187873006,
+        "fixed_query_wait_completed": 52.429531591013074,
+        "main_exit": 97.10397768393159,
+        "native_terminal": 97.10452472418547,
+        "final_native_probe": 97.11582645215094,
+        "cleanup_completed": 97.85747996531427
+      },
+      "seconds": 97.86615107767284,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-1-ordinary-reference-composition",
+      "receipt_sha256": "4058cdeb6fef2d553625b16702862f82a516f8fe192a767e93a811570d932077",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 10,
+      "tool_calls": 14,
+      "max_tool_seconds": 0.8427945915609598,
+      "charged_completion_seconds": 182.22708183713257,
+      "native_complete_seconds": 182.20193778164685,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "resolution:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "resolution:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 123.20019312016666,
+      "first_native_correct_seconds": null,
+      "first_faithful_delivered_seconds": 160.52480497770011,
+      "first_useful_delivered_seconds": null,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "warmup",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "main-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "main-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 14.288325184956193,
+        "warmup_admitted": 14.288326308131218,
+        "warmup_completed": 95.1428644452244,
+        "main_launch": 95.14475892484188,
+        "fixed_query_wait_started": 133.38918352499604,
+        "fixed_query_wait_completed": 133.38925682753325,
+        "main_exit": 182.2014786042273,
+        "native_terminal": 182.20193778164685,
+        "final_native_probe": 182.22708183713257,
+        "cleanup_completed": 183.1968804690987
+      },
+      "seconds": 183.27649517171085,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-1-correction-reference",
+      "receipt_sha256": "5bde457a4e13d52bab1d39fec59c2909c2799e711be66f226a8ded3dac399ae5",
+      "useful": false
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 10,
+      "tool_calls": 14,
+      "max_tool_seconds": 1.3956190627068281,
+      "charged_completion_seconds": 184.12673294730484,
+      "native_complete_seconds": 184.10044170729816,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 130.3938797209412,
+      "first_native_correct_seconds": 124.54438837431371,
+      "first_faithful_delivered_seconds": 162.50422676466405,
+      "first_useful_delivered_seconds": 162.4603872206062,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "warmup",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "main-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "main-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 14.39895804785192,
+        "warmup_admitted": 14.398959202691913,
+        "warmup_completed": 97.41040178388357,
+        "main_launch": 97.42602025531232,
+        "fixed_query_wait_started": 136.32707577943802,
+        "fixed_query_wait_completed": 136.32713679596782,
+        "main_exit": 184.10001326538622,
+        "native_terminal": 184.10044170729816,
+        "final_native_probe": 184.12673294730484,
+        "cleanup_completed": 185.04247087053955
+      },
+      "seconds": 185.11574656888843,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-1-correction-reference-composition",
+      "receipt_sha256": "4512fef21384dcb255818a987c3c1e94353b3f75317cb312e1b499f67382b2ac",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 1.8096415996551514,
+      "charged_completion_seconds": 134.59061983972788,
+      "native_complete_seconds": 134.5718729030341,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 48.310901179909706,
+      "first_native_correct_seconds": 39.774233451113105,
+      "first_faithful_delivered_seconds": 97.43569149449468,
+      "first_useful_delivered_seconds": 97.42373568192124,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 14.910741116851568,
+        "main_launch": 14.926989879459143,
+        "fixed_query_wait_started": 63.19842991232872,
+        "fixed_query_wait_completed": 63.198497796431184,
+        "main_exit": 134.57142209634185,
+        "native_terminal": 134.5718729030341,
+        "final_native_probe": 134.59061983972788,
+        "cleanup_completed": 135.2949809934944
+      },
+      "seconds": 135.31034740060568,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-2-ordinary-reference",
+      "receipt_sha256": "2555e392a3f9fa4e3d514155e515453c917e81f75287984bce08225ccdbad638",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 3.896069323644042,
+      "charged_completion_seconds": 220.96723994798958,
+      "native_complete_seconds": 220.9593455400318,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 51.18157407268882,
+      "first_native_correct_seconds": 51.18157407268882,
+      "first_faithful_delivered_seconds": 152.0796819999814,
+      "first_useful_delivered_seconds": 152.0671258121729,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 20.122564489021897,
+        "main_launch": 20.132568296045065,
+        "fixed_query_wait_started": 91.02716635540128,
+        "fixed_query_wait_completed": 91.03595954552293,
+        "main_exit": 220.95879379287362,
+        "native_terminal": 220.9593455400318,
+        "final_native_probe": 220.96723994798958,
+        "cleanup_completed": 221.8610835839063
+      },
+      "seconds": 221.8697388228029,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-2-ordinary-reference-composition",
+      "receipt_sha256": "a0ebf56bec5611182dc0fecfbdb32ada71c6de48f764353ed37b8042dc4dd87c",
+      "useful": true
+    },
+    {
+      "status": "FAIL",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 0,
+      "tool_calls": 0,
+      "max_tool_seconds": null,
+      "charged_completion_seconds": 241.0,
+      "native_complete_seconds": 0.0,
+      "native_check": null,
+      "delivered_check": null,
+      "delivery_fidelity": false,
+      "first_complete_native_seconds": null,
+      "first_native_correct_seconds": null,
+      "first_faithful_delivered_seconds": null,
+      "first_useful_delivered_seconds": null,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ],
+      "terminal_exact": false,
+      "correction_in_flight": false,
+      "jobs": [],
+      "main_exit_code": null,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 46.08608307316899,
+        "warmup_admitted": 46.086084039881825,
+        "cleanup_completed": 240.5805916748941
+      },
+      "seconds": 240.74050927907228,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-2-correction-reference",
+      "receipt_sha256": "7f5d24ada4b67dcbf65b97fcf5613fbc49af52d75b334cc68dc08bf56e26bc32",
+      "useful": false
+    },
+    {
+      "status": "FAIL",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 0,
+      "tool_calls": 0,
+      "max_tool_seconds": null,
+      "charged_completion_seconds": 241.0,
+      "native_complete_seconds": 0.0,
+      "native_check": null,
+      "delivered_check": null,
+      "delivery_fidelity": false,
+      "first_complete_native_seconds": null,
+      "first_native_correct_seconds": null,
+      "first_faithful_delivered_seconds": null,
+      "first_useful_delivered_seconds": null,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ],
+      "terminal_exact": false,
+      "correction_in_flight": false,
+      "jobs": [],
+      "main_exit_code": null,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 39.68605808727443,
+        "warmup_admitted": 39.686059419065714,
+        "cleanup_completed": 240.5576989389956
+      },
+      "seconds": 240.70302001945674,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-2-correction-reference-composition",
+      "receipt_sha256": "f6e6885612cc50c15c5f57b98bdf9e4625dc7bfaa53870a7a8a49af6cd88d636",
+      "useful": false
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 2.223837696015835,
+      "charged_completion_seconds": 196.21723357588053,
+      "native_complete_seconds": 196.2065360583365,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 80.8835022021085,
+      "first_native_correct_seconds": 69.46041037142277,
+      "first_faithful_delivered_seconds": 147.4991871472448,
+      "first_useful_delivered_seconds": 147.48497617803514,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 35.500009801238775,
+        "main_launch": 35.524096965789795,
+        "fixed_query_wait_started": 104.06055793352425,
+        "fixed_query_wait_completed": 104.07195974513888,
+        "main_exit": 196.20595434308052,
+        "native_terminal": 196.2065360583365,
+        "final_native_probe": 196.21723357588053,
+        "cleanup_completed": 197.14975854940712
+      },
+      "seconds": 197.15858010575175,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-3-ordinary-reference",
+      "receipt_sha256": "34598f49cf77944d9c72d275323afa108ebec9d55dfbbff3c958cb2b9730f3c4",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "ordinary",
+      "warm": false,
+      "core_calls": 10,
+      "tool_calls": 13,
+      "max_tool_seconds": 2.0392359886318445,
+      "charged_completion_seconds": 193.3223110921681,
+      "native_complete_seconds": 193.31267432495952,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 76.02421962283552,
+      "first_native_correct_seconds": 65.66093088127673,
+      "first_faithful_delivered_seconds": 148.1630884371698,
+      "first_useful_delivered_seconds": 148.14226240850985,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 30.420765597373247,
+        "main_launch": 30.443869046866894,
+        "fixed_query_wait_started": 98.99074797704816,
+        "fixed_query_wait_completed": 99.00151348859072,
+        "main_exit": 193.3121274970472,
+        "native_terminal": 193.31267432495952,
+        "final_native_probe": 193.3223110921681,
+        "cleanup_completed": 193.9399367775768
+      },
+      "seconds": 193.94873259402812,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-3-ordinary-reference-composition",
+      "receipt_sha256": "9abdd478ccabb8de0ae1ae66c80701249101ed6bb2f32d1a99451f42186e614d",
+      "useful": true
+    },
+    {
+      "status": "FAIL",
+      "profile": {
+        "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": false,
+            "roles": "frame-roles-v16",
+            "shared_arguments": false
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 0,
+      "tool_calls": 0,
+      "max_tool_seconds": null,
+      "charged_completion_seconds": 241.0,
+      "native_complete_seconds": 0.0,
+      "native_check": null,
+      "delivered_check": null,
+      "delivery_fidelity": false,
+      "first_complete_native_seconds": null,
+      "first_native_correct_seconds": null,
+      "first_faithful_delivered_seconds": null,
+      "first_useful_delivered_seconds": null,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ],
+      "terminal_exact": false,
+      "correction_in_flight": false,
+      "jobs": [],
+      "main_exit_code": null,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 35.278517907485366,
+        "warmup_admitted": 35.27851913869381,
+        "cleanup_completed": 240.5451705250889
+      },
+      "seconds": 240.65545149706304,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-3-correction-reference",
+      "receipt_sha256": "032427d9e5a9cff92380f7015c864b0f46a8a950b85e6b4f7f03f285f894c9c5",
+      "useful": false
+    },
+    {
+      "status": "FAIL",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "correction",
+      "warm": true,
+      "core_calls": 0,
+      "tool_calls": 0,
+      "max_tool_seconds": null,
+      "charged_completion_seconds": 241.0,
+      "native_complete_seconds": 0.0,
+      "native_check": null,
+      "delivered_check": null,
+      "delivery_fidelity": false,
+      "first_complete_native_seconds": null,
+      "first_native_correct_seconds": null,
+      "first_faithful_delivered_seconds": null,
+      "first_useful_delivered_seconds": null,
+      "journey": false,
+      "journey_prefix_fidelity": [],
+      "prefix_checks": [],
+      "interrupted_cursor": null,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ],
+      "terminal_exact": false,
+      "correction_in_flight": false,
+      "jobs": [],
+      "main_exit_code": null,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 32.11951197311282,
+        "warmup_admitted": 32.119512889534235,
+        "cleanup_completed": 240.54354134388268
+      },
+      "seconds": 240.66029730066657,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-main-3-correction-reference-composition",
+      "receipt_sha256": "32def5e11af5e3969c4d97affb9f45ff9f69fa1e1a2b002c3c5b0a38b36dfe8c",
+      "useful": false
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "journey-shared",
+      "warm": false,
+      "core_calls": 0,
+      "tool_calls": 13,
+      "max_tool_seconds": 1.985384352505207,
+      "charged_completion_seconds": 234.692070517689,
+      "native_complete_seconds": 234.67780313454568,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 76.44006572291255,
+      "first_native_correct_seconds": 76.44006572291255,
+      "first_faithful_delivered_seconds": 168.93174229934812,
+      "first_useful_delivered_seconds": 96.9238646030426,
+      "journey": true,
+      "journey_prefix_fidelity": [
+        true,
+        true,
+        true
+      ],
+      "prefix_checks": [
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        }
+      ],
+      "interrupted_cursor": false,
+      "stale_cursor_seen": false,
+      "restart": {},
+      "correction_support_audit": {},
+      "retries": 0,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "journey-1",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "journey-2",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "journey-3",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 29.901989424601197,
+        "main_launch": 29.9315046351403,
+        "main_exit": 234.67721538431942,
+        "native_terminal": 234.67780313454568,
+        "final_native_probe": 234.692070517689,
+        "cleanup_completed": 235.67703136242926
+      },
+      "seconds": 235.7084191236645,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-journey-shared",
+      "receipt_sha256": "eda7d633b6a324c76c63f6de37eefe60cfbc022881455ccf5c926eb85553316d",
+      "useful": true
+    },
+    {
+      "status": "PASS",
+      "profile": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "artifacts": {
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            }
+          },
+          "contracts": {
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "contextual_references": true,
+            "roles": "frame-roles-v16",
+            "shared_arguments": true
+          },
+          "encoder": {
+            "layer": "24",
+            "max_source_tokens": 8192,
+            "max_tokens": 512,
+            "model": "BAAI/bge-m3",
+            "normalization": "l2-after-pooling",
+            "overlap": 64,
+            "pooling": "mean-prefix",
+            "precision": "float32",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "token_cache_bytes": 134217728,
+            "transform_id": "original",
+            "width": 1024
+          },
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "antecedent_limit": 16,
+            "composition": "joint",
+            "feedback": true,
+            "identity_policy": "selected",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "predicate_features": "linear",
+            "relation_policy": "global",
+            "selected_budget": 64,
+            "selection": "high-recall",
+            "selection_factor": 0.25,
+            "selector": "greedy",
+            "span_budget": 512,
+            "use_priors": false
+          },
+          "role_local": {
+            "assignment": "joint",
+            "budget": 64,
+            "scorer": "frozen",
+            "selector": "syntax"
+          },
+          "schema_version": 4
+        }
+      },
+      "scenario": "journey-cursor",
+      "warm": false,
+      "core_calls": 0,
+      "tool_calls": 10,
+      "max_tool_seconds": 2.395466882735491,
+      "charged_completion_seconds": 218.25379559397697,
+      "native_complete_seconds": 218.21550869196653,
+      "native_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivered_check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "first_complete_native_seconds": 119.25187600031495,
+      "first_native_correct_seconds": 119.25187600031495,
+      "first_faithful_delivered_seconds": 204.8024870492518,
+      "first_useful_delivered_seconds": 177.20417222753167,
+      "journey": true,
+      "journey_prefix_fidelity": [
+        true,
+        true
+      ],
+      "prefix_checks": [
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        }
+      ],
+      "interrupted_cursor": true,
+      "stale_cursor_seen": true,
+      "restart": {
+        "old_pid": 900070,
+        "new_pid": 906436,
+        "ready": true,
+        "seconds": 27.518551152199507
+      },
+      "correction_support_audit": {
+        "before": {
+          "answer": "((stv 0.65712 0.6480000000000001) (1 2 source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020))",
+          "confidence": 0.6480000000000001,
+          "premises": 1,
+          "stamps": [
+            1,
+            2,
+            "source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020"
+          ],
+          "strength": 0.65712,
+          "trace": "(SELECTED 1 (Sentence ((ScopedEvent journey-cursor event-v1:e7b51c362ce02176bd14bcd09d48154bdff0d865ede421de4707841b2723ee5d predicate:overheat) (stv 0.8 0.8)) (source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020)))\n(SELECTED 2 (Sentence ((ScopedRisk journey-cursor event-v1:e7b51c362ce02176bd14bcd09d48154bdff0d865ede421de4707841b2723ee5d) (stv 0.7240000000000001 0.7200000000000001)) (1 source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020)))\n(SELECTED 3 (Sentence ((ScopedInspection journey-cursor event-v1:e7b51c362ce02176bd14bcd09d48154bdff0d865ede421de4707841b2723ee5d) (stv 0.65712 0.6480000000000001)) (1 2 source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020)))\n"
+        },
+        "event": "event-v1:e7b51c362ce02176bd14bcd09d48154bdff0d865ede421de4707841b2723ee5d",
+        "groups": [
+          [
+            "Support",
+            "evidence:e347faf3820371f027c3bfbde8374af1336176a8426091babbcb65b5de72c666",
+            "assertion:56dbfe006187106d76d90e16836c3d90e18d46cafe289b2af07a9e59e204093a",
+            "journey-1",
+            "source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020",
+            "COMPOSITION_OBSERVATION"
+          ],
+          [
+            "Support",
+            "evidence:e189f1ef9e434b2828976122832a295ea4b83352d994f473254800796c589993",
+            "assertion:1eb3dd01d9b9c51f2c57d8c91eaca8a75bc3ab85c9f126bef8d73edfa0cd5a0f",
+            "journey-1",
+            "source-observation:ba2a096cda6c0efbb44db2fac2e43baf0786a9421d2849f68d8a6b37d048d020",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ],
+        "after": {
+          "answer": "()",
+          "confidence": 0.0,
+          "premises": 0,
+          "stamps": [],
+          "strength": 0.0,
+          "trace": ""
+        },
+        "active_old_support": [],
+        "history_retained": true,
+        "derivation_withdrawn": true
+      },
+      "retries": 1,
+      "consumer_errors": [],
+      "errors": [],
+      "terminal_exact": true,
+      "correction_in_flight": true,
+      "jobs": [
+        {
+          "message_id": "journey-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "journey-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "main_exit_code": 0,
+      "stamps": {
+        "trial_started": 0.0,
+        "worker_ready": 30.782166520133615,
+        "main_launch": 30.791718877851963,
+        "main_exit": 218.21493785269558,
+        "native_terminal": 218.21550869196653,
+        "final_native_probe": 218.25379559397697,
+        "cleanup_completed": 218.44853056967258
+      },
+      "seconds": 218.4801488518715,
+      "actual_entrypoint": "iter.metta !(main)",
+      "scripted_transport": true,
+      "live_generative_quality": false,
+      "fixed_first_query_wait_seconds": 0,
+      "entrypoint_sha256": "83ce9c7f5f5579593c443a1737ce4fb656c7a8cc5c3635bb8b19500061939b7a",
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "load_processes": 2,
+      "trial": "accept-journey-cursor",
+      "receipt_sha256": "0fbcb194eeeb98c7173a89b5ef9a7e7f6cce308b69ab522cac833e043bec6944",
+      "useful": true
+    }
+  ],
+  "core_trials": 12,
+  "journeys": 2,
+  "runtime_pass": 10,
+  "native_correct": 9,
+  "faithful": 10,
+  "useful": 9
 }

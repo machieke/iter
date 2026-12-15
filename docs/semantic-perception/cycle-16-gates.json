@@ -1,0 +1,65 @@
+{
+  "role_contract": {
+    "status": "PASS",
+    "native_audit": "cycle-16-native-role-audit.json",
+    "scope": "Declared literal repair/inspect/overheat mappings, optional/required/unmapped roles and collections"
+  },
+  "current_answer_fidelity": {
+    "status": "PASS",
+    "worker_prefixes": 94,
+    "faithful": 94
+  },
+  "bounded_transport": {
+    "status": "FAIL",
+    "maximum_envelope_characters": 5000,
+    "stress_participants": 80,
+    "stress_calls": 15,
+    "emitted_envelopes_valid_bounded": true,
+    "missing_acceptance_answer_collections": 4,
+    "note": "End-to-end gate includes required collections never started after warmup deadline exhaustion; emitted JSON envelopes are valid and bounded. Tool limit precedes the existing Step timestamp label; context lengths separately reported."
+  },
+  "authored_semantics": {
+    "status": "PASS",
+    "selected_correct": 47,
+    "reference_correct": 40,
+    "prefixes": 47,
+    "scenarios": 36,
+    "sealed_variants": 12
+  },
+  "useful_main_selected": {
+    "status": "FAIL",
+    "passed": 6,
+    "runs": 8
+  },
+  "runtime_completion": {
+    "status": "FAIL",
+    "passed": 10,
+    "runs": 14
+  },
+  "native_integrity": {
+    "status": "PASS",
+    "parity_atoms": 642,
+    "withdrawal_targets": 2,
+    "replay_restart_rebuild": true,
+    "scope": "Specified dependency, source/version, fault and parity diagnostics; unrelated-source/context preservation"
+  },
+  "component_regression": {
+    "status": "PASS",
+    "sources": 54,
+    "exposure": "EXPOSED_REGRESSION",
+    "global_controls_unchanged": 54
+  },
+  "fresh_source_tests": {
+    "status": "PASS",
+    "passed": 391,
+    "baseline_passed": 386,
+    "independent_installation": false
+  },
+  "independent_evidence": {
+    "status": "UNAVAILABLE",
+    "reason": "BLOCKED_ANNOTATION",
+    "reviewed_messages": 0,
+    "reviewed_sequences": 0,
+    "fresh_natural_cohorts": 0
+  }
+}

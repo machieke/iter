@@ -2393,5 +2393,2545 @@
         "max_envelope": 5000
       }
     ]
+  },
+  "acceptance-worker-reference": {
+    "profile": {
+      "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+      "effective": {
+        "artifacts": {
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          }
+        },
+        "contracts": {
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "contextual_references": false,
+          "roles": "frame-roles-v16",
+          "shared_arguments": false
+        },
+        "encoder": {
+          "layer": "24",
+          "max_source_tokens": 8192,
+          "max_tokens": 512,
+          "model": "BAAI/bge-m3",
+          "normalization": "l2-after-pooling",
+          "overlap": 64,
+          "pooling": "mean-prefix",
+          "precision": "float32",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "token_cache_bytes": 134217728,
+          "transform_id": "original",
+          "width": 1024
+        },
+        "name": "cycle16-reference",
+        "pipeline": {
+          "antecedent_limit": 16,
+          "composition": "joint",
+          "feedback": true,
+          "identity_policy": "selected",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "predicate_features": "linear",
+          "relation_policy": "global",
+          "selected_budget": 64,
+          "selection": "high-recall",
+          "selection_factor": 0.25,
+          "selector": "greedy",
+          "span_budget": 512,
+          "use_priors": false
+        },
+        "role_local": {
+          "assignment": "joint",
+          "budget": 64,
+          "scorer": "frozen",
+          "selector": "syntax"
+        },
+        "schema_version": 4
+      }
+    },
+    "scenarios": 36,
+    "prefixes": 47,
+    "native_correct": 40,
+    "delivered_faithful": 47,
+    "useful": 40,
+    "rows": [
+      {
+        "case": "direction",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.0758306086063385,
+        "calls": 3,
+        "characters": 8042,
+        "max_envelope": 4999
+      },
+      {
+        "case": "reverse",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.8623599000275135,
+        "calls": 3,
+        "characters": 8335,
+        "max_envelope": 4999
+      },
+      {
+        "case": "shared",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+            "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+            "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.1677973549813032,
+        "calls": 4,
+        "characters": 10499,
+        "max_envelope": 5000
+      },
+      {
+        "case": "different",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.7227304838597775,
+        "calls": 4,
+        "characters": 12815,
+        "max_envelope": 5000
+      },
+      {
+        "case": "passive",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.977120615541935,
+        "calls": 3,
+        "characters": 8337,
+        "max_envelope": 4999
+      },
+      {
+        "case": "coordination",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.7544516287744045,
+        "calls": 3,
+        "characters": 10036,
+        "max_envelope": 5000
+      },
+      {
+        "case": "negative",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.333185462281108,
+        "calls": 3,
+        "characters": 8040,
+        "max_envelope": 5000
+      },
+      {
+        "case": "hypothetical",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.9383984878659248,
+        "calls": 3,
+        "characters": 8044,
+        "max_envelope": 4999
+      },
+      {
+        "case": "quotation",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.42850923538208,
+        "calls": 3,
+        "characters": 8706,
+        "max_envelope": 4999
+      },
+      {
+        "case": "ordinary",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.063367448747158,
+        "calls": 4,
+        "characters": 13662,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reference",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+            "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+            "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.461171491071582,
+        "calls": 5,
+        "characters": 15760,
+        "max_envelope": 5000
+      },
+      {
+        "case": "ambiguous",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.8255278151482344,
+        "calls": 5,
+        "characters": 18322,
+        "max_envelope": 5000
+      },
+      {
+        "case": "event",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.0658903643488884,
+        "calls": 5,
+        "characters": 15700,
+        "max_envelope": 5000
+      },
+      {
+        "case": "ambiguity-original",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.6818728428333998,
+        "calls": 3,
+        "characters": 10046,
+        "max_envelope": 5000
+      },
+      {
+        "case": "unresolved-prefix-original:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.256933819502592,
+        "calls": 2,
+        "characters": 1183,
+        "max_envelope": 1037
+      },
+      {
+        "case": "unresolved-prefix-original:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.1497909668833017,
+        "calls": 4,
+        "characters": 10676,
+        "max_envelope": 5000
+      },
+      {
+        "case": "explicit-clarification-original:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.433343244716525,
+        "calls": 2,
+        "characters": 1188,
+        "max_envelope": 1042
+      },
+      {
+        "case": "explicit-clarification-original:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.768872071057558,
+        "calls": 4,
+        "characters": 10686,
+        "max_envelope": 5000
+      },
+      {
+        "case": "explicit-clarification-original:prefix-2",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.638143494725227,
+        "calls": 4,
+        "characters": 10992,
+        "max_envelope": 5000
+      },
+      {
+        "case": "authorized-correction:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.8315517287701368,
+        "calls": 4,
+        "characters": 13707,
+        "max_envelope": 5000
+      },
+      {
+        "case": "authorized-correction:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 5.503200355917215,
+        "calls": 3,
+        "characters": 8716,
+        "max_envelope": 5000
+      },
+      {
+        "case": "required-missing",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.5675261504948139,
+        "calls": 3,
+        "characters": 6166,
+        "max_envelope": 5000
+      },
+      {
+        "case": "optional-missing",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.7437200956046581,
+        "calls": 3,
+        "characters": 6182,
+        "max_envelope": 5000
+      },
+      {
+        "case": "unmapped",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.5333340149372816,
+        "calls": 3,
+        "characters": 5833,
+        "max_envelope": 5000
+      },
+      {
+        "case": "nonidentity",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.629022520035505,
+        "calls": 5,
+        "characters": 16989,
+        "max_envelope": 5000
+      },
+      {
+        "case": "quoted-reference",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.269635654985905,
+        "calls": 5,
+        "characters": 16455,
+        "max_envelope": 5000
+      },
+      {
+        "case": "changed-speaker:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.8376990221440792,
+        "calls": 2,
+        "characters": 1172,
+        "max_envelope": 1026
+      },
+      {
+        "case": "changed-speaker:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.7369935028254986,
+        "calls": 3,
+        "characters": 8122,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reference-clarification:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.3165341075509787,
+        "calls": 2,
+        "characters": 1180,
+        "max_envelope": 1034
+      },
+      {
+        "case": "reference-clarification:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.0706977415829897,
+        "calls": 4,
+        "characters": 11003,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reference-clarification:prefix-2",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "message:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "participant_collection:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "resolution:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "source_version:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085"
+          ],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "message:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "participant_collection:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "resolution:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+            "source_version:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085"
+          ],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.369885651394725,
+        "calls": 4,
+        "characters": 11003,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-passive",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.1087166611105204,
+        "calls": 3,
+        "characters": 8343,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-sharing",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f",
+            "resolution:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f",
+            "resolution:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.9607380367815495,
+        "calls": 4,
+        "characters": 10515,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-different",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.165782306343317,
+        "calls": 4,
+        "characters": 12829,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-collection",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.777850577607751,
+        "calls": 3,
+        "characters": 10052,
+        "max_envelope": 4999
+      },
+      {
+        "case": "variant-required",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.864105436950922,
+        "calls": 3,
+        "characters": 6175,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-optional",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.8111875429749489,
+        "calls": 3,
+        "characters": 6175,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-unmapped",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.0596511997282505,
+        "calls": 3,
+        "characters": 5835,
+        "max_envelope": 4999
+      },
+      {
+        "case": "variant-reference",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e",
+            "resolution:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e",
+            "resolution:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e"
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.058363990858197,
+        "calls": 5,
+        "characters": 15750,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-ambiguity",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.535595655441284,
+        "calls": 5,
+        "characters": 18313,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-quotation",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.721410075202584,
+        "calls": 5,
+        "characters": 16438,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-speaker:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.3120019845664501,
+        "calls": 2,
+        "characters": 1167,
+        "max_envelope": 1021
+      },
+      {
+        "case": "variant-speaker:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.042383348569274,
+        "calls": 3,
+        "characters": 8113,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.6876682564616203,
+        "calls": 2,
+        "characters": 1173,
+        "max_envelope": 1027
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 2.8482917677611113,
+        "calls": 4,
+        "characters": 10990,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-2",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "message:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "participant_collection:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "resolution:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "source_version:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787"
+          ],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "message:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "participant_collection:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "resolution:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+            "source_version:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787"
+          ],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 5.446902431547642,
+        "calls": 4,
+        "characters": 10990,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-3",
+        "native_check": {
+          "correct": false,
+          "failures": [
+            "complete_event_multiset"
+          ],
+          "expected": 0,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": false,
+          "failures": [
+            "complete_event_multiset"
+          ],
+          "expected": 0,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 7.148597644641995,
+        "calls": 4,
+        "characters": 10990,
+        "max_envelope": 5000
+      }
+    ]
+  },
+  "acceptance-worker-composition": {
+    "profile": {
+      "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "effective": {
+        "artifacts": {
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          }
+        },
+        "contracts": {
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "contextual_references": true,
+          "roles": "frame-roles-v16",
+          "shared_arguments": true
+        },
+        "encoder": {
+          "layer": "24",
+          "max_source_tokens": 8192,
+          "max_tokens": 512,
+          "model": "BAAI/bge-m3",
+          "normalization": "l2-after-pooling",
+          "overlap": 64,
+          "pooling": "mean-prefix",
+          "precision": "float32",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "token_cache_bytes": 134217728,
+          "transform_id": "original",
+          "width": 1024
+        },
+        "name": "cycle16-reference-composition",
+        "pipeline": {
+          "antecedent_limit": 16,
+          "composition": "joint",
+          "feedback": true,
+          "identity_policy": "selected",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "predicate_features": "linear",
+          "relation_policy": "global",
+          "selected_budget": 64,
+          "selection": "high-recall",
+          "selection_factor": 0.25,
+          "selector": "greedy",
+          "span_budget": 512,
+          "use_priors": false
+        },
+        "role_local": {
+          "assignment": "joint",
+          "budget": 64,
+          "scorer": "frozen",
+          "selector": "syntax"
+        },
+        "schema_version": 4
+      }
+    },
+    "scenarios": 36,
+    "prefixes": 47,
+    "native_correct": 47,
+    "delivered_faithful": 47,
+    "useful": 47,
+    "rows": [
+      {
+        "case": "direction",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 8.84682242386043,
+        "calls": 3,
+        "characters": 8040,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reverse",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 8.657127859070897,
+        "calls": 3,
+        "characters": 8333,
+        "max_envelope": 5000
+      },
+      {
+        "case": "shared",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 11.404865944758058,
+        "calls": 3,
+        "characters": 9899,
+        "max_envelope": 5000
+      },
+      {
+        "case": "different",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 15.73137448169291,
+        "calls": 4,
+        "characters": 12813,
+        "max_envelope": 5000
+      },
+      {
+        "case": "passive",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 9.5425820723176,
+        "calls": 3,
+        "characters": 8335,
+        "max_envelope": 5000
+      },
+      {
+        "case": "coordination",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 11.30371579900384,
+        "calls": 3,
+        "characters": 10034,
+        "max_envelope": 5000
+      },
+      {
+        "case": "negative",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 8.561823420226574,
+        "calls": 3,
+        "characters": 8038,
+        "max_envelope": 5000
+      },
+      {
+        "case": "hypothetical",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 8.682086307555437,
+        "calls": 3,
+        "characters": 8042,
+        "max_envelope": 5000
+      },
+      {
+        "case": "quotation",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 13.238682970404625,
+        "calls": 3,
+        "characters": 8704,
+        "max_envelope": 5000
+      },
+      {
+        "case": "ordinary",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 21.43908803537488,
+        "calls": 4,
+        "characters": 13660,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reference",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 21.976834926754236,
+        "calls": 5,
+        "characters": 16212,
+        "max_envelope": 5000
+      },
+      {
+        "case": "ambiguous",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 25.105042684823275,
+        "calls": 5,
+        "characters": 18773,
+        "max_envelope": 5000
+      },
+      {
+        "case": "event",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 19.691848708316684,
+        "calls": 5,
+        "characters": 15698,
+        "max_envelope": 5000
+      },
+      {
+        "case": "ambiguity-original",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 12.009978799149394,
+        "calls": 3,
+        "characters": 10044,
+        "max_envelope": 5000
+      },
+      {
+        "case": "unresolved-prefix-original:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 10.83191567286849,
+        "calls": 2,
+        "characters": 1181,
+        "max_envelope": 1035
+      },
+      {
+        "case": "unresolved-prefix-original:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 16.903139235451818,
+        "calls": 4,
+        "characters": 12257,
+        "max_envelope": 5000
+      },
+      {
+        "case": "explicit-clarification-original:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 11.175316784530878,
+        "calls": 2,
+        "characters": 1186,
+        "max_envelope": 1040
+      },
+      {
+        "case": "explicit-clarification-original:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 16.62332108989358,
+        "calls": 4,
+        "characters": 12272,
+        "max_envelope": 5000
+      },
+      {
+        "case": "explicit-clarification-original:prefix-2",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 25.852748785167933,
+        "calls": 4,
+        "characters": 10990,
+        "max_envelope": 5000
+      },
+      {
+        "case": "authorized-correction:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 18.481992941349745,
+        "calls": 4,
+        "characters": 13705,
+        "max_envelope": 5000
+      },
+      {
+        "case": "authorized-correction:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 31.247699063271284,
+        "calls": 3,
+        "characters": 8714,
+        "max_envelope": 5000
+      },
+      {
+        "case": "required-missing",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.7737864553928375,
+        "calls": 3,
+        "characters": 6164,
+        "max_envelope": 5000
+      },
+      {
+        "case": "optional-missing",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 6.3948635552078485,
+        "calls": 3,
+        "characters": 6180,
+        "max_envelope": 4999
+      },
+      {
+        "case": "unmapped",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.215572724118829,
+        "calls": 3,
+        "characters": 5831,
+        "max_envelope": 5000
+      },
+      {
+        "case": "nonidentity",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 27.835246654227376,
+        "calls": 5,
+        "characters": 16987,
+        "max_envelope": 5000
+      },
+      {
+        "case": "quoted-reference",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 23.490205941721797,
+        "calls": 5,
+        "characters": 17088,
+        "max_envelope": 5000
+      },
+      {
+        "case": "changed-speaker:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 7.928235210478306,
+        "calls": 2,
+        "characters": 1170,
+        "max_envelope": 1024
+      },
+      {
+        "case": "changed-speaker:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 16.107329236343503,
+        "calls": 3,
+        "characters": 8562,
+        "max_envelope": 4999
+      },
+      {
+        "case": "reference-clarification:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 10.960827251896262,
+        "calls": 2,
+        "characters": 1178,
+        "max_envelope": 1032
+      },
+      {
+        "case": "reference-clarification:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 18.64119351655245,
+        "calls": 4,
+        "characters": 12213,
+        "max_envelope": 5000
+      },
+      {
+        "case": "reference-clarification:prefix-2",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 26.322386791929603,
+        "calls": 3,
+        "characters": 8330,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-passive",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 7.916052505373955,
+        "calls": 3,
+        "characters": 8341,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-sharing",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 10.894968831911683,
+        "calls": 3,
+        "characters": 9915,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-different",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 15.578630121424794,
+        "calls": 4,
+        "characters": 12827,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-collection",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 11.21166961081326,
+        "calls": 3,
+        "characters": 10050,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-required",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.219026727601886,
+        "calls": 3,
+        "characters": 6173,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-optional",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 5.797824406996369,
+        "calls": 3,
+        "characters": 6173,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-unmapped",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.847107134759426,
+        "calls": 3,
+        "characters": 5833,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-reference",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 15.336479844525456,
+        "calls": 5,
+        "characters": 16202,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-ambiguity",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 7.818837959319353,
+        "calls": 5,
+        "characters": 18764,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-quotation",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 2,
+          "actual": 2
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 4.534413231536746,
+        "calls": 5,
+        "characters": 17071,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-speaker:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 0.9872141145169735,
+        "calls": 2,
+        "characters": 1165,
+        "max_envelope": 1019
+      },
+      {
+        "case": "variant-speaker:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.9383623637259007,
+        "calls": 3,
+        "characters": 8553,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-0",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 1.5150188226252794,
+        "calls": 2,
+        "characters": 1171,
+        "max_envelope": 1025
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-1",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 3.931208284571767,
+        "calls": 4,
+        "characters": 12181,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-2",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 5.673375550657511,
+        "calls": 3,
+        "characters": 8287,
+        "max_envelope": 5000
+      },
+      {
+        "case": "variant-clarification-withdrawal:prefix-3",
+        "native_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "delivery_fidelity": true,
+        "delivered_check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0
+        },
+        "failure": null,
+        "job": {
+          "status": "done",
+          "error": null
+        },
+        "seconds": 7.832146229222417,
+        "calls": 2,
+        "characters": 1171,
+        "max_envelope": 1025
+      }
+    ]
   }
 }

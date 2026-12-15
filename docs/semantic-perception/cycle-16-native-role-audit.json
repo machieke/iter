@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "scope": "Same authored direction sentence, historical learned versus contract-repaired learned native journals; message IDs differ",
+  "rows": [
+    {
+      "arm": "historical_learned",
+      "roles": [
+        [
+          [
+            "agent",
+            true
+          ],
+          [
+            "external:ARG0",
+            false
+          ],
+          [
+            "external:ARG1",
+            false
+          ],
+          [
+            "patient",
+            true
+          ]
+        ]
+      ],
+      "frame_original_role_heads": [
+        [
+          [
+            "external:ARG0",
+            0
+          ],
+          [
+            "external:ARG1",
+            3
+          ]
+        ]
+      ],
+      "native_role_contracts": [],
+      "evidence": 1,
+      "support": 1
+    },
+    {
+      "arm": "repaired_learned",
+      "roles": [
+        [
+          [
+            "agent",
+            false
+          ],
+          [
+            "patient",
+            false
+          ]
+        ]
+      ],
+      "frame_original_role_heads": [
+        [
+          [
+            "external:ARG0",
+            0
+          ],
+          [
+            "external:ARG1",
+            3
+          ]
+        ]
+      ],
+      "native_role_contracts": [
+        {
+          "applicability": "literal lemma; verbal active/passive; semantic ARG labels, not subject position",
+          "construction": "VERBAL",
+          "contract": "frame-roles-v16",
+          "event": "event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057",
+          "mapping": {
+            "external:ARG0": "agent",
+            "external:ARG1": "patient"
+          },
+          "multiplicity": "ordered participant collection per role; alternatives separate",
+          "optional": "other observed roles; absent adjuncts do not imply missing participants",
+          "origin": "authored-literal-frame-audit-v1",
+          "original_roles": [
+            [
+              "external:ARG0",
+              0
+            ],
+            [
+              "external:ARG1",
+              3
+            ]
+          ],
+          "predicate": "repair",
+          "profile": "executed-profile-v16:7514ebffc33d3501e13c8097332d7e7d0980640edcddf387b43979bdd81a0d7c",
+          "required": [
+            "agent",
+            "patient"
+          ],
+          "requiredness": "DECLARED",
+          "roleset": "UNANNOTATED",
+          "schema": "DECLARED_LITERAL_FRAME",
+          "source_version": "source-version:f7ab059d6e3a7fcd9e51bbfde5c38fbe52b4305a4a5d296623d6833be4a29bed",
+          "support": "INTERPRETIVE_PROVENANCE_NOT_OBSERVATION",
+          "unmapped_external": []
+        }
+      ],
+      "evidence": 1,
+      "support": 1
+    }
+  ],
+  "original_role_heads_unchanged": true,
+  "observations_not_multiplied": true,
+  "audit_sha256": "9cc4c9b3f984c71db30bdf1b0325e7f2efe0c88e656f42ddba1a2a9283aa74b5"
+}

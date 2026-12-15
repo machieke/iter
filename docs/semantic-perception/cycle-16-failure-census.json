@@ -1,0 +1,907 @@
+{
+  "jobs": [
+    {
+      "name": "accept-main-2-correction-reference-composition",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle16_agent",
+        "--root",
+        ".semantic/cycle-16/accept-main-2-correction-reference-composition",
+        "--profile",
+        "reference-composition",
+        "--scenario",
+        "correction",
+        "--warm"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T15:32:39.508272+00:00",
+      "deadline_epoch": 1797349039.5080216,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 834906,
+      "start_stamp": "996022797",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:36:41.396169+00:00",
+      "seconds": 241.851604167372,
+      "peak_sampled_rss_bytes": 2151043072,
+      "samples": 156,
+      "max_sample_gap_seconds": 2.0275681018829346,
+      "receipt_sha256": "15bfe7b11a120749b131df540eb7521399d4c1f489fc87993155469428878d63",
+      "log_sha256": "8c5eb0fe6b5aaf0a385d1dcc88487bf710bb2360bc76168455827d60c731d021"
+    },
+    {
+      "name": "accept-main-2-correction-reference",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle16_agent",
+        "--root",
+        ".semantic/cycle-16/accept-main-2-correction-reference",
+        "--profile",
+        "reference",
+        "--scenario",
+        "correction",
+        "--warm"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T15:28:37.184256+00:00",
+      "deadline_epoch": 1797348797.1840212,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 821568,
+      "start_stamp": "995998562",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:32:39.195017+00:00",
+      "seconds": 242.00351989269257,
+      "peak_sampled_rss_bytes": 2149867520,
+      "samples": 149,
+      "max_sample_gap_seconds": 2.006913900375366,
+      "receipt_sha256": "31caf587ec384728254ef66f4b47e3079907a83679641cf6153303f714d3ac34",
+      "log_sha256": "4fc9e476d2342e0fa8ed8bdf7ab180afd78ab738168141da6b5fb6c671844ac7"
+    },
+    {
+      "name": "accept-main-3-correction-reference-composition",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle16_agent",
+        "--root",
+        ".semantic/cycle-16/accept-main-3-correction-reference-composition",
+        "--profile",
+        "reference-composition",
+        "--scenario",
+        "correction",
+        "--warm"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T15:47:16.840354+00:00",
+      "deadline_epoch": 1797349916.8400757,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 877267,
+      "start_stamp": "996110529",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:51:18.724297+00:00",
+      "seconds": 241.8596497643739,
+      "peak_sampled_rss_bytes": 2154295296,
+      "samples": 168,
+      "max_sample_gap_seconds": 1.6904942989349365,
+      "receipt_sha256": "45dfe6d49abad664d46f3de858acf28b7fb6a95c512a7ab8b6467b6603b37f62",
+      "log_sha256": "4374fe7890497b50f99f48e68772d178b4ee408c73311c7c4a8ac283863d1fb7"
+    },
+    {
+      "name": "accept-main-3-correction-reference",
+      "command": [
+        "/home/purplezky/work/takopi/iter/.venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle16_agent",
+        "--root",
+        ".semantic/cycle-16/accept-main-3-correction-reference",
+        "--profile",
+        "reference",
+        "--scenario",
+        "correction",
+        "--warm"
+      ],
+      "inference": true,
+      "started_utc": "2026-12-15T15:43:15.132368+00:00",
+      "deadline_epoch": 1797349675.13211,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 862710,
+      "start_stamp": "996086358",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:47:16.622185+00:00",
+      "seconds": 241.4704017508775,
+      "peak_sampled_rss_bytes": 2156482560,
+      "samples": 166,
+      "max_sample_gap_seconds": 1.6877832412719727,
+      "receipt_sha256": "b422d84607e8708aa151e361ac5bb77d6ae7dd3bba5e09820e9e216261af1e3f",
+      "log_sha256": "f949d46c7b78a1a12bd8dde9abb4680da52b7197bd2aba911efeacc0d35d571a"
+    },
+    {
+      "name": "immutable-assets-raw-scores",
+      "command": [
+        ".venv-semantic/bin/python",
+        "-m",
+        "experiments.semantic.cycle16_verify",
+        "--mode",
+        "assets",
+        "--output",
+        ".semantic/cycle-16/immutable-assets-raw-scores"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T15:00:47.067820+00:00",
+      "deadline_epoch": 1797346967.0675788,
+      "revision": "a9805eca106dda3084c72d8672069e14e176e815",
+      "status": "FAILED",
+      "pid": 697564,
+      "start_stamp": "995831552",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:00:48.321871+00:00",
+      "seconds": 1.22952526435256,
+      "peak_sampled_rss_bytes": 14688256,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.2286970615386963,
+      "receipt_sha256": "7adb291aba7739b8b954ce6697a8cdc4097648f4afce3afdf53df8a313a49aaa",
+      "log_sha256": "a9de111a5ac21ce27f98f0385b010075c054765aebe04bab52fdff6f1dedfc11"
+    },
+    {
+      "name": "native-role-provenance-audit-v2",
+      "command": [
+        ".venv-semantic/bin/python",
+        "/data/iter-cycle16-20261215/report_native_roles.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T15:04:33.836120+00:00",
+      "deadline_epoch": 1797347193.8359232,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 708778,
+      "start_stamp": "995854229",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:04:39.367807+00:00",
+      "seconds": 5.502411633729935,
+      "peak_sampled_rss_bytes": 4736589824,
+      "samples": 4,
+      "max_sample_gap_seconds": 1.4085676670074463,
+      "receipt_sha256": "b06dadec6af0f8e689c702d785b13171ee997edf33783d85669d24b5d5b4f3d0",
+      "log_sha256": "a860a855fa58aaad8a97af6278edc826e2228004810823d9d31624466f70a8d2"
+    },
+    {
+      "name": "native-role-provenance-audit",
+      "command": [
+        ".venv-semantic/bin/python",
+        "/data/iter-cycle16-20261215/report_native_roles.py"
+      ],
+      "inference": false,
+      "started_utc": "2026-12-15T15:04:17.676217+00:00",
+      "deadline_epoch": 1797347177.6759765,
+      "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+      "status": "FAILED",
+      "pid": 707377,
+      "start_stamp": "995852613",
+      "exit_code": 1,
+      "failure": null,
+      "completed_utc": "2026-12-15T15:04:19.172806+00:00",
+      "seconds": 1.4650723151862621,
+      "peak_sampled_rss_bytes": 4654465024,
+      "samples": 1,
+      "max_sample_gap_seconds": 0.4642012119293213,
+      "receipt_sha256": "e879f4735fc671a8574157d2cc6ace88dfafb99454664b55fd901497ff1a5abb",
+      "log_sha256": "77bad4c395cebb54655d8e7d2e48a9b57c371fd7002301c3fe09d075fbca5f53"
+    }
+  ],
+  "semantic_outcomes": [
+    {
+      "attempt": "accept-main-1-correction-reference",
+      "status": "PASS",
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f",
+          "resolution:event-v1:323271346b6f7979c2aaa53a3380c4fedd9bea4418f4c99c93a2bd65ceb0213f"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "delivery_fidelity": true,
+      "errors": []
+    },
+    {
+      "attempt": "accept-main-2-correction-reference",
+      "status": "FAIL",
+      "native_check": null,
+      "delivery_fidelity": false,
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ]
+    },
+    {
+      "attempt": "accept-main-2-correction-reference-composition",
+      "status": "FAIL",
+      "native_check": null,
+      "delivery_fidelity": false,
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ]
+    },
+    {
+      "attempt": "accept-main-3-correction-reference",
+      "status": "FAIL",
+      "native_check": null,
+      "delivery_fidelity": false,
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ]
+    },
+    {
+      "attempt": "accept-main-3-correction-reference-composition",
+      "status": "FAIL",
+      "native_check": null,
+      "delivery_fidelity": false,
+      "errors": [
+        "RuntimeError('Warmup incomplete')"
+      ]
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "reference-clarification:prefix-2",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "message:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "participant_collection:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "resolution:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "source_version:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085"
+        ],
+        "expected": 1,
+        "actual": 1
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "variant-sharing",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f",
+          "resolution:event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "variant-reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e",
+          "resolution:event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "variant-clarification-withdrawal:prefix-2",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "message:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+          "participant_collection:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+          "resolution:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+          "source_version:event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787"
+        ],
+        "expected": 1,
+        "actual": 1
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "case": "variant-clarification-withdrawal:prefix-3",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset"
+        ],
+        "expected": 0,
+        "actual": 1
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-ablation-binding",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-ablation-shared",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-ablation-shared",
+      "case": "reference-clarification:prefix-2",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "message:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "participant_collection:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "resolution:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085"
+        ],
+        "expected": 1,
+        "actual": 1
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-composition",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-learned",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "participant_collection:event-v1:7e6ea80b0c2137a4f5072be49d3ece68d0cf8987ba8d947c79cca6472d310e68",
+          "resolution:event-v1:7e6ea80b0c2137a4f5072be49d3ece68d0cf8987ba8d947c79cca6472d310e68"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-learned",
+      "case": "ordinary",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:2d967465b66ac25cf64c8805decb673563306b3afd999d891610f0e20931862b",
+          "resolution:event-v1:2d967465b66ac25cf64c8805decb673563306b3afd999d891610f0e20931862b"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-learned",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-learned",
+      "case": "ambiguous",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:f48e21f7044d9048efc95966b4333c02efc4c0f8130d8ac2ee588f0516f66cf5"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "case": "direction",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset",
+          "missing_or_conflicting_event:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+        ],
+        "expected": 1,
+        "actual": 0
+      },
+      "job": {
+        "status": "failed",
+        "error": "ValueError: UNAVAILABLE_CONFIGURATION: stale queued profile"
+      }
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset",
+          "missing_or_conflicting_event:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "missing_or_conflicting_event:event-v1:7e6ea80b0c2137a4f5072be49d3ece68d0cf8987ba8d947c79cca6472d310e68"
+        ],
+        "expected": 2,
+        "actual": 0
+      },
+      "job": {
+        "status": "failed",
+        "error": "ValueError: UNAVAILABLE_CONFIGURATION: stale queued profile"
+      }
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "case": "ordinary",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset",
+          "missing_or_conflicting_event:event-v1:e3a67b242f62a8d5c730a988bd4f2cf4426eaa6dbaad31d476628b78cf3ddf5f",
+          "missing_or_conflicting_event:event-v1:2d967465b66ac25cf64c8805decb673563306b3afd999d891610f0e20931862b"
+        ],
+        "expected": 2,
+        "actual": 0
+      },
+      "job": {
+        "status": "failed",
+        "error": "ValueError: UNAVAILABLE_CONFIGURATION: stale queued profile"
+      }
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset",
+          "missing_or_conflicting_event:event-v1:6f14ef417e352c7ab6eb4cb4c1e0459d5e38fd1b0f5d58ee7c02a4b7d2438223",
+          "missing_or_conflicting_event:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 0
+      },
+      "job": {
+        "status": "failed",
+        "error": "ValueError: UNAVAILABLE_CONFIGURATION: stale queued profile"
+      }
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "case": "ambiguous",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "complete_event_multiset",
+          "missing_or_conflicting_event:event-v1:f48e21f7044d9048efc95966b4333c02efc4c0f8130d8ac2ee588f0516f66cf5",
+          "missing_or_conflicting_event:event-v1:12c29c476c6cf7c5f73366c0666ef8180cba254c7a1cef84efde65d6fb75b0e5"
+        ],
+        "expected": 2,
+        "actual": 0
+      },
+      "job": {
+        "status": "failed",
+        "error": "ValueError: UNAVAILABLE_CONFIGURATION: stale queued profile"
+      }
+    },
+    {
+      "attempt": "development-pilot-reference-v2",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-pilot-reference-v2",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-reference-full",
+      "case": "shared",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "resolution:event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-reference-full",
+      "case": "reference",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "participant_collection:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "resolution:event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59"
+        ],
+        "expected": 2,
+        "actual": 2
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "attempt": "development-reference-full",
+      "case": "reference-clarification:prefix-2",
+      "arm": null,
+      "failure": null,
+      "native_check": {
+        "correct": false,
+        "failures": [
+          "message:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "participant_collection:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "resolution:event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085"
+        ],
+        "expected": 1,
+        "actual": 1
+      },
+      "job": {
+        "status": "done",
+        "error": null
+      }
+    }
+  ],
+  "monitor_observations": [
+    {
+      "job": "acceptance-components",
+      "epoch": 1797347327.081349,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/4f0493d09ef9d954bc807418f5c24ea6ef4a807f8aa6b7665d01af99c869cd5e.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/4f0493d09ef9d954bc807418f5c24ea6ef4a807f8aa6b7665d01af99c869cd5e.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "acceptance-components",
+      "epoch": 1797347327.0869832,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/a5909f193bef640b58f734ed2d9461cb0ee58786c9a62a05de638b5e66cc0f9f.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/a5909f193bef640b58f734ed2d9461cb0ee58786c9a62a05de638b5e66cc0f9f.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "acceptance-components",
+      "epoch": 1797347462.6396093,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/runtime-views/52694c203cfb6b77ef76ed85d57c4ae8f017494f7b72ae8cb37fd426dd2bcca3.tmp",
+      "replacement": "/data/iter-cycle16-20261215/runtime-views/52694c203cfb6b77ef76ed85d57c4ae8f017494f7b72ae8cb37fd426dd2bcca3.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "acceptance-worker-composition",
+      "epoch": 1797347117.1641107,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/63d5f2bd915a8c002d4314d5634b8d9bbb04c7658259921dfe8b7fa3b8bc7d90.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/63d5f2bd915a8c002d4314d5634b8d9bbb04c7658259921dfe8b7fa3b8bc7d90.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "acceptance-worker-composition",
+      "epoch": 1797347297.88376,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/bd5d3c4a2fae9aafff2caf78fee80b6432934a6951a16fcca0069d3589f431d4.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/bd5d3c4a2fae9aafff2caf78fee80b6432934a6951a16fcca0069d3589f431d4.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "acceptance-worker-composition",
+      "epoch": 1797347345.3979614,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/65f93da9f4e8f747c25d30f34dfe95f719c0afc59458f334abb3a4edc6bf96bb.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/65f93da9f4e8f747c25d30f34dfe95f719c0afc59458f334abb3a4edc6bf96bb.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "development-components-composition",
+      "epoch": 1797345838.14435,
+      "operation": "disk_scan",
+      "path": "/data/iter-cycle16-20261215/jobs/development-reference-full.lease.json.tmp",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "attempt": 1,
+      "policy": "restart entire scan once; repeated loss fails"
+    },
+    {
+      "job": "development-components-controls",
+      "epoch": 1797345631.9116223,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/def6f8522c7fff279ee4e68a79690919eb20d63b7cf790635534992acc2b9b46.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/def6f8522c7fff279ee4e68a79690919eb20d63b7cf790635534992acc2b9b46.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "development-components-controls",
+      "epoch": 1797345689.6681347,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/f4821e8eb3e1cc736333c9e887e381d79d8e0b171653603b2ef168e147ecdf9e.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/f4821e8eb3e1cc736333c9e887e381d79d8e0b171653603b2ef168e147ecdf9e.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "development-components-controls",
+      "epoch": 1797345704.0123825,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/a79a96174c52597893d9a04c91aa8844f05548b60ec22aa6228beb26637b4e30.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/a79a96174c52597893d9a04c91aa8844f05548b60ec22aa6228beb26637b4e30.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "development-composition-full",
+      "epoch": 1797345631.954648,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/7a5ac2cd035886bded445f9699938ccf39bbae14ba039836358f4d69e355de64.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/7a5ac2cd035886bded445f9699938ccf39bbae14ba039836358f4d69e355de64.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797347112.0570912,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/c155814fd2fe8b8efe87d14ec4e6ae358cb89f37fa2cfc6854b09c7a8ccd09da.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/c155814fd2fe8b8efe87d14ec4e6ae358cb89f37fa2cfc6854b09c7a8ccd09da.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797347130.2554293,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/dbbfd38636e809da67a20cf43d579827af1ca7ff3e4506e4a27c29a6e675dd5c.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/dbbfd38636e809da67a20cf43d579827af1ca7ff3e4506e4a27c29a6e675dd5c.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797347147.9731483,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/8ddd791dceb21c0648fdd152e8f00c6988ab09fcd8373ec50dbcb5d6607165af.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/8ddd791dceb21c0648fdd152e8f00c6988ab09fcd8373ec50dbcb5d6607165af.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797347260.7894964,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/4d1e39d3b32a5599db2f2141f052ee391f61cbd8d1dcfd831e33e083b7ff29db.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/4d1e39d3b32a5599db2f2141f052ee391f61cbd8d1dcfd831e33e083b7ff29db.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    },
+    {
+      "job": "frozen-full-suite",
+      "epoch": 1797347269.9515574,
+      "operation": "atomic_vector_rename_reconciled",
+      "path": "/data/iter-cycle16-20261215/component-views/32ffb83447ca46b4a6b9afe40c14b5249ae927460eb0cfe10879d86fc491f733.tmp",
+      "replacement": "/data/iter-cycle16-20261215/component-views/32ffb83447ca46b4a6b9afe40c14b5249ae927460eb0cfe10879d86fc491f733.npy",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "allocated_blocks": 16,
+      "policy": "Count observed replacement inode, deduplicate inode; missing replacement fails/retries"
+    }
+  ],
+  "corrections": {
+    "initial_worker_pilot": "Requested profile identity incorrectly used v14 prefix; fixed before development eligibility.",
+    "development_shared_reference_pilot": "Reference links duplicated the same antecedent occurrence; deduplicated stable occurrence IDs before development lock.",
+    "immutable_assets_raw_scores": "All checks completed but JSON report included PosixPath; fixed reporting serialization and reran before lock.",
+    "native_role_audit": "Initial helper lacked PYTHONPATH; next helper incorrectly assumed all message Evidence belonged to its one event. Final read-only audit joins event Proposition\u2192Assertion\u2192Support\u2192Evidence. No semantic change."
+  },
+  "policy": "Every attempt retained. Supervisor completion and semantic/delivery success are distinct; control failures are reported, not omitted."
+}

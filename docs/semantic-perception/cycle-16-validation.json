@@ -1,0 +1,538 @@
+{
+  "semantic_revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+  "frozen_sources_unchanged": true,
+  "profile_fixture_schedule_hashes_unchanged": true,
+  "test_suite": {
+    "name": "frozen-full-suite",
+    "command": [
+      ".venv-semantic/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "inference": true,
+    "started_utc": "2026-12-15T15:02:43.623233+00:00",
+    "deadline_epoch": 1797348163.6229877,
+    "revision": "bfe949ca3a81febcc611a8d0fd320fff3ee2e715",
+    "status": "COMPLETED",
+    "pid": 701103,
+    "start_stamp": "995843207",
+    "exit_code": 0,
+    "failure": null,
+    "completed_utc": "2026-12-15T15:08:46.976009+00:00",
+    "seconds": 363.3346807602793,
+    "peak_sampled_rss_bytes": 4825534464,
+    "samples": 269,
+    "max_sample_gap_seconds": 1.6559946537017822
+  },
+  "native": {
+    "native-dependencies": {
+      "status": "PASS",
+      "withdrawal": [
+        {
+          "target": "dev-reference-clarification-p",
+          "before_answers": 1,
+          "after_answers": 0,
+          "unrelated_preserved": true,
+          "history_preserved": true,
+          "atoms_before": 2620,
+          "atoms_after": 2615
+        },
+        {
+          "target": "dev-reference-clarification-c",
+          "before_answers": 1,
+          "after_answers": 0,
+          "unrelated_preserved": true,
+          "history_preserved": true,
+          "atoms_before": 2620,
+          "atoms_after": 2615
+        }
+      ],
+      "restart_exact": true
+    },
+    "native-parity": {
+      "status": "PASS",
+      "profile_id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "startup_seconds": 33.10605454258621,
+      "completion_seconds": 51.68115554749966,
+      "claims": 2,
+      "runtime_atoms": 642,
+      "offline_atoms": 642,
+      "parity": true,
+      "fresh_offline_forwards": 1,
+      "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+    },
+    "native-faults": {
+      "status": "PASS",
+      "profile_id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "cancel_before_publish": true,
+      "lost_ack_replayed": true,
+      "stale_version_rejected": true,
+      "restart_exact": true,
+      "rebuild_exact": true,
+      "replay_exact": true,
+      "forwards": 3,
+      "exclusions": [
+        "Delta transaction hashes",
+        "Proposal OPERATION_COST telemetry"
+      ]
+    },
+    "neural-fresh-evicted": {
+      "status": "PASS",
+      "fresh_evicted_max_abs": 0.0,
+      "lazy_prefix_parity_max_abs": 0.0,
+      "padding_max_abs": 7.62939453125e-06,
+      "first": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 31.125956926494837,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            18
+          ]
+        ],
+        "source_tokens": 18,
+        "truncated_tokens": 0,
+        "pooling_token_work": 3,
+        "prefix_token_work": 18,
+        "spans": [
+          {
+            "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+            "tokens": 2,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          },
+          {
+            "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": true,
+        "preparation": {
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 20,
+          "seconds": 31.12456299737096,
+          "cache_reused": false,
+          "cache_bytes": 303104,
+          "evictions": 0,
+          "window_count": 1,
+          "source_tokens": 18,
+          "truncated_tokens": 0
+        }
+      },
+      "reuse": {
+        "forward_calls": 0,
+        "encoded_sequences": 0,
+        "tokens": 0,
+        "seconds": 0.00047824159264564514,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            18
+          ]
+        ],
+        "source_tokens": 18,
+        "truncated_tokens": 0,
+        "pooling_token_work": 3,
+        "prefix_token_work": 18,
+        "spans": [
+          {
+            "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+            "tokens": 2,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          },
+          {
+            "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": true,
+        "preparation": {
+          "forward_calls": 0,
+          "encoded_sequences": 0,
+          "tokens": 0,
+          "seconds": 8.982419967651367e-05,
+          "cache_reused": true,
+          "cache_bytes": 303104,
+          "evictions": 0
+        }
+      },
+      "fresh": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 1.3566553480923176,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            18
+          ]
+        ],
+        "source_tokens": 18,
+        "truncated_tokens": 0,
+        "pooling_token_work": 3,
+        "prefix_token_work": 18,
+        "spans": [
+          {
+            "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+            "tokens": 2,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          },
+          {
+            "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": true,
+        "preparation": {
+          "forward_calls": 1,
+          "encoded_sequences": 1,
+          "tokens": 20,
+          "seconds": 1.3561868574470282,
+          "cache_reused": false,
+          "cache_bytes": 303104,
+          "evictions": 0,
+          "window_count": 1,
+          "source_tokens": 18,
+          "truncated_tokens": 0
+        }
+      },
+      "reference": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 2.4871407616883516,
+        "window_count": 1,
+        "window_bounds": [
+          [
+            0,
+            18
+          ]
+        ],
+        "source_tokens": 18,
+        "truncated_tokens": 0,
+        "pooling_token_work": 3,
+        "prefix_token_work": 18,
+        "spans": [
+          {
+            "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+            "tokens": 2,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          },
+          {
+            "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+            "tokens": 1,
+            "prefix_runs": 1,
+            "cross_window": false,
+            "head_control": "first component token"
+          }
+        ],
+        "model_contracts": {
+          "mean-prefix": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "head-token": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "head-token",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          },
+          "fixed-center-attention": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "layer": "24",
+            "pooling": "fixed-center-attention",
+            "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+            "normalization": "l2-after-pooling",
+            "width": 1024,
+            "precision": "float32",
+            "transform_id": "original"
+          }
+        },
+        "cache_reused": false
+      },
+      "forwards": 6,
+      "tokens": 120,
+      "context_cache_bytes": 134217728,
+      "source_token_bound": 8192,
+      "representation": "view-contract:8223d912dce4141d713a33ab51c738e2b92d99f22f9aa7aeb5da5488912c2d2e",
+      "scope": "Fresh process and cache-disabled forwards; cached reuse then explicit token eviction/re-encoding; pinned Late Chunking and float64 pooling; OS cache uncontrolled. No isolated encoding sweep."
+    },
+    "checker-negative-controls": {
+      "status": "PASS",
+      "negative_controls": [
+        {
+          "mutation": "reverse_roles",
+          "check": {
+            "correct": false,
+            "failures": [
+              "participant_collection:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "wrong_event",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset",
+              "missing_or_conflicting_event:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "remove_participant",
+          "check": {
+            "correct": false,
+            "failures": [
+              "participant_collection:event-v1:7dc9b8c45e6594d21a6eb653c49e02b4dd9d2a251d7b4df2d53cd6485d9d6c7a"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "polarity",
+          "check": {
+            "correct": false,
+            "failures": [
+              "polarity:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "attribution",
+          "check": {
+            "correct": false,
+            "failures": [
+              "attribution:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "extra_event",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset"
+            ],
+            "expected": 1,
+            "actual": 2
+          }
+        },
+        {
+          "mutation": "conflicting_duplicate",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset",
+              "missing_or_conflicting_event:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 2
+          }
+        },
+        {
+          "mutation": "stale_evidence",
+          "check": {
+            "correct": false,
+            "failures": [
+              "evidence_active:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057",
+              "stale_or_missing_active_evidence"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "source_version",
+          "check": {
+            "correct": false,
+            "failures": [
+              "source_version:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "missing_detail",
+          "check": {
+            "correct": false,
+            "failures": [
+              "missing_required_detail:'binding:9b3faabb7f8056bf3c99feb06cf4271cf85167fbdbe2d796da28bee551ae8ba1'"
+            ]
+          }
+        }
+      ],
+      "scope": "Authored evaluator corruption checks, not quality samples"
+    }
+  },
+  "source_scope": "Fresh detached source checkout with reused pinned installation/assets; no independent installation claim",
+  "postfreeze_reports": {
+    "experiments/semantic/report_cycle16_environment.py": "001294d0dbdb55094b38f63f8dedfd4e0a0baffd454b3e9c50d865471f6cc821",
+    "experiments/semantic/report_cycle16_results.py": "cb11084c86f1c5ab26b83a0dc1bd9afade55c3ff21253a489ae659f919719efb",
+    "experiments/semantic/report_cycle16_manifest.py": "3ba0ef770ace952ba55a3a4cc589838de8210c093e7e169b5b4821a0e42a13bf",
+    "experiments/semantic/report_cycle16_native_roles.py": "fea62b3afff2bff7bf0b0102256e747d4a5b010d3bfdab0f334107acaa8f1649",
+    "experiments/semantic/report_cycle16_transport.py": "e74b95aa491bf5981dd2e750f1467c0e0fd9615655da697a52e4b879d64fda24",
+    "experiments/semantic/report_cycle16_assets.py": "da380a6603bda64a927bbd916eb1619a316a326f623f0ae035913bf1efdbcf00",
+    "experiments/semantic/report_cycle16_evidence.py": "a40a0d060a01bc9fc75828f229c39ce6058964fb8358aa081c713095ac8bb029"
+  },
+  "original_private_audit_sources": {
+    ".semantic/cycle-16/report_native_roles.py": "9cc4c9b3f984c71db30bdf1b0325e7f2efe0c88e656f42ddba1a2a9283aa74b5",
+    ".semantic/cycle-16/tool-transport-audit.py": "5337d05dbed5217242fc431c182f1e776b6fae9f9a70cc18edbd94e10221488a",
+    ".semantic/cycle-16/acceptance-queue.py": "e18995a9d3202b8d02f007278bedbcabd7a926da9b2dd53b2b68e9776d0f11f7",
+    ".semantic/cycle-16/progress.py": "7e5b28f25c3bef2ff28736b39a39548902dc3cba143017c2481ab766301b2725",
+    ".semantic/cycle-16/asset-completion-audit.py": "b0da00bf7f130b6c4d67a38b9972108dc3a7060740d42e85578074b4687081b1",
+    ".semantic/cycle-16/environment-audit.py": "28fa068a92f5d0d3791400e0f7e6a9ee627d207c30dd848dfd1f5cd88f674601"
+  },
+  "reporting_provenance": "Public audit helpers retain the computations of private read-only helpers; formatting, unused imports and debug printing were cleaned up. Their original receipt hashes remain immutable. No frozen semantic/evaluator code changed."
+}

@@ -186,5 +186,193 @@
     "exposure": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
     "unchanged_global_controls": 48,
     "identical_component_sets": 48
+  },
+  "regression": {
+    "summary": {
+      "learned": {
+        "documents": 54,
+        "failures": 0,
+        "metrics": {
+          "trigger": {
+            "tp": 96,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.6743430978811094,
+            "micro_precision": 0.8347826086956521,
+            "micro_recall": 0.6575342465753424,
+            "micro_f1": 0.735632183908046
+          },
+          "argument": {
+            "tp": 135,
+            "predicted": 216,
+            "gold": 275,
+            "macro_f1": 0.521097190252337,
+            "micro_precision": 0.625,
+            "micro_recall": 0.4909090909090909,
+            "micro_f1": 0.5498981670061099
+          },
+          "role": {
+            "tp": 98,
+            "predicted": 216,
+            "gold": 275,
+            "macro_f1": 0.3679864170107248,
+            "micro_precision": 0.4537037037037037,
+            "micro_recall": 0.3563636363636364,
+            "micro_f1": 0.39918533604887985
+          },
+          "grouping": {
+            "tp": 15,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.11022516578072133,
+            "micro_precision": 0.13043478260869565,
+            "micro_recall": 0.10273972602739725,
+            "micro_f1": 0.11494252873563218
+          }
+        }
+      },
+      "reference": {
+        "documents": 54,
+        "failures": 0,
+        "metrics": {
+          "trigger": {
+            "tp": 96,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.6743430978811094,
+            "micro_precision": 0.8347826086956521,
+            "micro_recall": 0.6575342465753424,
+            "micro_f1": 0.735632183908046
+          },
+          "argument": {
+            "tp": 106,
+            "predicted": 157,
+            "gold": 275,
+            "macro_f1": 0.45454592515996023,
+            "micro_precision": 0.6751592356687898,
+            "micro_recall": 0.38545454545454544,
+            "micro_f1": 0.49074074074074076
+          },
+          "role": {
+            "tp": 85,
+            "predicted": 157,
+            "gold": 275,
+            "macro_f1": 0.36096930468275495,
+            "micro_precision": 0.5414012738853503,
+            "micro_recall": 0.3090909090909091,
+            "micro_f1": 0.39351851851851855
+          },
+          "grouping": {
+            "tp": 17,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.13544113456394158,
+            "micro_precision": 0.14782608695652175,
+            "micro_recall": 0.11643835616438356,
+            "micro_f1": 0.13026819923371646
+          }
+        }
+      },
+      "reference-composition": {
+        "documents": 54,
+        "failures": 0,
+        "metrics": {
+          "trigger": {
+            "tp": 96,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.6743430978811094,
+            "micro_precision": 0.8347826086956521,
+            "micro_recall": 0.6575342465753424,
+            "micro_f1": 0.735632183908046
+          },
+          "argument": {
+            "tp": 106,
+            "predicted": 157,
+            "gold": 275,
+            "macro_f1": 0.45454592515996023,
+            "micro_precision": 0.6751592356687898,
+            "micro_recall": 0.38545454545454544,
+            "micro_f1": 0.49074074074074076
+          },
+          "role": {
+            "tp": 85,
+            "predicted": 157,
+            "gold": 275,
+            "macro_f1": 0.36096930468275495,
+            "micro_precision": 0.5414012738853503,
+            "micro_recall": 0.3090909090909091,
+            "micro_f1": 0.39351851851851855
+          },
+          "grouping": {
+            "tp": 17,
+            "predicted": 115,
+            "gold": 146,
+            "macro_f1": 0.13544113456394158,
+            "micro_precision": 0.14782608695652175,
+            "micro_recall": 0.11643835616438356,
+            "micro_f1": 0.13026819923371646
+          }
+        }
+      }
+    },
+    "paired": {
+      "argument": {
+        "macro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "micro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role": {
+        "macro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "micro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "grouping": {
+        "macro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "micro": {
+          "delta": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "sources": 54,
+    "seed": 16,
+    "resamples": 10000,
+    "alpha_family": 0.05,
+    "endpoints": 3,
+    "exposure": "EXPOSED_REGRESSION_OR_DEVELOPMENT",
+    "unchanged_global_controls": 54,
+    "identical_component_sets": 54
   }
 }

@@ -1,0 +1,1394 @@
+{
+  "worker_traces": [
+    {
+      "attempt": "accept-journey-cursor",
+      "native_rpc_calls": 2207,
+      "native_rpc_seconds": 41.16365518979728,
+      "native_rpc_max_seconds": 0.07696119137108326,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 2,
+      "observed_worker_tokens": 29,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "3856b1f88876098cb69eeabc67e2e3278e28ab6b086822d0c5d2e39d8a061d2d"
+    },
+    {
+      "attempt": "accept-journey-shared",
+      "native_rpc_calls": 2437,
+      "native_rpc_seconds": 46.17389793880284,
+      "native_rpc_max_seconds": 0.08408454433083534,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 3,
+      "observed_worker_tokens": 37,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "cc70073f36f792a2d4ea3620fbc0fb87c3cf41d21ec085485c179b5b5414eb40"
+    },
+    {
+      "attempt": "accept-main-1-correction-reference",
+      "native_rpc_calls": 10717,
+      "native_rpc_seconds": 86.9585013370961,
+      "native_rpc_max_seconds": 0.288110613822937,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 2,
+      "observed_worker_tokens": 294,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "a848ea051f37d38e0f852bec244e33d1f83e80dcc8e410d0c8a24949ea1d6b00"
+    },
+    {
+      "attempt": "accept-main-1-correction-reference-composition",
+      "native_rpc_calls": 10706,
+      "native_rpc_seconds": 93.62275916151702,
+      "native_rpc_max_seconds": 0.20375947654247284,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 2,
+      "observed_worker_tokens": 294,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "c8c88db404319af756996e0cd5db50e0016b05d442250c696732c05dfcd066ec"
+    },
+    {
+      "attempt": "accept-main-1-ordinary-reference",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 10.641052510589361,
+      "native_rpc_max_seconds": 0.055339185521006584,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "9c14e42e719455de651821ebe82a9375963563603cce95d5ef6fb07730cbba15"
+    },
+    {
+      "attempt": "accept-main-1-ordinary-reference-composition",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 6.1020912658423185,
+      "native_rpc_max_seconds": 0.0559455007314682,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "3b6c59f91a9cd80efdba8954027b7f2cd0d4bdea10e8a272def777468bb15106"
+    },
+    {
+      "attempt": "accept-main-2-correction-reference",
+      "native_rpc_calls": 7868,
+      "native_rpc_seconds": 182.47709772363305,
+      "native_rpc_max_seconds": 0.6028784047812223,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 280,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "18dc4d869da1006c6b4ed3e1d9811be7ae6b970dd1e4fbde1d5c57dc5daa4f92"
+    },
+    {
+      "attempt": "accept-main-2-correction-reference-composition",
+      "native_rpc_calls": 8102,
+      "native_rpc_seconds": 191.50465917028487,
+      "native_rpc_max_seconds": 0.7053668480366468,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 280,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "f8f446e2b4fb15bdd818c81dfb64d4291f3298f31ae0089530b44be20766ccc5"
+    },
+    {
+      "attempt": "accept-main-2-ordinary-reference",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 16.171281680464745,
+      "native_rpc_max_seconds": 0.06149677745997906,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "a176b852b2dbbdc3d6877a5a3655a2679743bb313de2f9fb43c7aaf096dadcce"
+    },
+    {
+      "attempt": "accept-main-2-ordinary-reference-composition",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 18.48709871992469,
+      "native_rpc_max_seconds": 0.057864436879754066,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "4935c38e98681121fb545ef9c2a853091f420728f2199c1e02f9dd35d196252f"
+    },
+    {
+      "attempt": "accept-main-3-correction-reference",
+      "native_rpc_calls": 8574,
+      "native_rpc_seconds": 194.84274603240192,
+      "native_rpc_max_seconds": 0.5552075766026974,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 280,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "a176c4ce4327c5d8b75dbe1c29027c9f2dc247eb39990d610cf4ab002ae8bb74"
+    },
+    {
+      "attempt": "accept-main-3-correction-reference-composition",
+      "native_rpc_calls": 8604,
+      "native_rpc_seconds": 196.260729001835,
+      "native_rpc_max_seconds": 0.5802499130368233,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 280,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "d9fe8ce93718bc9f80837836e2bf1272197c3ca7f563bd063d69da17f38fdcdd"
+    },
+    {
+      "attempt": "accept-main-3-ordinary-reference",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 21.660026824101806,
+      "native_rpc_max_seconds": 0.08114794455468655,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "762ebd51c059049ebb3ee96834194608d5197a293f577d4fb25ea345a7e3c77f"
+    },
+    {
+      "attempt": "accept-main-3-ordinary-reference-composition",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 21.305424513295293,
+      "native_rpc_max_seconds": 0.058867624029517174,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "c5d29d7db092119e8978d708da7c03edc9af26d797e05a29e9f4440e7c6354b2"
+    },
+    {
+      "attempt": "acceptance-worker-composition",
+      "native_rpc_calls": 30008,
+      "native_rpc_seconds": 431.56478311121464,
+      "native_rpc_max_seconds": 0.38749054074287415,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 40,
+      "observed_worker_tokens": 435,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "a4a972a8d9d8d6c3d30b99b32bcee2896294b97c15921049d49647e65052de23"
+    },
+    {
+      "attempt": "acceptance-worker-reference",
+      "native_rpc_calls": 29872,
+      "native_rpc_seconds": 71.1679410263896,
+      "native_rpc_max_seconds": 0.32897778414189816,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 40,
+      "observed_worker_tokens": 435,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "08eaf28f5cb5d7a486ea27cfd25fa6e3d3cfa37533f3f9343d982574afedd927"
+    },
+    {
+      "attempt": "development-ablation-binding",
+      "native_rpc_calls": 4517,
+      "native_rpc_seconds": 14.46757466904819,
+      "native_rpc_max_seconds": 0.05551511235535145,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 6,
+      "observed_worker_tokens": 69,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "d658fa654d2fd0cbdfe2d5dc60b6d25e19584e5f771f20a342af3784fab83ada"
+    },
+    {
+      "attempt": "development-ablation-shared",
+      "native_rpc_calls": 4481,
+      "native_rpc_seconds": 14.46210373006761,
+      "native_rpc_max_seconds": 0.053896624594926834,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 6,
+      "observed_worker_tokens": 69,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "65fd4dbfb7289d2cda89e07f09d23dc8ce8f095f3f1a1327172950a325190157"
+    },
+    {
+      "attempt": "development-composition-full",
+      "native_rpc_calls": 20111,
+      "native_rpc_seconds": 34.95112775452435,
+      "native_rpc_max_seconds": 0.21776136942207813,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 25,
+      "observed_worker_tokens": 263,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "c6a37c86dfe057ee69130772d71be7a4cdf7382f7ea2c8b06f5d53abbe7487b2"
+    },
+    {
+      "attempt": "development-integrity-prefixes",
+      "native_rpc_calls": 4242,
+      "native_rpc_seconds": 10.512352803722024,
+      "native_rpc_max_seconds": 0.1488179937005043,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 6,
+      "observed_worker_tokens": 68,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "fc4b9036edf42e01c44e25eb3c85aa4931490a0f5bb2e293c497aa4e3460cfd9"
+    },
+    {
+      "attempt": "development-pilot-composition",
+      "native_rpc_calls": 4419,
+      "native_rpc_seconds": 20.116095112636685,
+      "native_rpc_max_seconds": 0.05815594270825386,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 5,
+      "observed_worker_tokens": 64,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "361e8a1185db7e5f93e97b61b7d81a3f06621404d798cf74a744d3fbd4de43ab"
+    },
+    {
+      "attempt": "development-pilot-learned",
+      "native_rpc_calls": 4412,
+      "native_rpc_seconds": 19.483838578686118,
+      "native_rpc_max_seconds": 0.08919799141585827,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 5,
+      "observed_worker_tokens": 64,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "2ddf73ad3280ed97c1978a1f1705a6e9b13ea14755a1438fdb15b29376122166"
+    },
+    {
+      "attempt": "development-pilot-reference",
+      "native_rpc_calls": 33,
+      "native_rpc_seconds": 0.4616823010146618,
+      "native_rpc_max_seconds": 0.06766197644174099,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 0,
+      "observed_worker_tokens": 0,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "84c23cca1ad13794b69873ce96cf7e637a57c2782299f5ba86f6317114c35c35"
+    },
+    {
+      "attempt": "development-pilot-reference-v2",
+      "native_rpc_calls": 4428,
+      "native_rpc_seconds": 54.20904319919646,
+      "native_rpc_max_seconds": 0.10678429156541824,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 5,
+      "observed_worker_tokens": 64,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "69c7c381c2f2e5abc87fff5a244baf521fedb2d9c697736a3a5f532cf31d086f"
+    },
+    {
+      "attempt": "development-reference-full",
+      "native_rpc_calls": 20023,
+      "native_rpc_seconds": 39.896870873868465,
+      "native_rpc_max_seconds": 0.16118828020989895,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 25,
+      "observed_worker_tokens": 263,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "535e17da870451874cd86110dbee5876273d8367c9bdd6ba9f978891e22e1f39"
+    },
+    {
+      "attempt": "main-rehearsal-1",
+      "native_rpc_calls": 1121,
+      "native_rpc_seconds": 3.3933217339217663,
+      "native_rpc_max_seconds": 0.03880094364285469,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 15,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "8d898f5454c94cf3a140f77df12bb4fb7edb7635b9a52682f7d4089f38b0908e"
+    },
+    {
+      "attempt": "main-rehearsal-2",
+      "native_rpc_calls": 10772,
+      "native_rpc_seconds": 63.83788321726024,
+      "native_rpc_max_seconds": 0.19704482145607471,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 2,
+      "observed_worker_tokens": 294,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "b2503b08ce89fb07bc93d711befbdc85062df81fdc8e05fd10d87a3cbbd6c2c8"
+    },
+    {
+      "attempt": "native-parity",
+      "native_rpc_calls": 1036,
+      "native_rpc_seconds": 15.708917923271656,
+      "native_rpc_max_seconds": 0.05657610110938549,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 1,
+      "observed_worker_tokens": 14,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "428d15b0083e9c80f35c8ddebf7188d8a415f41dd2a962dddb142f9e07c0b7f8"
+    },
+    {
+      "attempt": "tool-transport-stress",
+      "native_rpc_calls": 68,
+      "native_rpc_seconds": 1.8639924377202988,
+      "native_rpc_max_seconds": 0.06044987589120865,
+      "native_rpc_failures": 0,
+      "observed_worker_forwards": 0,
+      "observed_worker_tokens": 0,
+      "counter_scope": "Maximum cumulative progress counter per worker PID; interrupted tails may be absent",
+      "trace_sha256": "5d07898f471042424c5d4a551afdfe176492bc4fa7f9070b7f45ddad2697b279"
+    }
+  ],
+  "component_runs": [
+    {
+      "attempt": "development-components-controls",
+      "forwards": 48,
+      "tokens": 850
+    },
+    {
+      "attempt": "acceptance-components",
+      "forwards": 54,
+      "tokens": 957
+    },
+    {
+      "attempt": "development-components-composition",
+      "forwards": 48,
+      "tokens": 850
+    }
+  ],
+  "main": [
+    {
+      "attempt": "accept-journey-cursor",
+      "answer_messages": [
+        {
+          "call_id": "call-0",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-2",
+          "json_valid": true,
+          "tool_envelope_characters": 74,
+          "context_observation_characters": 100,
+          "status": "STALE_CURSOR",
+          "complete": false
+        },
+        {
+          "call_id": "call-3",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 1085,
+          "context_observation_characters": 1111,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-8",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 10,
+      "dynamic_seconds_by_function": {
+        "receive": 16.132992416620255,
+        "__tool_metadata__": 31.69592303223908,
+        "__description__": 14.748189199715853,
+        "transform": 16.868634648621082,
+        "run": 18.97193089686334
+      },
+      "dynamic_import_startup_seconds": 93.979717226699,
+      "seconds": 218.25379559397697,
+      "recorded_completion_value": 218.25379559397697,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 218.4801488518715,
+      "postmortem_jobs": [
+        {
+          "message_id": "journey-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "journey-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.19473497569561005,
+      "native_probe_seconds": 0.2049638032913208
+    },
+    {
+      "attempt": "accept-journey-shared",
+      "answer_messages": [
+        {
+          "call_id": "call-0",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-1",
+          "json_valid": true,
+          "tool_envelope_characters": 4771,
+          "context_observation_characters": 4797,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-2",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 1628,
+          "context_observation_characters": 1654,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-10",
+          "json_valid": true,
+          "tool_envelope_characters": 2748,
+          "context_observation_characters": 2774,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-11",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 21.405610598623753,
+        "__tool_metadata__": 36.88589102216065,
+        "__description__": 20.41021697409451,
+        "transform": 22.01095164939761,
+        "run": 22.60435312613845
+      },
+      "dynamic_import_startup_seconds": 117.6416430734098,
+      "seconds": 234.692070517689,
+      "recorded_completion_value": 234.692070517689,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 235.7084191236645,
+      "postmortem_jobs": [
+        {
+          "message_id": "journey-1",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "journey-2",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "journey-3",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.9849608447402716,
+      "native_probe_seconds": 0.21322649158537388
+    },
+    {
+      "attempt": "accept-main-1-correction-reference",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 620,
+          "context_observation_characters": 646,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-8",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-10",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 14,
+      "dynamic_seconds_by_function": {
+        "receive": 10.437824310734868,
+        "__tool_metadata__": 22.279518950730562,
+        "__description__": 10.553552396595478,
+        "transform": 10.197294225916266,
+        "run": 9.300419244915247
+      },
+      "dynamic_import_startup_seconds": 60.256658621132374,
+      "seconds": 182.22708183713257,
+      "recorded_completion_value": 182.22708183713257,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 183.27649517171085,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "main-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "main-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.969798631966114,
+      "native_probe_seconds": 0.6160644497722387
+    },
+    {
+      "attempt": "accept-main-1-correction-reference-composition",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 1071,
+          "context_observation_characters": 1097,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-8",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-10",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 14,
+      "dynamic_seconds_by_function": {
+        "receive": 9.566879691556096,
+        "__tool_metadata__": 18.93538700044155,
+        "__description__": 10.03061506897211,
+        "transform": 11.38037895038724,
+        "run": 12.02167890779674
+      },
+      "dynamic_import_startup_seconds": 58.8283193577081,
+      "seconds": 184.12673294730484,
+      "recorded_completion_value": 184.12673294730484,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 185.11574656888843,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "main-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "main-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.9157379232347012,
+      "native_probe_seconds": 0.6495900936424732
+    },
+    {
+      "attempt": "accept-main-1-ordinary-reference",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3522,
+          "context_observation_characters": 3548,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 9.470630461350083,
+        "__tool_metadata__": 15.989581203088164,
+        "__description__": 8.355948373675346,
+        "transform": 10.571708282455802,
+        "run": 12.377560460940003
+      },
+      "dynamic_import_startup_seconds": 53.72177873365581,
+      "seconds": 94.84801501967013,
+      "recorded_completion_value": 94.84801501967013,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 95.37560331262648,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.5188540797680616,
+      "native_probe_seconds": 0.15845792181789875
+    },
+    {
+      "attempt": "accept-main-1-ordinary-reference-composition",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3521,
+          "context_observation_characters": 3547,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 9.629919700324535,
+        "__tool_metadata__": 18.026737539097667,
+        "__description__": 10.081120068207383,
+        "transform": 11.301981592550874,
+        "run": 10.719020238146186
+      },
+      "dynamic_import_startup_seconds": 57.23548877611756,
+      "seconds": 97.11582645215094,
+      "recorded_completion_value": 97.11582645215094,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 97.86615107767284,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.7416535131633282,
+      "native_probe_seconds": 0.1318359524011612
+    },
+    {
+      "attempt": "accept-main-2-correction-reference",
+      "answer_messages": [],
+      "all_answer_envelopes_valid_bounded": false,
+      "calls": 0,
+      "dynamic_seconds_by_function": {},
+      "dynamic_import_startup_seconds": 0,
+      "seconds": null,
+      "recorded_completion_value": 241.0,
+      "completion_value_meaning": "241_SECOND_SENTINEL_FOR_MISSING_COMPLETION",
+      "observed_wall_seconds": 240.74050927907228,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "running",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": null,
+      "native_probe_seconds": 0
+    },
+    {
+      "attempt": "accept-main-2-correction-reference-composition",
+      "answer_messages": [],
+      "all_answer_envelopes_valid_bounded": false,
+      "calls": 0,
+      "dynamic_seconds_by_function": {},
+      "dynamic_import_startup_seconds": 0,
+      "seconds": null,
+      "recorded_completion_value": 241.0,
+      "completion_value_meaning": "241_SECOND_SENTINEL_FOR_MISSING_COMPLETION",
+      "observed_wall_seconds": 240.70302001945674,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "running",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": null,
+      "native_probe_seconds": 0
+    },
+    {
+      "attempt": "accept-main-2-ordinary-reference",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3522,
+          "context_observation_characters": 3548,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 15.482589373365045,
+        "__tool_metadata__": 29.644336625933647,
+        "__description__": 13.906076369807124,
+        "transform": 14.718185536563396,
+        "run": 15.697344472631812
+      },
+      "dynamic_import_startup_seconds": 85.83890945091844,
+      "seconds": 134.59061983972788,
+      "recorded_completion_value": 134.59061983972788,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 135.31034740060568,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.7043611537665129,
+      "native_probe_seconds": 0.15769346058368683
+    },
+    {
+      "attempt": "accept-main-2-ordinary-reference-composition",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3521,
+          "context_observation_characters": 3547,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 21.963263357058167,
+        "__tool_metadata__": 52.36111933551729,
+        "__description__": 25.61667991615832,
+        "transform": 28.46838870085776,
+        "run": 27.88656622543931
+      },
+      "dynamic_import_startup_seconds": 150.20773276872933,
+      "seconds": 220.96723994798958,
+      "recorded_completion_value": 220.96723994798958,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 221.8697388228029,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.8938436359167099,
+      "native_probe_seconds": 0.16870533674955368
+    },
+    {
+      "attempt": "accept-main-3-correction-reference",
+      "answer_messages": [],
+      "all_answer_envelopes_valid_bounded": false,
+      "calls": 0,
+      "dynamic_seconds_by_function": {},
+      "dynamic_import_startup_seconds": 0,
+      "seconds": null,
+      "recorded_completion_value": 241.0,
+      "completion_value_meaning": "241_SECOND_SENTINEL_FOR_MISSING_COMPLETION",
+      "observed_wall_seconds": 240.65545149706304,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "running",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": null,
+      "native_probe_seconds": 0
+    },
+    {
+      "attempt": "accept-main-3-correction-reference-composition",
+      "answer_messages": [],
+      "all_answer_envelopes_valid_bounded": false,
+      "calls": 0,
+      "dynamic_seconds_by_function": {},
+      "dynamic_import_startup_seconds": 0,
+      "seconds": null,
+      "recorded_completion_value": 241.0,
+      "completion_value_meaning": "241_SECOND_SENTINEL_FOR_MISSING_COMPLETION",
+      "observed_wall_seconds": 240.66029730066657,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "running",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": null,
+      "native_probe_seconds": 0
+    },
+    {
+      "attempt": "accept-main-3-ordinary-reference",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3522,
+          "context_observation_characters": 3548,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 21.90946519188583,
+        "__tool_metadata__": 37.459513146430254,
+        "__description__": 19.895891059190035,
+        "transform": 23.29307159408927,
+        "run": 22.164033545181155
+      },
+      "dynamic_import_startup_seconds": 119.23590528778732,
+      "seconds": 196.21723357588053,
+      "recorded_completion_value": 196.21723357588053,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 197.15858010575175,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.932524973526597,
+      "native_probe_seconds": 0.17802921682596207
+    },
+    {
+      "attempt": "accept-main-3-ordinary-reference-composition",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3521,
+          "context_observation_characters": 3547,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 22.14888703636825,
+        "__tool_metadata__": 39.49044846184552,
+        "__description__": 18.6047869566828,
+        "transform": 22.166259279474616,
+        "run": 22.914937667548656
+      },
+      "dynamic_import_startup_seconds": 119.92428207583725,
+      "seconds": 193.3223110921681,
+      "recorded_completion_value": 193.3223110921681,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 193.94873259402812,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.6176256854087114,
+      "native_probe_seconds": 0.1955237276852131
+    },
+    {
+      "attempt": "main-rehearsal-1",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 4999,
+          "context_observation_characters": 5025,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 3521,
+          "context_observation_characters": 3547,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-9",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 13,
+      "dynamic_seconds_by_function": {
+        "receive": 7.864544045180082,
+        "__tool_metadata__": 16.97192658856511,
+        "__description__": 8.365421226248145,
+        "transform": 8.582526681944728,
+        "run": 8.253882708027959
+      },
+      "dynamic_import_startup_seconds": 48.07962566241622,
+      "seconds": 124.09528120793402,
+      "recorded_completion_value": 124.09528120793402,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 124.73932116106153,
+      "postmortem_jobs": [
+        {
+          "message_id": "main-1",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.6390698961913586,
+      "native_probe_seconds": 0.17314156144857407
+    },
+    {
+      "attempt": "main-rehearsal-2",
+      "answer_messages": [
+        {
+          "call_id": "call-4",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-5",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-6",
+          "json_valid": true,
+          "tool_envelope_characters": 5000,
+          "context_observation_characters": 5026,
+          "status": "PAGE",
+          "complete": false
+        },
+        {
+          "call_id": "call-7",
+          "json_valid": true,
+          "tool_envelope_characters": 1071,
+          "context_observation_characters": 1097,
+          "status": "PAGE",
+          "complete": true
+        },
+        {
+          "call_id": "call-8",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        },
+        {
+          "call_id": "call-10",
+          "json_valid": true,
+          "tool_envelope_characters": 146,
+          "context_observation_characters": 172,
+          "status": "CURRENT",
+          "complete": true
+        }
+      ],
+      "all_answer_envelopes_valid_bounded": true,
+      "calls": 14,
+      "dynamic_seconds_by_function": {
+        "receive": 8.87909284234047,
+        "__tool_metadata__": 17.04985912889242,
+        "__description__": 8.834901886060834,
+        "transform": 9.853850716724992,
+        "run": 9.752019366249442
+      },
+      "dynamic_import_startup_seconds": 51.99614103324711,
+      "seconds": 148.51234465651214,
+      "recorded_completion_value": 148.51234465651214,
+      "completion_value_meaning": "MEASURED_LATEST_MILESTONE",
+      "observed_wall_seconds": 149.41519215330482,
+      "postmortem_jobs": [
+        {
+          "message_id": "warmup",
+          "status": "done",
+          "error": null
+        },
+        {
+          "message_id": "main-1",
+          "status": "cancelled",
+          "error": null
+        },
+        {
+          "message_id": "main-2",
+          "status": "done",
+          "error": null
+        }
+      ],
+      "postmortem_scope": "Read-only queue after trial cleanup; missing controller milestone is never replaced with a successful completion",
+      "cleanup_seconds": 0.8145549036562443,
+      "native_probe_seconds": 0.5308222975581884
+    }
+  ],
+  "main_observation_note": "The existing agent context adds a 26-character Step timestamp label after enforcing MAX_TOOL_OUTPUT_CHARS on the tool return. JSON envelopes are bounded at 5000; context observations may be 5026. Later context pruning replaces earlier observations, so each actual response is counted at first receipt.",
+  "omissions": "Full-suite neural counters, direct-owner native RPCs, tokenization totals outside reported encoder counters, transient process tails and static editing/reporting CPU are not fully instrumented. Consumer reconstruction is charged inside main callbacks but lacks a separate stage timer. No energy estimate. No new fits. Zero paid spend is not zero local cost.",
+  "reporting_source_sha256": "a40a0d060a01bc9fc75828f229c39ce6058964fb8358aa081c713095ac8bb029"
+}

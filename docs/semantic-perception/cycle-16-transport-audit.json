@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "receipts": [
+    {
+      "mode": "current",
+      "calls": 15,
+      "characters": 67336,
+      "max_envelope": 5000,
+      "seconds": 0.8523302674293518,
+      "answers": 1,
+      "bindings": 80,
+      "lossless": true
+    },
+    {
+      "mode": "current-after-withdrawal",
+      "calls": 2,
+      "characters": 1142,
+      "max_envelope": 996,
+      "seconds": 0.0981901753693819,
+      "answers": 0,
+      "bindings": 0,
+      "lossless": true
+    },
+    {
+      "mode": "history-after-withdrawal",
+      "calls": 15,
+      "characters": 67338,
+      "max_envelope": 5000,
+      "seconds": 0.9070523269474506,
+      "answers": 1,
+      "bindings": 80,
+      "lossless": true
+    }
+  ],
+  "stale_status": "STALE_CURSOR",
+  "source": "Actual tools.semantic_atoms.run, AtomServer and native state; controlled representation only, no automatic extraction claim; not an actual-main trial",
+  "budget": "128 calls for representation stress; worker diagnostics 32; actual-main remains 16",
+  "audit_sha256": "5337d05dbed5217242fc431c182f1e776b6fae9f9a70cc18edbd94e10221488a",
+  "private_receipt_sha256": "2e5dc3e0e9cf724ed415bb948d2863885dea3840ac2e55ea4ca7a2c084952dc3"
+}

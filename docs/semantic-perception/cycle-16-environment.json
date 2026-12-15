@@ -1,0 +1,36 @@
+{
+  "python": "3.11.14",
+  "packages": {
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "spacy": "3.8.7",
+    "en-core-web-sm": "3.8.0",
+    "pytest": "8.4.2"
+  },
+  "parser_lock_sha256": "7749ffc6ec177a1e70c799288f2d691779937c5c6c335cede23ea9259bf33e5d",
+  "parser_files_checked": 28,
+  "parser_license": "MIT",
+  "parser_model": "en_core_web_sm",
+  "parser_version": "3.8.0",
+  "encoder_asset_lock_sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5",
+  "encoder_files_checked": [
+    {
+      "file": "pytorch_model.bin",
+      "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+    },
+    {
+      "file": "sentencepiece.bpe.model",
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+    },
+    {
+      "file": "tokenizer.json",
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+    }
+  ],
+  "encoder_license": "mit",
+  "petta_revision": "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8",
+  "reused_installation": true,
+  "independent_installation": false,
+  "audit_sha256": "28fa068a92f5d0d3791400e0f7e6a9ee627d207c30dd848dfd1f5cd88f674601"
+}
