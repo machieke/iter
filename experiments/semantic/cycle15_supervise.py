@@ -151,11 +151,18 @@ def main():
     try:
         engine.run(root, a.name, command, a.inference, min(a.timeout, available))
     finally:
-        alive = [
-            pid
-            for pid, stamp in descendants.items()
-            if engine.start_stamp(pid) == stamp
-        ]
+
+        def running(pid):
+            try:
+                state = (
+                    Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
+                )
+                return state != "Z" and engine.start_stamp(pid) == descendants[pid]
+            except OSError:
+                return False
+
+        alive = [pid for pid, stamp in descendants.items() if running(pid)]
+        term_sent = list(alive)
         for pid in alive:
             try:
                 os.kill(pid, signal.SIGTERM)
@@ -163,9 +170,7 @@ def main():
                 pass
         end = time.monotonic() + 2
         while alive and time.monotonic() < end:
-            alive = [
-                pid for pid in alive if engine.start_stamp(pid) == descendants[pid]
-            ]
+            alive = [pid for pid in alive if running(pid)]
             time.sleep(0.05)
         killed = []
         for pid in alive:
@@ -174,21 +179,16 @@ def main():
                 killed.append(pid)
             except ProcessLookupError:
                 pass
+        end = time.monotonic() + 2
+        while any(running(pid) for pid in alive) and time.monotonic() < end:
+            time.sleep(0.05)
         save(
             jobs / (a.name + ".cleanup.receipt"),
             dict(
                 known_children=len(descendants),
-                term_sent=len(
-                    [
-                        pid
-                        for pid in descendants
-                        if engine.start_stamp(pid) == descendants[pid]
-                    ]
-                ),
+                term_sent=term_sent,
                 kill_sent=killed,
-                remaining=[
-                    pid for pid in alive if engine.start_stamp(pid) == descendants[pid]
-                ],
+                remaining=[pid for pid in alive if running(pid)],
                 policy="PID/start-time guarded cleanup of observed own descendants, including separate sessions; final CPU tail incomplete",
             ),
         )

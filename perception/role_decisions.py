@@ -181,8 +181,8 @@ def assign(doc, trigger, heads, evidence, method="independent", output_cap=8):
         alternatives = [best]
         expansions = sum(map(len, options))
         solver = "independent"
-    elif method == "joint":
-        if space <= 4096:
+    elif method in {"joint", "beam-diagnostic"}:
+        if space <= 4096 and method == "joint":
             values = []
             for chosen in itertools.product(*options):
                 expansions += 1

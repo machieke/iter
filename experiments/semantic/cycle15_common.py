@@ -23,6 +23,13 @@ def cohort(split, dataset="role"):
             ["git", "ls-files", "--error-unmatch", str(selection)],
             stdout=subprocess.DEVNULL,
         )
+        if (
+            subprocess.check_output(["git", "show", f"HEAD:{selection}"])
+            != selection.read_bytes()
+        ):
+            raise ValueError(
+                "Commit the exact Cycle15 selection before regression access"
+            )
         frozen = json.loads(selection.read_text())
         for file, value in frozen["source_hashes"].items():
             if sha(file) != value:
@@ -61,6 +68,10 @@ def paired(records, baseline, treatment, metric, family=5):
         )
 
     def f1(a):
+        if metric == "usable_attachment_recall":
+            return np.divide(
+                a[..., 0], a[..., 2], out=np.zeros(a.shape[:-1]), where=a[..., 2] != 0
+            )
         return np.divide(
             2 * a[..., 0],
             a[..., 1] + a[..., 2],

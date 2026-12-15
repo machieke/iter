@@ -169,6 +169,18 @@ def run(split, output):
                 "role-development" if split == "development" else "roles-final"
             )
             store = base / "stores" / f"{index}-{arm.replace('/', '-')}"
+            if split != "development":
+                subset = json.loads(
+                    (OLD / "roles-final-recovery/execution-subset.json").read_text()
+                )
+                if index >= subset["start"]:
+                    local = index - subset["start"]
+                    assert subset["sources"][local] == row["id"]
+                    store = (
+                        OLD
+                        / "roles-final-recovery/stores"
+                        / f"{local}-{arm.replace('/', '-')}"
+                    )
             if not store.exists():
                 raise FileNotFoundError(store)
             with AtomSpace(store, RUNTIME) as space:

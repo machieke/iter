@@ -14,6 +14,7 @@ from perception.atom_service import AtomServer
 from perception.atomspace import AtomSpace, canonical
 from perception.atom_pipeline import role
 from perception.native_answers import answers
+from perception.role_decisions import unpack_hypothesis
 from perception.integrated_profile import read_profile
 from perception.integrated_runtime import NativeReadback, enqueue, tool
 from perception.contracts import Message
@@ -469,6 +470,19 @@ def run(
                     transport.shutdown()
                     http.join()
                 atoms = space.atoms()
+                occurrences = {a[1]: a for a in atoms if a[0] == "Occurrence"}
+                role_hypotheses = [
+                    p
+                    for p in atoms
+                    if p[0] == "Proposal" and p[2] == "ROLE_ASSIGNMENTS_V15"
+                ]
+                hypothesis_source_binding = all(
+                    occurrences[oid][2] == p[3]
+                    for p in role_hypotheses
+                    for frame in unpack_hypothesis(p[4])["frames"]
+                    for ids in frame["occurrence_ids"]
+                    for oid in ids
+                )
                 claims = read.current_claims("main-loop")
                 final_structured = answers(space, "main-loop")
                 save(root / "atoms.json", atoms)
@@ -563,6 +577,8 @@ def run(
         else "FAIL",
         profile_id=profile_id,
         structured_answer_contract="native-answers-v15",
+        role_hypothesis_source_binding_exact=hypothesis_source_binding,
+        role_hypothesis_count=len(role_hypotheses),
         structured_answer_check=check(final_structured, main_expectations(scenario)),
         first_native_correct_seconds=first_native,
         first_delivered_correct_seconds=first_delivered,

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections import Counter
 from pathlib import Path
 from perception.atomspace import AtomSpace, identity, canonical
 from perception.atom_service import AtomServer
@@ -97,10 +98,14 @@ def check(response, specs):
                 ]
                 if answer.get(k) != spec[k]
             ]
+            if value.get("context") != spec["context"]:
+                bad.append("context")
+            if answer.get("contract") != "native-answers-v15":
+                bad.append("contract")
             if not answer.get("active_evidence"):
                 bad.append("active_evidence")
             own = answer.get("evidence_occurrence")
-            if not own or own[3] != [spec["trigger"]]:
+            if not own or own[2] != spec["message"] or own[3] != [spec["trigger"]]:
                 bad.append("evidence_trigger")
             for binding in spec["bindings"]:
                 possible = [
@@ -117,6 +122,38 @@ def check(response, specs):
                     bad.append(
                         "binding:" + binding["role"] + ":" + str(binding["head"])
                     )
+            for role in {b["role"] for b in spec["bindings"]}:
+                required = Counter(
+                    (b["message"], tuple(b["head"]))
+                    for b in spec["bindings"]
+                    if b["role"] == role
+                )
+                observed = Counter()
+                for binding in answer.get("bindings", []):
+                    if binding["role"] not in aliases.get(role, {role}):
+                        continue
+                    occurrences = binding["occurrences"]
+                    heads = [
+                        o
+                        for o in occurrences
+                        if o.get("binding") in {"ROLE_HEAD_ONLY", "ORACLE_HEAD"}
+                    ]
+                    participant_heads = set()
+                    for occurrence in heads or occurrences:
+                        if len(occurrence["components"]) == 1:
+                            participant_heads.add(
+                                (
+                                    occurrence["message"],
+                                    tuple(occurrence["components"][0]),
+                                )
+                            )
+                        else:
+                            bad.append("unrepresented_required_head:" + role)
+                    if not occurrences:
+                        bad.append("unresolved_required_participant:" + role)
+                    observed.update(participant_heads)
+                if observed != required:
+                    bad.append("participant_collection:" + role)
             if not bad:
                 failures = []
                 break
@@ -521,6 +558,21 @@ def fixtures(output, profile=None):
                     e for a in before["result"]["answers"] for e in a["active_evidence"]
                 }
                 active = {a[1] for a in space.atoms("Active")}
+                derived_before = (pln_before or {}).get("result", {})
+                derived_after = (pln_after or {}).get("result", {})
+                derivation_withdrawn = (
+                    derived_before.get("premises", 0) > 0
+                    and bool(
+                        old_evidence.intersection(derived_before.get("stamps", []))
+                    )
+                    and derived_after.get("premises") == 0
+                    and derived_after.get("answer") == "()"
+                    and not derived_after.get("stamps")
+                )
+                history = all(
+                    any(a[1] == e for a in space.atoms("Evidence"))
+                    for e in old_evidence
+                )
                 records.append(
                     dict(
                         case="authorized-correction",
@@ -530,8 +582,12 @@ def fixtures(output, profile=None):
                         pln_after=pln_after,
                         withdrawn=not old_evidence & active,
                         unrelated_preserved=same,
-                        history_preserved=bool(space.atoms("Assertion")),
-                        passed=not old_evidence & active and same and bool(pln_before),
+                        history_preserved=history,
+                        derivation_withdrawn=derivation_withdrawn,
+                        passed=not old_evidence & active
+                        and same
+                        and history
+                        and derivation_withdrawn,
                     )
                 )
                 snapshot = sorted(map(canonical, space.atoms()))

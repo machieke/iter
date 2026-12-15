@@ -176,7 +176,13 @@ class IntegratedPipeline(JointPipeline):
         from .atomspace import canonical
 
         policy = self.profile["effective"]["role_local"]
-        key = identity("role-frame-cache-v15", message.content, self.profile["id"])
+        key = identity(
+            "role-frame-cache-v15",
+            message.message_id,
+            self.version(message.message_id),
+            message.content,
+            self.profile["id"],
+        )
         if key not in self._role_frames:
             doc = self.extractor.parse(message)
             frames, _ = event_frames(doc)
