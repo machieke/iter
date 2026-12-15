@@ -383,6 +383,8 @@ class LazyPipeline(CompositionalPipeline):
             return version
         rows = self.rows(message_id)
         remove = [["Active", old], *self.work(message_id)]
+        if getattr(self, "contracts16", None):
+            remove.extend(self.dependent_removals(old))
         support = self._query(
             ["Support", V("e"), V("a"), message_id, V("c"), V("k")], V("e")
         )

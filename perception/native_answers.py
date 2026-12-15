@@ -161,6 +161,14 @@ def role_readback(space, msg, doc):
 
     tokens = {(t.idx, t.idx + len(t.text)): t.i for t in doc}
     metadata = {p[4][0]: p[4] for p in space.atoms("Proposal") if p[2] == "EVENT_FRAME"}
+    import json
+
+    schemas = [
+        json.loads(p[4])
+        for p in space.atoms("Proposal")
+        if p[2] == "EVENT_ROLE_CONTRACT_V16"
+    ]
+    aliases = {s["event"]: s["mapping"] for s in schemas}
     actual = [set(), set(), set(), set()]
     for claim in answers(space, msg.conversation_id)["answers"]:
         own = claim["evidence_occurrence"]
@@ -196,7 +204,8 @@ def role_readback(space, msg, doc):
                 indices = {
                     i
                     for n, i in metadata[claim["event"]][4]
-                    if n == name or name == "argument"
+                    if aliases.get(claim["event"], {}).get(n, n) == name
+                    or name == "argument"
                 }
                 spans = {s for s in spans if tokens[s] in indices}
             for span in spans:

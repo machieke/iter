@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "baseline": "a9805eca106dda3084c72d8672069e14e176e815",
+  "profiles": {
+    "reference": {
+      "id": "executed-profile-v16:35ae66037b32f80472428e926c4622882d88d359ec270f68315f9c1a427ca6fd",
+      "effective": {
+        "schema_version": 4,
+        "name": "cycle16-reference",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": false,
+          "contextual_references": false
+        }
+      }
+    },
+    "learned": {
+      "id": "executed-profile-v16:7514ebffc33d3501e13c8097332d7e7d0980640edcddf387b43979bdd81a0d7c",
+      "effective": {
+        "schema_version": 4,
+        "name": "cycle16-learned",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "contextual",
+          "assignment": "independent"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          },
+          "role": {
+            "sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": false,
+          "contextual_references": false
+        }
+      }
+    },
+    "reference-composition": {
+      "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "effective": {
+        "schema_version": 4,
+        "name": "cycle16-reference-composition",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": true,
+          "contextual_references": true
+        }
+      }
+    }
+  },
+  "unchanged_modules": {
+    "perception/role_evidence.py": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+    "perception/role_decisions.py": "330e6fda994d61dd0eae9803ab69800898a0b9b1b9fe5957a7b24d6386a96673",
+    "perception/identity_ranking.py": "e45be3f89ec2ebbb349dae57b08e7fab2d9d3b3498c5906089d42582a9f6c8e5",
+    "perception/lazy_encoder.py": "2dee0c9d1427d99615974f0ef958a61e40e24d50e2ddb09c7e2c08c4cbc2b81a"
+  },
+  "model_sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55",
+  "features_sha256": "e1c31805b1d3f4143d0cc2b2e4336e96ea3c1d694c5ae444c1d863731aa2bec8",
+  "raw_score_rows": 128,
+  "raw_score_max_abs": 0.0,
+  "packet_sha256": "6e2299cc0726e573840c8f2054cbc6660366cd6a4922f4f8020575b7374ac670",
+  "reviewed_messages": 0,
+  "reviewed_sequences": 0,
+  "fits": 0,
+  "environment": "reused pinned environment and assets; distinct baseline/current source imports"
+}

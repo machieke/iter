@@ -653,11 +653,29 @@ class CompositionalPipeline(ContextPipeline):
                     occ["id"] if self.discovery == "always" else "",
                 )
             event = identity("event-v1", message.message_id, occ["id"], kind)
+            contract16 = None
+            if getattr(self, "contracts16", None):
+                from .role_contracts import frame_contract, native_contract
+
+                contract16 = frame_contract(doc, frame)
+                adds.append(
+                    native_contract(
+                        message,
+                        event,
+                        contract16,
+                        self.profile["id"],
+                        self.version(message.message_id),
+                    )
+                )
             arguments = defaultdict(list)
             for name, index in frame["roles"]:
+                if contract16:
+                    name = contract16["mapping"].get(name, name)
                 arguments[name].append(refs.get(index, "UNKNOWN"))
             for required in (
-                {"owner", "possessed"}
+                contract16["required"]
+                if contract16
+                else {"owner", "possessed"}
                 if kind == "owns"
                 else {"participant"}
                 if kind in {"overheat", "leak"}

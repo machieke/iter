@@ -41,7 +41,12 @@ def requested_id(config):
     data = json.loads(config_path(config, "integrated_profile").read_text())
     for artifact in data["artifacts"].values():
         artifact.pop("path")
-    return identity("executed-profile-v14", data)
+    return identity(
+        "executed-profile-v16"
+        if data.get("schema_version") == 4
+        else "executed-profile-v14",
+        data,
+    )
 
 
 def enqueue(config, message):
@@ -291,6 +296,11 @@ def tool(config, action, options, deadline):
     elif action == "claims":
         result = read.current_claims(context)
     elif action == "answers":
+        if (
+            profile["effective"].get("contracts", {}).get("answers")
+            == "native-answers-v16"
+        ):
+            return space.answer_page(dict(options, conversation_id=context))
         from .native_answers import answers
 
         result = answers(space, context)

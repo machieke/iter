@@ -36,6 +36,8 @@
 (= (DEFAULT_DELAY) 0) ;default delay added irregard of whether in slow mode
 (= (INIT_WAIT) 10)
 (= (MAX_CYCLES) (parse (getenv-default "ITER_MAX_CYCLES" "0"))) ;0 preserves the persistent loop
+(= (completion-requested) (let $path (getenv-default "ITER_COMPLETION_FILE" "")
+                              (if (== $path "") false (file-exists $path))))
 
 ;; --------------------------------------------------------------------
 ;; Small helpers
@@ -188,7 +190,8 @@
      (cut)
      (gc)
      (change-state! &completed_cycles (+ (get-state &completed_cycles) 1))
-     (if (or (<= (MAX_CYCLES) 0) (< (get-state &completed_cycles) (MAX_CYCLES)))
+     (if (and (not (completion-requested))
+              (or (<= (MAX_CYCLES) 0) (< (get-state &completed_cycles) (MAX_CYCLES))))
          (Loop)
          true)))
 

@@ -14,7 +14,7 @@ from pathlib import Path
 from .atomspace import ARITIES, AtomSpace, canonical, variable
 
 LIMIT = 8 * 1024 * 1024
-METHODS = {"query", "apply", "stats", "pln"}
+METHODS = {"query", "apply", "stats", "pln", "answer_page"}
 
 
 class AtomClient:
@@ -108,6 +108,9 @@ class AtomClient:
 
     def stats(self):
         return self.request("stats")
+
+    def answer_page(self, options):
+        return self.request("answer_page", options=options)
 
     def pln(self, context, event):
         return self.request("pln", context=context, event=event)

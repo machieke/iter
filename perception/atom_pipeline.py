@@ -750,6 +750,12 @@ class AtomPipeline:
         result = []
         dependencies = self.space.atoms("DependsOn")
         derived = {a[1]: a for a in self.space.atoms("Derived")}
+        supported = {a[1] for a in self.space.atoms("Support")}
+        bindings16 = {
+            a[1]
+            for a in self.space.atoms("Proposal")
+            if a[2] == "CONTEXTUAL_BINDING_V16"
+        }
         pending, seen = [evidence], set()
         while pending and len(seen) < 256:
             current = pending.pop()
@@ -761,6 +767,8 @@ class AtomPipeline:
                     result.append(atom)
                     if atom[1] in derived:
                         result.append(derived[atom[1]])
+                    if atom[1] in supported or atom[1] in bindings16:
+                        result.append(["Active", atom[1]])
                     pending.append(atom[1])
         if pending:
             raise ValueError("Dependency fanout exceeds admitted update bound")
@@ -770,9 +778,30 @@ class AtomPipeline:
         evidence = self.space.query(
             [",", ["Evidence", V("e"), message_id, V("o")], ["Active", V("e")]], V("e")
         )
-        if not evidence:
-            return dict(replayed=True)
         removes = []
+        if self.space.query(
+            ["Proposal", V("p"), "EVENT_ROLE_CONTRACT_V16", message_id, V("v"), V("s")],
+            limit=1,
+        ):
+            versions = self.space.query(
+                [
+                    ",",
+                    [
+                        "Proposal",
+                        V("v"),
+                        "EVIDENCE_VERSION",
+                        message_id,
+                        V("source"),
+                        "ACTIVE_INPUT",
+                    ],
+                    ["Active", V("v")],
+                ],
+                V("v"),
+            )
+            for version in versions:
+                removes.extend([["Active", version], *self.dependent_removals(version)])
+        if not evidence and not removes:
+            return dict(replayed=True)
         for item in evidence:
             removes.append(["Active", item])
             removes += self.dependent_removals(item)

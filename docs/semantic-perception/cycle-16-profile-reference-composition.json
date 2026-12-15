@@ -1,0 +1,62 @@
+{
+  "schema_version": 4,
+  "name": "cycle16-reference-composition",
+  "pipeline": {
+    "selection": "high-recall",
+    "span_budget": 512,
+    "selector": "greedy",
+    "selected_budget": 64,
+    "selection_factor": 0.25,
+    "composition": "joint",
+    "identity_policy": "selected",
+    "antecedent_limit": 16,
+    "relation_policy": "global",
+    "neighborhood_budget": 256,
+    "neighborhood_fanout": 16,
+    "policy": "fifo",
+    "feedback": true,
+    "use_priors": false,
+    "predicate_features": "linear"
+  },
+  "role_local": {
+    "selector": "syntax",
+    "budget": 64,
+    "scorer": "frozen",
+    "assignment": "joint"
+  },
+  "encoder": {
+    "max_tokens": 512,
+    "overlap": 64,
+    "width": 1024,
+    "layer": "24",
+    "pooling": "mean-prefix",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "normalization": "l2-after-pooling",
+    "precision": "float32",
+    "transform_id": "original",
+    "token_cache_bytes": 134217728,
+    "max_source_tokens": 8192
+  },
+  "artifacts": {
+    "selector": {
+      "path": "../../.semantic/cycle-13/selector-fits/context-0.npz",
+      "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+    },
+    "predicate": {
+      "path": "../../.semantic/cycle-13/relation-fits/linear.npz",
+      "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+    },
+    "encoder": {
+      "path": "../../.semantic/cycle-4/models/1",
+      "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+    }
+  },
+  "contracts": {
+    "roles": "frame-roles-v16",
+    "answers": "native-answers-v16",
+    "binding": "composition-binding-v16",
+    "shared_arguments": true,
+    "contextual_references": true
+  }
+}

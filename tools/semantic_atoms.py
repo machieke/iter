@@ -38,7 +38,34 @@ def run(action, payload):
                 semantic_complete=False,
                 reason=str(error),
             )
-        return json.dumps(result, ensure_ascii=False)
+        except (ValueError, RuntimeError) as error:
+            from perception.integrated_runtime import requested_id
+
+            if not requested_id(config).startswith("executed-profile-v16:"):
+                raise
+            result = dict(
+                contract="native-answers-v16",
+                status="QUERY_REJECTED",
+                complete=False,
+                reason=str(error)[:1000],
+            )
+        from perception.answer_transport import encoded, MAX_CHARS
+
+        version16 = result.get("contract") == "native-answers-v16" or str(
+            result.get("profile_id", "")
+        ).startswith("executed-profile-v16:")
+        if not version16:
+            return json.dumps(result, ensure_ascii=False)
+        text = encoded(result)
+        if len(text) > MAX_CHARS:
+            return encoded(
+                dict(
+                    status="OVERSIZED_TOOL_RESPONSE",
+                    complete=False,
+                    reason="Use a bounded query or answer continuation",
+                )
+            )
+        return text
     space = AtomClient(config_path(config, "atom_socket"))
     pipeline_class = AtomPipeline
     if config.get("atomspace", {}).get("cycle11"):

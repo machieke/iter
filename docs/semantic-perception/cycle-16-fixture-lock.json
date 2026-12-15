@@ -1,0 +1,3851 @@
+{
+  "development": [
+    {
+      "name": "direction",
+      "context": "dev-direction",
+      "messages": [
+        {
+          "id": "dev-direction",
+          "text": "Mira repaired the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057",
+          "message": "dev-direction",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-direction",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-direction",
+                  [
+                    [
+                      18,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-direction",
+          "source_id": "alice",
+          "source_version": "source-version:f7ab059d6e3a7fcd9e51bbfde5c38fbe52b4305a4a5d296623d6833be4a29bed",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "context": "dev-reverse",
+      "messages": [
+        {
+          "id": "dev-reverse",
+          "text": "The pump repaired Mira."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:8b7402873325daf98bc95fc9034bf0e58a549511ee3e990d3cbe2f80c58b3885",
+          "message": "dev-reverse",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reverse",
+                  [
+                    [
+                      4,
+                      8
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reverse",
+                  [
+                    [
+                      18,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-reverse",
+          "source_id": "alice",
+          "source_version": "source-version:6f530f40b4b0cbe796561383f072356a42f67cf7e6f71480b8d189e025a7258c",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "shared",
+      "context": "dev-shared",
+      "messages": [
+        {
+          "id": "dev-shared",
+          "text": "Mira repaired and inspected the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:c739adda7b9b801aa5308a9f39171b557d0b22f114e57a80f6a76e015850fecd",
+          "message": "dev-shared",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-shared",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-shared",
+                  [
+                    [
+                      32,
+                      36
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-shared",
+          "source_id": "alice",
+          "source_version": "source-version:2b6a9f8e04247ad044f22b69299919fc0fd8fb6a25db3555cc2e1984ae101591",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:7e6ea80b0c2137a4f5072be49d3ece68d0cf8987ba8d947c79cca6472d310e68",
+          "message": "dev-shared",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-shared",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-shared",
+                  [
+                    [
+                      32,
+                      36
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-shared",
+          "source_id": "alice",
+          "source_version": "source-version:2b6a9f8e04247ad044f22b69299919fc0fd8fb6a25db3555cc2e1984ae101591",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "different",
+      "context": "dev-different",
+      "messages": [
+        {
+          "id": "dev-different",
+          "text": "Mira repaired the pump and inspected the engine."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:faeccc51d45964e750459a442c85fdcf90aba94c6bb4032b7507c220bc794b43",
+          "message": "dev-different",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-different",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-different",
+                  [
+                    [
+                      18,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-different",
+          "source_id": "alice",
+          "source_version": "source-version:3e2ba57b3a9ed33cd3c169fd3ce280db529d439247ed1b8951af3eed6213db50",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:2631605c496c6b8692adcc8d71c1c60dfbf82f315702a44e269b4a5901e1c861",
+          "message": "dev-different",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-different",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-different",
+                  [
+                    [
+                      41,
+                      47
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-different",
+          "source_id": "alice",
+          "source_version": "source-version:3e2ba57b3a9ed33cd3c169fd3ce280db529d439247ed1b8951af3eed6213db50",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "passive",
+      "context": "dev-passive",
+      "messages": [
+        {
+          "id": "dev-passive",
+          "text": "The pump was repaired by Mira."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:583d95995b8663489135e10953879cb61d23b586ac0d7ba00014e201b432c29b",
+          "message": "dev-passive",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-passive",
+                  [
+                    [
+                      25,
+                      29
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-passive",
+                  [
+                    [
+                      4,
+                      8
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-passive",
+          "source_id": "alice",
+          "source_version": "source-version:70e7c02828128d3336ecdb410bb7f1e25b54bff56bb0f5b31f261105e7ca2004",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "coordination",
+      "context": "dev-coordination",
+      "messages": [
+        {
+          "id": "dev-coordination",
+          "text": "Mira and Leo repaired the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:7dc9b8c45e6594d21a6eb653c49e02b4dd9d2a251d7b4df2d53cd6485d9d6c7a",
+          "message": "dev-coordination",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-coordination",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "agent",
+              "position": 1,
+              "observed": [
+                [
+                  "dev-coordination",
+                  [
+                    [
+                      9,
+                      12
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-coordination",
+                  [
+                    [
+                      26,
+                      30
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-coordination",
+          "source_id": "alice",
+          "source_version": "source-version:3fc558edfd472dc1d58db0a344f3a6b749f392d09a98736fda712243ea33d38b",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "negative",
+      "context": "dev-negative",
+      "messages": [
+        {
+          "id": "dev-negative",
+          "text": "Mira did not repair the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:6b31a0368c6f09272f4f39e8970ca8d0f148813b5700537ba6f6048c042c8fbe",
+          "message": "dev-negative",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-negative",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-negative",
+                  [
+                    [
+                      24,
+                      28
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "NEGATIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-negative",
+          "source_id": "alice",
+          "source_version": "source-version:43266ec674784ca9e89545e4c4353843bc25fb4264fe598a6f3b3dde72e27bbb",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "hypothetical",
+      "context": "dev-hypothetical",
+      "messages": [
+        {
+          "id": "dev-hypothetical",
+          "text": "Mira might repair the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:a02b6c591240700e098e56bd1ceac507254d7aca32e04ce6bfacaad3cd3ba7fe",
+          "message": "dev-hypothetical",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-hypothetical",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-hypothetical",
+                  [
+                    [
+                      22,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "POSSIBLE",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-hypothetical",
+          "source_id": "alice",
+          "source_version": "source-version:d2c40ef08b12d33cad2e4ee9e717f22d5fb4dd14a1e5a5a0035f56ec034aa07e",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "quotation",
+      "context": "dev-quotation",
+      "messages": [
+        {
+          "id": "dev-quotation",
+          "text": "Mira said \"Leo repaired the pump.\""
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:8e32461bb435e1f203551c1dc9a338665b9d5a0b9bd4ea5600f994073523e095",
+          "message": "dev-quotation",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quotation",
+                  [
+                    [
+                      11,
+                      14
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quotation",
+                  [
+                    [
+                      28,
+                      32
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "REPORTED",
+          "quotation": "QUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-quotation",
+          "source_id": "alice",
+          "source_version": "source-version:2f6af09b8e7ae25531f400b9a8d62a6d7d16be2bfd8fe2d4cf181b90e98d1d4e",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "ordinary",
+      "context": "dev-ordinary",
+      "messages": [
+        {
+          "id": "dev-ordinary",
+          "text": "The mechanic repaired the engine. The engine overheated."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:e3a67b242f62a8d5c730a988bd4f2cf4426eaa6dbaad31d476628b78cf3ddf5f",
+          "message": "dev-ordinary",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ordinary",
+                  [
+                    [
+                      4,
+                      12
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ordinary",
+                  [
+                    [
+                      26,
+                      32
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-ordinary",
+          "source_id": "alice",
+          "source_version": "source-version:b2eb0952bb0bb5c2ac912f92f82170b66ddf877a4ba4680eb13dd4bc3f5cd695",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:2d967465b66ac25cf64c8805decb673563306b3afd999d891610f0e20931862b",
+          "message": "dev-ordinary",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ordinary",
+                  [
+                    [
+                      38,
+                      44
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-ordinary",
+          "source_id": "alice",
+          "source_version": "source-version:b2eb0952bb0bb5c2ac912f92f82170b66ddf877a4ba4680eb13dd4bc3f5cd695",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "reference",
+      "context": "dev-reference",
+      "messages": [
+        {
+          "id": "dev-reference",
+          "text": "Alice inspected the engine. She repaired the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:6f14ef417e352c7ab6eb4cb4c1e0459d5e38fd1b0f5d58ee7c02a4b7d2438223",
+          "message": "dev-reference",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference",
+                  [
+                    [
+                      0,
+                      5
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference",
+                  [
+                    [
+                      20,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-reference",
+          "source_id": "alice",
+          "source_version": "source-version:fa38d04015a2c13ab03b9ff6ae555fabb3922ce1e166005df04d80318962389c",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:da3e7740f220ce02a8b7ea05830d90715f4f99111dbcadaeb6d227cb1c82ff59",
+          "message": "dev-reference",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference",
+                  [
+                    [
+                      28,
+                      31
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [
+                [
+                  "dev-reference",
+                  [
+                    [
+                      0,
+                      5
+                    ]
+                  ]
+                ]
+              ],
+              "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference",
+                  [
+                    [
+                      45,
+                      49
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-reference",
+          "source_id": "alice",
+          "source_version": "source-version:fa38d04015a2c13ab03b9ff6ae555fabb3922ce1e166005df04d80318962389c",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "ambiguous",
+      "context": "dev-ambiguous",
+      "messages": [
+        {
+          "id": "dev-ambiguous",
+          "text": "Mira and Lena inspected the engine. She repaired the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:f48e21f7044d9048efc95966b4333c02efc4c0f8130d8ac2ee588f0516f66cf5",
+          "message": "dev-ambiguous",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguous",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "agent",
+              "position": 1,
+              "observed": [
+                [
+                  "dev-ambiguous",
+                  [
+                    [
+                      9,
+                      13
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguous",
+                  [
+                    [
+                      28,
+                      34
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-ambiguous",
+          "source_id": "alice",
+          "source_version": "source-version:a32d089d52766a24c70ff43f9f28fd968defe16ba97bafcfd86a86a531c5e64b",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:12c29c476c6cf7c5f73366c0666ef8180cba254c7a1cef84efde65d6fb75b0e5",
+          "message": "dev-ambiguous",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguous",
+                  [
+                    [
+                      36,
+                      39
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguous",
+                  [
+                    [
+                      53,
+                      57
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-ambiguous",
+          "source_id": "alice",
+          "source_version": "source-version:a32d089d52766a24c70ff43f9f28fd968defe16ba97bafcfd86a86a531c5e64b",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "context": "dev-event",
+      "messages": [
+        {
+          "id": "dev-event",
+          "text": "Mira repaired the pump. Leo inspected the engine."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:1259e7ad8523a10f54a241301bca33cb5f70613b9d798148ba8cfc606c68328c",
+          "message": "dev-event",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-event",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-event",
+                  [
+                    [
+                      18,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-event",
+          "source_id": "alice",
+          "source_version": "source-version:265ce83e7524654d62194084d58bf9845222a6cc3f77809725241cc51147728f",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:df5aa4b187b67c4f5cbbea04e19701d81370eac136683546395a4e239975b1e0",
+          "message": "dev-event",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-event",
+                  [
+                    [
+                      24,
+                      27
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-event",
+                  [
+                    [
+                      42,
+                      48
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-event",
+          "source_id": "alice",
+          "source_version": "source-version:265ce83e7524654d62194084d58bf9845222a6cc3f77809725241cc51147728f",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "ambiguity-original",
+      "context": "dev-ambiguity-original",
+      "messages": [
+        {
+          "id": "dev-ambiguity-original",
+          "text": "Mira and Lena inspected the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:baf28b790504733f3fbfa0ea7732871c9e3e3e5b1b8b730fd8dfce26e32514fb",
+          "message": "dev-ambiguity-original",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguity-original",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "agent",
+              "position": 1,
+              "observed": [
+                [
+                  "dev-ambiguity-original",
+                  [
+                    [
+                      9,
+                      13
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-ambiguity-original",
+                  [
+                    [
+                      28,
+                      32
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-ambiguity-original",
+          "source_id": "alice",
+          "source_version": "source-version:dbb2583fc0ea6193c129b7ac81ae8c30a0940bb33c324e767131429c6cebf527",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "unresolved-prefix-original",
+      "context": "dev-unresolved-prefix-original",
+      "messages": [
+        {
+          "id": "dev-unresolved-prefix-original-i",
+          "text": "Mira and Lena inspected the pump.",
+          "expected": []
+        },
+        {
+          "id": "dev-unresolved-prefix-original-p",
+          "text": "She repaired it.",
+          "expected": [
+            {
+              "event": "event-v1:137f20c792621204f24fc5ddffce8266e3889e519a447d9c352db57417b2be09",
+              "message": "dev-unresolved-prefix-original-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-unresolved-prefix-original-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-unresolved-prefix-original-p",
+                      [
+                        [
+                          13,
+                          15
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-unresolved-prefix-original",
+              "source_id": "alice",
+              "source_version": "source-version:5540fed4cba8fe90a3afa3c21e2a1944c2778c9f39521fb6fa5b0e21e01dbb1b",
+              "profile_matches": true
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:137f20c792621204f24fc5ddffce8266e3889e519a447d9c352db57417b2be09",
+          "message": "dev-unresolved-prefix-original-p",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-unresolved-prefix-original-p",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-unresolved-prefix-original-p",
+                  [
+                    [
+                      13,
+                      15
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-unresolved-prefix-original",
+          "source_id": "alice",
+          "source_version": "source-version:5540fed4cba8fe90a3afa3c21e2a1944c2778c9f39521fb6fa5b0e21e01dbb1b",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "explicit-clarification-original",
+      "context": "dev-explicit-clarification-original",
+      "messages": [
+        {
+          "id": "dev-explicit-clarification-original-i",
+          "text": "Mira and Lena inspected the pump.",
+          "expected": []
+        },
+        {
+          "id": "dev-explicit-clarification-original-p",
+          "text": "She repaired it.",
+          "expected": [
+            {
+              "event": "event-v1:9b7c9a71d1de77911c185e4eaa46404ea452563f159d75d650647b0529b2eb8e",
+              "message": "dev-explicit-clarification-original-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-explicit-clarification-original-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-explicit-clarification-original-p",
+                      [
+                        [
+                          13,
+                          15
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-explicit-clarification-original",
+              "source_id": "alice",
+              "source_version": "source-version:59c020efeb853ce261637f3b4da3f85291d3df3d1e6657abc4f01ab97a124d72",
+              "profile_matches": true
+            }
+          ]
+        },
+        {
+          "id": "dev-explicit-clarification-original-c",
+          "text": "Mira repaired the pump.",
+          "provenance": {
+            "withdraws_message_id": "dev-explicit-clarification-original-p"
+          },
+          "expected": [
+            {
+              "event": "event-v1:f2a4c3e904860d521173c811a1431d92d5d0c991addd40c1db4c6772f224985b",
+              "message": "dev-explicit-clarification-original-c",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-explicit-clarification-original-c",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-explicit-clarification-original-c",
+                      [
+                        [
+                          18,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-explicit-clarification-original",
+              "source_id": "alice",
+              "source_version": "source-version:1d483f31f4b8a73e574c3e8747cf07d4ba94e154e4e6a3b99576140d2914d874",
+              "profile_matches": true
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:f2a4c3e904860d521173c811a1431d92d5d0c991addd40c1db4c6772f224985b",
+          "message": "dev-explicit-clarification-original-c",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-explicit-clarification-original-c",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-explicit-clarification-original-c",
+                  [
+                    [
+                      18,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-explicit-clarification-original",
+          "source_id": "alice",
+          "source_version": "source-version:1d483f31f4b8a73e574c3e8747cf07d4ba94e154e4e6a3b99576140d2914d874",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "authorized-correction",
+      "context": "dev-authorized-correction",
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:c773b8ccaddd91716152fd20dc778f3eb8b20f419ce27674919124aada03eb01",
+          "message": "dev-authorized-correction-n",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-authorized-correction-n",
+                  [
+                    [
+                      4,
+                      12
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-authorized-correction-n",
+                  [
+                    [
+                      27,
+                      33
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-authorized-correction",
+          "source_id": "alice",
+          "source_version": "source-version:b6995da3f1e97da19ea3c17365b9ccf4cc68ad1ce11c1ba666f8f5cadd97587e",
+          "profile_matches": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "dev-authorized-correction-o",
+          "text": "The mechanic repaired the engine. The engine overheated.",
+          "expected": [
+            {
+              "event": "event-v1:5bba38d139e9a6b6b93ccd29f6b3e31774ae4bf488fb2c83f5022d1862f9c5f5",
+              "message": "dev-authorized-correction-o",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-authorized-correction-o",
+                      [
+                        [
+                          4,
+                          12
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-authorized-correction-o",
+                      [
+                        [
+                          26,
+                          32
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-authorized-correction",
+              "source_id": "alice",
+              "source_version": "source-version:a6519342ddefbb755bede4c97f3b54250c6e1c31c7e7335d6a596ec5314bc2c4",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:9c78940e2444942f86e77e258c01ad909469f4bbe912696abf206f8737256ed1",
+              "message": "dev-authorized-correction-o",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-authorized-correction-o",
+                      [
+                        [
+                          38,
+                          44
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-authorized-correction",
+              "source_id": "alice",
+              "source_version": "source-version:a6519342ddefbb755bede4c97f3b54250c6e1c31c7e7335d6a596ec5314bc2c4",
+              "profile_matches": true
+            }
+          ]
+        },
+        {
+          "id": "dev-authorized-correction-n",
+          "text": "The mechanic inspected the engine.",
+          "expected": [
+            {
+              "event": "event-v1:c773b8ccaddd91716152fd20dc778f3eb8b20f419ce27674919124aada03eb01",
+              "message": "dev-authorized-correction-n",
+              "predicate": "predicate:inspect",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-authorized-correction-n",
+                      [
+                        [
+                          4,
+                          12
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-authorized-correction-n",
+                      [
+                        [
+                          27,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-authorized-correction",
+              "source_id": "alice",
+              "source_version": "source-version:b6995da3f1e97da19ea3c17365b9ccf4cc68ad1ce11c1ba666f8f5cadd97587e",
+              "profile_matches": true
+            }
+          ],
+          "provenance": {
+            "withdraws_message_id": "dev-authorized-correction-o"
+          }
+        }
+      ]
+    },
+    {
+      "name": "required-missing",
+      "context": "dev-required-missing",
+      "messages": [
+        {
+          "id": "dev-required-missing",
+          "text": "Mira repaired."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:d9e7aed34fd6eb47fa3fcdafb714228587d26b56a71052bea16369acd70d6fbd",
+          "message": "dev-required-missing",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-required-missing",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [],
+              "antecedents": [],
+              "status": "MISSING_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-required-missing",
+          "source_id": "alice",
+          "source_version": "source-version:bcad0895da7da3f18a64de7691f708a06bcb432b3936c9ca9c1959d944b6bd27",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "optional-missing",
+      "context": "dev-optional-missing",
+      "messages": [
+        {
+          "id": "dev-optional-missing",
+          "text": "The engine overheated."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:d38b07003600f920a7bc665c2c6c6327cf1ba1cb4d6c877074ec12410000097f",
+          "message": "dev-optional-missing",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-optional-missing",
+                  [
+                    [
+                      4,
+                      10
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-optional-missing",
+          "source_id": "alice",
+          "source_version": "source-version:f456720c3fbe62cc5e0035e975319153731a9c40d15f0b0df6f283e6fdfc06da",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "unmapped",
+      "context": "dev-unmapped",
+      "messages": [
+        {
+          "id": "dev-unmapped",
+          "text": "Mira danced."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:d258e4fe06fe417e919b0f761fc76d9e0a742b4d29f964568b0faf2fd5f5a6ae",
+          "message": "dev-unmapped",
+          "predicate": "predicate:scoped-event-type:6457a3dad4592b673b97fd9482570dabc55a9e7f39262898de2cf274c6021071",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-unmapped",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "UNMAPPED_SCHEMA",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-unmapped",
+          "source_id": "alice",
+          "source_version": "source-version:b98ef4b82037429db7139f93abeeafb6231d3d0d919040e1f49a4bf61ceb70bd",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "nonidentity",
+      "context": "dev-nonidentity",
+      "messages": [
+        {
+          "id": "dev-nonidentity",
+          "text": "Alice inspected the engine. A different woman repaired the pump."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:52f5e3d21c7997283ef33ac4d2a543b10a7fa0172bc75bebdbab4a9e5bc07904",
+          "message": "dev-nonidentity",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-nonidentity",
+                  [
+                    [
+                      0,
+                      5
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-nonidentity",
+                  [
+                    [
+                      20,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-nonidentity",
+          "source_id": "alice",
+          "source_version": "source-version:07246a583f31aafdc41f09bd9d6e21736f1d095ea360f4117a1254de2a51b2a4",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:053441a10a7f6b5fd63ec7994cf72ea22bc38371add1e250710fade8ffbf04cf",
+          "message": "dev-nonidentity",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-nonidentity",
+                  [
+                    [
+                      40,
+                      45
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-nonidentity",
+                  [
+                    [
+                      59,
+                      63
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-nonidentity",
+          "source_id": "alice",
+          "source_version": "source-version:07246a583f31aafdc41f09bd9d6e21736f1d095ea360f4117a1254de2a51b2a4",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "quoted-reference",
+      "context": "dev-quoted-reference",
+      "messages": [
+        {
+          "id": "dev-quoted-reference",
+          "text": "Alice inspected the engine. Mira said \"She repaired the pump.\""
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:ba1b33c55547b6c7d7643a3ac6081ca4832724436bbcfdd2cf4ea7ad6fe736b4",
+          "message": "dev-quoted-reference",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quoted-reference",
+                  [
+                    [
+                      0,
+                      5
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quoted-reference",
+                  [
+                    [
+                      20,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-quoted-reference",
+          "source_id": "alice",
+          "source_version": "source-version:ff220b0856f636f14a36c681ae99f77c830c594b880f93e91642b2dc27896cff",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:07e98ee794935015758a3eb68610d3c33f0aee71ae4f9e0c1579ac2f1217a7c1",
+          "message": "dev-quoted-reference",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quoted-reference",
+                  [
+                    [
+                      39,
+                      42
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-quoted-reference",
+                  [
+                    [
+                      56,
+                      60
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "REPORTED",
+          "quotation": "QUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-quoted-reference",
+          "source_id": "alice",
+          "source_version": "source-version:ff220b0856f636f14a36c681ae99f77c830c594b880f93e91642b2dc27896cff",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "changed-speaker",
+      "context": "dev-changed-speaker",
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:89a8fc431fd511aa6b4da8b169b78be6f6c5f28ebc53a52332db0de5ddbb1cc9",
+          "message": "dev-changed-speaker-p",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-changed-speaker-p",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-changed-speaker-p",
+                  [
+                    [
+                      17,
+                      21
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-changed-speaker",
+          "source_id": "bob",
+          "source_version": "source-version:3c36c2b4dbce5acc46894cdad767959f2efa38f2e341a6c289662b2eb1c61b7c",
+          "profile_matches": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "dev-changed-speaker-i",
+          "text": "Alice inspected the engine.",
+          "expected": []
+        },
+        {
+          "id": "dev-changed-speaker-p",
+          "text": "She repaired the pump.",
+          "source": "bob",
+          "expected": [
+            {
+              "event": "event-v1:89a8fc431fd511aa6b4da8b169b78be6f6c5f28ebc53a52332db0de5ddbb1cc9",
+              "message": "dev-changed-speaker-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-changed-speaker-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-changed-speaker-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-changed-speaker",
+              "source_id": "bob",
+              "source_version": "source-version:3c36c2b4dbce5acc46894cdad767959f2efa38f2e341a6c289662b2eb1c61b7c",
+              "profile_matches": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reference-clarification",
+      "context": "dev-reference-clarification",
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+          "message": "dev-reference-clarification-c",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference-clarification-p",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [
+                [
+                  "dev-reference-clarification-i",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "dev-reference-clarification-p",
+                  [
+                    [
+                      17,
+                      21
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "dev-reference-clarification",
+          "source_id": "alice",
+          "source_version": "source-version:89f2e14b43997ede02b9b2a9a0ea2e4287b523e5258b52fda1faa34ebaa83329",
+          "profile_matches": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "dev-reference-clarification-i",
+          "text": "Mira and Lena inspected the engine.",
+          "expected": []
+        },
+        {
+          "id": "dev-reference-clarification-p",
+          "text": "She repaired the pump.",
+          "expected": [
+            {
+              "event": "event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+              "message": "dev-reference-clarification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-reference-clarification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-reference-clarification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-reference-clarification",
+              "source_id": "alice",
+              "source_version": "source-version:dc017a95416e8cece468ec9b7d3222fcf7721b56345f63cdbcd96dcc2a380549",
+              "profile_matches": true
+            }
+          ]
+        },
+        {
+          "id": "dev-reference-clarification-c",
+          "text": "By \"she\", I meant Mira.",
+          "expected": [
+            {
+              "event": "event-v1:00fc982272987ac4d3138c20455c7e905536029f1396c5196e42ee3b3a380085",
+              "message": "dev-reference-clarification-c",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-reference-clarification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "dev-reference-clarification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "dev-reference-clarification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "dev-reference-clarification",
+              "source_id": "alice",
+              "source_version": "source-version:89f2e14b43997ede02b9b2a9a0ea2e4287b523e5258b52fda1faa34ebaa83329",
+              "profile_matches": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sealed_variants": [
+    {
+      "name": "variant-passive",
+      "context": "accept-passive",
+      "messages": [
+        {
+          "id": "accept-passive",
+          "text": "The valve was inspected by Nia."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:f98fe2aaee32480f5334f9540bf12cf3b22b522f49762096138026ad5849f6ea",
+          "message": "accept-passive",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-passive",
+                  [
+                    [
+                      27,
+                      30
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-passive",
+                  [
+                    [
+                      4,
+                      9
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-passive",
+          "source_id": "alice",
+          "source_version": "source-version:536abdd79606111f11a053c413e2633a0633ed31e5b9902a65e0d4932275db62",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-sharing",
+      "context": "accept-sharing",
+      "messages": [
+        {
+          "id": "accept-sharing",
+          "text": "Owen inspected and repaired the valve."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:9f298bc5220d0ffbd33202145ddb5f47f1b7adb6d5f602854ea0f8607d69497f",
+          "message": "accept-sharing",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-sharing",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-sharing",
+                  [
+                    [
+                      32,
+                      37
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-sharing",
+          "source_id": "alice",
+          "source_version": "source-version:017475567f096a9941af56dd4bca9c2c0496202a3a6234285badc554cc123854",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:006c719e25352715fb67cb9de00b0e453810e79c63696e4420e54e282d0a7b75",
+          "message": "accept-sharing",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-sharing",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-sharing",
+                  [
+                    [
+                      32,
+                      37
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-sharing",
+          "source_id": "alice",
+          "source_version": "source-version:017475567f096a9941af56dd4bca9c2c0496202a3a6234285badc554cc123854",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-different",
+      "context": "accept-different",
+      "messages": [
+        {
+          "id": "accept-different",
+          "text": "Owen inspected the valve and repaired the motor."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:915ec3bccfbc08a243804b94c6d6de61af367fca393c44be194e88eee34ec05d",
+          "message": "accept-different",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-different",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-different",
+                  [
+                    [
+                      19,
+                      24
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-different",
+          "source_id": "alice",
+          "source_version": "source-version:211275f147236895528f0797e9b5c8d3f18b6cc521ee8ab594e4fde409e30bc6",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:08463b6015ab159709b06b73cf0c42b411c4472241fe1441dc331a6ac014a396",
+          "message": "accept-different",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-different",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-different",
+                  [
+                    [
+                      42,
+                      47
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-different",
+          "source_id": "alice",
+          "source_version": "source-version:211275f147236895528f0797e9b5c8d3f18b6cc521ee8ab594e4fde409e30bc6",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-collection",
+      "context": "accept-collection",
+      "messages": [
+        {
+          "id": "accept-collection",
+          "text": "Owen and Nia inspected the valve."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:909fbc18b60620e35b57a5600b106e177120821e3f247388a58fd650605e093f",
+          "message": "accept-collection",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-collection",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "agent",
+              "position": 1,
+              "observed": [
+                [
+                  "accept-collection",
+                  [
+                    [
+                      9,
+                      12
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-collection",
+                  [
+                    [
+                      27,
+                      32
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-collection",
+          "source_id": "alice",
+          "source_version": "source-version:bc2b9a70b942c22b410e6568c9ca4a4b30f2012d65af2f15ed12296cf4ed464d",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-required",
+      "context": "accept-required",
+      "messages": [
+        {
+          "id": "accept-required",
+          "text": "Owen inspected."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:9c3941dec0678f8a9cb6801ab9cada0504d62db42cc33a79bdb982d596e85fa7",
+          "message": "accept-required",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-required",
+                  [
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [],
+              "antecedents": [],
+              "status": "MISSING_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-required",
+          "source_id": "alice",
+          "source_version": "source-version:b2740e1f9c3c961675330b2dfe9f726151c99fe1dfbb581f9d91706b6f08b82d",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-optional",
+      "context": "accept-optional",
+      "messages": [
+        {
+          "id": "accept-optional",
+          "text": "The motor overheated."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:0fd0e07f967191277b059b5a5b81f033fd06b8f4697051578662b2b1dea78dd1",
+          "message": "accept-optional",
+          "predicate": "predicate:overheat",
+          "bindings": [
+            {
+              "role": "participant",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-optional",
+                  [
+                    [
+                      4,
+                      9
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-optional",
+          "source_id": "alice",
+          "source_version": "source-version:d42f5a8f68f3d302778bd38699d1936934b22d930c7367e646b735f18a7ab2cf",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-unmapped",
+      "context": "accept-unmapped",
+      "messages": [
+        {
+          "id": "accept-unmapped",
+          "text": "Nia danced."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:91afe96f3c5aed4e836380fe9f21f538c3a018df264e30856a629c18181c3734",
+          "message": "accept-unmapped",
+          "predicate": "predicate:scoped-event-type:6938c537f41e862e8641dfed52ffa0ee3c6878d71937d27f16d8837edd57d9ca",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-unmapped",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "UNMAPPED_SCHEMA",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-unmapped",
+          "source_id": "alice",
+          "source_version": "source-version:aed04e59403a63a81c8a30ac2b07eb1ab2cad1f2a714b3703b52d377bc41f43f",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-reference",
+      "context": "accept-reference",
+      "messages": [
+        {
+          "id": "accept-reference",
+          "text": "Nia inspected the motor. She repaired the valve."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:7ad088262ef99892ba0ebaca36f48e3a97b6a0e390f9afcae6884cad0c1c4167",
+          "message": "accept-reference",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-reference",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-reference",
+                  [
+                    [
+                      18,
+                      23
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-reference",
+          "source_id": "alice",
+          "source_version": "source-version:b47c03950a14ae6e000aeb084dc7d772ff500cf9124ee7481a2aa10fcf933e0d",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:56862e47d78db012f08c5553006c3e8c8e29ae6a2f6233102e6e4cf641bdf78e",
+          "message": "accept-reference",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-reference",
+                  [
+                    [
+                      25,
+                      28
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [
+                [
+                  "accept-reference",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-reference",
+                  [
+                    [
+                      42,
+                      47
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-reference",
+          "source_id": "alice",
+          "source_version": "source-version:b47c03950a14ae6e000aeb084dc7d772ff500cf9124ee7481a2aa10fcf933e0d",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-ambiguity",
+      "context": "accept-ambiguity",
+      "messages": [
+        {
+          "id": "accept-ambiguity",
+          "text": "Nia and Sara inspected the motor. She repaired the valve."
+        }
+      ],
+      "query": {},
+      "expected": [
+        {
+          "event": "event-v1:87f65431af0040801687ccb6f35f107da0694409620ca6e5511fdc396b29ea4a",
+          "message": "accept-ambiguity",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-ambiguity",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "agent",
+              "position": 1,
+              "observed": [
+                [
+                  "accept-ambiguity",
+                  [
+                    [
+                      8,
+                      12
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-ambiguity",
+                  [
+                    [
+                      27,
+                      32
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-ambiguity",
+          "source_id": "alice",
+          "source_version": "source-version:b292046752cef88fa89fdee3745e4012a8d719727b0b665c7bf8345c4475c8fb",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:90e7d2d1a16f235884984a605b5d3c4b72db513f1689a2628c8b574698f67768",
+          "message": "accept-ambiguity",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-ambiguity",
+                  [
+                    [
+                      34,
+                      37
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-ambiguity",
+                  [
+                    [
+                      51,
+                      56
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-ambiguity",
+          "source_id": "alice",
+          "source_version": "source-version:b292046752cef88fa89fdee3745e4012a8d719727b0b665c7bf8345c4475c8fb",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-quotation",
+      "context": "accept-quotation",
+      "messages": [
+        {
+          "id": "accept-quotation",
+          "text": "Nia inspected the motor. Owen said \"She repaired the valve.\""
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:inspect",
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:723568521b3504b736c8391ced562164c794efd878f00652caa04c6f21f723df",
+          "message": "accept-quotation",
+          "predicate": "predicate:inspect",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-quotation",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-quotation",
+                  [
+                    [
+                      18,
+                      23
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-quotation",
+          "source_id": "alice",
+          "source_version": "source-version:060342b70ee03983b40b767cdac5a3ee99feb6394495c239ee32afa0f3c54788",
+          "profile_matches": true
+        },
+        {
+          "event": "event-v1:5962336cb2e4cec997f49cd65777d0d5ee09ff6886e4ccf7425a23dab40ca3bc",
+          "message": "accept-quotation",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-quotation",
+                  [
+                    [
+                      36,
+                      39
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-quotation",
+                  [
+                    [
+                      53,
+                      58
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "REPORTED",
+          "quotation": "QUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-quotation",
+          "source_id": "alice",
+          "source_version": "source-version:060342b70ee03983b40b767cdac5a3ee99feb6394495c239ee32afa0f3c54788",
+          "profile_matches": true
+        }
+      ]
+    },
+    {
+      "name": "variant-speaker",
+      "context": "accept-speaker",
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [
+        {
+          "event": "event-v1:50e1a97edc40e6e77846bf32e7b910c42e0b90accfedd050db8bcd30e2add981",
+          "message": "accept-speaker-p",
+          "predicate": "predicate:repair",
+          "bindings": [
+            {
+              "role": "agent",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-speaker-p",
+                  [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "UNRESOLVED_REFERENCE"
+            },
+            {
+              "role": "patient",
+              "position": 0,
+              "observed": [
+                [
+                  "accept-speaker-p",
+                  [
+                    [
+                      17,
+                      22
+                    ]
+                  ]
+                ]
+              ],
+              "antecedents": [],
+              "status": "LOCAL_PARTICIPANT"
+            }
+          ],
+          "polarity": "POSITIVE",
+          "modality": "ASSERTED",
+          "attribution": "DIRECT",
+          "quotation": "UNQUOTED",
+          "time": "UNKNOWN",
+          "resolution": "UNRESOLVED",
+          "schema_status": "DECLARED_LITERAL_FRAME",
+          "current": true,
+          "evidence_active": true,
+          "context": "accept-speaker",
+          "source_id": "bob",
+          "source_version": "source-version:4d40f2098b71d9813698b7af06fd191a3885763428ef7c1d5b052ca4703a1404",
+          "profile_matches": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "accept-speaker-i",
+          "text": "Nia inspected the motor.",
+          "expected": []
+        },
+        {
+          "id": "accept-speaker-p",
+          "text": "She repaired the valve.",
+          "source": "bob",
+          "expected": [
+            {
+              "event": "event-v1:50e1a97edc40e6e77846bf32e7b910c42e0b90accfedd050db8bcd30e2add981",
+              "message": "accept-speaker-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-speaker-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-speaker-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "accept-speaker",
+              "source_id": "bob",
+              "source_version": "source-version:4d40f2098b71d9813698b7af06fd191a3885763428ef7c1d5b052ca4703a1404",
+              "profile_matches": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "variant-clarification-withdrawal",
+      "context": "accept-clarification",
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "expected": [],
+      "messages": [
+        {
+          "id": "accept-clarification-i",
+          "text": "Nia and Sara inspected the motor.",
+          "expected": []
+        },
+        {
+          "id": "accept-clarification-p",
+          "text": "She repaired the valve.",
+          "expected": [
+            {
+              "event": "event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+              "message": "accept-clarification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-clarification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-clarification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "accept-clarification",
+              "source_id": "alice",
+              "source_version": "source-version:6159e61c66c4b7b7d8689c86964de1ffd1c48f453d956cf14013e2da6450adb4",
+              "profile_matches": true
+            }
+          ]
+        },
+        {
+          "id": "accept-clarification-c",
+          "text": "By \"she\", I meant Sara.",
+          "expected": [
+            {
+              "event": "event-v1:cc36324b9f0e8ab75e6c2a5355c75c46eede1b182fc7deb751896cf8d1c42787",
+              "message": "accept-clarification-c",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-clarification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "accept-clarification-i",
+                      [
+                        [
+                          8,
+                          12
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "accept-clarification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "accept-clarification",
+              "source_id": "alice",
+              "source_version": "source-version:9aaa1cef5b544f8f8efff8589a6917f1207dee012dd9dc90fc849ee5d76959fc",
+              "profile_matches": true
+            }
+          ]
+        },
+        {
+          "id": "accept-clarification-w",
+          "text": "The valve overheated.",
+          "expected": [],
+          "provenance": {
+            "withdraws_message_id": "accept-clarification-c"
+          }
+        }
+      ]
+    }
+  ],
+  "authored_not_independent": true,
+  "selection_scope": "development only",
+  "scenario_count": 36
+}

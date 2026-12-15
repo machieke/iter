@@ -324,6 +324,11 @@ class AtomSpace:
         with self.mutex:
             return self._request(dict(op="stats"))
 
+    def answer_page(self, options):
+        from .answer_transport import page
+
+        return page(self, options)
+
     def pln(self, context, event):
         with self.mutex:
             return self._request(dict(op="pln", context=context, event=event))

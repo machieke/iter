@@ -548,6 +548,7 @@ class JointPipeline(LazyPipeline):
         scores = {c[0]: c[2] for c in choices}
         rows = self.rows(message.message_id)
         extra, resolved = [], {}
+        binding_dependencies = set()
         from .joint_constraints import role_assignment
 
         frames, _ = self._event_frames(doc)
@@ -600,6 +601,15 @@ class JointPipeline(LazyPipeline):
                 if token.lower_ in SELF
                 else identity("local-referent", best["id"])
             )
+            contracts16 = getattr(self, "contracts16", None)
+            if contracts16 and contracts16["contextual_references"]:
+                from .contextual_binding import reference
+
+                ref, provenance, dependencies = reference(
+                    self, message, doc, token, best, ref
+                )
+                extra.extend(provenance)
+                binding_dependencies.update(dependencies)
             resolved[head] = ref
             extra += [
                 [
@@ -649,6 +659,23 @@ class JointPipeline(LazyPipeline):
         claims, remove = super()._assertions(
             message, doc, resolved, set(resolved.values()) - {speaker}, speaker
         )
+        if binding_dependencies:
+            extra.extend(
+                ["DependsOn", a[1], version]
+                for a in claims
+                if a[0] == "Support"
+                for version in sorted(binding_dependencies)
+            )
+        if getattr(self, "contracts16", None):
+            known = {a[1] for a in self.space.atoms("Referent")}
+            unique = []
+            for atom in extra:
+                if atom[0] == "Referent":
+                    if atom[1] in known:
+                        continue
+                    known.add(atom[1])
+                unique.append(atom)
+            extra = unique
         return [
             *[a for a in extra if not (a[0] == "Referent" and a[1] == speaker)],
             *claims,

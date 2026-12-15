@@ -125,15 +125,46 @@ def load_profile(config):
             raise ValueError("CONFIGURATION: integer bound required")
     location = config_path(config, "integrated_profile").resolve()
     requested = json.loads(location.read_text())
+    cycle16 = requested.get("schema_version") == 4 and str(
+        requested.get("name", "")
+    ).startswith("cycle16-")
     keys(
         requested,
-        {"schema_version", "name", "pipeline", "role_local", "encoder", "artifacts"},
+        {"schema_version", "name", "pipeline", "role_local", "encoder", "artifacts"}
+        | ({"contracts"} if cycle16 else set()),
     )
+    if cycle16:
+        keys(
+            requested["contracts"],
+            {
+                "roles",
+                "answers",
+                "binding",
+                "shared_arguments",
+                "contextual_references",
+            },
+        )
+        c = requested["contracts"]
+        if (
+            c["roles"] != "frame-roles-v16"
+            or c["answers"] != "native-answers-v16"
+            or c["binding"] != "composition-binding-v16"
+            or any(
+                type(c[k]) is not bool
+                for k in ("shared_arguments", "contextual_references")
+            )
+        ):
+            raise ValueError("CONFIGURATION: unknown Cycle16 contract")
     cycle15 = requested["schema_version"] in {2, 3} and requested["name"].startswith(
         "cycle15-"
     )
-    if not cycle15 and (
-        requested["schema_version"] != 1 or not requested["name"].startswith("cycle14-")
+    if (
+        not cycle15
+        and not cycle16
+        and (
+            requested["schema_version"] != 1
+            or not requested["name"].startswith("cycle14-")
+        )
     ):
         raise ValueError("CONFIGURATION: unknown profile schema/name")
     keys(requested["pipeline"], PIPELINE)
@@ -249,7 +280,12 @@ def load_profile(config):
     for key, entry in effective["artifacts"].items():
         entry.pop("path")
     profile_id = identity(
-        "executed-profile-v15" if cycle15 else "executed-profile-v14", effective
+        "executed-profile-v16"
+        if cycle16
+        else "executed-profile-v15"
+        if cycle15
+        else "executed-profile-v14",
+        effective,
     )
     return dict(
         id=profile_id, effective=effective, paths=paths, requested_path=str(location)

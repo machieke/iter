@@ -1,0 +1,285 @@
+{
+  "scope": "Pre-freeze strengthened checker adds source/version/profile/evidence ownership; original native receipts unchanged",
+  "receipt_sha256": "7e83c27c2faa4ce8a19c507e4dc22a99d5848b8d5685f195e10d59f44faa56b7",
+  "rows": [
+    {
+      "case": "direction",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "reverse",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "shared",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "different",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "passive",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "coordination",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "negative",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "hypothetical",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "quotation",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "ordinary",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "reference",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "ambiguous",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "event",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "ambiguity-original",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "unresolved-prefix-original:prefix-0",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "unresolved-prefix-original:prefix-1",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "explicit-clarification-original:prefix-0",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "explicit-clarification-original:prefix-1",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "explicit-clarification-original:prefix-2",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "authorized-correction:prefix-0",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "authorized-correction:prefix-1",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "required-missing",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "optional-missing",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "unmapped",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "nonidentity",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "quoted-reference",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "case": "changed-speaker:prefix-0",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "changed-speaker:prefix-1",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "reference-clarification:prefix-0",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "reference-clarification:prefix-1",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "case": "reference-clarification:prefix-2",
+      "check": {
+        "correct": true,
+        "failures": [],
+        "expected": 1,
+        "actual": 1
+      }
+    }
+  ]
+}

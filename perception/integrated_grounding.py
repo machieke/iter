@@ -9,6 +9,7 @@ from .semantic_selection import select
 class IntegratedPipeline(JointPipeline):
     def __init__(self, *args, profile, **kwargs):
         self.profile = profile
+        self.contracts16 = profile["effective"].get("contracts")
         self._role_view = None
         self.role_scorer = None
         self._role_frames = {}
@@ -97,7 +98,10 @@ class IntegratedPipeline(JointPipeline):
             from .composition import event_frames
 
             key = identity(
-                "role-frame-cache", message.content, self.role_scorer.contract
+                "role-frame-cache",
+                message.content,
+                self.role_scorer.contract,
+                *([self.profile["id"]] if self.contracts16 else []),
             )
             if key not in self._role_frames:
                 doc = self.extractor.parse(message)
@@ -167,7 +171,19 @@ class IntegratedPipeline(JointPipeline):
                 return ticket
             finally:
                 self._current_role_key = None
-        return super().prepare_operation(message, work, budget)
+        ticket = super().prepare_operation(message, work, budget)
+        if (
+            self.contracts16
+            and self.contracts16["contextual_references"]
+            and work[3] == "compose"
+        ):
+            from .contextual_binding import clarification
+
+            adds, removes, guards = clarification(self, message)
+            ticket["add"].extend(adds)
+            ticket["remove"].extend(removes)
+            ticket["require"].extend(guards)
+        return ticket
 
     def _prepare_role15(self, message, work, budget):
         from .role_decisions import candidates, features, assign
@@ -321,6 +337,10 @@ class IntegratedPipeline(JointPipeline):
                 if self._composition_trigger is None
                 or f["trigger"] == self._composition_trigger
             ], {"learned_role_model": self.role_scorer.contract}
+        if self.contracts16 and self.contracts16["shared_arguments"]:
+            from .contextual_binding import frames_for_pipeline
+
+            return frames_for_pipeline(self, doc)
         return super()._event_frames(doc)
 
     def role_candidates(self, rows, head, chosen):

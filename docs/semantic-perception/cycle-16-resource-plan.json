@@ -1,0 +1,21 @@
+{
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 6442450944,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "start_epoch": 1797344935.3822584,
+  "start_utc": "2026-12-15T14:28:55.382258+00:00",
+  "neural_deadline_epoch": 1797359335.3822584,
+  "numerical_deadline_epoch": 1797373735.3822584,
+  "verification_reserve_seconds": 1200,
+  "starting_free_disk_bytes": 488756772864,
+  "output_root": "/data/iter-cycle16-20261215",
+  "scope": "Cycle16 registered process trees; private artifacts and temporary checkouts on /data. Root input filesystem below20GiB: no experiment outputs there. No substantive job preceded admission. No new fits; windows never reset. Static code/report work separately unmetered."
+}
