@@ -1,0 +1,296 @@
+{
+  "status": "PASS",
+  "audits": [
+    {
+      "attempt": "development-S-six-final",
+      "checks": {
+        "unrelated_same_message_support_identical": true,
+        "original_observation_group_unchanged": true,
+        "alternative_support_path_counts": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "compatible_paths_share_observation_group": true,
+        "repeated_recovery_reuses_support_identity": true,
+        "worker_restarts": [
+          {
+            "old_pid": 2151051,
+            "new_pid": 2153972,
+            "seconds": 23.85836022347212,
+            "semantic_equal": true
+          },
+          {
+            "old_pid": 2153972,
+            "new_pid": 2168333,
+            "seconds": 24.608391938731074,
+            "semantic_equal": true
+          }
+        ],
+        "pass": true
+      },
+      "unaffected_supports": [
+        [
+          [
+            "Support",
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f",
+            "assertion:0346dad915b9e8ddebcab36274fa981bf7f4d514e207543daa74c5a3b5edcffe",
+            "c17-dev-mixed-message-p",
+            "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f",
+            "assertion:0346dad915b9e8ddebcab36274fa981bf7f4d514e207543daa74c5a3b5edcffe",
+            "c17-dev-mixed-message-p",
+            "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f",
+            "assertion:0346dad915b9e8ddebcab36274fa981bf7f4d514e207543daa74c5a3b5edcffe",
+            "c17-dev-mixed-message-p",
+            "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ]
+      ],
+      "observation_groups": [
+        [
+          "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d"
+        ],
+        [
+          "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d"
+        ],
+        [
+          "source-observation:3cdf4959c499d79b139411ae0237614d2a88f65587d2ea68ac6e81a561ca226d"
+        ]
+      ],
+      "remaining_justifications": [
+        [
+          [
+            "Support",
+            "interpretation-support-v17:55ad10496f9b8864eb60b161a7781b14662d71f9e2d96ba66646563d61135bfe",
+            "assertion-v17:1033cf0063beda182f8a5955c5d62b8ef065173a608f336d97566fbdf971e2dd",
+            "c17-dev-remaining-justification-p",
+            "source-observation:d797b22289e2ee573b0ed0884f7b4a886417651f6ad3b99a443e8fc8fc33432b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:55ad10496f9b8864eb60b161a7781b14662d71f9e2d96ba66646563d61135bfe",
+            "assertion-v17:1033cf0063beda182f8a5955c5d62b8ef065173a608f336d97566fbdf971e2dd",
+            "c17-dev-remaining-justification-p",
+            "source-observation:d797b22289e2ee573b0ed0884f7b4a886417651f6ad3b99a443e8fc8fc33432b",
+            "contextual-revision-v17"
+          ],
+          [
+            "Support",
+            "interpretation-support-v17:9120de363871fe057295b777e8ea66a9d00ba2763775aa6388f5097a1d78f1c6",
+            "assertion-v17:1033cf0063beda182f8a5955c5d62b8ef065173a608f336d97566fbdf971e2dd",
+            "c17-dev-remaining-justification-p",
+            "source-observation:d797b22289e2ee573b0ed0884f7b4a886417651f6ad3b99a443e8fc8fc33432b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:9120de363871fe057295b777e8ea66a9d00ba2763775aa6388f5097a1d78f1c6",
+            "assertion-v17:1033cf0063beda182f8a5955c5d62b8ef065173a608f336d97566fbdf971e2dd",
+            "c17-dev-remaining-justification-p",
+            "source-observation:d797b22289e2ee573b0ed0884f7b4a886417651f6ad3b99a443e8fc8fc33432b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:916de49dae8bc735a7e7d5759f642396622924b6d12f2227523011df14116865",
+            "assertion-v17:fd2427b65b61bd70d7c1ceb878be497097a6a7dbeea9c133cbae5e3b7a48f8b5",
+            "c17-dev-remaining-justification-p",
+            "source-observation:d797b22289e2ee573b0ed0884f7b4a886417651f6ad3b99a443e8fc8fc33432b",
+            "contextual-revision-v17"
+          ]
+        ]
+      ],
+      "repeated_recovery": [
+        [
+          [
+            "Support",
+            "interpretation-support-v17:e08589806b7ceb9e1dc3aa8a7ec5227f881c5143f5bb5bb37d6f398da3d5bbfa",
+            "assertion-v17:5b6a791fb4dc8fc3190cb521cc2ae5af1196c3e3590ecad9ba9af044472ad30f",
+            "c17-dev-repeat-restart-p",
+            "source-observation:08bf2ba5a05640c8b0e974871176d83c268fa6315986795a69a642f40f87f966",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:e08589806b7ceb9e1dc3aa8a7ec5227f881c5143f5bb5bb37d6f398da3d5bbfa",
+            "assertion-v17:5b6a791fb4dc8fc3190cb521cc2ae5af1196c3e3590ecad9ba9af044472ad30f",
+            "c17-dev-repeat-restart-p",
+            "source-observation:08bf2ba5a05640c8b0e974871176d83c268fa6315986795a69a642f40f87f966",
+            "contextual-revision-v17"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempt": "acceptance-S-variants",
+      "checks": {
+        "unrelated_same_message_support_identical": true,
+        "original_observation_group_unchanged": true,
+        "alternative_support_path_counts": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "compatible_paths_share_observation_group": true,
+        "repeated_recovery_reuses_support_identity": true,
+        "worker_restarts": [
+          {
+            "old_pid": 2337841,
+            "new_pid": 2340317,
+            "seconds": 20.060433473438025,
+            "semantic_equal": true
+          },
+          {
+            "old_pid": 2340317,
+            "new_pid": 2352889,
+            "seconds": 21.198800487443805,
+            "semantic_equal": true
+          }
+        ],
+        "pass": true
+      },
+      "unaffected_supports": [
+        [
+          [
+            "Support",
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0",
+            "assertion:cd5d37ece69264f0c64e5f34c729feea27f1c9271ba8214daee9162e05e839ef",
+            "c17-variant-mixed-message-p",
+            "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0",
+            "assertion:cd5d37ece69264f0c64e5f34c729feea27f1c9271ba8214daee9162e05e839ef",
+            "c17-variant-mixed-message-p",
+            "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0",
+            "assertion:cd5d37ece69264f0c64e5f34c729feea27f1c9271ba8214daee9162e05e839ef",
+            "c17-variant-mixed-message-p",
+            "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e",
+            "COMPOSITION_OBSERVATION"
+          ]
+        ]
+      ],
+      "observation_groups": [
+        [
+          "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e"
+        ],
+        [
+          "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e"
+        ],
+        [
+          "source-observation:778791e745422d7acaca3cd5ad7371363ae49e431206368c522b2bd73cebe75e"
+        ]
+      ],
+      "remaining_justifications": [
+        [
+          [
+            "Support",
+            "interpretation-support-v17:29e1b69b3a2ec1423338a85ffc1bae9957dd3a3fbbfefbeb72e6b79e3b2e7600",
+            "assertion-v17:831b7807192f1c282c2b7f8e6a9e85544b12c3d9e849318b404f1abb83dfc6c8",
+            "c17-variant-remaining-justification-p",
+            "source-observation:3b4b1b5b80cd125058a7878259082a6ebaff20ba59092af61e71069be06b865b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:29e1b69b3a2ec1423338a85ffc1bae9957dd3a3fbbfefbeb72e6b79e3b2e7600",
+            "assertion-v17:831b7807192f1c282c2b7f8e6a9e85544b12c3d9e849318b404f1abb83dfc6c8",
+            "c17-variant-remaining-justification-p",
+            "source-observation:3b4b1b5b80cd125058a7878259082a6ebaff20ba59092af61e71069be06b865b",
+            "contextual-revision-v17"
+          ],
+          [
+            "Support",
+            "interpretation-support-v17:fad67f4c497247823c66f015d5e0504a62b0baa088eaaf080535bf3866440170",
+            "assertion-v17:831b7807192f1c282c2b7f8e6a9e85544b12c3d9e849318b404f1abb83dfc6c8",
+            "c17-variant-remaining-justification-p",
+            "source-observation:3b4b1b5b80cd125058a7878259082a6ebaff20ba59092af61e71069be06b865b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:fad67f4c497247823c66f015d5e0504a62b0baa088eaaf080535bf3866440170",
+            "assertion-v17:831b7807192f1c282c2b7f8e6a9e85544b12c3d9e849318b404f1abb83dfc6c8",
+            "c17-variant-remaining-justification-p",
+            "source-observation:3b4b1b5b80cd125058a7878259082a6ebaff20ba59092af61e71069be06b865b",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:2d2e1769808e2fe0722dc53061b0f15917d0f27e84e16963719321b7eaea64eb",
+            "assertion-v17:7269b61c24f1c2f12d7f546b532d0703401714ad257382b63684f07d4dd87638",
+            "c17-variant-remaining-justification-p",
+            "source-observation:3b4b1b5b80cd125058a7878259082a6ebaff20ba59092af61e71069be06b865b",
+            "contextual-revision-v17"
+          ]
+        ]
+      ],
+      "repeated_recovery": [
+        [
+          [
+            "Support",
+            "interpretation-support-v17:d727ece8ff89d62910b3cf30d07196e95f9d4b85b1bba6c2630c80078fcf916e",
+            "assertion-v17:a1210a5cfceaf9cb5c7a89cadad10291f805e2d6255174559ded7adb55a39424",
+            "c17-variant-repeat-restart-p",
+            "source-observation:0c14f7e5b044911b98e1d63079f159ff366ab15683dcd778b9f66b846659ecd9",
+            "contextual-revision-v17"
+          ]
+        ],
+        [
+          [
+            "Support",
+            "interpretation-support-v17:d727ece8ff89d62910b3cf30d07196e95f9d4b85b1bba6c2630c80078fcf916e",
+            "assertion-v17:a1210a5cfceaf9cb5c7a89cadad10291f805e2d6255174559ded7adb55a39424",
+            "c17-variant-repeat-restart-p",
+            "source-observation:0c14f7e5b044911b98e1d63079f159ff366ab15683dcd778b9f66b846659ecd9",
+            "contextual-revision-v17"
+          ]
+        ]
+      ]
+    }
+  ],
+  "scope": "Read-only audit of existing authored native/delivered receipts; not new independent observations or natural-language annotation"
+}

@@ -1,0 +1,37 @@
+{
+  "reason": "Reuse final development receipts for already evaluated legacy and development prefixes; execute only six still-sealed variants per arm after freeze. No fixture, implementation, evaluator, main schedule or gate changed.",
+  "legacy": {
+    "R": "development-R-legacy",
+    "S": "development-S-legacy"
+  },
+  "development": {
+    "R": "development-R-new",
+    "S": "development-S-six-final"
+  },
+  "primary_deadline": "2026-12-16T18:12:02.302378Z",
+  "reserve_minutes": 20,
+  "runtime_hash_checks": {
+    "development-R-legacy": {
+      "compared": 80,
+      "differences": [],
+      "scope": "Shared frozen S implementation, R profile disables the version-17 semantic treatment; actual isolated R2 diagnostic/main builds are pinned separately."
+    },
+    "development-S-legacy": {
+      "compared": 80,
+      "differences": [],
+      "scope": "Shared frozen S implementation, R profile disables the version-17 semantic treatment; actual isolated R2 diagnostic/main builds are pinned separately."
+    },
+    "development-R-new": {
+      "compared": 80,
+      "differences": [],
+      "scope": "Shared frozen S implementation, R profile disables the version-17 semantic treatment; actual isolated R2 diagnostic/main builds are pinned separately."
+    },
+    "development-S-six-final": {
+      "compared": 80,
+      "differences": [],
+      "scope": "Shared frozen S implementation, R profile disables the version-17 semantic treatment; actual isolated R2 diagnostic/main builds are pinned separately."
+    }
+  },
+  "verification_reserve_usage": "The two final S lifecycle integration-verification journeys and subsequent integrity/fresh-checkout checks use the declared verification reserve. The four-hour absolute deadline and all individual trial/call limits stay fixed; core paired timing does not use this flag.",
+  "development_rehearsal_revision_note": "The S rehearsal read git HEAD at completion while an R2 commit occurred during the run. Its launch-time source receipt is authoritative; it is not an R2 acceptance measurement."
+}
