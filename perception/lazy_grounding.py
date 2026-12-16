@@ -978,7 +978,10 @@ class LazyPipeline(CompositionalPipeline):
             )
             chosen = self.select_work(message, work, turn)
             started = time.perf_counter()
-            ticket = self.prepare_operation(message, chosen, budget)
+            from .operation_reads import operation_reads
+
+            with operation_reads(self, message, chosen):
+                ticket = self.prepare_operation(message, chosen, budget)
             result = self.publish(ticket, budget)
             elapsed = time.perf_counter() - started
             if not result.get("replayed"):

@@ -3,12 +3,14 @@ import json
 import re
 import os
 import sys
-import openai
 import importlib.util
 import uuid
 import time
-import tui
 from pathlib import Path
+
+if os.getenv("ITER_RUNTIME_V17") != "1" or not (len(sys.argv) > 1 and sys.argv[1] == "--invoke"):
+    import openai
+    import tui
 
 # --------------------------------------------------------------------
 # 1. Dynamic execution (worker side, started by invoke_dynamic of utils.metta):
@@ -27,7 +29,11 @@ def dynamic_worker():
         payload = json.loads(payload_path.read_text())
         spec = importlib.util.spec_from_file_location("_dynamic_" + path.stem, path)
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        if os.getenv("ITER_RUNTIME_V17") == "1":
+            # Fresh source bytes avoid same-timestamp/same-size bytecode reuse.
+            exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
+        else:
+            spec.loader.exec_module(module)
         if function == "__description__":
             result = str(module.DESCRIPTION)
         elif function == "__tool_metadata__":

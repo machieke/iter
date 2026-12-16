@@ -263,6 +263,42 @@ class AtomSpace:
             raise ValueError("Unknown atom type")
         return self.query([head] + [variable(str(i)) for i in range(n)])
 
+    def read_batch(self, queries):
+        """Ordered read-only snapshot, bounded by items, bytes and native deadline."""
+        if not isinstance(queries, list) or not 1 <= len(queries) <= 16:
+            raise ValueError("READ_BATCH_CAPACITY: one to sixteen reads required")
+        if len(canonical(queries).encode()) > 65536:
+            raise ValueError("READ_BATCH_CAPACITY: request exceeds 64 KiB")
+        for query in queries:
+            if not isinstance(query, dict) or set(query) != {
+                "pattern",
+                "template",
+                "limit",
+            }:
+                raise ValueError("READ_BATCH_CONTRACT: query fields only")
+            validate_term(query["pattern"], query=True)
+            if query["template"] is not None:
+                validate_term(query["template"], query=True)
+        began = time.monotonic()
+        with self.mutex:
+            results, total = [], 0
+            for query in queries:
+                if time.monotonic() - began > 2.5:
+                    raise TimeoutError("Read batch work deadline")
+                old_timeout = self.timeout
+                self.timeout = min(
+                    old_timeout, max(0.001, 2.5 - (time.monotonic() - began))
+                )
+                try:
+                    result = self.query(**query)
+                finally:
+                    self.timeout = old_timeout
+                total += len(canonical(result).encode())
+                if total > 4 * 1024 * 1024:
+                    raise ValueError("READ_BATCH_CAPACITY: result exceeds 4 MiB")
+                results.append(result)
+            return results
+
     def apply(
         self,
         delta_id,

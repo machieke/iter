@@ -16,7 +16,7 @@ from .atomspace import ARITIES, AtomSpace, canonical, variable
 from .runtime_trace import emit, request_context
 
 LIMIT = 8 * 1024 * 1024
-METHODS = {"query", "apply", "stats", "pln", "answer_page"}
+METHODS = {"query", "apply", "stats", "pln", "answer_page", "read_batch"}
 
 
 class AtomClient:
@@ -109,6 +109,9 @@ class AtomClient:
 
     def query(self, pattern, template=None, limit=10000):
         return self.request("query", pattern=pattern, template=template, limit=limit)
+
+    def read_batch(self, queries):
+        return self.request("read_batch", queries=queries)
 
     def atoms(self, head=None):
         if head is None:
