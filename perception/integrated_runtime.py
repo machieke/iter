@@ -196,6 +196,35 @@ def tool(config, action, options, deadline):
     if action in {"refine", "cancel", "jobs"}:
         store = SQLiteStore(config_path(config, "database"), timeout=0.1)
         try:
+            # Opt-in common consumer barrier: only requested-context jobs, with
+            # all polling charged inside the tool's existing deadline.
+            if action == "jobs" and options.get("wait_seconds"):
+                until = min(
+                    deadline - 1.0,
+                    time.monotonic()
+                    + min(2.5, max(0.0, float(options["wait_seconds"]))),
+                )
+                wait_started = time.monotonic()
+                polls = 0
+                while time.monotonic() < until:
+                    pending = store.connection.execute(
+                        "SELECT m.id,j.status FROM messages m JOIN jobs j ON m.id=j.message_id WHERE m.conversation=? AND j.status IN ('pending','running') LIMIT 257",
+                        (context,),
+                    ).fetchall()
+                    if options.get("message_id"):
+                        pending = [
+                            row for row in pending if row["id"] == options["message_id"]
+                        ]
+                    polls += 1
+                    if not pending:
+                        break
+                    time.sleep(min(0.05, max(0, until - time.monotonic())))
+                trace(
+                    config,
+                    phase="readiness_wait",
+                    seconds=time.monotonic() - wait_started,
+                    polls=polls,
+                )
             records = store.connection.execute(
                 "SELECT m.id,m.payload,j.status,j.error FROM messages m JOIN jobs j ON m.id=j.message_id WHERE m.conversation=? ORDER BY m.seq LIMIT 256",
                 (context,),
@@ -489,6 +518,9 @@ async def run_worker(config, once=False):
 
         def traced_prepare(message, work, budget):
             began = time.monotonic()
+            client.current_operation = identity(
+                "trace-operation", message.message_id, work, began
+            )
             before_forwards, before_tokens = (
                 pipeline.encoder.forward_calls,
                 pipeline.encoder.tokens,
@@ -518,6 +550,9 @@ async def run_worker(config, once=False):
 
         def traced_register(message, budget):
             began = time.monotonic()
+            client.current_operation = identity(
+                "trace-registration", message.message_id, began
+            )
             ok = False
             try:
                 result = register(message, budget)

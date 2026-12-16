@@ -138,8 +138,10 @@
    (let* (($result_file (temp-file ""))
           ($payload_file (temp-file (json-text (json-object ((json-pair args $args) (json-pair kwargs $kwargs))))))
           ($inherit_stdin (and (== (file-stem $path) terminal) (== $function "receive")))
+          ($lifetime_start (dynamic_lifetime $payload_file 0 "start"))
           ($outcome (collapse (catch (once (run-worker $path $function $result_file $payload_file $inherit_stdin $timeout))))))
-         (progn (delete-temp-file $result_file)
+         (progn (dynamic_lifetime $payload_file $lifetime_start "returned")
+                (delete-temp-file $result_file)
                 (delete-temp-file $payload_file)
                 (case $outcome
                       ((((Error $type $context)) (error (repr (Error $type $context))))

@@ -9,9 +9,11 @@ import socket
 import socketserver
 import time
 import uuid
+import sys
 from pathlib import Path
 
 from .atomspace import ARITIES, AtomSpace, canonical, variable
+from .runtime_trace import emit, request_context
 
 LIMIT = 8 * 1024 * 1024
 METHODS = {"query", "apply", "stats", "pln", "answer_page"}
@@ -32,7 +34,12 @@ class AtomClient:
         if remaining <= 0:
             raise TimeoutError("Aggregate native RPC budget exhausted")
         request_id = uuid.uuid4().hex
-        data = (canonical(dict(method=method, arguments=kwargs)) + "\n").encode()
+        data = (
+            canonical(dict(method=method, arguments=kwargs, trace_id=request_id)) + "\n"
+        ).encode()
+        serialized = time.monotonic()
+        connected = sent = received = serialized
+        chunks = bytearray()
         if len(data) > LIMIT:
             raise ValueError("Socket request exceeds bound")
         end = started + remaining
@@ -49,8 +56,10 @@ class AtomClient:
 
                 budget()
                 connection.connect(self.path)
+                connected = time.monotonic()
                 budget()
                 connection.sendall(data)
+                sent = time.monotonic()
                 chunks = bytearray()
                 while not chunks.endswith(b"\n"):
                     budget()
@@ -60,6 +69,7 @@ class AtomClient:
                     chunks.extend(part)
                     if len(chunks) >= 16 * 1024 * 1024:
                         raise RuntimeError("Oversized AtomSpace response")
+            received = time.monotonic()
             response = json.loads(chunks)
             if not response["ok"]:
                 raise RuntimeError(response["error"])
@@ -79,6 +89,21 @@ class AtomClient:
                         seconds=time.monotonic() - started,
                         ok=ok,
                         error=error,
+                        operation_id=getattr(self, "current_operation", None),
+                        callsite=[
+                            f"{frame.f_code.co_filename.rsplit('/', 1)[-1]}:{frame.f_code.co_name}:{frame.f_lineno}"
+                            for frame in _callers()
+                        ],
+                        request_bytes=len(data),
+                        response_bytes=len(chunks),
+                        serialization_seconds=serialized - started,
+                        connect_seconds=connected - serialized,
+                        send_seconds=sent - connected,
+                        receive_seconds=received - sent,
+                        decode_seconds=time.monotonic() - received,
+                        query_head=kwargs.get("pattern", [None])[0]
+                        if isinstance(kwargs.get("pattern"), list)
+                        else None,
                     )
                 )
 
@@ -118,12 +143,15 @@ class AtomClient:
 
 class Handler(socketserver.StreamRequestHandler):
     def handle(self):
+        began = time.monotonic()
+        token = None
         self.connection.settimeout(40)
         try:
             line = self.rfile.readline(LIMIT + 1)
             if len(line) > LIMIT or not line.endswith(b"\n"):
                 raise ValueError("Malformed or oversized request")
             request = json.loads(line)
+            token = request_context.set(request.get("trace_id"))
             method, arguments = request["method"], request["arguments"]
             if (
                 method not in METHODS
@@ -131,11 +159,33 @@ class Handler(socketserver.StreamRequestHandler):
                 or "fault" in arguments
             ):
                 raise ValueError("Unsupported service operation")
-            result = getattr(self.server.space, method)(**arguments)
+            waiting = time.monotonic()
+            with self.server.space.mutex:
+                acquired = time.monotonic()
+                result = getattr(self.server.space, method)(**arguments)
+            emit(
+                "native_server",
+                method=method,
+                request_bytes=len(line),
+                receive_decode_seconds=waiting - began,
+                lock_wait_seconds=acquired - waiting,
+                execution_seconds=time.monotonic() - acquired,
+            )
             reply = dict(ok=True, result=result)
         except Exception as error:
             reply = dict(ok=False, error=type(error).__name__ + ": " + str(error))
         self.wfile.write((canonical(reply) + "\n").encode())
+        if token is not None:
+            request_context.reset(token)
+
+
+def _callers():
+    frame = sys._getframe(2)
+    for _ in range(5):
+        if frame is None:
+            break
+        yield frame
+        frame = frame.f_back
 
 
 class AtomServer(socketserver.ThreadingUnixStreamServer):

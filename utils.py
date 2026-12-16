@@ -79,6 +79,18 @@ if len(sys.argv) > 1 and sys.argv[1] == "--invoke":
 # --------------------------------------------------------------------
 CLIENT = None
 
+def dynamic_lifetime(payload, started, status):
+    """Parent timestamp includes process creation, imports, exit and result handling."""
+    now = time.monotonic()
+    if str(status) == "start":
+        return now
+    path = os.getenv("ITER_DYNAMIC_LIFETIME_TRACE")
+    if path:
+        with open(path, "a") as stream:
+            stream.write(json.dumps(dict(call_id=Path(str(payload)).name, started=float(started),
+                                         finished=now, seconds=now-float(started), status=str(status)))+"\n")
+    return True
+
 def init_client(base_url, api_key, timeout):
     global CLIENT
     CLIENT = openai.OpenAI(api_key=str(api_key), base_url=str(base_url), timeout=timeout, max_retries=0, default_headers={"X-APC-Tenant": "iter", "x-session-id": str(uuid.uuid4())})

@@ -13,6 +13,7 @@ import os
 import select
 import subprocess
 import threading
+import time
 from pathlib import Path
 
 REVISION = "ca3b4d81d4fdee74fae1c313a52a20ab7fff99c8"
@@ -222,9 +223,26 @@ class AtomSpace:
         return value.get("result", value)
 
     def _request(self, request):
-        self.process.stdin.write(canonical(request) + "\n")
+        from .runtime_trace import emit
+
+        began = time.monotonic()
+        encoded = canonical(request) + "\n"
+        serialized = time.monotonic()
+        self.process.stdin.write(encoded)
         self.process.stdin.flush()
-        return self._read()
+        try:
+            return self._read()
+        finally:
+            emit(
+                "native_evaluation",
+                operation=request.get("op"),
+                query_head=request.get("pattern", [None])[0]
+                if isinstance(request.get("pattern"), list)
+                else None,
+                request_bytes=len(encoded.encode()),
+                serialization_seconds=serialized - began,
+                execute_receive_decode_seconds=time.monotonic() - serialized,
+            )
 
     def query(self, pattern, template=None, limit=10000):
         validate_term(pattern, query=True)
@@ -305,10 +323,14 @@ class AtomSpace:
                 sequence=self.sequence + 1, previous=self.previous, request=request
             )
             record["checksum"] = hashlib.sha256(canonical(record).encode()).hexdigest()
+            journal_started = time.monotonic()
             with self.log_path.open("a") as stream:
                 stream.write(canonical(record) + "\n")
                 stream.flush()
                 os.fsync(stream.fileno())
+            from .runtime_trace import emit
+
+            emit("native_journal", seconds=time.monotonic() - journal_started)
             self.previous, self.sequence = record["checksum"], record["sequence"]
             if fault == "after-journal":
                 self.process.kill()
