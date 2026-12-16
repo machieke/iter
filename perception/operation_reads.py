@@ -41,7 +41,8 @@ def operation_reads(pipeline, message, work):
     if os.getenv("ITER_RUNTIME_V17") != "1":
         yield
         return
-    mid, context, version = message.message_id, message.conversation_id, work[2]
+    mid, context = message.message_id, message.conversation_id
+    version = work[2] if work is not None else V("batch_version")
     queries = []
 
     def add(pattern, template=None):
@@ -77,7 +78,7 @@ def operation_reads(pipeline, message, work):
             ],
             ["Active", V("p")],
         ],
-        [V("p"), V("rows")],
+        [V("p"), V("rows")] if work is not None else [version, V("p"), V("rows")],
     )
     add(
         [
@@ -87,6 +88,23 @@ def operation_reads(pipeline, message, work):
         ],
         V("v"),
     )
+    if work is None:
+        add(
+            [
+                ",",
+                ["Occurrence", V("o"), mid, V("s"), V("t"), V("x")],
+                ["Work", V("o"), V("v"), V("op"), V("c"), V("rank")],
+            ],
+            ["Work", V("o"), V("v"), V("op"), V("c"), V("rank")],
+        )
+        add(
+            [
+                ",",
+                ["Occurrence", V("o"), mid, V("s"), V("t"), V("x")],
+                ["Refinement", V("r"), V("o"), V("v"), V("op"), "COMPLETED", V("p")],
+            ],
+            V("r"),
+        )
     owner = pipeline.space
     try:
         results = owner.read_batch(queries)
@@ -97,6 +115,17 @@ def operation_reads(pipeline, message, work):
         yield
         return
     pipeline.space = ReadView(owner, queries, results)
+    if work is None:
+        # The batch returns the version as data. Populate only exact version-keyed
+        # views; an obsolete work item cannot read another version's selection.
+        for source in set(results[2]) | {w[2] for w in results[5]}:
+            query = copy.deepcopy(queries[3])
+            query["pattern"][1][4][0] = source
+            query["template"] = [V("p"), V("rows")]
+            pipeline.space.cache[key(**query)] = [
+                [p, rows] for v, p, rows in results[3] if v == source
+            ]
+
     try:
         yield
     finally:

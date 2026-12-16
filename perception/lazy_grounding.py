@@ -946,41 +946,41 @@ class LazyPipeline(CompositionalPipeline):
         )
         if max_stage == 0:
             return receipts
-        while True:
-            work = self.work(message.message_id)
-            if not work:
-                return receipts
-            budget.reserve()
-            turn = len(
-                self._query(
-                    [
-                        ",",
-                        [
-                            "Occurrence",
-                            V("o"),
-                            message.message_id,
-                            V("s"),
-                            V("t"),
-                            V("x"),
-                        ],
-                        [
-                            "Refinement",
-                            V("r"),
-                            V("o"),
-                            V("v"),
-                            V("op"),
-                            "COMPLETED",
-                            V("p"),
-                        ],
-                    ],
-                    V("r"),
-                )
-            )
-            chosen = self.select_work(message, work, turn)
-            started = time.perf_counter()
-            from .operation_reads import operation_reads
+        from .operation_reads import operation_reads
 
-            with operation_reads(self, message, chosen):
+        while True:
+            with operation_reads(self, message, None):
+                work = self.work(message.message_id)
+                if not work:
+                    return receipts
+                budget.reserve()
+                turn = len(
+                    self._query(
+                        [
+                            ",",
+                            [
+                                "Occurrence",
+                                V("o"),
+                                message.message_id,
+                                V("s"),
+                                V("t"),
+                                V("x"),
+                            ],
+                            [
+                                "Refinement",
+                                V("r"),
+                                V("o"),
+                                V("v"),
+                                V("op"),
+                                "COMPLETED",
+                                V("p"),
+                            ],
+                        ],
+                        V("r"),
+                    )
+                )
+                chosen = self.select_work(message, work, turn)
+                started = time.perf_counter()
                 ticket = self.prepare_operation(message, chosen, budget)
             result = self.publish(ticket, budget)
             elapsed = time.perf_counter() - started
