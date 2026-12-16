@@ -53,3 +53,22 @@ def assert_frozen():
     for path, expected in lock["locked_files"].items():
         assert sha(path) == expected, path
     return lock
+
+
+def cohort(split):
+    lock = json.loads((PUBLIC / "cycle-15-data-lock.json").read_text())
+    old = Path(".semantic/cycle-14")
+    path = old / "role-corpus.json"
+    assert sha(path) == lock["reused_artifacts"][str(path)]
+    rows = json.loads(path.read_text())["final" if split == "regression" else split]
+    if split == "regression":
+        assert_frozen()
+        sealed = old / "role-final-labels.json"
+        sealed.chmod(0o600)
+        try:
+            assert sha(sealed) == lock["reused_artifacts"][str(sealed)]
+            labels = json.loads(sealed.read_text())
+        finally:
+            sealed.chmod(0)
+        rows = [dict(r, labels=labels[r["id"]]) for r in rows]
+    return rows

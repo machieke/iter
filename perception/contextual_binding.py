@@ -80,6 +80,7 @@ def reference(pipeline, message, doc, token, best, original):
     oid = exact[0]["id"] if exact else best["id"]
     versions = {message.message_id: pipeline.version(message.message_id)}
     candidates = []
+    rejected = []
     messages = pipeline.space.query(
         [
             "Message",
@@ -117,7 +118,7 @@ def reference(pipeline, message, doc, token, best, original):
                 ["Support", V("e"), V("a"), m[1], V("g"), V("k")],
                 ["Active", V("e")],
             ],
-            limit=1,
+            limit=256 if getattr(pipeline, "contracts17", False) else 1,
         ):
             continue
         versions[m[1]] = version
@@ -140,7 +141,16 @@ def reference(pipeline, message, doc, token, best, original):
                 if token.lower_ in {"it", "its"}
                 else "Plur" in t.morph.get("Number")
             )
-            if not subject or not compatible or m[5][: t.idx].count('"') % 2:
+            if not subject or not compatible:
+                continue
+            if m[5][: t.idx].count('"') % 2:
+                rejected.append(
+                    dict(
+                        occurrence=r["id"],
+                        source_version=version,
+                        reason="QUOTED_CANDIDATE",
+                    )
+                )
                 continue
             candidates.append((r, m[1], version))
     candidates = list({r[0]["id"]: r for r in candidates}.values())
@@ -207,10 +217,40 @@ def reference(pipeline, message, doc, token, best, original):
         profile=pipeline.profile["id"],
         permanent_union=False,
     )
+    if getattr(pipeline, "contracts17", False):
+        # Alternatives depend on their admitted sources even while unresolved.
+        # Withdrawal schedules a new interpretation; the observation remains history.
+        dependency_versions = sorted(
+            set(dependency_versions) | {c[2] for c in candidates}
+        )
+        detail["dependencies"] = dependency_versions
+        detail.update(
+            contract="contextual-revision-v17",
+            eligible=[] if blocked else detail["candidates"],
+            retrieved=[
+                dict(
+                    occurrence=c[0]["id"],
+                    source_version=c[2],
+                    reason="REFERENCE_SCOPE_BLOCKED" if blocked else "ELIGIBLE",
+                )
+                for c in candidates
+            ]
+            + rejected[-16:],
+            admission_complete=not over_bound and len(messages) < 257,
+            candidate_bound=16,
+            candidate_bound_scope="eligible compatible subjects; last sixteen in source order",
+            excluded_audit_bound=16,
+            excluded_audit_complete=len(rejected) <= 16,
+            retrieval_scope="Same authenticated source/context; earlier observed non-pronominal compatible subjects",
+            conflict=False,
+            support_paths=[],
+        )
     proposal = [
         "Proposal",
         identity(CONTRACT, oid, detail),
-        "CONTEXTUAL_BINDING_V16",
+        "CONTEXTUAL_BINDING_V17"
+        if getattr(pipeline, "contracts17", False)
+        else "CONTEXTUAL_BINDING_V16",
         message.message_id,
         canonical(detail),
         "REVERSIBLE_NOT_SUPPORT",

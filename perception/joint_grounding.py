@@ -549,6 +549,7 @@ class JointPipeline(LazyPipeline):
         rows = self.rows(message.message_id)
         extra, resolved = [], {}
         binding_dependencies = set()
+        role_dependencies = {}
         from .joint_constraints import role_assignment
 
         frames, _ = self._event_frames(doc)
@@ -610,6 +611,7 @@ class JointPipeline(LazyPipeline):
                 )
                 extra.extend(provenance)
                 binding_dependencies.update(dependencies)
+                role_dependencies.setdefault(ref, set()).update(dependencies)
             resolved[head] = ref
             extra += [
                 [
@@ -659,7 +661,20 @@ class JointPipeline(LazyPipeline):
         claims, remove = super()._assertions(
             message, doc, resolved, set(resolved.values()) - {speaker}, speaker
         )
-        if binding_dependencies:
+        if getattr(self, "contracts17", False):
+            from .contextual_revision import contains, capture_bases
+
+            propositions = {a[1]: a[3] for a in claims if a[0] == "Proposition"}
+            assertions = {a[1]: a[3] for a in claims if a[0] == "Assertion"}
+            for support in [a for a in claims if a[0] == "Support"]:
+                expr = propositions[assertions[support[2]]]
+                needed = {self.version(message.message_id)}
+                for ref, dependencies in role_dependencies.items():
+                    if contains(expr, ref):
+                        needed.update(dependencies)
+                extra.extend(["DependsOn", support[1], v] for v in sorted(needed))
+            extra.extend(capture_bases(self, message, extra + claims))
+        elif binding_dependencies:
             extra.extend(
                 ["DependsOn", a[1], version]
                 for a in claims

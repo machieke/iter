@@ -41,7 +41,9 @@ def run(action, payload):
         except (ValueError, RuntimeError) as error:
             from perception.integrated_runtime import requested_id
 
-            if not requested_id(config).startswith("executed-profile-v16:"):
+            if not requested_id(config).startswith(
+                ("executed-profile-v16:", "executed-profile-v17:")
+            ):
                 raise
             result = dict(
                 contract="native-answers-v16",
@@ -53,7 +55,7 @@ def run(action, payload):
 
         version16 = result.get("contract") == "native-answers-v16" or str(
             result.get("profile_id", "")
-        ).startswith("executed-profile-v16:")
+        ).startswith(("executed-profile-v16:", "executed-profile-v17:"))
         if not version16:
             return json.dumps(result, ensure_ascii=False)
         text = encoded(result)

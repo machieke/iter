@@ -42,7 +42,9 @@ def requested_id(config):
     for artifact in data["artifacts"].values():
         artifact.pop("path")
     return identity(
-        "executed-profile-v16"
+        "executed-profile-v17"
+        if data.get("schema_version") == 5
+        else "executed-profile-v16"
         if data.get("schema_version") == 4
         else "executed-profile-v14",
         data,
@@ -318,6 +320,19 @@ def tool(config, action, options, deadline):
                 jobs=values,
                 background_policy="Accepted work continues after acknowledgement; explicit cancel/source/profile guards apply",
             )
+            if (
+                profile["effective"].get("contracts", {}).get("revision")
+                == "contextual-revision-v17"
+            ):
+                from .contextual_revision import revision_work
+
+                pending_revision = revision_work(space, context)
+                result["pending_revisions"] = [
+                    dict(message=mid, occurrence=work[1], revision=work[5])
+                    for mid, work in pending_revision
+                ]
+                if pending_revision:
+                    result.update(status="PENDING_REVISION", semantic_complete=False)
         finally:
             store.close()
     elif action == "status":
@@ -608,6 +623,15 @@ async def run_worker(config, once=False):
         while time.monotonic() < end:
             client.deadline = time.monotonic() + 3
             c = store.connection
+            if getattr(pipeline, "contracts17", False):
+                from .contextual_revision import revision_work
+
+                for recovery_mid, _ in revision_work(client):
+                    with c:
+                        c.execute(
+                            "UPDATE jobs SET status='pending',attempts=0 WHERE message_id=? AND status='done'",
+                            (recovery_mid,),
+                        )
             c.execute("BEGIN IMMEDIATE")
             try:
                 candidates = c.execute(

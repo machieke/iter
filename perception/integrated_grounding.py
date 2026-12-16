@@ -10,6 +10,9 @@ class IntegratedPipeline(JointPipeline):
     def __init__(self, *args, profile, **kwargs):
         self.profile = profile
         self.contracts16 = profile["effective"].get("contracts")
+        self.contracts17 = (self.contracts16 or {}).get(
+            "revision"
+        ) == "contextual-revision-v17"
         self._role_view = None
         self.role_scorer = None
         self._role_frames = {}
@@ -87,6 +90,10 @@ class IntegratedPipeline(JointPipeline):
         return atoms, remove
 
     def prepare_operation(self, message, work, budget):
+        if self.contracts17 and work[3] == "revise-context":
+            from .contextual_revision import prepare
+
+            return prepare(self, message, work, budget)
         if (
             self.profile["effective"]["schema_version"] in {2, 3}
             and self.role_scorer is not None
@@ -177,13 +184,23 @@ class IntegratedPipeline(JointPipeline):
             and self.contracts16["contextual_references"]
             and work[3] == "compose"
         ):
-            from .contextual_binding import clarification
+            if self.contracts17:
+                from .contextual_revision import clarification
+            else:
+                from .contextual_binding import clarification
 
             adds, removes, guards = clarification(self, message)
             ticket["add"].extend(adds)
             ticket["remove"].extend(removes)
             ticket["require"].extend(guards)
         return ticket
+
+    def select_work(self, message, work, turn):
+        if self.contracts17:
+            recovery = [w for w in work if w[3] == "revise-context"]
+            if recovery:
+                return min(recovery, key=lambda w: (w[5], w[1]))
+        return super().select_work(message, work, turn)
 
     def _prepare_role15(self, message, work, budget):
         from .role_decisions import candidates, features, assign

@@ -403,6 +403,12 @@ class LazyPipeline(CompositionalPipeline):
             ["Active", version],
         ]
         add += [self.retired(evidence) for evidence in support]
+        if getattr(self, "contracts17", False):
+            from .contextual_revision import withdrawal_work
+
+            recovery, retired = withdrawal_work(self, old)
+            add.extend(recovery)
+            remove.extend(retired)
         for rank, r in enumerate(rows):
             add.append(
                 [

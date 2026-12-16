@@ -222,7 +222,7 @@ def native_view(space, scope):
             # Only the native active source version is admitted below.
             if p[4][0] in active_versions or scope["mode"] != "current":
                 versions.setdefault(p[3], []).append(p[4])
-        elif p[2] == "CONTEXTUAL_BINDING_V16":
+        elif p[2] in {"CONTEXTUAL_BINDING_V16", "CONTEXTUAL_BINDING_V17"}:
             item = json.loads(p[4])
             if (
                 p[1] in active_proposals
@@ -374,7 +374,25 @@ def native_view(space, scope):
                     ]
                     detail = available[-1] if available else None
                     if detail:
-                        for linked in [detail["occurrence"], *detail["candidates"]]:
+                        if detail.get("contract") == "contextual-revision-v17":
+                            detail = dict(
+                                detail,
+                                support_paths=[
+                                    dict(
+                                        path,
+                                        active=all(
+                                            v in active_versions
+                                            for v in path["dependencies"]
+                                        ),
+                                    )
+                                    for path in detail.get("support_paths", [])
+                                ],
+                            )
+                        for linked in [
+                            detail["occurrence"],
+                            *detail["candidates"],
+                            *[r["occurrence"] for r in detail.get("retrieved", [])],
+                        ]:
                             occurrence_id(linked)
                             if linked in occurrences:
                                 source(occurrences[linked][2])
@@ -468,6 +486,30 @@ def native_view(space, scope):
         completion="ALL_RECORDS_AND_CURRENT_SNAPSHOT_VERIFICATION",
         support="NATIVE_SOURCE_QUALIFIED_NOT_CALIBRATED",
     )
+    if effective.get("contracts", {}).get("revision") == "contextual-revision-v17":
+        from .contextual_revision import (
+            revision_work,
+            records as revision_records,
+            BASE,
+        )
+
+        pending = revision_work(space, scope["context"])
+        bases = revision_records(space, BASE)
+        manifest["revision_contract"] = "contextual-revision-v17"
+        manifest["pending_revisions"] = [
+            put(
+                "pending_revision",
+                dict(
+                    message=mid,
+                    work=work,
+                    observations=[d for _, d in bases if d["occurrence"] == work[1]],
+                ),
+            )
+            for mid, work in pending
+            if not scope["message"] or mid == scope["message"]
+        ]
+        manifest["semantic_complete"] = not manifest["pending_revisions"]
+        manifest["required_records"] = sorted(records)
     return {"manifest": manifest, "records": records}
 
 

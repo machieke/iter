@@ -1,0 +1,4544 @@
+{
+  "development": [
+    {
+      "name": "dev-recovery",
+      "context": "c17-dev-recovery",
+      "messages": [
+        {
+          "id": "c17-dev-recovery-i",
+          "text": "\"Zoe inspected the pump.\" Mira and Lena inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-recovery",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-recovery-p",
+          "text": "She repaired the pump.",
+          "source": "alice",
+          "context": "c17-dev-recovery",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:7aeef2b7d14b1e71817b7ff83ac24c6b9521993b042c3b0f0743df269e98fa4b",
+              "message": "c17-dev-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:ed3f2de901c80b23daa6533a91240065d7869dfa1403bd2027a72dce40852cab",
+              "eligible": [
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e",
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f"
+              ],
+              "versions": {
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054",
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054"
+              },
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "admission_complete": true,
+              "original_message": "c17-dev-recovery-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-recovery-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-recovery",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:7aeef2b7d14b1e71817b7ff83ac24c6b9521993b042c3b0f0743df269e98fa4b",
+              "message": "c17-dev-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-recovery-i",
+                      [
+                        [
+                          26,
+                          30
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:ed3f2de901c80b23daa6533a91240065d7869dfa1403bd2027a72dce40852cab",
+              "eligible": [
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e",
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f"
+              ],
+              "versions": {
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054",
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054"
+              },
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "admission_complete": true,
+              "original_message": "c17-dev-recovery-p",
+              "accepted": "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-recovery-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-recovery",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-recovery-c1"
+          },
+          "restart": true,
+          "expected": [
+            {
+              "event": "event-v1:7aeef2b7d14b1e71817b7ff83ac24c6b9521993b042c3b0f0743df269e98fa4b",
+              "message": "c17-dev-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-recovery-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:ed3f2de901c80b23daa6533a91240065d7869dfa1403bd2027a72dce40852cab",
+              "eligible": [
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e",
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f"
+              ],
+              "versions": {
+                "occurrence-v12:bcfd8eff2224e42d29fdc7e3497ac887a8e057f521c95820d298e918c0e45a2f": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054",
+                "occurrence-v12:02e01a3ea289c9518c288020c4d3233379fd4f76272d5c3014e5628e7f3daa2e": "source-version:fddae58f52fd0845bd8bd00e564b5b0050913c758e1e8e152ef64dd279206054"
+              },
+              "source_version": "source-version:3b21099f3ea2a55f6512209ca6d489ac64e00c4c8b3d8eb4448866323adfec2c",
+              "admission_complete": true,
+              "original_message": "c17-dev-recovery-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    },
+    {
+      "name": "dev-original-withdrawal",
+      "context": "c17-dev-original-withdrawal",
+      "messages": [
+        {
+          "id": "c17-dev-original-withdrawal-i",
+          "text": "Mira, Lena, Alice, Nia, Sara, Emma, Olivia, Sophia, Ava, Mia, Isabella, Amelia, Evelyn, Abigail, Emily, Ella and Zoe inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-original-withdrawal-p",
+          "text": "She repaired the pump.",
+          "source": "alice",
+          "context": "c17-dev-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:565a156b622f7cb0ee9b8a0386b4f3cd79e29c3e99e08b90691fa3a648b0524a",
+              "message": "c17-dev-original-withdrawal-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-original-withdrawal-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-original-withdrawal-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-original-withdrawal",
+              "source_id": "alice",
+              "source_version": "source-version:bdc590c39db39d5afbea16e3cd1440c9d30d7fbf0abb7e5bc8f99ad74b3c6347",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:950d9786310e9a1fc3f6221e2781331abf9da75dc6a6bcc7b90148770d60fc56",
+              "eligible": [
+                "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68",
+                "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3",
+                "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f",
+                "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39",
+                "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360",
+                "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de",
+                "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd",
+                "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd",
+                "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6",
+                "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e",
+                "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb",
+                "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf",
+                "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c",
+                "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32",
+                "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96",
+                "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e"
+              ],
+              "versions": {
+                "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+              },
+              "source_version": "source-version:bdc590c39db39d5afbea16e3cd1440c9d30d7fbf0abb7e5bc8f99ad74b3c6347",
+              "admission_complete": false,
+              "original_message": "c17-dev-original-withdrawal-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-original-withdrawal-c1",
+          "text": "By \"she\", I meant Lena.",
+          "source": "alice",
+          "context": "c17-dev-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:565a156b622f7cb0ee9b8a0386b4f3cd79e29c3e99e08b90691fa3a648b0524a",
+              "message": "c17-dev-original-withdrawal-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-original-withdrawal-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-original-withdrawal-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-original-withdrawal",
+              "source_id": "alice",
+              "source_version": "source-version:bdc590c39db39d5afbea16e3cd1440c9d30d7fbf0abb7e5bc8f99ad74b3c6347",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:950d9786310e9a1fc3f6221e2781331abf9da75dc6a6bcc7b90148770d60fc56",
+              "eligible": [
+                "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68",
+                "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3",
+                "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f",
+                "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39",
+                "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360",
+                "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de",
+                "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd",
+                "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd",
+                "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6",
+                "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e",
+                "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb",
+                "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf",
+                "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c",
+                "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32",
+                "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96",
+                "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e"
+              ],
+              "versions": {
+                "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+                "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+              },
+              "source_version": "source-version:bdc590c39db39d5afbea16e3cd1440c9d30d7fbf0abb7e5bc8f99ad74b3c6347",
+              "admission_complete": false,
+              "original_message": "c17-dev-original-withdrawal-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-original-withdrawal-w-original",
+          "text": "That observation is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-original-withdrawal-p"
+          },
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-original-withdrawal-w-clarification",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-original-withdrawal-c1"
+          },
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    },
+    {
+      "name": "dev-conflict-replacement",
+      "context": "c17-dev-conflict-replacement",
+      "messages": [
+        {
+          "id": "c17-dev-conflict-replacement-i",
+          "text": "Mira and Lena inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-conflict-replacement-p",
+          "text": "She repaired the pump.",
+          "source": "alice",
+          "context": "c17-dev-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:6224c856daafdc76529ae4c347e87aff60d8c19b0b94bc05fb3a6965f39ed316",
+              "message": "c17-dev-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:f6705961012a75f089bdbe8ff5449d8ac4418183002646c355d966bbc6df548b",
+              "eligible": [
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af",
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56"
+              ],
+              "versions": {
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e",
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e"
+              },
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "admission_complete": true,
+              "original_message": "c17-dev-conflict-replacement-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-conflict-replacement-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:6224c856daafdc76529ae4c347e87aff60d8c19b0b94bc05fb3a6965f39ed316",
+              "message": "c17-dev-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-conflict-replacement-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:f6705961012a75f089bdbe8ff5449d8ac4418183002646c355d966bbc6df548b",
+              "eligible": [
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af",
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56"
+              ],
+              "versions": {
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e",
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e"
+              },
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "admission_complete": true,
+              "original_message": "c17-dev-conflict-replacement-p",
+              "accepted": "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-conflict-replacement-c2",
+          "text": "By \"she\", I meant Lena.",
+          "source": "alice",
+          "context": "c17-dev-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:6224c856daafdc76529ae4c347e87aff60d8c19b0b94bc05fb3a6965f39ed316",
+              "message": "c17-dev-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:f6705961012a75f089bdbe8ff5449d8ac4418183002646c355d966bbc6df548b",
+              "eligible": [
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af",
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56"
+              ],
+              "versions": {
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e",
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e"
+              },
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "admission_complete": true,
+              "original_message": "c17-dev-conflict-replacement-p",
+              "accepted": null,
+              "conflict": true
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-conflict-replacement-replace",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-conflict-replacement-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:6224c856daafdc76529ae4c347e87aff60d8c19b0b94bc05fb3a6965f39ed316",
+              "message": "c17-dev-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-conflict-replacement-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:f6705961012a75f089bdbe8ff5449d8ac4418183002646c355d966bbc6df548b",
+              "eligible": [
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af",
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56"
+              ],
+              "versions": {
+                "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e",
+                "occurrence-v12:56a4bfcd86cc19023cd4769a7209164bb67f49b588b2176a49f3dad136fb80af": "source-version:cc0739b65240d87104089b39251608753c338a5455a447b601c11cb5b72f129e"
+              },
+              "source_version": "source-version:4a2d4a2c9504e603d3fecf00be850ee85867a1a33ee38b7efc10f407862798d4",
+              "admission_complete": true,
+              "original_message": "c17-dev-conflict-replacement-p",
+              "accepted": "occurrence-v12:92f1ea2e478489c2fb9f4c8535856a497e561912cdbe6b11966f5d107e7ebe56",
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    },
+    {
+      "name": "dev-remaining-justification",
+      "context": "c17-dev-remaining-justification",
+      "messages": [
+        {
+          "id": "c17-dev-remaining-justification-i",
+          "text": "Mira and Lena inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-remaining-justification-p",
+          "text": "She repaired the pump.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:76852b3830c8d2763abc5dfe6473c994069fadc32e6db5b4c221aa28925fc52d",
+              "message": "c17-dev-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:9953318da20982cef6cac54f6050509f89de15dece2f6171e70c4320f000b8f6",
+              "eligible": [
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2"
+              ],
+              "versions": {
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2"
+              },
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "admission_complete": true,
+              "original_message": "c17-dev-remaining-justification-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-remaining-justification-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:76852b3830c8d2763abc5dfe6473c994069fadc32e6db5b4c221aa28925fc52d",
+              "message": "c17-dev-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:9953318da20982cef6cac54f6050509f89de15dece2f6171e70c4320f000b8f6",
+              "eligible": [
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2"
+              ],
+              "versions": {
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2"
+              },
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "admission_complete": true,
+              "original_message": "c17-dev-remaining-justification-p",
+              "accepted": "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-remaining-justification-c2",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:76852b3830c8d2763abc5dfe6473c994069fadc32e6db5b4c221aa28925fc52d",
+              "message": "c17-dev-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:9953318da20982cef6cac54f6050509f89de15dece2f6171e70c4320f000b8f6",
+              "eligible": [
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2"
+              ],
+              "versions": {
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2"
+              },
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "admission_complete": true,
+              "original_message": "c17-dev-remaining-justification-p",
+              "accepted": "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-remaining-justification-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-remaining-justification-c1"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:76852b3830c8d2763abc5dfe6473c994069fadc32e6db5b4c221aa28925fc52d",
+              "message": "c17-dev-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:9953318da20982cef6cac54f6050509f89de15dece2f6171e70c4320f000b8f6",
+              "eligible": [
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2"
+              ],
+              "versions": {
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2"
+              },
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "admission_complete": true,
+              "original_message": "c17-dev-remaining-justification-p",
+              "accepted": "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-remaining-justification-w2",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-remaining-justification",
+          "timestamp": "2026-12-16T00:00:05Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-remaining-justification-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:76852b3830c8d2763abc5dfe6473c994069fadc32e6db5b4c221aa28925fc52d",
+              "message": "c17-dev-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:9953318da20982cef6cac54f6050509f89de15dece2f6171e70c4320f000b8f6",
+              "eligible": [
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2"
+              ],
+              "versions": {
+                "occurrence-v12:24fae0f65498d02c83d5dd7977985b147ebc5a3a1522d6ea5a65838203b98ff5": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2",
+                "occurrence-v12:7081c97ec512a828c4f35b606d4609e828fde3e7e57f771416afbf549b8d76c2": "source-version:001571c07c6481b71aa132fae12e9d965f4845626ccd71442bd37172cb99c5a2"
+              },
+              "source_version": "source-version:237d0b3249ce6733aa81a4fed1fb4bb2340be6c4a28eb96d1a477c82b3eecec9",
+              "admission_complete": true,
+              "original_message": "c17-dev-remaining-justification-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    },
+    {
+      "name": "dev-mixed-message",
+      "context": "c17-dev-mixed-message",
+      "messages": [
+        {
+          "id": "c17-dev-mixed-message-i",
+          "text": "Mira and Lena inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-mixed-message",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-mixed-message-p",
+          "text": "She repaired the pump. The engine overheated.",
+          "source": "alice",
+          "context": "c17-dev-mixed-message",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:2d1e986b17bc97531155af7b8dbfac96b77a33b76676574f77d1ad7a5fee7b9e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:2f6d39f03a97e4cc3299662c225fe80ce651130bf5c9273f7f0eb42482033b3e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          27,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:38c9859920adb044c23b46707750af03b7dbcf5005b5acd1d08e0f5cce6ef2ee",
+              "eligible": [
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73",
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc"
+              ],
+              "versions": {
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae",
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae"
+              },
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "admission_complete": true,
+              "original_message": "c17-dev-mixed-message-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-mixed-message-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-mixed-message",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:2d1e986b17bc97531155af7b8dbfac96b77a33b76676574f77d1ad7a5fee7b9e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-mixed-message-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:2f6d39f03a97e4cc3299662c225fe80ce651130bf5c9273f7f0eb42482033b3e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          27,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:38c9859920adb044c23b46707750af03b7dbcf5005b5acd1d08e0f5cce6ef2ee",
+              "eligible": [
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73",
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc"
+              ],
+              "versions": {
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae",
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae"
+              },
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "admission_complete": true,
+              "original_message": "c17-dev-mixed-message-p",
+              "accepted": "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-mixed-message-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-mixed-message",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-mixed-message-c1"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:2d1e986b17bc97531155af7b8dbfac96b77a33b76676574f77d1ad7a5fee7b9e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:2f6d39f03a97e4cc3299662c225fe80ce651130bf5c9273f7f0eb42482033b3e",
+              "message": "c17-dev-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-mixed-message-p",
+                      [
+                        [
+                          27,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:38c9859920adb044c23b46707750af03b7dbcf5005b5acd1d08e0f5cce6ef2ee",
+              "eligible": [
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73",
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc"
+              ],
+              "versions": {
+                "occurrence-v12:c4c537e3e9e60edb7625a4191345f3aa6d1725a328ce01364f6a569cf7579ccc": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae",
+                "occurrence-v12:6bfe474e84b344dbdda497b30cca8583a389997d5b4e0a64763f30a68768cd73": "source-version:8c3ad41c5e0833ff6145f6e52148e7df8b4e8fba1db088debf1789c25be232ae"
+              },
+              "source_version": "source-version:c7f301569438f90f063d725a3752a0529ecfc2dd0ac2fd30005f7e7a89574c40",
+              "admission_complete": true,
+              "original_message": "c17-dev-mixed-message-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair",
+          "predicate:overheat"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    },
+    {
+      "name": "dev-repeat-restart",
+      "context": "c17-dev-repeat-restart",
+      "messages": [
+        {
+          "id": "c17-dev-repeat-restart-i",
+          "text": "Mira and Lena inspected the engine.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-dev-repeat-restart-p",
+          "text": "She repaired the pump.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:8153d9e3812c528ec95617221bb1efc0e796c124ed2ddf518c722f340195f02e",
+              "message": "c17-dev-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:1ff38d331f127d2d2c2115c83d648e52bec0ee37ce15e97b7a5866b2d42008bc",
+              "eligible": [
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9",
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca"
+              ],
+              "versions": {
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b",
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b"
+              },
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "admission_complete": true,
+              "original_message": "c17-dev-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-repeat-restart-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:8153d9e3812c528ec95617221bb1efc0e796c124ed2ddf518c722f340195f02e",
+              "message": "c17-dev-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-repeat-restart-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:1ff38d331f127d2d2c2115c83d648e52bec0ee37ce15e97b7a5866b2d42008bc",
+              "eligible": [
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9",
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca"
+              ],
+              "versions": {
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b",
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b"
+              },
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "admission_complete": true,
+              "original_message": "c17-dev-repeat-restart-p",
+              "accepted": "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-repeat-restart-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-repeat-restart-c1"
+          },
+          "restart": true,
+          "expected": [
+            {
+              "event": "event-v1:8153d9e3812c528ec95617221bb1efc0e796c124ed2ddf518c722f340195f02e",
+              "message": "c17-dev-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:1ff38d331f127d2d2c2115c83d648e52bec0ee37ce15e97b7a5866b2d42008bc",
+              "eligible": [
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9",
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca"
+              ],
+              "versions": {
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b",
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b"
+              },
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "admission_complete": true,
+              "original_message": "c17-dev-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-repeat-restart-c2",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:8153d9e3812c528ec95617221bb1efc0e796c124ed2ddf518c722f340195f02e",
+              "message": "c17-dev-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-dev-repeat-restart-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:1ff38d331f127d2d2c2115c83d648e52bec0ee37ce15e97b7a5866b2d42008bc",
+              "eligible": [
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9",
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca"
+              ],
+              "versions": {
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b",
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b"
+              },
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "admission_complete": true,
+              "original_message": "c17-dev-repeat-restart-p",
+              "accepted": "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-dev-repeat-restart-w2",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-dev-repeat-restart",
+          "timestamp": "2026-12-16T00:00:05Z",
+          "provenance": {
+            "withdraws_message_id": "c17-dev-repeat-restart-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:8153d9e3812c528ec95617221bb1efc0e796c124ed2ddf518c722f340195f02e",
+              "message": "c17-dev-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-dev-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          21
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-dev-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:1ff38d331f127d2d2c2115c83d648e52bec0ee37ce15e97b7a5866b2d42008bc",
+              "eligible": [
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9",
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca"
+              ],
+              "versions": {
+                "occurrence-v12:e594ccdaedc1f8b0689608d2337f9ee090cda4eab6f8fa1f6ab8078e354987ca": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b",
+                "occurrence-v12:c3d9f789de91845895674689c61a08d65abe9a74f245d145688990f6bf2b36b9": "source-version:69c8c3d17fe363b071b8396ccdd32951508ba376f8ce3b776a8185947e52109b"
+              },
+              "source_version": "source-version:8ecdd45380e1d4893eb3670dc0fb7516aa6cf5f7873bc3ccef92042a402fa37a",
+              "admission_complete": true,
+              "original_message": "c17-dev-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "AUTHORED_DEVELOPMENT",
+      "independent_annotation": false
+    }
+  ],
+  "variants": [
+    {
+      "name": "variant-recovery",
+      "context": "c17-variant-recovery",
+      "messages": [
+        {
+          "id": "c17-variant-recovery-i",
+          "text": "\"Zoe inspected the valve.\" Sara and Nia inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-recovery",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-recovery-p",
+          "text": "She repaired the valve.",
+          "source": "alice",
+          "context": "c17-variant-recovery",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:56816deea5ac7c01ff220af4dcff4765c21863e29c2995fd59949cddb61cef3e",
+              "message": "c17-variant-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:a2b238696c427ed4114c1873d5d71fa607647f5bd116877f8e1908fb671f472e",
+              "eligible": [
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6"
+              ],
+              "versions": {
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae"
+              },
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "admission_complete": true,
+              "original_message": "c17-variant-recovery-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-recovery-c1",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-recovery",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:56816deea5ac7c01ff220af4dcff4765c21863e29c2995fd59949cddb61cef3e",
+              "message": "c17-variant-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-recovery-i",
+                      [
+                        [
+                          27,
+                          31
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:a2b238696c427ed4114c1873d5d71fa607647f5bd116877f8e1908fb671f472e",
+              "eligible": [
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6"
+              ],
+              "versions": {
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae"
+              },
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "admission_complete": true,
+              "original_message": "c17-variant-recovery-p",
+              "accepted": "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-recovery-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-recovery",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-recovery-c1"
+          },
+          "restart": true,
+          "expected": [
+            {
+              "event": "event-v1:56816deea5ac7c01ff220af4dcff4765c21863e29c2995fd59949cddb61cef3e",
+              "message": "c17-variant-recovery-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-recovery-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-recovery",
+              "source_id": "alice",
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:a2b238696c427ed4114c1873d5d71fa607647f5bd116877f8e1908fb671f472e",
+              "eligible": [
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6"
+              ],
+              "versions": {
+                "occurrence-v12:0cea29b40377816dc5cf8fa72f6a43c077738a911d26195d88cb872fc2ed5921": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae",
+                "occurrence-v12:b72ed506a73fc7c85e9ced1271c4a98570cac6f832705ced032948cd2970b6b6": "source-version:d160424ce8af660bbb488fb480cbd26a2faa07f8680814415ddc4b16f3c228ae"
+              },
+              "source_version": "source-version:bb94c741d816514e5f8c2cdf23e3770d3e422eb15c4357fc3e22011cdd78ee40",
+              "admission_complete": true,
+              "original_message": "c17-variant-recovery-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    },
+    {
+      "name": "variant-original-withdrawal",
+      "context": "c17-variant-original-withdrawal",
+      "messages": [
+        {
+          "id": "c17-variant-original-withdrawal-i",
+          "text": "Zoe, Ella, Emily, Abigail, Evelyn, Amelia, Isabella, Mia, Ava, Sophia, Olivia, Emma, Sara, Nia, Alice, Lena and Mira inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-original-withdrawal-p",
+          "text": "She repaired the valve.",
+          "source": "alice",
+          "context": "c17-variant-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:0cf3955bf7aebc7c7d989d0e9fb5584b30d277f446a89a28c56193f57bbb0aa1",
+              "message": "c17-variant-original-withdrawal-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-original-withdrawal-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-original-withdrawal-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-original-withdrawal",
+              "source_id": "alice",
+              "source_version": "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:2a5aacedf9a9e848c872ee2ffb76e8dd1c5a9bd4f0a0ed742a0a592183caefe8",
+              "eligible": [
+                "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20",
+                "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535",
+                "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde",
+                "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e",
+                "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc",
+                "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d",
+                "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5",
+                "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60",
+                "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305",
+                "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f",
+                "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb",
+                "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30",
+                "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d",
+                "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6",
+                "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8",
+                "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697"
+              ],
+              "versions": {
+                "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+              },
+              "source_version": "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6",
+              "admission_complete": false,
+              "original_message": "c17-variant-original-withdrawal-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-original-withdrawal-c1",
+          "text": "By \"she\", I meant Mira.",
+          "source": "alice",
+          "context": "c17-variant-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:0cf3955bf7aebc7c7d989d0e9fb5584b30d277f446a89a28c56193f57bbb0aa1",
+              "message": "c17-variant-original-withdrawal-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-original-withdrawal-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-original-withdrawal-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-original-withdrawal",
+              "source_id": "alice",
+              "source_version": "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:2a5aacedf9a9e848c872ee2ffb76e8dd1c5a9bd4f0a0ed742a0a592183caefe8",
+              "eligible": [
+                "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20",
+                "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535",
+                "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde",
+                "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e",
+                "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc",
+                "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d",
+                "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5",
+                "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60",
+                "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305",
+                "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f",
+                "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb",
+                "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30",
+                "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d",
+                "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6",
+                "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8",
+                "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697"
+              ],
+              "versions": {
+                "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+                "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+              },
+              "source_version": "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6",
+              "admission_complete": false,
+              "original_message": "c17-variant-original-withdrawal-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-original-withdrawal-w-original",
+          "text": "That observation is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-original-withdrawal-p"
+          },
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-original-withdrawal-w-clarification",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-original-withdrawal",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-original-withdrawal-c1"
+          },
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    },
+    {
+      "name": "variant-conflict-replacement",
+      "context": "c17-variant-conflict-replacement",
+      "messages": [
+        {
+          "id": "c17-variant-conflict-replacement-i",
+          "text": "Sara and Nia inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-conflict-replacement-p",
+          "text": "She repaired the valve.",
+          "source": "alice",
+          "context": "c17-variant-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:5fc8c4209d019e30ed1301e9fd3ef14b182ebaf9cabb64e383c8bb01c1aa117f",
+              "message": "c17-variant-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:e0b5291918a5b575343aeec059fb3db251fd1e7c0ac7df6faa3a4c69fbed7ec1",
+              "eligible": [
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3"
+              ],
+              "versions": {
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43",
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43"
+              },
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "admission_complete": true,
+              "original_message": "c17-variant-conflict-replacement-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-conflict-replacement-c1",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:5fc8c4209d019e30ed1301e9fd3ef14b182ebaf9cabb64e383c8bb01c1aa117f",
+              "message": "c17-variant-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-conflict-replacement-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:e0b5291918a5b575343aeec059fb3db251fd1e7c0ac7df6faa3a4c69fbed7ec1",
+              "eligible": [
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3"
+              ],
+              "versions": {
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43",
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43"
+              },
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "admission_complete": true,
+              "original_message": "c17-variant-conflict-replacement-p",
+              "accepted": "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-conflict-replacement-c2",
+          "text": "By \"she\", I meant Nia.",
+          "source": "alice",
+          "context": "c17-variant-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:5fc8c4209d019e30ed1301e9fd3ef14b182ebaf9cabb64e383c8bb01c1aa117f",
+              "message": "c17-variant-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:e0b5291918a5b575343aeec059fb3db251fd1e7c0ac7df6faa3a4c69fbed7ec1",
+              "eligible": [
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3"
+              ],
+              "versions": {
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43",
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43"
+              },
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "admission_complete": true,
+              "original_message": "c17-variant-conflict-replacement-p",
+              "accepted": null,
+              "conflict": true
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-conflict-replacement-replace",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-conflict-replacement",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-conflict-replacement-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:5fc8c4209d019e30ed1301e9fd3ef14b182ebaf9cabb64e383c8bb01c1aa117f",
+              "message": "c17-variant-conflict-replacement-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-conflict-replacement-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-conflict-replacement-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-conflict-replacement",
+              "source_id": "alice",
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:e0b5291918a5b575343aeec059fb3db251fd1e7c0ac7df6faa3a4c69fbed7ec1",
+              "eligible": [
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3"
+              ],
+              "versions": {
+                "occurrence-v12:95e3ef272ae154cf523b1262bd3b002907c41a86d8b7d1806ab40ff1ce872ac3": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43",
+                "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2": "source-version:64718d97bc313b7e63133448e506dbcd8ce90df4261d9f6a351d25e6e4311e43"
+              },
+              "source_version": "source-version:ffbedb05dc17a8913cb756cda704815daab6c3ed2531ed97c6c94690c0c61a02",
+              "admission_complete": true,
+              "original_message": "c17-variant-conflict-replacement-p",
+              "accepted": "occurrence-v12:87c300076ce59fa1cde3b8d81411a7135a236c085b5c7463a411043c48c28ea2",
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    },
+    {
+      "name": "variant-remaining-justification",
+      "context": "c17-variant-remaining-justification",
+      "messages": [
+        {
+          "id": "c17-variant-remaining-justification-i",
+          "text": "Sara and Nia inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-remaining-justification-p",
+          "text": "She repaired the valve.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:a9bd2a52541053a769126bce69b68baa82e7dc5b2900133434e589e25557ad79",
+              "message": "c17-variant-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0a11b80591d4c615910bc0dd747c579c22da93b32d35aa4e8b7aad8887646640",
+              "eligible": [
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b"
+              ],
+              "versions": {
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76",
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76"
+              },
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "admission_complete": true,
+              "original_message": "c17-variant-remaining-justification-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-remaining-justification-c1",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:a9bd2a52541053a769126bce69b68baa82e7dc5b2900133434e589e25557ad79",
+              "message": "c17-variant-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0a11b80591d4c615910bc0dd747c579c22da93b32d35aa4e8b7aad8887646640",
+              "eligible": [
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b"
+              ],
+              "versions": {
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76",
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76"
+              },
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "admission_complete": true,
+              "original_message": "c17-variant-remaining-justification-p",
+              "accepted": "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-remaining-justification-c2",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:a9bd2a52541053a769126bce69b68baa82e7dc5b2900133434e589e25557ad79",
+              "message": "c17-variant-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0a11b80591d4c615910bc0dd747c579c22da93b32d35aa4e8b7aad8887646640",
+              "eligible": [
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b"
+              ],
+              "versions": {
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76",
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76"
+              },
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "admission_complete": true,
+              "original_message": "c17-variant-remaining-justification-p",
+              "accepted": "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-remaining-justification-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-remaining-justification-c1"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:a9bd2a52541053a769126bce69b68baa82e7dc5b2900133434e589e25557ad79",
+              "message": "c17-variant-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-remaining-justification-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0a11b80591d4c615910bc0dd747c579c22da93b32d35aa4e8b7aad8887646640",
+              "eligible": [
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b"
+              ],
+              "versions": {
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76",
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76"
+              },
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "admission_complete": true,
+              "original_message": "c17-variant-remaining-justification-p",
+              "accepted": "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-remaining-justification-w2",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-remaining-justification",
+          "timestamp": "2026-12-16T00:00:05Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-remaining-justification-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:a9bd2a52541053a769126bce69b68baa82e7dc5b2900133434e589e25557ad79",
+              "message": "c17-variant-remaining-justification-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-remaining-justification-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-remaining-justification",
+              "source_id": "alice",
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0a11b80591d4c615910bc0dd747c579c22da93b32d35aa4e8b7aad8887646640",
+              "eligible": [
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae",
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b"
+              ],
+              "versions": {
+                "occurrence-v12:e8464117d481182af3646c5b677b4535b7cf39b18a6f448f86ba74167f27cd8b": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76",
+                "occurrence-v12:ba11fc94a97e543b65c7bc2a06f718e7123f5b8f24f531b700057cbc77a092ae": "source-version:dc8ce642c83acb678b9a0e933c61a22d6ee937b48a138438fbdb489704179f76"
+              },
+              "source_version": "source-version:868fb63d40c0dcf0230472f7c5da7399101a8c489a426d33bca0e68369bf5478",
+              "admission_complete": true,
+              "original_message": "c17-variant-remaining-justification-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    },
+    {
+      "name": "variant-mixed-message",
+      "context": "c17-variant-mixed-message",
+      "messages": [
+        {
+          "id": "c17-variant-mixed-message-i",
+          "text": "Sara and Nia inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-mixed-message",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-mixed-message-p",
+          "text": "She repaired the valve. The motor overheated.",
+          "source": "alice",
+          "context": "c17-variant-mixed-message",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:3ddb1b33e2a07ccc0a26c0d9f6d25a521367503e3ba09a20be66b7a9ce91f25b",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:0a8ee8b464f41d36219ff439c3b06bd9f480101e09d6d23642f02d03de1c6df2",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          28,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:2985c2f6cb9dc545ab1b25e83a5a9ced8073fb0f541e324b31a12739f2ad96f7",
+              "eligible": [
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7"
+              ],
+              "versions": {
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2"
+              },
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "admission_complete": true,
+              "original_message": "c17-variant-mixed-message-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-mixed-message-c1",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-mixed-message",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:3ddb1b33e2a07ccc0a26c0d9f6d25a521367503e3ba09a20be66b7a9ce91f25b",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-mixed-message-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:0a8ee8b464f41d36219ff439c3b06bd9f480101e09d6d23642f02d03de1c6df2",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          28,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:2985c2f6cb9dc545ab1b25e83a5a9ced8073fb0f541e324b31a12739f2ad96f7",
+              "eligible": [
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7"
+              ],
+              "versions": {
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2"
+              },
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "admission_complete": true,
+              "original_message": "c17-variant-mixed-message-p",
+              "accepted": "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-mixed-message-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-mixed-message",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-mixed-message-c1"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:3ddb1b33e2a07ccc0a26c0d9f6d25a521367503e3ba09a20be66b7a9ce91f25b",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            },
+            {
+              "event": "event-v1:0a8ee8b464f41d36219ff439c3b06bd9f480101e09d6d23642f02d03de1c6df2",
+              "message": "c17-variant-mixed-message-p",
+              "predicate": "predicate:overheat",
+              "bindings": [
+                {
+                  "role": "participant",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-mixed-message-p",
+                      [
+                        [
+                          28,
+                          33
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-mixed-message",
+              "source_id": "alice",
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:2985c2f6cb9dc545ab1b25e83a5a9ced8073fb0f541e324b31a12739f2ad96f7",
+              "eligible": [
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7"
+              ],
+              "versions": {
+                "occurrence-v12:99004cf9f6746ccbbb9ac094f5e0ef214b81ba18c3fc6e4e6e0083db1ed21e2b": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2",
+                "occurrence-v12:fc0352e380d3842bb7117a01543e6055c66f363ac3ba2e1110e8fb0baba4dfd7": "source-version:579146344ccd994b99f6a88b1f4682c573c1ed9757f21d8d21085c18d60aa6f2"
+              },
+              "source_version": "source-version:06c2c534c91a5e473bd60e086831f3b1ceac88078c665b7e82ad7c7327adcd56",
+              "admission_complete": true,
+              "original_message": "c17-variant-mixed-message-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair",
+          "predicate:overheat"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    },
+    {
+      "name": "variant-repeat-restart",
+      "context": "c17-variant-repeat-restart",
+      "messages": [
+        {
+          "id": "c17-variant-repeat-restart-i",
+          "text": "Sara and Nia inspected the motor.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:00Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [],
+          "alternatives": []
+        },
+        {
+          "id": "c17-variant-repeat-restart-p",
+          "text": "She repaired the valve.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:01Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:9ef8299d36d698db3d7845fd116fb27191b53d1ea3505f4e7faf7e75d56a6721",
+              "message": "c17-variant-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0ec4c3a1b0ed7b9879e6275d157c2c3a10cb2a081194a1e3465f799715d2ae5b",
+              "eligible": [
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574"
+              ],
+              "versions": {
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019",
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019"
+              },
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "admission_complete": true,
+              "original_message": "c17-variant-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-repeat-restart-c1",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:02Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:9ef8299d36d698db3d7845fd116fb27191b53d1ea3505f4e7faf7e75d56a6721",
+              "message": "c17-variant-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-repeat-restart-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0ec4c3a1b0ed7b9879e6275d157c2c3a10cb2a081194a1e3465f799715d2ae5b",
+              "eligible": [
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574"
+              ],
+              "versions": {
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019",
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019"
+              },
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "admission_complete": true,
+              "original_message": "c17-variant-repeat-restart-p",
+              "accepted": "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-repeat-restart-w1",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:03Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-repeat-restart-c1"
+          },
+          "restart": true,
+          "expected": [
+            {
+              "event": "event-v1:9ef8299d36d698db3d7845fd116fb27191b53d1ea3505f4e7faf7e75d56a6721",
+              "message": "c17-variant-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0ec4c3a1b0ed7b9879e6275d157c2c3a10cb2a081194a1e3465f799715d2ae5b",
+              "eligible": [
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574"
+              ],
+              "versions": {
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019",
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019"
+              },
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "admission_complete": true,
+              "original_message": "c17-variant-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-repeat-restart-c2",
+          "text": "By \"she\", I meant Sara.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:04Z",
+          "provenance": {},
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:9ef8299d36d698db3d7845fd116fb27191b53d1ea3505f4e7faf7e75d56a6721",
+              "message": "c17-variant-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [
+                    [
+                      "c17-variant-repeat-restart-i",
+                      [
+                        [
+                          0,
+                          4
+                        ]
+                      ]
+                    ]
+                  ],
+                  "status": "SUPPORTED_CONTEXTUAL_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "SOURCE_QUALIFIED_INTERPRETATION",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0ec4c3a1b0ed7b9879e6275d157c2c3a10cb2a081194a1e3465f799715d2ae5b",
+              "eligible": [
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574"
+              ],
+              "versions": {
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019",
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019"
+              },
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "admission_complete": true,
+              "original_message": "c17-variant-repeat-restart-p",
+              "accepted": "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "c17-variant-repeat-restart-w2",
+          "text": "That clarification is withdrawn.",
+          "source": "alice",
+          "context": "c17-variant-repeat-restart",
+          "timestamp": "2026-12-16T00:00:05Z",
+          "provenance": {
+            "withdraws_message_id": "c17-variant-repeat-restart-c2"
+          },
+          "restart": false,
+          "expected": [
+            {
+              "event": "event-v1:9ef8299d36d698db3d7845fd116fb27191b53d1ea3505f4e7faf7e75d56a6721",
+              "message": "c17-variant-repeat-restart-p",
+              "predicate": "predicate:repair",
+              "bindings": [
+                {
+                  "role": "agent",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          0,
+                          3
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "UNRESOLVED_REFERENCE"
+                },
+                {
+                  "role": "patient",
+                  "position": 0,
+                  "observed": [
+                    [
+                      "c17-variant-repeat-restart-p",
+                      [
+                        [
+                          17,
+                          22
+                        ]
+                      ]
+                    ]
+                  ],
+                  "antecedents": [],
+                  "status": "LOCAL_PARTICIPANT"
+                }
+              ],
+              "polarity": "POSITIVE",
+              "modality": "ASSERTED",
+              "attribution": "DIRECT",
+              "quotation": "UNQUOTED",
+              "time": "UNKNOWN",
+              "resolution": "UNRESOLVED",
+              "schema_status": "DECLARED_LITERAL_FRAME",
+              "current": true,
+              "evidence_active": true,
+              "context": "c17-variant-repeat-restart",
+              "source_id": "alice",
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "profile_matches": true
+            }
+          ],
+          "alternatives": [
+            {
+              "occurrence": "occurrence-v12:0ec4c3a1b0ed7b9879e6275d157c2c3a10cb2a081194a1e3465f799715d2ae5b",
+              "eligible": [
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd",
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574"
+              ],
+              "versions": {
+                "occurrence-v12:dd75d450f238ce03f2c093ab0ac5d45f9425c7cc60dd2a62ecb4f91f2591f574": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019",
+                "occurrence-v12:3b23883d43ad26f5169626d219b39866994afbb9af7ba2d30e5ba72239c83cbd": "source-version:bf57d9211b3c15f8957da3bbdb1ce538fe8451c9ec9347d810a2f2afcbcac019"
+              },
+              "source_version": "source-version:410d9d26f0326fcfc289074ac2e52130194a1ebd9d6d6d516dea56e9e32fead8",
+              "admission_complete": true,
+              "original_message": "c17-variant-repeat-restart-p",
+              "accepted": null,
+              "conflict": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "predicates": [
+          "predicate:repair"
+        ]
+      },
+      "exposure": "SEALED_AUTHORED_VARIANT",
+      "independent_annotation": false
+    }
+  ],
+  "expectations_authored_before_ingress": true,
+  "case_count": 12
+}

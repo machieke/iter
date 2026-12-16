@@ -754,7 +754,13 @@ class AtomPipeline:
         bindings16 = {
             a[1]
             for a in self.space.atoms("Proposal")
-            if a[2] == "CONTEXTUAL_BINDING_V16"
+            if a[2]
+            in {
+                "CONTEXTUAL_BINDING_V16",
+                "CONTEXTUAL_BINDING_V17",
+                "CONTEXTUAL_JUSTIFICATION_V17",
+                "CONTEXTUAL_CAPACITY_V17",
+            }
         }
         pending, seen = [evidence], set()
         while pending and len(seen) < 256:
