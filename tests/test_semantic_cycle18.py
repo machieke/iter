@@ -257,3 +257,47 @@ def test_final_send_time_is_reserved_without_claiming_completion():
     terminal = json.loads(args["content"])
     assert action == "send" and terminal["final"]
     assert terminal["status"] == "INCOMPLETE" and terminal["mandatory_remaining"] == 3
+
+
+def test_current_protocol_receipt_cannot_replace_required_target_readiness():
+    from perception.answer_transport import pack_document
+
+    view = dict(manifest=dict(required_records=[]), records={})
+    fragment = pack_document(view)
+    page = dict(
+        contract="native-answers-v16",
+        status="PAGE",
+        snapshot="snapshot",
+        offset=0,
+        total_chars=len(fragment),
+        complete=True,
+        fragment=fragment,
+        next_cursor=None,
+        verification_cursor="snapshot:" + str(len(fragment)),
+        page_cost=dict(version=18, bounded=True, remaining=0, verification=1),
+    )
+    d = Delivery(dict(conversation_id="c"), "required")
+    assert d.accept(encoded(page)) is None
+    current = dict(
+        contract="native-answers-v16",
+        status="CURRENT",
+        snapshot="snapshot",
+        complete=True,
+        semantic_complete=True,
+        readiness_revision="semantic-readiness-v18:revision",
+    )
+    assert d.accept(encoded(current)) is None
+    assert not d.reader.semantic_complete
+    d.jobs["required"] = "done"
+    missing = dict(current)
+    missing.pop("readiness_revision")
+    assert d.accept(encoded(missing)) is None
+    assert not d.reader.semantic_complete
+    assert d.accept(encoded(current)) == view
+    assert d.terminal(True)["status"] == "CURRENT_COMPLETE"
+    for changed in [
+        dict(version=18, bounded=False, remaining=0, verification=1),
+        dict(version=18, bounded=True, remaining=1, verification=1),
+    ]:
+        with pytest.raises(ValueError, match="[Pp]age.cost"):
+            AnswerConsumer().accept(encoded(dict(page, page_cost=changed)))

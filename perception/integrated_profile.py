@@ -154,10 +154,13 @@ def load_profile(config):
                 "contextual_references",
             }
             | ({"revision"} if cycle17 else set())
-            | ({"admission"} if cycle18 else set()),
+            | ({"admission", "admission_revision"} if cycle18 else set()),
         )
         c = requested["contracts"]
-        if cycle18 and c["admission"] != "coordinated-referents-v18":
+        if cycle18 and (
+            c["admission"] != "coordinated-referents-v18"
+            or c["admission_revision"] != 2
+        ):
             raise ValueError("CONFIGURATION: unknown contextual admission contract")
         if cycle17 and c["revision"] != "contextual-revision-v17":
             raise ValueError("CONFIGURATION: unknown contextual revision contract")

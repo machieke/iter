@@ -24,6 +24,18 @@ def check(view, expected, alternatives=None):
     }
     failures = list(result["failures"])
     unavailable = list(result.get("metadata_unavailable", []))
+    for detail in details.values():
+        if detail.get("admission_contract") == "coordinated-referents-v18":
+            for field, value in dict(
+                admission_revision=2,
+                source_scan_bound=256,
+                ancestry_bound=32,
+                conjunction_child_bound=32,
+                extraction_policy="registered-single-token-compatible-subject/conj-comma-list-v18-r2",
+                semantic_coverage="UNESTABLISHED",
+            ).items():
+                if detail.get(field) != value:
+                    failures.append("admission_policy:" + field)
     for spec in alternatives or []:
         detail = details.get(spec["occurrence"], {})
         if (

@@ -1,6 +1,7 @@
 """Preregistered first-loss audit; fixed expected spans are never resolver inputs."""
 
 import json
+import argparse
 from pathlib import Path
 from perception.contracts import Message
 from perception.registration_lattice import RegistrationLattice, source_version
@@ -9,7 +10,14 @@ from .cycle4_corpus import save
 
 
 def main():
-    root = Path(".semantic/cycle-18/diagnostic-1-candidate-stage")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--inventory", action="store_true")
+    args = parser.parse_args()
+    root = Path(
+        ".semantic/cycle-18/diagnostic-5-inventory-stage"
+        if args.inventory
+        else ".semantic/cycle-18/diagnostic-1-candidate-stage"
+    )
     root.mkdir(exist_ok=False)
     lock = json.loads(
         Path("docs/semantic-perception/cycle-17-fixture-lock.json").read_text()
@@ -20,11 +28,16 @@ def main():
         for c in lock[phase]
         if c["name"].endswith("original-withdrawal")
     ]
+    if args.inventory:
+        new = json.loads(
+            Path("docs/semantic-perception/cycle-18-fixture-lock.json").read_text()
+        )
+        cases = [c for c in new["development"] if c["name"] == "dev-inventory"]
     save(root / "expectations-before-execution.json", cases)
     lattice = RegistrationLattice("high-recall", budget=512)
     records = []
     for case in cases:
-        row = case["messages"][0]
+        row = case["messages"][1 if args.inventory else 0]
         message = Message(
             row["id"],
             "fixture",
@@ -65,6 +78,8 @@ def main():
                     registered_head=r["head"] if r else None,
                     token=token.i,
                     head=token.head.i,
+                    head_surface=token.head.text,
+                    head_dependency=token.head.dep_,
                     pos=token.pos_,
                     ner=token.ent_type_,
                     dependency=token.dep_,
@@ -88,7 +103,7 @@ def main():
                 case=case["name"],
                 tokens=tokens,
                 registration_count=len(registered),
-                expected=case["messages"][1]["alternatives"],
+                expected=case["messages"][2 if args.inventory else 1]["alternatives"],
             )
         )
     save(

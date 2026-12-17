@@ -109,7 +109,20 @@ def inventory(output):
         except RuntimeError as error:
             assert "stale_required_atom" in str(error)
         assert semantic(space.atoms()) == before
+        after_registration = p.prepare_operation(
+            messages[original["id"]], adds[0], Budget(120, 1)
+        )
+        prior_context = p.context_version(case["context"])
         p.run(messages[late["id"]], Budget(120, 10000))
+        assert p.context_version(case["context"]) != prior_context
+        assert not space.query(["Active", prior_context])
+        try:
+            p.publish(after_registration, Budget(120, 1))
+            raise AssertionError(
+                "Pre-eligibility inventory published after source Support"
+            )
+        except RuntimeError as error:
+            assert "stale_required_atom" in str(error)
         assert revision_work(space), (
             "New eligible earlier source must schedule recovery"
         )
@@ -122,6 +135,10 @@ def inventory(output):
             pending_inventory_explicit=True,
             prepared_inventory_guarded=True,
             source_arrival_publication_atomic=True,
+            post_registration_pre_eligibility_guard=True,
+        )
+        p.invalidate(
+            late["id"], "correction:" + case["messages"][5]["id"], reenter=False
         )
         p.run(messages[case["messages"][5]["id"]], Budget(120, 10000))
         drain()
@@ -258,6 +275,186 @@ def profile(output):
             profiles={a: p["id"] for a, p in profiles.items()},
             error_paths=results,
             parity=json.loads((out / "parity/results.json").read_text()),
+        ),
+    )
+
+
+def assets(output):
+    import subprocess
+    import sys
+    import numpy as np
+    import importlib.metadata
+    from perception.integrated_profile import load_profile
+    from .cycle8_corpus import sha
+    from .cycle18_common import BASELINE
+
+    out = Path(output).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    profiles = {a: load_profile(configuration(out, a)) for a in ["R18", "S17", "S18"]}
+    model_root = profiles["R18"]["paths"]["encoder"]
+    lock = json.loads((model_root / "asset-lock.json").read_text())
+    files = {}
+    for row in lock["files"]:
+        path = model_root / row["name"]
+        assert path.stat().st_size == row["bytes"] and sha(path) == row["sha256"]
+        files[row["name"]] = row["sha256"]
+    modules = [
+        "perception/role_evidence.py",
+        "perception/role_decisions.py",
+        "perception/semantic_selection.py",
+        "perception/identity_ranking.py",
+        "perception/relation_evidence.py",
+        "perception/lazy_encoder.py",
+        "perception/registration_lattice.py",
+        "perception/atom_lattice.py",
+    ]
+    unchanged = {}
+    import hashlib
+
+    for name in modules:
+        baseline = subprocess.check_output(["git", "show", f"{BASELINE}:{name}"])
+        assert (
+            hashlib.sha256(baseline).hexdigest()
+            == sha(name)
+            == sha(ROOT / "R17" / name)
+        )
+        unchanged[name] = sha(name)
+    role = json.loads(
+        Path("docs/semantic-perception/cycle-16-profile-learned.json").read_text()
+    )
+    model = (
+        Path("docs/semantic-perception") / role["artifacts"]["role"]["path"]
+    ).resolve()
+    features = Path(".semantic/cycle-14/role-train-encoding/features.npz").resolve()
+    script = """import sys,numpy as np
+from perception.role_evidence import RoleScorer
+m=RoleScorer.load(sys.argv[1]);x=np.load(sys.argv[2])['x'][:128]
+z=np.c_[np.ones(len(x)),(x-m.mean)/m.scale]
+np.savez(sys.argv[3],scores=z@m.weight,attachment=z@m.attach_weight)
+"""
+    for name, folder in [("R17", (ROOT / "R17").resolve()), ("current", Path.cwd())]:
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(model),
+                str(features),
+                str(out / f"{name}.npz"),
+            ],
+            cwd=folder,
+            env=dict(os.environ, PYTHONPATH=str(folder)),
+            check=True,
+        )
+    before, after = np.load(out / "R17.npz"), np.load(out / "current.npz")
+    drift = max(float(np.max(np.abs(before[k] - after[k]))) for k in before.files)
+    assert drift <= 1e-10
+    save(
+        out / "results.json",
+        dict(
+            status="PASS",
+            baseline=BASELINE,
+            profiles={
+                a: dict(id=p["id"], effective=p["effective"])
+                for a, p in profiles.items()
+            },
+            encoder_files=files,
+            unchanged_modules=unchanged,
+            raw_score_rows=128,
+            raw_score_max_abs=drift,
+            tolerance=1e-10,
+            features_sha256=sha(features),
+            model_sha256=sha(model),
+            parser=dict(
+                package="en-core-web-sm",
+                version=importlib.metadata.version("en-core-web-sm"),
+            ),
+            fits=0,
+            installation="Reused pinned installed environment/assets; not independent installation",
+        ),
+    )
+
+
+def annotation(output):
+    import subprocess
+    import sys
+    from perception.annotation_review import SECTIONS, blank_labels, text_hash
+
+    out = Path(output).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    text = "Authored mechanical import fixture."
+    row = dict(
+        schema_version=1,
+        id="authored-mechanical-fixture-not-a-review",
+        source_group="authored-test",
+        source="authored mechanical fixture, not independent review",
+        license="repository test",
+        split="development",
+        version=1,
+        prefix=1,
+        turns=[
+            dict(id="0", speaker="test", text=text, text_hash=text_hash(text), index=0)
+        ],
+        masks={k: False for k in SECTIONS},
+        labels=blank_labels(),
+        reviews=[],
+        adjudication=None,
+    )
+    source, target = (
+        out / "marked-test-input.jsonl",
+        out / "marked-unreviewed-import.jsonl",
+    )
+    source.write_text(json.dumps(row) + "\n")
+    save(
+        out / "expectations-before-import.json",
+        dict(
+            authored_only=True,
+            reviewed_count=0,
+            checks=[
+                "existing unreviewed pilot validates",
+                "unreviewed authored import succeeds",
+                "reviewed import without provenance rejects",
+                "immutable destination rejects overwrite",
+            ],
+        ),
+    )
+    cases = [
+        (
+            "existing-pilot",
+            [".semantic/cycle-15/annotation-pilot/review-form.jsonl"],
+            True,
+        ),
+        ("marked-import", [str(source), "--output", str(target)], True),
+        ("missing-review", [str(source), "--reviewed"], False),
+        ("immutable-import", [str(source), "--output", str(target)], False),
+    ]
+    records = []
+    for name, args, success in cases:
+        proc = subprocess.run(
+            [sys.executable, "-m", "perception.annotation_review", *args],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        records.append(
+            dict(
+                name=name,
+                exit_code=proc.returncode,
+                stdout=proc.stdout,
+                stderr=proc.stderr,
+            )
+        )
+        save(out / "calls.json", records)
+        assert (proc.returncode == 0) == success
+    assert json.loads(target.read_text()) == row
+    save(
+        out / "results.json",
+        dict(
+            status="PASS",
+            mechanical_checks=4,
+            actual_reviewed_messages=0,
+            actual_reviewed_sequences=0,
+            authored_fixture_only=True,
         ),
     )
 

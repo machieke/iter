@@ -222,3 +222,32 @@ def development():
 
 def variants():
     return [make_case(f, True) for f in FAMILIES]
+
+
+def ordered_expectations(cases):
+    """Add provenance order to older fixed sets without using parser output."""
+    import re
+
+    for case in cases:
+        if not any(row.get("alternatives") for row in case["messages"]):
+            continue
+        order = {}
+        for index, row in enumerate(case["messages"]):
+            for match in re.finditer(r"\w+", row["text"]):
+                oid = identity(
+                    "occurrence-v12", version(row), [[match.start(), match.end()]]
+                )
+                order[oid] = (
+                    row["timestamp"],
+                    index,
+                    row["id"],
+                    match.start(),
+                    match.end(),
+                )
+        for row in case["messages"]:
+            for spec in row.get("alternatives") or []:
+                if "eligible_order" not in spec:
+                    spec["eligible_order"] = sorted(
+                        spec["eligible"], key=lambda oid: order[oid]
+                    )
+    return cases

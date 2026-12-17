@@ -48,7 +48,8 @@ class Delivery:
         return self.ready
 
     def accept(self, text):
-        state = self.reader.accept(response_json(text))
+        raw = response_json(text)
+        state = self.reader.accept(raw)
         if state == "STALE_CURSOR":
             self.retries += 1
             if self.retries > self.stale_allowance:
@@ -56,6 +57,14 @@ class Delivery:
             self.reader = AnswerConsumer()
             self.pending = {}
         elif state == "CURRENT":
+            receipt = json.loads(raw)
+            self.reader.semantic_complete = bool(
+                receipt.get("semantic_complete") is True
+                and str(receipt.get("readiness_revision", "")).startswith(
+                    "semantic-readiness-v18:"
+                )
+                and (self.target is None or self.jobs.get(self.target) == "done")
+            )
             self.ready = self.reader.semantic_complete
             self.pending = (
                 None
@@ -228,6 +237,8 @@ class Workflow:
                 not self.errors, len(self.actions) - self.core if final else 0
             )
             value["final"] = final
+            value["workflow_remaining"] = len(self.actions) - self.core
+            value["workflow_complete"] = final and value["status"] == "CURRENT_COMPLETE"
             self.terminal_sent |= final
             return call, "send", dict(content=json.dumps(value), channel=self.channel)
         return call, "semantic_atoms", dict(action=action, payload=json.dumps(options))

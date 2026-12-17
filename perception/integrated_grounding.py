@@ -95,8 +95,15 @@ class IntegratedPipeline(JointPipeline):
     def prepare_operation(self, message, work, budget):
         ticket = self._prepare_integrated_operation(message, work, budget)
         if self.contracts18:
+            import json
             from .contextual_admission import inventory_arrival
 
+            for atom in ticket["add"]:
+                if atom[0] == "Proposal" and atom[2] == "CONTEXTUAL_BINDING_V17":
+                    ticket["require"].extend(
+                        ["Active", version]
+                        for version in json.loads(atom[4])["dependencies"]
+                    )
             ticket = inventory_arrival(self, message, ticket)
         return ticket
 

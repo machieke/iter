@@ -163,9 +163,9 @@ def reference(pipeline, message, doc, token, best, original):
                                 source_version=version,
                                 reason="ANCESTRY_INCOMPLETE"
                                 if not complete
-                                else "NOT_SUBJECT"
-                                if not subject
-                                else "INCOMPATIBLE_REFERENCE_CLASS",
+                                else "INCOMPATIBLE_REFERENCE_CLASS"
+                                if not compatible
+                                else "NOT_SUBJECT",
                             )
                         )
                     continue
@@ -304,6 +304,9 @@ def reference(pipeline, message, doc, token, best, original):
         overflow = over_bound and not scope_blocked
         detail.update(
             admission_contract=ADMISSION,
+            admission_revision=pipeline.profile["effective"]["contracts"][
+                "admission_revision"
+            ],
             extraction_policy=EXTRACTION_POLICY,
             scan_complete=scan_complete,
             admission_overflow=overflow,
@@ -314,6 +317,7 @@ def reference(pipeline, message, doc, token, best, original):
             semantic_coverage="UNESTABLISHED",
             source_scan_bound=256,
             ancestry_bound=32,
+            conjunction_child_bound=32,
             scan_source_versions=sorted(set(versions.values())),
             exclusion_count=exclusion_total,
             excluded_audit_complete=exclusion_total <= 16,

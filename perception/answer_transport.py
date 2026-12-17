@@ -665,10 +665,16 @@ class AnswerConsumer:
             if cost.get("version") != 18 or cost.get("verification") != 1:
                 raise ValueError("Unknown page-cost contract")
             remaining = cost.get("remaining")
+            if type(cost.get("bounded")) is not bool or (
+                not cost["bounded"] and remaining is not None
+            ):
+                raise ValueError("Invalid unknown page-cost state")
             if cost.get("bounded") and (
                 type(remaining) is not int or remaining < 0 or remaining > 63
             ):
                 raise ValueError("Invalid page-cost bound")
+            if cost["bounded"] and (remaining == 0) != bool(value["complete"]):
+                raise ValueError("Page cost disagrees with completion")
             if (
                 self.pages_remaining is not None
                 and remaining != self.pages_remaining - 1

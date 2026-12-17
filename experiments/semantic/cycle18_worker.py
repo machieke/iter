@@ -25,6 +25,7 @@ from .cycle16_fixtures import (
     sealed_variants as legacy_variants,
 )
 from .cycle18_check import check
+from .cycle18_fixtures import ordered_expectations
 from .cycle4_corpus import save
 
 
@@ -84,6 +85,7 @@ def run(output, profile, names=None, phase="development"):
             cases = lock["development"]
     if names:
         cases = [c for c in cases if c["name"] in names.split(",")]
+    cases = ordered_expectations(cases)
     save(output / "expectations-before-ingress.json", cases)
     records = []
     start = time.monotonic()
@@ -216,13 +218,21 @@ def run(output, profile, names=None, phase="development"):
                             )
                             with space.mutex:
                                 native = native_view(space, _scope(options))
-                            delivery = Delivery(options, item["id"])
+                            # The query remains in the declared context even when
+                            # this prefix ingresses a provenance distractor elsewhere.
+                            applicable = [
+                                r["id"]
+                                for r in case["messages"][: seq + 1]
+                                if r.get("context", case["context"]) == case["context"]
+                            ]
+                            target = applicable[-1] if applicable else None
+                            delivery = Delivery(options, target)
                             readiness_text = invoke(
                                 "jobs",
                                 json.dumps(
                                     dict(
                                         conversation_id=case["context"],
-                                        required_message=item["id"],
+                                        required_message=target,
                                         wait_seconds=3.0,
                                     )
                                 ),
