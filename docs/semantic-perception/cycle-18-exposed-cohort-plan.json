@@ -1,0 +1,21 @@
+{
+  "reason": "Original cycle 17 cohorts are two separate thirty-prefix runs. Initial cycle18 combined them and stopped on withdrawal at checkpoint 38 after 37 passing checkpoints. Preserve that failed attempt; retain its first 30 development prefixes, finish the 30 variant prefixes in their own worker with unchanged bounds and expected sources.",
+  "historical_lock_sha256": "f2a0be9597140b5ab6936ae1309857328d8beec0347d21f3fe918721d6addfaf",
+  "retained_development_prefixes": 30,
+  "initial_variant_prefixes_observed": 7,
+  "variant_prefixes_to_execute": 30,
+  "newly_unobserved_variant_prefixes": 23,
+  "production_change": false,
+  "timeout_extension": false,
+  "sealed_evidence": false,
+  "after_rehearsal_2": true,
+  "names": [
+    "variant-recovery",
+    "variant-original-withdrawal",
+    "variant-conflict-replacement",
+    "variant-remaining-justification",
+    "variant-mixed-message",
+    "variant-repeat-restart"
+  ],
+  "S17_comparator": "Same two original cohorts, common R18 runtime and consumer; six names each"
+}
