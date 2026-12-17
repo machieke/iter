@@ -208,6 +208,9 @@ def worker(path):
                 failure=row.get("failure"),
                 inventories=inventories,
                 failures=row["native_check"]["failures"],
+                metadata_unavailable=row["native_check"].get(
+                    "metadata_unavailable", []
+                ),
                 pages=len(row["pages"]),
                 max_page_seconds=max(
                     (p["seconds"] for p in row["pages"]), default=None
@@ -223,6 +226,9 @@ def worker(path):
         full_contract=sum(r["full_contract"] for r in summaries),
         delivered_fidelity=sum(r["fidelity"] for r in summaries),
         inventory_checkpoints=len(inventories),
+        metadata_unavailable_checkpoints=sum(
+            bool(r["metadata_unavailable"]) for r in summaries
+        ),
         exact_inventories=sum(i["exact_set"] for i in inventories),
         missing_candidates=sum(len(i["missing"]) for i in inventories),
         out_of_set_candidates=sum(len(i["out_of_set"]) for i in inventories),
