@@ -8,7 +8,8 @@ from .cycle18_accept import execute, verify_r17
 WORKERS = [
     ("acceptance-new-S17", "S17", "acceptance"),
     ("acceptance-new-S18", "S18", "acceptance"),
-    ("acceptance-exposed-S17", "S17", "exposed"),
+    ("acceptance-exposed-development-S17", "S17", "exposed-development"),
+    ("acceptance-exposed-variants-S17", "S17", "exposed-variants"),
     ("acceptance-legacy-R17", "R17", "legacy"),
     ("acceptance-legacy-R18", "R18", "legacy"),
     ("acceptance-legacy-S17", "S17", "legacy"),
@@ -31,6 +32,21 @@ def run(phase):
             assert_frozen()
             old = arm == "R17"
             cwd = verify_r17(lock) if old else None
+            names = []
+            if cohort.startswith("exposed-"):
+                import json
+                from .cycle18_common import PUBLIC
+
+                historical = json.loads(
+                    (PUBLIC / "cycle-17-fixture-lock.json").read_text()
+                )
+                names = [
+                    "--names",
+                    ",".join(
+                        c["name"] for c in historical[cohort.removeprefix("exposed-")]
+                    ),
+                ]
+                cohort = "exposed"
             execute(
                 name,
                 [
@@ -44,6 +60,7 @@ def run(phase):
                     "R" if old else arm,
                     "--phase",
                     cohort,
+                    *names,
                 ],
                 cwd=cwd,
                 timeout=1800,
