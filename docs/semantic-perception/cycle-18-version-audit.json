@@ -1,0 +1,112 @@
+{
+  "cohorts": {
+    "development": [
+      {
+        "case": "dev-inventory:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:66b44c92cb7b33bdba1b280c0b9ccfff3b3226258da9d09b021e74ac339a10de",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:ca41d3274235acbe2f79bef93f57cbabfe6a803abe39650286399f1dafd46b43"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "dev-seventeen:prefix-1",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:b13a0eb595d09488e94a2092de43147cad114259bdc10136a5a9573f56394a24",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:62f5a96119f88f2b706f2345f71716c891792f8713f37d32ef0559d8b2afbcab"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "dev-seventeen:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:b13a0eb595d09488e94a2092de43147cad114259bdc10136a5a9573f56394a24",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:62f5a96119f88f2b706f2345f71716c891792f8713f37d32ef0559d8b2afbcab"
+        ],
+        "strict_expected_version_map_matches": false
+      }
+    ],
+    "historical_exposed": [
+      {
+        "case": "dev-original-withdrawal:prefix-1",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:950d9786310e9a1fc3f6221e2781331abf9da75dc6a6bcc7b90148770d60fc56",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:abcbb984ba7bbedb041d51a8f9465aaa8ebbedc900e7f368af5d9de154dcdb79"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "dev-original-withdrawal:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:950d9786310e9a1fc3f6221e2781331abf9da75dc6a6bcc7b90148770d60fc56",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:abcbb984ba7bbedb041d51a8f9465aaa8ebbedc900e7f368af5d9de154dcdb79"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "variant-original-withdrawal:prefix-1",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:2a5aacedf9a9e848c872ee2ffb76e8dd1c5a9bd4f0a0ed742a0a592183caefe8",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:2d838400cbb77ccdfc3e0917c4930a98d7a2d657830281bf8f83d664e0031eb4"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "variant-original-withdrawal:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:2a5aacedf9a9e848c872ee2ffb76e8dd1c5a9bd4f0a0ed742a0a592183caefe8",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:2d838400cbb77ccdfc3e0917c4930a98d7a2d657830281bf8f83d664e0031eb4"
+        ],
+        "strict_expected_version_map_matches": false
+      }
+    ],
+    "new_authored_variants": [
+      {
+        "case": "variant-inventory:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:93c0882e6166189170071733ff107ca34e68c85579d40c157d4eddb8a3272780",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:f60e5577d56a9dfe58f05eac92cc9978d2d8e3e114e2e04c6ccde0795904b182"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "variant-seventeen:prefix-1",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:9fc74d7330eaa3a0c05a22c51aba220ecf77eb29db32408f811f3b2b321d97d2",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:316e0869d61f4d4963681bbecdb522f94f22daa9a4d1feeb01b88d054cc049ec"
+        ],
+        "strict_expected_version_map_matches": false
+      },
+      {
+        "case": "variant-seventeen:prefix-2",
+        "arm": "S17",
+        "occurrence": "occurrence-v12:9fc74d7330eaa3a0c05a22c51aba220ecf77eb29db32408f811f3b2b321d97d2",
+        "in_set_version_errors": [],
+        "out_of_set": [
+          "occurrence-v12:316e0869d61f4d4963681bbecdb522f94f22daa9a4d1feeb01b88d054cc049ec"
+        ],
+        "strict_expected_version_map_matches": false
+      }
+    ]
+  },
+  "comparison_sha256": "51c0c7cc53b494f9269dc3da2cc08d32769103c730b6804ab1626441b46143f8",
+  "interpretation": "Out-of-set retained candidates are absent from the expected version map and can fail its strict comparison. Only mismatches for the same expected candidate occurrence establish an in-set version error; this is not evidence that every out-of-set candidate has a stale native source version."
+}

@@ -1,0 +1,69 @@
+{
+  "gates": {
+    "G1": {
+      "name": "Runtime semantic preservation",
+      "status": "PASS",
+      "reason": "Exact R17/R18 legacy views and semantic atoms; comparable completed main views must also agree."
+    },
+    "G2": {
+      "name": "Protocol safety",
+      "status": "PASS",
+      "reason": "Final suite, corruption controls and profile/error checks; observed treatment helper lifetimes and consumer errors remain explicit."
+    },
+    "G3": {
+      "name": "Six of six core delivery",
+      "status": "PASS",
+      "reason": "R18 completes 6/6 required core runs."
+    },
+    "G4": {
+      "name": "Overall and both scenario cost nonregression with six valid pairs",
+      "status": "FAIL",
+      "reason": "6/6 valid pairs; no increase required overall or in either scenario."
+    },
+    "G5": {
+      "name": "Exact candidate sets/versions and truthful completeness",
+      "status": "FAIL",
+      "reason": "Exact inventories and full contracts required at all 24 development, 24 new-variant and 60 historical exposed checkpoints. Partial cohorts cannot pass."
+    },
+    "G6": {
+      "name": "Recovery/invalidation integrity, including retained failures",
+      "status": "FAIL",
+      "reason": "Bounded recovery controls pass only alongside required worker integrity. The combined withdrawal timeout and frozen variant clarification failure remain failures."
+    },
+    "G7": {
+      "name": "Two of two contextual journeys",
+      "status": "FAIL",
+      "reason": "S18 completes 1/2 required lifecycle journeys."
+    },
+    "G8": {
+      "name": "Regression and reproduction",
+      "status": "PASS",
+      "reason": "Fresh full suite, 48/54 component controls, model/parser hashes, fresh/evicted inference, native parity and fault/replay checks."
+    },
+    "G9": {
+      "name": "Independent evidence BLOCKED_ANNOTATION if unavailable",
+      "status": "BLOCKED_ANNOTATION",
+      "reason": "Zero independently reviewed messages and zero reviewed sequences; marked mechanical fixtures are not reviews."
+    },
+    "G10": {
+      "name": "Publication integrity",
+      "status": "BLOCKED_PUBLICATION",
+      "reason": "Frozen hashes, retained attempts, resource/cleanup accounting, artifact manifest and matching local/Git/API publication receipt."
+    }
+  },
+  "counts": {
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 2
+  },
+  "R18_qualified": false,
+  "S18_qualified": false,
+  "R18_relevant_regression": true,
+  "retained_runtime": "R17/R2",
+  "retained_semantics": "selected v16 reference-composition",
+  "S17_promoted": false,
+  "defaults_enabled": false,
+  "permanent_promotion": false,
+  "full_suite_passed": true,
+  "full_suite_tests_passed": 403
+}

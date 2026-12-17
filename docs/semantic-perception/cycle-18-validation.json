@@ -1,0 +1,4995 @@
+{
+  "diagnostic-1-candidate-stage": {
+    "status": "COMPLETED",
+    "records": [
+      {
+        "case": "dev-original-withdrawal",
+        "tokens": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "surface": "Mira",
+            "occurrence": "occurrence-v12:abcbb984ba7bbedb041d51a8f9465aaa8ebbedc900e7f368af5d9de154dcdb79",
+            "registered": true,
+            "registered_head": 0,
+            "token": 0,
+            "head": 33,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "nsubj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 0,
+                "text": "Mira",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              6,
+              10
+            ],
+            "surface": "Lena",
+            "occurrence": "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360",
+            "registered": true,
+            "registered_head": 2,
+            "token": 2,
+            "head": 0,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "npadvmod",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              12,
+              17
+            ],
+            "surface": "Alice",
+            "occurrence": "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32",
+            "registered": true,
+            "registered_head": 4,
+            "token": 4,
+            "head": 2,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              19,
+              22
+            ],
+            "surface": "Nia",
+            "occurrence": "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e",
+            "registered": true,
+            "registered_head": 6,
+            "token": 6,
+            "head": 4,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              24,
+              28
+            ],
+            "surface": "Sara",
+            "occurrence": "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3",
+            "registered": true,
+            "registered_head": 8,
+            "token": 8,
+            "head": 6,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              30,
+              34
+            ],
+            "surface": "Emma",
+            "occurrence": "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f",
+            "registered": true,
+            "registered_head": 10,
+            "token": 10,
+            "head": 8,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              36,
+              42
+            ],
+            "surface": "Olivia",
+            "occurrence": "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e",
+            "registered": true,
+            "registered_head": 12,
+            "token": 12,
+            "head": 10,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              44,
+              50
+            ],
+            "surface": "Sophia",
+            "occurrence": "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39",
+            "registered": true,
+            "registered_head": 14,
+            "token": 14,
+            "head": 12,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              52,
+              55
+            ],
+            "surface": "Ava",
+            "occurrence": "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf",
+            "registered": true,
+            "registered_head": 16,
+            "token": 16,
+            "head": 14,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              57,
+              60
+            ],
+            "surface": "Mia",
+            "occurrence": "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6",
+            "registered": true,
+            "registered_head": 18,
+            "token": 18,
+            "head": 16,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              62,
+              70
+            ],
+            "surface": "Isabella",
+            "occurrence": "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c",
+            "registered": true,
+            "registered_head": 20,
+            "token": 20,
+            "head": 18,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 20,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              72,
+              78
+            ],
+            "surface": "Amelia",
+            "occurrence": "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb",
+            "registered": true,
+            "registered_head": 22,
+            "token": 22,
+            "head": 20,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 22,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              80,
+              86
+            ],
+            "surface": "Evelyn",
+            "occurrence": "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd",
+            "registered": true,
+            "registered_head": 24,
+            "token": 24,
+            "head": 22,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 24,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              88,
+              95
+            ],
+            "surface": "Abigail",
+            "occurrence": "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd",
+            "registered": true,
+            "registered_head": 26,
+            "token": 26,
+            "head": 24,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 26,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              97,
+              102
+            ],
+            "surface": "Emily",
+            "occurrence": "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68",
+            "registered": true,
+            "registered_head": 28,
+            "token": 28,
+            "head": 26,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 28,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 26
+              },
+              {
+                "index": 26,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Lena",
+                "dep": "npadvmod",
+                "head": 0
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              104,
+              108
+            ],
+            "surface": "Ella",
+            "occurrence": "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de",
+            "registered": true,
+            "registered_head": 30,
+            "token": 30,
+            "head": 33,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "nsubj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 30,
+                "text": "Ella",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              113,
+              116
+            ],
+            "surface": "Zoe",
+            "occurrence": "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96",
+            "registered": true,
+            "registered_head": 32,
+            "token": 32,
+            "head": 30,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 32,
+                "text": "Zoe",
+                "dep": "conj",
+                "head": 30
+              },
+              {
+                "index": 30,
+                "text": "Ella",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          },
+          {
+            "span": [
+              131,
+              137
+            ],
+            "surface": "engine",
+            "occurrence": "occurrence-v12:d943e75b3438117ce5912aa8ad38faedc7e05a6e46137da214ba19c13086759c",
+            "registered": true,
+            "registered_head": 35,
+            "token": 35,
+            "head": 33,
+            "pos": "NOUN",
+            "ner": "",
+            "dependency": "dobj",
+            "subject_v17": false,
+            "compatible": false,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "compatible_classification",
+            "ancestry": [
+              {
+                "index": 35,
+                "text": "engine",
+                "dep": "dobj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+          }
+        ],
+        "registration_count": 24,
+        "expected": [
+          {
+            "occurrence": "occurrence-v12:950d9786310e9a1fc3f6221e2781331abf9da75dc6a6bcc7b90148770d60fc56",
+            "eligible": [
+              "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68",
+              "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3",
+              "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f",
+              "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39",
+              "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360",
+              "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de",
+              "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd",
+              "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd",
+              "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6",
+              "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e",
+              "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb",
+              "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf",
+              "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c",
+              "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32",
+              "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96",
+              "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e"
+            ],
+            "versions": {
+              "occurrence-v12:6ceb89079289fc155e174a5b1874411bc210be1121ec2b6c8d5109a1521a5360": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:bcfea9ac7b8de17d1ecc413a013359752494c05b47218dcc2d380a7e81c8ab32": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:da56586151d694413638f92fe2eebb9b606fd32dd0cca0c60e78461bcdebb41e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:091878739e74e3e4f7f1c56f41f3cff74a3f549f8fc231d9f991545bf64f66d3": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:3eb5bcd2c1621b0da32cdd870e775be72debff52cf5734fbd57e7ff340189a4f": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:908a2453f155e8d95ad273360cb3a08aea3a7b6887b440fcd627b5c256af236e": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:53821b7aa8ceace17d7f1a8f3afd64fd0d0aac13eca96a3ab78c130cc7595c39": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:a246eb876735730fbfe01f18224e2e41d094c9846a712cbe3a8cb00fd3dfa9cf": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:8fe090dbbe4df8ddef564a8549c4c84ca51e1c6f6753d6cc99d74c206307a2b6": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:abac55971c5fe10b279652395d30b4648da95dc88e082129ba02fadd27850d1c": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:98185c128d5519b0844e876d66ac7663367c5ebf0340d642b5334317d0a122fb": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:89d24e32acd9f3785daecb3a00da91cd7d5fd2af48d110ff57762a413c228ccd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:8d507ace15c4f3ef4c47e207434e7e8e6f7b73546f32fc406f8958939b7df7dd": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:01a1f73fe19efb3f13dcbeac97400f61cc2263962752f91b7220e26206fbca68": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:7334829c64a6580aafce945c93af871856f2d31e09470e43799a2c29e52f46de": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181",
+              "occurrence-v12:d49868240332f51188d5d733a9559fb2ecc1cf63bfcb6be84183cbf0d51bfd96": "source-version:15ab9cff9d4fec4d8359e35f8f749a1c807b3503d9d832760ac874352d2f4181"
+            },
+            "source_version": "source-version:bdc590c39db39d5afbea16e3cd1440c9d30d7fbf0abb7e5bc8f99ad74b3c6347",
+            "admission_complete": false,
+            "original_message": "c17-dev-original-withdrawal-p",
+            "accepted": null,
+            "conflict": false
+          }
+        ]
+      },
+      {
+        "case": "variant-original-withdrawal",
+        "tokens": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "surface": "Zoe",
+            "occurrence": "occurrence-v12:2d838400cbb77ccdfc3e0917c4930a98d7a2d657830281bf8f83d664e0031eb4",
+            "registered": true,
+            "registered_head": 0,
+            "token": 0,
+            "head": 33,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "nsubj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              5,
+              9
+            ],
+            "surface": "Ella",
+            "occurrence": "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305",
+            "registered": true,
+            "registered_head": 2,
+            "token": 2,
+            "head": 0,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              11,
+              16
+            ],
+            "surface": "Emily",
+            "occurrence": "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f",
+            "registered": true,
+            "registered_head": 4,
+            "token": 4,
+            "head": 2,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              18,
+              25
+            ],
+            "surface": "Abigail",
+            "occurrence": "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde",
+            "registered": true,
+            "registered_head": 6,
+            "token": 6,
+            "head": 4,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              27,
+              33
+            ],
+            "surface": "Evelyn",
+            "occurrence": "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d",
+            "registered": true,
+            "registered_head": 8,
+            "token": 8,
+            "head": 6,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              35,
+              41
+            ],
+            "surface": "Amelia",
+            "occurrence": "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc",
+            "registered": true,
+            "registered_head": 10,
+            "token": 10,
+            "head": 8,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              43,
+              51
+            ],
+            "surface": "Isabella",
+            "occurrence": "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d",
+            "registered": true,
+            "registered_head": 12,
+            "token": 12,
+            "head": 10,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              53,
+              56
+            ],
+            "surface": "Mia",
+            "occurrence": "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30",
+            "registered": true,
+            "registered_head": 14,
+            "token": 14,
+            "head": 12,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              58,
+              61
+            ],
+            "surface": "Ava",
+            "occurrence": "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697",
+            "registered": true,
+            "registered_head": 16,
+            "token": 16,
+            "head": 14,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              63,
+              69
+            ],
+            "surface": "Sophia",
+            "occurrence": "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6",
+            "registered": true,
+            "registered_head": 18,
+            "token": 18,
+            "head": 16,
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              71,
+              77
+            ],
+            "surface": "Olivia",
+            "occurrence": "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535",
+            "registered": true,
+            "registered_head": 20,
+            "token": 20,
+            "head": 18,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              79,
+              83
+            ],
+            "surface": "Emma",
+            "occurrence": "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5",
+            "registered": true,
+            "registered_head": 22,
+            "token": 22,
+            "head": 20,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              85,
+              89
+            ],
+            "surface": "Sara",
+            "occurrence": "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20",
+            "registered": true,
+            "registered_head": 24,
+            "token": 24,
+            "head": 22,
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 24,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              91,
+              94
+            ],
+            "surface": "Nia",
+            "occurrence": "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60",
+            "registered": true,
+            "registered_head": 26,
+            "token": 26,
+            "head": 24,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 26,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              96,
+              101
+            ],
+            "surface": "Alice",
+            "occurrence": "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb",
+            "registered": true,
+            "registered_head": 28,
+            "token": 28,
+            "head": 26,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 28,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 26
+              },
+              {
+                "index": 26,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              103,
+              107
+            ],
+            "surface": "Lena",
+            "occurrence": "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e",
+            "registered": true,
+            "registered_head": 30,
+            "token": 30,
+            "head": 28,
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 30,
+                "text": "Lena",
+                "dep": "conj",
+                "head": 28
+              },
+              {
+                "index": 28,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 26
+              },
+              {
+                "index": 26,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              112,
+              116
+            ],
+            "surface": "Mira",
+            "occurrence": "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8",
+            "registered": true,
+            "registered_head": 32,
+            "token": 32,
+            "head": 30,
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 32,
+                "text": "Mira",
+                "dep": "conj",
+                "head": 30
+              },
+              {
+                "index": 30,
+                "text": "Lena",
+                "dep": "conj",
+                "head": 28
+              },
+              {
+                "index": 28,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 26
+              },
+              {
+                "index": 26,
+                "text": "Nia",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 2
+              },
+              {
+                "index": 2,
+                "text": "Ella",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Zoe",
+                "dep": "nsubj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          },
+          {
+            "span": [
+              131,
+              136
+            ],
+            "surface": "motor",
+            "occurrence": "occurrence-v12:349fa606116aedc8312b0fc0f35752ff478a684f3530360a148abcc837a1dd0e",
+            "registered": true,
+            "registered_head": 35,
+            "token": 35,
+            "head": 33,
+            "pos": "NOUN",
+            "ner": "",
+            "dependency": "dobj",
+            "subject_v17": false,
+            "compatible": false,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "compatible_classification",
+            "ancestry": [
+              {
+                "index": 35,
+                "text": "motor",
+                "dep": "dobj",
+                "head": 33
+              }
+            ],
+            "source_version": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+          }
+        ],
+        "registration_count": 24,
+        "expected": [
+          {
+            "occurrence": "occurrence-v12:2a5aacedf9a9e848c872ee2ffb76e8dd1c5a9bd4f0a0ed742a0a592183caefe8",
+            "eligible": [
+              "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20",
+              "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535",
+              "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde",
+              "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e",
+              "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc",
+              "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d",
+              "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5",
+              "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60",
+              "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305",
+              "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f",
+              "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb",
+              "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30",
+              "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d",
+              "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6",
+              "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8",
+              "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697"
+            ],
+            "versions": {
+              "occurrence-v12:74927a181c0243412f1175f87768d4c7261b9acb6e806b204e0d381d38bf8305": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:7696c81d72e317453c663ba95325475a5ac6f7eb552476ed01d48f8dcc32cc2f": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:33155f3f67e70592cbba0542a84f6ed4ecd84accd9ffe4a147d41567fd087fde": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:4c0dd3499a3ab4154d379d784dc3851e77e710d9932a2d5fc2eb7cb2f4c6603d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:47fa4a8b381d10c7e004aca70050557ca6d6046a1756f27e625301f7dd6bc7dc": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:823f2e115b6cbd683f4fea4b734e8ec653265a5a2667ea40ea9542bb24016a3d": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:7bb118fa2afe1af06d798e9eba0714d59f723b8c8eca881393292a9e8336bf30": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:e2ea3cf245b4dfc015fa321033159c96f8e69be842e965dc596f18358914d697": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:d49da38301e76f6ded5c91e2517d57e3adfed435a404b97ebd6b63f416e3b3e6": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:303cd8e87fad34e6311f76d54c8cda94f582d82d2961bccb6aa2b53429c89535": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:4e8fdf732f506d992a65849ebe524d166e60b5cbeeb688e85ddc74da51b791a5": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:03de010df37ec17b5d3e7600b306b9263c380f6cd26d9f2a3bf7ff8b71e34c20": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:5cc1faae01fdde914a49e450129a4a9437299ca35cc0af5338ca56b72e63ea60": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:7b318576560c905766154c680f9de67dea4cbbbb2d893b96d5f34433784c2eeb": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:3f7f7861ded5284b78d1db4584795c80fa2139f626a9466c5ed4dc6b5436e66e": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1",
+              "occurrence-v12:ded28032b562e5a3f86c907adcf513be2c9ff7b11fb777823ad2230758a6a6f8": "source-version:a9477d98b806eb111c114151d24412949544e52c39a5d304a2d9427c1f06b0a1"
+            },
+            "source_version": "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6",
+            "admission_complete": false,
+            "original_message": "c17-variant-original-withdrawal-p",
+            "accepted": null,
+            "conflict": false
+          }
+        ]
+      }
+    ],
+    "inference": "Pinned parser only; no encoder forward or learned-score change"
+  },
+  "diagnostic-2-protocol": {
+    "status": "PASS",
+    "checks": {
+      "sql_done_native_pending": true,
+      "near_boundary_transition_and_response_assembly": {
+        "contract": "semantic-readiness-v18",
+        "ready": true,
+        "semantic_complete": true,
+        "status": "READY",
+        "coherent": true,
+        "omitted": 0,
+        "profile_matches": true,
+        "required_message": "m",
+        "versions_match": true,
+        "pending_ingress": 0,
+        "pending_revision_count": 0,
+        "cancelled": [],
+        "state_revision": "semantic-readiness-v18:77ea34329f42c95e2c98f2a8a83af129dd4b453272e4091222d76816a2260b80",
+        "context_revision": [
+          "cv"
+        ],
+        "profile_id": "executed-profile-v18:e6844127eed034ef3c2913b6d17308683f262db4262afca28a485a58c42edd7a",
+        "wait_seconds": 2.4569851364940405,
+        "probes": 11
+      },
+      "expected_version_checked_inside_wait_and_response": true,
+      "failure_not_ready": true,
+      "serialized_status_omission_not_ready": 6
+    },
+    "calls": 5,
+    "max_helper_seconds": 2.8629574570804834,
+    "source": "MARKED_AUTHORED_MECHANICAL_FIXTURES",
+    "inference": false
+  },
+  "diagnostic-4-profile-parity": {
+    "status": "PASS",
+    "profiles": {
+      "R18": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "S17": "executed-profile-v17:358a9f0311906ee985b92e092ee32e97aedf55c30d3b980332f209550288ab16",
+      "S18": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3"
+    },
+    "error_paths": [
+      {
+        "action": "jobs",
+        "characters": 126,
+        "response": {
+          "contract": "native-answers-v16",
+          "status": "QUERY_REJECTED",
+          "complete": false,
+          "reason": "No queued message in requested context"
+        }
+      },
+      {
+        "action": "answers",
+        "characters": 126,
+        "response": {
+          "contract": "native-answers-v16",
+          "status": "QUERY_REJECTED",
+          "complete": false,
+          "reason": "ValueError: ANSWER_SCOPE: unknown mode"
+        }
+      },
+      {
+        "action": "answers",
+        "characters": 128,
+        "response": {
+          "contract": "native-answers-v16",
+          "status": "QUERY_REJECTED",
+          "complete": false,
+          "reason": "ValueError: ANSWER_SCOPE: unknown option"
+        }
+      },
+      {
+        "profile_mismatch": {
+          "status": "UNAVAILABLE_CONFIGURATION",
+          "reason": "Requested profile differs from executed native profile",
+          "profile_id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+          "semantic_complete": false
+        }
+      }
+    ],
+    "parity": {
+      "status": "PASS",
+      "profile_id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+      "startup_seconds": 25.34544393979013,
+      "completion_seconds": 36.220841044560075,
+      "claims": 2,
+      "runtime_atoms": 646,
+      "offline_atoms": 646,
+      "parity": true,
+      "fresh_offline_forwards": 1,
+      "scope": "Actual persistent configured worker versus same integrated native offline profile; main-loop matrix follows pilot"
+    }
+  },
+  "diagnostic-5-inventory-stage": {
+    "status": "COMPLETED",
+    "records": [
+      {
+        "case": "dev-inventory",
+        "tokens": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "surface": "Lena",
+            "occurrence": "occurrence-v12:74711bbf0609a0d5dfedafbfdcfbf24c1a69d2f8ca64ec3ee6e73b4efd57b721",
+            "registered": true,
+            "registered_head": 0,
+            "token": 0,
+            "head": 31,
+            "head_surface": "inspected",
+            "head_dependency": "ROOT",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "nsubj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 0,
+                "text": "Lena",
+                "dep": "nsubj",
+                "head": 31
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              6,
+              11
+            ],
+            "surface": "Alice",
+            "occurrence": "occurrence-v12:f5d78fa16401bc4085a4bb02b42739a93fb4cbd9b47a36621518f1441a58ad67",
+            "registered": true,
+            "registered_head": 2,
+            "token": 2,
+            "head": 0,
+            "head_surface": "Lena",
+            "head_dependency": "nsubj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 2,
+                "text": "Alice",
+                "dep": "conj",
+                "head": 0
+              },
+              {
+                "index": 0,
+                "text": "Lena",
+                "dep": "nsubj",
+                "head": 31
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              11,
+              12
+            ],
+            "surface": ",",
+            "occurrence": "occurrence-v12:0ce1aedccbf8459fa081e972c06fa23438979a645455ec922c9f0c78ab64cacb",
+            "registered": false,
+            "registered_head": null,
+            "token": 3,
+            "head": 2,
+            "head_surface": "Alice",
+            "head_dependency": "conj",
+            "pos": "PUNCT",
+            "ner": "PERSON",
+            "dependency": "punct",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "registration",
+            "ancestry": [
+              {
+                "index": 3,
+                "text": ",",
+                "dep": "punct",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              13,
+              16
+            ],
+            "surface": "Nia",
+            "occurrence": "occurrence-v12:89dca2e2be69681dabff950bc0b4b1347692f93fe2e166937f715dd25fa21d3f",
+            "registered": true,
+            "registered_head": 4,
+            "token": 4,
+            "head": 2,
+            "head_surface": "Alice",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "appos",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              16,
+              17
+            ],
+            "surface": ",",
+            "occurrence": "occurrence-v12:e9311cc318091a5b7d26ac2658f884cb2eb6dea958a2cecab2e8caf8c64a14c3",
+            "registered": false,
+            "registered_head": null,
+            "token": 5,
+            "head": 4,
+            "head_surface": "Nia",
+            "head_dependency": "appos",
+            "pos": "PUNCT",
+            "ner": "PERSON",
+            "dependency": "punct",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "registration",
+            "ancestry": [
+              {
+                "index": 5,
+                "text": ",",
+                "dep": "punct",
+                "head": 4
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              18,
+              22
+            ],
+            "surface": "Sara",
+            "occurrence": "occurrence-v12:d3da3028629cbbaf580fdf5d5e5cf4854bbd0511faaab5c1878483e96d9286ea",
+            "registered": true,
+            "registered_head": 6,
+            "token": 6,
+            "head": 4,
+            "head_surface": "Nia",
+            "head_dependency": "appos",
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              24,
+              28
+            ],
+            "surface": "Emma",
+            "occurrence": "occurrence-v12:cdc43de57f7a6e6ef6c696fecb2df1ef3ebb45afc643a601cd58b96b1e3e8037",
+            "registered": true,
+            "registered_head": 8,
+            "token": 8,
+            "head": 6,
+            "head_surface": "Sara",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              30,
+              36
+            ],
+            "surface": "Olivia",
+            "occurrence": "occurrence-v12:64f00bcb8a0c9c1e949b1473467fa292156333c7236a6b0f7cf93598cef76170",
+            "registered": true,
+            "registered_head": 10,
+            "token": 10,
+            "head": 8,
+            "head_surface": "Emma",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              38,
+              44
+            ],
+            "surface": "Sophia",
+            "occurrence": "occurrence-v12:c453b7a578918eb7ba169fef46adec5ae3f88c8e4a0f1c00a602f89af6825e07",
+            "registered": true,
+            "registered_head": 12,
+            "token": 12,
+            "head": 10,
+            "head_surface": "Olivia",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              46,
+              49
+            ],
+            "surface": "Ava",
+            "occurrence": "occurrence-v12:57e6b45fdbed3560d24d650fa4d813597ded7d9b6cc9d80f29884ef2539f72f1",
+            "registered": true,
+            "registered_head": 14,
+            "token": 14,
+            "head": 12,
+            "head_surface": "Sophia",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              51,
+              54
+            ],
+            "surface": "Mia",
+            "occurrence": "occurrence-v12:6e176be0335be44526b14e015648f34aad33fa85fee1a81ea5eca7da2aaa1847",
+            "registered": true,
+            "registered_head": 16,
+            "token": 16,
+            "head": 14,
+            "head_surface": "Ava",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              56,
+              64
+            ],
+            "surface": "Isabella",
+            "occurrence": "occurrence-v12:816b1fbb18dc82b99580813cc53ff74dc42807a0501515ef0226088c2921b119",
+            "registered": true,
+            "registered_head": 18,
+            "token": 18,
+            "head": 16,
+            "head_surface": "Mia",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 18,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              66,
+              72
+            ],
+            "surface": "Amelia",
+            "occurrence": "occurrence-v12:f60fe89ef3667cba4d76501fbc3d0ac5c36e873eb83022d91c01e119cdde9c9f",
+            "registered": true,
+            "registered_head": 20,
+            "token": 20,
+            "head": 18,
+            "head_surface": "Isabella",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "GPE",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 20,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              74,
+              80
+            ],
+            "surface": "Evelyn",
+            "occurrence": "occurrence-v12:8c20269760329ed54af9a0cda2e9aca00c8b1601c8ddb58e892d491dfd5413f6",
+            "registered": true,
+            "registered_head": 22,
+            "token": 22,
+            "head": 20,
+            "head_surface": "Amelia",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 22,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              82,
+              89
+            ],
+            "surface": "Abigail",
+            "occurrence": "occurrence-v12:5d50a5a91b4099192c3f98ba25e198d2f2586d31d066de8319d6ad27255ac255",
+            "registered": true,
+            "registered_head": 24,
+            "token": 24,
+            "head": 22,
+            "head_surface": "Evelyn",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "PERSON",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 24,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              91,
+              96
+            ],
+            "surface": "Emily",
+            "occurrence": "occurrence-v12:4fe78c1616b9ef89b83d2952e1c310ab4b8d00bf2e5a5827fdda5d5ba83542c6",
+            "registered": true,
+            "registered_head": 26,
+            "token": 26,
+            "head": 24,
+            "head_surface": "Abigail",
+            "head_dependency": "conj",
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": false,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "subject_membership",
+            "ancestry": [
+              {
+                "index": 26,
+                "text": "Emily",
+                "dep": "conj",
+                "head": 24
+              },
+              {
+                "index": 24,
+                "text": "Abigail",
+                "dep": "conj",
+                "head": 22
+              },
+              {
+                "index": 22,
+                "text": "Evelyn",
+                "dep": "conj",
+                "head": 20
+              },
+              {
+                "index": 20,
+                "text": "Amelia",
+                "dep": "conj",
+                "head": 18
+              },
+              {
+                "index": 18,
+                "text": "Isabella",
+                "dep": "conj",
+                "head": 16
+              },
+              {
+                "index": 16,
+                "text": "Mia",
+                "dep": "conj",
+                "head": 14
+              },
+              {
+                "index": 14,
+                "text": "Ava",
+                "dep": "conj",
+                "head": 12
+              },
+              {
+                "index": 12,
+                "text": "Sophia",
+                "dep": "conj",
+                "head": 10
+              },
+              {
+                "index": 10,
+                "text": "Olivia",
+                "dep": "conj",
+                "head": 8
+              },
+              {
+                "index": 8,
+                "text": "Emma",
+                "dep": "conj",
+                "head": 6
+              },
+              {
+                "index": 6,
+                "text": "Sara",
+                "dep": "conj",
+                "head": 4
+              },
+              {
+                "index": 4,
+                "text": "Nia",
+                "dep": "appos",
+                "head": 2
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              98,
+              102
+            ],
+            "surface": "Ella",
+            "occurrence": "occurrence-v12:303eca4419888a0c16e20aaef3e259ab16d783d3d5d977480c6d7cbcee274346",
+            "registered": true,
+            "registered_head": 28,
+            "token": 28,
+            "head": 31,
+            "head_surface": "inspected",
+            "head_dependency": "ROOT",
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "nsubj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 28,
+                "text": "Ella",
+                "dep": "nsubj",
+                "head": 31
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              107,
+              110
+            ],
+            "surface": "Zoe",
+            "occurrence": "occurrence-v12:b5fbd72b5c626ec9e7921e6d8f2de36659b15a91c237aba378a01e265383ab8a",
+            "registered": true,
+            "registered_head": 30,
+            "token": 30,
+            "head": 28,
+            "head_surface": "Ella",
+            "head_dependency": "nsubj",
+            "pos": "PROPN",
+            "ner": "ORG",
+            "dependency": "conj",
+            "subject_v17": true,
+            "compatible": true,
+            "quoted": false,
+            "eligible_v17": true,
+            "first_loss": null,
+            "ancestry": [
+              {
+                "index": 30,
+                "text": "Zoe",
+                "dep": "conj",
+                "head": 28
+              },
+              {
+                "index": 28,
+                "text": "Ella",
+                "dep": "nsubj",
+                "head": 31
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          },
+          {
+            "span": [
+              125,
+              131
+            ],
+            "surface": "engine",
+            "occurrence": "occurrence-v12:9ff60419e7ff24972ddad84025364d05ca1a98ac323eacaaef1b91d915fbe63a",
+            "registered": true,
+            "registered_head": 33,
+            "token": 33,
+            "head": 31,
+            "head_surface": "inspected",
+            "head_dependency": "ROOT",
+            "pos": "NOUN",
+            "ner": "",
+            "dependency": "dobj",
+            "subject_v17": false,
+            "compatible": false,
+            "quoted": false,
+            "eligible_v17": false,
+            "first_loss": "compatible_classification",
+            "ancestry": [
+              {
+                "index": 33,
+                "text": "engine",
+                "dep": "dobj",
+                "head": 31
+              }
+            ],
+            "source_version": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+          }
+        ],
+        "registration_count": 24,
+        "expected": [
+          {
+            "occurrence": "occurrence-v12:66b44c92cb7b33bdba1b280c0b9ccfff3b3226258da9d09b021e74ac339a10de",
+            "eligible": [
+              "occurrence-v12:74711bbf0609a0d5dfedafbfdcfbf24c1a69d2f8ca64ec3ee6e73b4efd57b721",
+              "occurrence-v12:f5d78fa16401bc4085a4bb02b42739a93fb4cbd9b47a36621518f1441a58ad67",
+              "occurrence-v12:89dca2e2be69681dabff950bc0b4b1347692f93fe2e166937f715dd25fa21d3f",
+              "occurrence-v12:d3da3028629cbbaf580fdf5d5e5cf4854bbd0511faaab5c1878483e96d9286ea",
+              "occurrence-v12:cdc43de57f7a6e6ef6c696fecb2df1ef3ebb45afc643a601cd58b96b1e3e8037",
+              "occurrence-v12:64f00bcb8a0c9c1e949b1473467fa292156333c7236a6b0f7cf93598cef76170",
+              "occurrence-v12:c453b7a578918eb7ba169fef46adec5ae3f88c8e4a0f1c00a602f89af6825e07",
+              "occurrence-v12:57e6b45fdbed3560d24d650fa4d813597ded7d9b6cc9d80f29884ef2539f72f1",
+              "occurrence-v12:6e176be0335be44526b14e015648f34aad33fa85fee1a81ea5eca7da2aaa1847",
+              "occurrence-v12:816b1fbb18dc82b99580813cc53ff74dc42807a0501515ef0226088c2921b119",
+              "occurrence-v12:f60fe89ef3667cba4d76501fbc3d0ac5c36e873eb83022d91c01e119cdde9c9f",
+              "occurrence-v12:8c20269760329ed54af9a0cda2e9aca00c8b1601c8ddb58e892d491dfd5413f6",
+              "occurrence-v12:5d50a5a91b4099192c3f98ba25e198d2f2586d31d066de8319d6ad27255ac255",
+              "occurrence-v12:4fe78c1616b9ef89b83d2952e1c310ab4b8d00bf2e5a5827fdda5d5ba83542c6",
+              "occurrence-v12:303eca4419888a0c16e20aaef3e259ab16d783d3d5d977480c6d7cbcee274346",
+              "occurrence-v12:b5fbd72b5c626ec9e7921e6d8f2de36659b15a91c237aba378a01e265383ab8a"
+            ],
+            "eligible_order": [
+              "occurrence-v12:74711bbf0609a0d5dfedafbfdcfbf24c1a69d2f8ca64ec3ee6e73b4efd57b721",
+              "occurrence-v12:f5d78fa16401bc4085a4bb02b42739a93fb4cbd9b47a36621518f1441a58ad67",
+              "occurrence-v12:89dca2e2be69681dabff950bc0b4b1347692f93fe2e166937f715dd25fa21d3f",
+              "occurrence-v12:d3da3028629cbbaf580fdf5d5e5cf4854bbd0511faaab5c1878483e96d9286ea",
+              "occurrence-v12:cdc43de57f7a6e6ef6c696fecb2df1ef3ebb45afc643a601cd58b96b1e3e8037",
+              "occurrence-v12:64f00bcb8a0c9c1e949b1473467fa292156333c7236a6b0f7cf93598cef76170",
+              "occurrence-v12:c453b7a578918eb7ba169fef46adec5ae3f88c8e4a0f1c00a602f89af6825e07",
+              "occurrence-v12:57e6b45fdbed3560d24d650fa4d813597ded7d9b6cc9d80f29884ef2539f72f1",
+              "occurrence-v12:6e176be0335be44526b14e015648f34aad33fa85fee1a81ea5eca7da2aaa1847",
+              "occurrence-v12:816b1fbb18dc82b99580813cc53ff74dc42807a0501515ef0226088c2921b119",
+              "occurrence-v12:f60fe89ef3667cba4d76501fbc3d0ac5c36e873eb83022d91c01e119cdde9c9f",
+              "occurrence-v12:8c20269760329ed54af9a0cda2e9aca00c8b1601c8ddb58e892d491dfd5413f6",
+              "occurrence-v12:5d50a5a91b4099192c3f98ba25e198d2f2586d31d066de8319d6ad27255ac255",
+              "occurrence-v12:4fe78c1616b9ef89b83d2952e1c310ab4b8d00bf2e5a5827fdda5d5ba83542c6",
+              "occurrence-v12:303eca4419888a0c16e20aaef3e259ab16d783d3d5d977480c6d7cbcee274346",
+              "occurrence-v12:b5fbd72b5c626ec9e7921e6d8f2de36659b15a91c237aba378a01e265383ab8a"
+            ],
+            "versions": {
+              "occurrence-v12:74711bbf0609a0d5dfedafbfdcfbf24c1a69d2f8ca64ec3ee6e73b4efd57b721": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:f5d78fa16401bc4085a4bb02b42739a93fb4cbd9b47a36621518f1441a58ad67": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:89dca2e2be69681dabff950bc0b4b1347692f93fe2e166937f715dd25fa21d3f": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:d3da3028629cbbaf580fdf5d5e5cf4854bbd0511faaab5c1878483e96d9286ea": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:cdc43de57f7a6e6ef6c696fecb2df1ef3ebb45afc643a601cd58b96b1e3e8037": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:64f00bcb8a0c9c1e949b1473467fa292156333c7236a6b0f7cf93598cef76170": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:c453b7a578918eb7ba169fef46adec5ae3f88c8e4a0f1c00a602f89af6825e07": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:57e6b45fdbed3560d24d650fa4d813597ded7d9b6cc9d80f29884ef2539f72f1": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:6e176be0335be44526b14e015648f34aad33fa85fee1a81ea5eca7da2aaa1847": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:816b1fbb18dc82b99580813cc53ff74dc42807a0501515ef0226088c2921b119": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:f60fe89ef3667cba4d76501fbc3d0ac5c36e873eb83022d91c01e119cdde9c9f": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:8c20269760329ed54af9a0cda2e9aca00c8b1601c8ddb58e892d491dfd5413f6": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:5d50a5a91b4099192c3f98ba25e198d2f2586d31d066de8319d6ad27255ac255": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:4fe78c1616b9ef89b83d2952e1c310ab4b8d00bf2e5a5827fdda5d5ba83542c6": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:303eca4419888a0c16e20aaef3e259ab16d783d3d5d977480c6d7cbcee274346": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "occurrence-v12:b5fbd72b5c626ec9e7921e6d8f2de36659b15a91c237aba378a01e265383ab8a": "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b"
+            },
+            "source_version": "source-version:1259bc53f830eab4d153fb31bdf322af83dcab3f3335d74764a379999b471cac",
+            "admission_complete": false,
+            "accepted": null,
+            "conflict": false,
+            "admission_contract": "coordinated-referents-v18",
+            "scan_complete": true,
+            "admission_overflow": true,
+            "eligible_count": 17,
+            "eligible_lower_bound": 17,
+            "excluded_audit_complete": true,
+            "semantic_coverage": "UNESTABLISHED",
+            "scan_source_versions": [
+              "source-version:1259bc53f830eab4d153fb31bdf322af83dcab3f3335d74764a379999b471cac",
+              "source-version:493155c7bf6ff39dd1a00b191c35d9f3c4d9d9a1cce0c1124583be3c9778d34b",
+              "source-version:5918bfa6f090e55a5d52866e13f2cc21dafe2a47d235a739d8a77f463498afbd"
+            ]
+          }
+        ]
+      }
+    ],
+    "inference": "Pinned parser only; no encoder forward or learned-score change"
+  },
+  "diagnostic-6-inventory-recovery": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+    "checks": {
+      "omitted_source_recovery": true,
+      "overflow_17_to_16": true,
+      "lost_ack_replay": true,
+      "late_earlier_source_16_to_17": true,
+      "pending_inventory_explicit": true,
+      "prepared_inventory_guarded": true,
+      "source_arrival_publication_atomic": true,
+      "post_registration_pre_eligibility_guard": true,
+      "restart_exact": true,
+      "journal_rebuild_exact": true
+    },
+    "checkpoints": 6,
+    "recovery": {
+      "status": "PASS",
+      "checks": {
+        "pending_observation_explicit": true,
+        "unsupported_binding_retired": true,
+        "same_message_support_ids_preserved": true,
+        "lost_ack_replayed": true,
+        "original_withdrawal_beats_prepared_recovery": true,
+        "no_resurrection": true,
+        "historical_query_retains_original": true,
+        "original_support_groups_preserved": true,
+        "unaffected_pln_consequence_preserved": true,
+        "unsupported_pln_consequence_withdrawn": true
+      },
+      "restart_exact": true,
+      "journal_rebuild_exact": true,
+      "profile": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+      "exclusions": [
+        "Delta transaction hashes",
+        "OPERATION_COST operational telemetry"
+      ]
+    }
+  },
+  "review-import-cli": {
+    "status": "PASS",
+    "mechanical_checks": 4,
+    "actual_reviewed_messages": 0,
+    "actual_reviewed_sequences": 0,
+    "authored_fixture_only": true
+  },
+  "verification-R18-faults": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+    "cancel_before_publish": true,
+    "lost_ack_replayed": true,
+    "stale_version_rejected": true,
+    "restart_exact": true,
+    "rebuild_exact": true,
+    "replay_exact": true,
+    "forwards": 3,
+    "exclusions": [
+      "Delta transaction hashes",
+      "Proposal OPERATION_COST telemetry"
+    ]
+  },
+  "verification-S18-faults": {
+    "status": "PASS",
+    "profile_id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+    "cancel_before_publish": true,
+    "lost_ack_replayed": true,
+    "stale_version_rejected": true,
+    "restart_exact": true,
+    "rebuild_exact": true,
+    "replay_exact": true,
+    "forwards": 3,
+    "exclusions": [
+      "Delta transaction hashes",
+      "Proposal OPERATION_COST telemetry"
+    ]
+  },
+  "verification-assets": {
+    "status": "PASS",
+    "baseline": "dd64bfd911abd0a980b080f712ff104167f90775",
+    "profiles": {
+      "R18": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "schema_version": 4,
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true
+          }
+        }
+      },
+      "S17": {
+        "id": "executed-profile-v17:358a9f0311906ee985b92e092ee32e97aedf55c30d3b980332f209550288ab16",
+        "effective": {
+          "schema_version": 5,
+          "name": "cycle17-contextual-revision",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true,
+            "revision": "contextual-revision-v17"
+          }
+        }
+      },
+      "S18": {
+        "id": "executed-profile-v18:e6844127eed034ef3c2913b6d17308683f262db4262afca28a485a58c42edd7a",
+        "effective": {
+          "schema_version": 6,
+          "name": "cycle18-coordinated-referents",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true,
+            "revision": "contextual-revision-v17",
+            "admission": "coordinated-referents-v18"
+          }
+        }
+      }
+    },
+    "encoder_files": {
+      "config.json": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+      "pytorch_model.bin": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "tokenizer.json": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "tokenizer_config.json": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+    },
+    "unchanged_modules": {
+      "perception/role_evidence.py": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+      "perception/role_decisions.py": "330e6fda994d61dd0eae9803ab69800898a0b9b1b9fe5957a7b24d6386a96673",
+      "perception/semantic_selection.py": "24a6644ab0bfdf75be01a3c06304ca162ca19a4eb86f681354d19c4babd82f71",
+      "perception/identity_ranking.py": "e45be3f89ec2ebbb349dae57b08e7fab2d9d3b3498c5906089d42582a9f6c8e5",
+      "perception/relation_evidence.py": "6a32b30112a71f3f0fada2c0a9469d6693fd949eefff134c26591e837f30e8e3",
+      "perception/lazy_encoder.py": "2dee0c9d1427d99615974f0ef958a61e40e24d50e2ddb09c7e2c08c4cbc2b81a",
+      "perception/registration_lattice.py": "62f04efd967d6274214c858c8af6812e8a61bc76162740d274097bb75604580c",
+      "perception/atom_lattice.py": "f696461a8431527827e5b482a4dc47838fbd696e9f0875d8191f19873e930045"
+    },
+    "raw_score_rows": 128,
+    "raw_score_max_abs": 0.0,
+    "tolerance": 1e-10,
+    "features_sha256": "e1c31805b1d3f4143d0cc2b2e4336e96ea3c1d694c5ae444c1d863731aa2bec8",
+    "model_sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55",
+    "parser": {
+      "package": "en-core-web-sm",
+      "version": "3.8.0"
+    },
+    "fits": 0,
+    "installation": "Reused pinned installed environment/assets; not independent installation"
+  },
+  "verification-controls": {
+    "status": "PASS",
+    "new_controls": [
+      {
+        "name": "remove_alternative",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "eligible_set"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 1,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "add_wrong_context",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "eligible_set",
+            "undelivered_candidate"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 1,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "select_rejected",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "missing_required_detail:'wrong-context-occurrence'",
+            "accepted_binding",
+            "accepted_rejected_candidate"
+          ],
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "alter_dependency",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "candidate_dependency_version"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "simultaneous_assignments",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "participant_collection:event-v1:b0a6f81becaf89c85badb35b4731d2f4458bdb7867bb880b3a638e14bef21ba9"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "false_scan_completion",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "scan_complete",
+            "false_complete_inventory"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "false_overflow",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "admission_overflow",
+            "false_complete_inventory"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "reordered_inventory",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "eligible_order"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "name": "stale_scan_version",
+        "rejected": true,
+        "outcome": {
+          "correct": false,
+          "failures": [
+            "scan_source_versions"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      }
+    ],
+    "retained_native_views_rescored": [
+      {
+        "input": "c18-dev-inventory-omitted",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 0
+        }
+      },
+      {
+        "input": "c18-dev-inventory-retained",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 0
+        }
+      },
+      {
+        "input": "c18-dev-inventory-original",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-withdraw-omitted",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-late-earlier",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-withdraw-late",
+        "outcome": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      }
+    ],
+    "retained_view_sha256": "340b5350688735dfe345cde349e68cdd21de7aa29273ce44aa5a89616697a655",
+    "evaluator_sha256": "29ebc591d60acd4539e59f85db0ebf68019d9d54f24b7cb7d37068c3f1d8f8ed",
+    "no_new_native_diagnostic": true,
+    "legacy": {
+      "status": "PASS",
+      "negative_controls": [
+        {
+          "mutation": "reverse_roles",
+          "check": {
+            "correct": false,
+            "failures": [
+              "participant_collection:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "wrong_event",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset",
+              "missing_or_conflicting_event:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "remove_participant",
+          "check": {
+            "correct": false,
+            "failures": [
+              "participant_collection:event-v1:7dc9b8c45e6594d21a6eb653c49e02b4dd9d2a251d7b4df2d53cd6485d9d6c7a"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "polarity",
+          "check": {
+            "correct": false,
+            "failures": [
+              "polarity:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "attribution",
+          "check": {
+            "correct": false,
+            "failures": [
+              "attribution:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "extra_event",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset"
+            ],
+            "expected": 1,
+            "actual": 2
+          }
+        },
+        {
+          "mutation": "conflicting_duplicate",
+          "check": {
+            "correct": false,
+            "failures": [
+              "complete_event_multiset",
+              "missing_or_conflicting_event:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 2
+          }
+        },
+        {
+          "mutation": "stale_evidence",
+          "check": {
+            "correct": false,
+            "failures": [
+              "evidence_active:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057",
+              "stale_or_missing_active_evidence"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "source_version",
+          "check": {
+            "correct": false,
+            "failures": [
+              "source_version:event-v1:a70defb97281b3250c4a0571333c974d8dda17fb1df22a4fa3d1f0a95fc3b057"
+            ],
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "mutation": "missing_detail",
+          "check": {
+            "correct": false,
+            "failures": [
+              "missing_required_detail:'binding:9b3faabb7f8056bf3c99feb06cf4271cf85167fbdbe2d796da28bee551ae8ba1'"
+            ]
+          }
+        }
+      ],
+      "scope": "Authored evaluator corruption checks, not quality samples"
+    }
+  },
+  "verification-final-assets": {
+    "status": "PASS",
+    "baseline": "dd64bfd911abd0a980b080f712ff104167f90775",
+    "profiles": {
+      "R18": {
+        "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+        "effective": {
+          "schema_version": 4,
+          "name": "cycle16-reference-composition",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true
+          }
+        }
+      },
+      "S17": {
+        "id": "executed-profile-v17:358a9f0311906ee985b92e092ee32e97aedf55c30d3b980332f209550288ab16",
+        "effective": {
+          "schema_version": 5,
+          "name": "cycle17-contextual-revision",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true,
+            "revision": "contextual-revision-v17"
+          }
+        }
+      },
+      "S18": {
+        "id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+        "effective": {
+          "schema_version": 6,
+          "name": "cycle18-coordinated-referents",
+          "pipeline": {
+            "selection": "high-recall",
+            "span_budget": 512,
+            "selector": "greedy",
+            "selected_budget": 64,
+            "selection_factor": 0.25,
+            "composition": "joint",
+            "identity_policy": "selected",
+            "antecedent_limit": 16,
+            "relation_policy": "global",
+            "neighborhood_budget": 256,
+            "neighborhood_fanout": 16,
+            "policy": "fifo",
+            "feedback": true,
+            "use_priors": false,
+            "predicate_features": "linear"
+          },
+          "role_local": {
+            "selector": "syntax",
+            "budget": 64,
+            "scorer": "frozen",
+            "assignment": "joint"
+          },
+          "encoder": {
+            "max_tokens": 512,
+            "overlap": 64,
+            "width": 1024,
+            "layer": "24",
+            "pooling": "mean-prefix",
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "normalization": "l2-after-pooling",
+            "precision": "float32",
+            "transform_id": "original",
+            "token_cache_bytes": 134217728,
+            "max_source_tokens": 8192
+          },
+          "artifacts": {
+            "selector": {
+              "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+            },
+            "predicate": {
+              "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+            },
+            "encoder": {
+              "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+            }
+          },
+          "contracts": {
+            "roles": "frame-roles-v16",
+            "answers": "native-answers-v16",
+            "binding": "composition-binding-v16",
+            "shared_arguments": true,
+            "contextual_references": true,
+            "revision": "contextual-revision-v17",
+            "admission": "coordinated-referents-v18",
+            "admission_revision": 2
+          }
+        }
+      }
+    },
+    "encoder_files": {
+      "config.json": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+      "pytorch_model.bin": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "tokenizer.json": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "tokenizer_config.json": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+    },
+    "unchanged_modules": {
+      "perception/role_evidence.py": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+      "perception/role_decisions.py": "330e6fda994d61dd0eae9803ab69800898a0b9b1b9fe5957a7b24d6386a96673",
+      "perception/semantic_selection.py": "24a6644ab0bfdf75be01a3c06304ca162ca19a4eb86f681354d19c4babd82f71",
+      "perception/identity_ranking.py": "e45be3f89ec2ebbb349dae57b08e7fab2d9d3b3498c5906089d42582a9f6c8e5",
+      "perception/relation_evidence.py": "6a32b30112a71f3f0fada2c0a9469d6693fd949eefff134c26591e837f30e8e3",
+      "perception/lazy_encoder.py": "2dee0c9d1427d99615974f0ef958a61e40e24d50e2ddb09c7e2c08c4cbc2b81a",
+      "perception/registration_lattice.py": "62f04efd967d6274214c858c8af6812e8a61bc76162740d274097bb75604580c",
+      "perception/atom_lattice.py": "f696461a8431527827e5b482a4dc47838fbd696e9f0875d8191f19873e930045"
+    },
+    "raw_score_rows": 128,
+    "raw_score_max_abs": 0.0,
+    "tolerance": 1e-10,
+    "features_sha256": "e1c31805b1d3f4143d0cc2b2e4336e96ea3c1d694c5ae444c1d863731aa2bec8",
+    "model_sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55",
+    "parser": {
+      "package": "en-core-web-sm",
+      "version": "3.8.0"
+    },
+    "fits": 0,
+    "environment_lock_sha256": "55e4eea2c08e815698326c294bf80fe31625db13c2c645a9ca3f7c41189dd14a",
+    "parser_files_verified": 28,
+    "native_runtime_verified": true,
+    "installation": "Reused pinned installed environment/assets; not independent installation"
+  },
+  "verification-fresh-neural": {
+    "status": "PASS",
+    "fresh_evicted_max_abs": 0.0,
+    "lazy_prefix_parity_max_abs": 0.0,
+    "padding_max_abs": 7.62939453125e-06,
+    "first": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 20.24341394007206,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 20.24288093484938,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reuse": {
+      "forward_calls": 0,
+      "encoded_sequences": 0,
+      "tokens": 0,
+      "seconds": 0.0004298761487007141,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 0,
+        "encoded_sequences": 0,
+        "tokens": 0,
+        "seconds": 9.085796773433685e-05,
+        "cache_reused": true,
+        "cache_bytes": 303104,
+        "evictions": 0
+      }
+    },
+    "fresh": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.2469491045922041,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": true,
+      "preparation": {
+        "forward_calls": 1,
+        "encoded_sequences": 1,
+        "tokens": 20,
+        "seconds": 0.2464973870664835,
+        "cache_reused": false,
+        "cache_bytes": 303104,
+        "evictions": 0,
+        "window_count": 1,
+        "source_tokens": 18,
+        "truncated_tokens": 0
+      }
+    },
+    "reference": {
+      "forward_calls": 1,
+      "encoded_sequences": 1,
+      "tokens": 20,
+      "seconds": 0.21343894302845,
+      "window_count": 1,
+      "window_bounds": [
+        [
+          0,
+          18
+        ]
+      ],
+      "source_tokens": 18,
+      "truncated_tokens": 0,
+      "pooling_token_work": 3,
+      "prefix_token_work": 18,
+      "spans": [
+        {
+          "id": "occurrence:c809cee241f8583ef7a1bdf634c659e06ab33df94f34a744bc70179e623da5cf",
+          "tokens": 2,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        },
+        {
+          "id": "occurrence:0b0bca32dd6d962a880450d2cac83d1a33cbbd6bcaa383f965ad5c873e9aa7e9",
+          "tokens": 1,
+          "prefix_runs": 1,
+          "cross_window": false,
+          "head_control": "first component token"
+        }
+      ],
+      "model_contracts": {
+        "mean-prefix": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "head-token": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "head-token",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        },
+        "fixed-center-attention": {
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "layer": "24",
+          "pooling": "fixed-center-attention",
+          "carrier": "bidirectional-context-window512-overlap64-tokenizer:21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+          "normalization": "l2-after-pooling",
+          "width": 1024,
+          "precision": "float32",
+          "transform_id": "original"
+        }
+      },
+      "cache_reused": false
+    },
+    "forwards": 6,
+    "tokens": 120,
+    "context_cache_bytes": 134217728,
+    "source_token_bound": 8192,
+    "representation": "view-contract:8223d912dce4141d713a33ab51c738e2b92d99f22f9aa7aeb5da5488912c2d2e",
+    "scope": "Fresh process and cache-disabled forwards; cached reuse then explicit token eviction/re-encoding; pinned Late Chunking and float64 pooling; OS cache uncontrolled. No isolated encoding sweep."
+  },
+  "diagnostic-3-inventory-recovery": {
+    "status": "FAILED",
+    "results_available": false,
+    "job_receipt_sha256": "fa1203a271c69804fdf182bdbaabaccfc38dfd8c1cf624046efb6a3f4956678e",
+    "log": ".semantic/cycle-18/jobs/diagnostic-3-inventory-recovery.log",
+    "retained_checkpoints": [
+      {
+        "input": "c18-dev-inventory-omitted",
+        "check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 0
+        }
+      },
+      {
+        "input": "c18-dev-inventory-retained",
+        "check": {
+          "correct": true,
+          "failures": [],
+          "expected": 0,
+          "actual": 0,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 0
+        }
+      },
+      {
+        "input": "c18-dev-inventory-original",
+        "check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-withdraw-omitted",
+        "check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-late-earlier",
+        "check": {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      },
+      {
+        "input": "c18-dev-inventory-withdraw-late",
+        "check": {
+          "correct": false,
+          "failures": [
+            "admission_complete",
+            "admission_overflow",
+            "eligible_count",
+            "eligible_lower_bound",
+            "scan_source_versions"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      }
+    ]
+  }
+}

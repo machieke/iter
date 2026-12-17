@@ -1,0 +1,28 @@
+{
+  "evaluation_freeze": "c168f167c8e229e222ea2f87c477fd0002346336",
+  "frozen_hashes_verified": true,
+  "reproduction_entrypoints": {
+    "experiments/semantic/cycle18_worker.py": "7dbfdbb3a466ed54dbcb824b0f5bdaeef50dd62674d97a7aed971615945b5b9c",
+    "experiments/semantic/cycle18_accept.py": "9dce3790109179a3a72a413189ce5715e6baeb3f8acaf0406e159ced1aa95883",
+    "experiments/semantic/cycle18_packages.py": "2dd987b0f3a69002972ab8ba5c351681a813a399ba61f4dd0c1d726fd9dcd5d8",
+    "experiments/semantic/cycle18_verify.py": "c3c93123b81ff72942930f05beff0f01f3085537b759be1855fd5869d2559a22",
+    "experiments/semantic/cycle18_components.py": "5abe3af1ebf84758d3206c854feb159e8644833522f75ff911bb69e02c1bafa5",
+    "experiments/semantic/cycle18_report.py": "4026d5cba1ce5bd0c9cf88266b13531a6010af4da35ef6bbcfe4847bc2302dfe",
+    "experiments/semantic/report_cycle18_comparisons.py": "cb7dd67228009e9170430e1522d56d731deb9404c673d735747f88972e88b93f",
+    "experiments/semantic/report_cycle18_resources.py": "8f405a0e5082fdf605b853db89380405a0af03522acd208e4d2cb5b3da3c92d8",
+    "experiments/semantic/report_cycle18_results.py": "037379926ac1f0d402eafde4b8aa8e3e25e8480e789f5a07955e30546b952f7b",
+    "experiments/semantic/report_cycle18_artifacts.py": "d5faa974df51b7a8185041cd93d587d7997b838611369fd2f81e0fab5e34f6f7"
+  },
+  "entrypoint_check": "AST parsing and executable __main__ guards; an initial local-main-function assumption was rejected because worker entrypoints call run directly. No experiment was executed by either inspection.",
+  "static_checks": {
+    "ruff_changed_python_files": 28,
+    "ruff_passed": true,
+    "git_diff_check_passed": true
+  },
+  "fresh_suite": {
+    "passed": 403,
+    "warnings": 1,
+    "job_receipt_sha256": "4944fb6abb2239ef88ed7a64003068f3a96bc287d9243a56f941a71ed71d6e69"
+  },
+  "scope": "Read-only source/report verification; no trial, native diagnostic, model inference or acceptance retry."
+}

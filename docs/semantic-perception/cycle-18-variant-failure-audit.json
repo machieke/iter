@@ -1,0 +1,36 @@
+{
+  "freeze": "c168f167c8e229e222ea2f87c477fd0002346336",
+  "package": "acceptance-new-S18",
+  "planned_prefixes": 24,
+  "completed_prefixes": 5,
+  "failed_checkpoint": "c18-variant-sixteen-clarification",
+  "unexecuted_prefixes": 18,
+  "chosen_occurrence": "occurrence-v12:9d6085c6c414261fa1c3b103ec81bc208fcd8575db3c9ee152eee3a9c432fdd3",
+  "prior_inventory_contains_chosen": true,
+  "prior_retained_count": 16,
+  "prior_admission_complete": true,
+  "durable_reference_atoms": [
+    [
+      "Reference",
+      "occurrence-v12:9d6085c6c414261fa1c3b103ec81bc208fcd8575db3c9ee152eee3a9c432fdd3",
+      "local-referent:c84d4fe34b6374b8a831953fdc45595ae786e9ecbbd1817d413ec9e2b3018662",
+      "OCCURRENCE_LOCAL_ONLY",
+      "c18-variant-sixteen-intro"
+    ]
+  ],
+  "role_head_reference_count": 0,
+  "failed_jobs": [
+    {
+      "message_id": "c18-variant-sixteen-original",
+      "status": "failed",
+      "error": "ValueError: REVISION_REFERENCE: ambiguous antecedent native identity"
+    }
+  ],
+  "journal_chain_verified": true,
+  "journal_records": 1048,
+  "journal_sha256": "38949f806d90395791d07c9408ea4001914dc4cc422aa87ec002d7440448c138",
+  "job_receipt_sha256": "2ae5bd01bac47c33c18fe15e7c8d4cf4299500e70154443a307afe60dc408c10",
+  "revision_source_sha256": "d5ffaf80ba092ccebd2afd80ac7874ee869e28a2abc8eafe4ea2b7e9e6aa9bd1",
+  "interpretation": "The admitted Lena occurrence has only OCCURRENCE_LOCAL_ONLY identity in the durable journal, while the unchanged revision path requires exactly one ROLE_HEAD_ONLY Reference. This is a candidate-admission/native-projection boundary failure, not evidence that the earlier retained inventory was missing Lena. The original frozen package remains failed; later prefixes were not executed. No retry or source repair.",
+  "method": "Read-only existing journal/SQLite/result inspection. No native service, model inference, or extra diagnostic execution."
+}

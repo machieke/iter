@@ -53,6 +53,8 @@ does not improve, and independent semantic quality/calibration gates remain open
 - [Cycle 12 native contract](docs/semantic-perception/cycle-12-atom-contract.md) · [Work packages and limits](docs/semantic-perception/cycle-12-package-matrix.md) · [Reproduction and opt-in setup](docs/semantic-perception/cycle-12-reproduction.md)
 - [Cycle 17: bounded execution and reversible contextual memory](docs/semantic-perception/cycle-17-results.md)
 - [Cycle 17 native contract](docs/semantic-perception/cycle-17-atom-contract.md) · [Work packages and gates](docs/semantic-perception/cycle-17-package-matrix.md) · [Reproduction](docs/semantic-perception/cycle-17-reproduction.md)
+- [Cycle 18: answer completion and referent inventory limits](docs/semantic-perception/cycle-18-results.md)
+- [Cycle 18 native contract](docs/semantic-perception/cycle-18-atom-contract.md) · [Work packages and gates](docs/semantic-perception/cycle-18-package-matrix.md) · [Reproduction](docs/semantic-perception/cycle-18-reproduction.md)
 
 Run the optional tests in a separate environment:
 

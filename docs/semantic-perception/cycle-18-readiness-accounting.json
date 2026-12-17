@@ -1,0 +1,43 @@
+{
+  "production_wait_seconds": 3,
+  "probe_bound": 13,
+  "extra_assembly_observations": 1,
+  "internal_tool_seconds": 4,
+  "outer_helper_seconds": 5,
+  "diagnostic": {
+    "status": "PASS",
+    "checks": {
+      "sql_done_native_pending": true,
+      "near_boundary_transition_and_response_assembly": {
+        "contract": "semantic-readiness-v18",
+        "ready": true,
+        "semantic_complete": true,
+        "status": "READY",
+        "coherent": true,
+        "omitted": 0,
+        "profile_matches": true,
+        "required_message": "m",
+        "versions_match": true,
+        "pending_ingress": 0,
+        "pending_revision_count": 0,
+        "cancelled": [],
+        "state_revision": "semantic-readiness-v18:77ea34329f42c95e2c98f2a8a83af129dd4b453272e4091222d76816a2260b80",
+        "context_revision": [
+          "cv"
+        ],
+        "profile_id": "executed-profile-v18:e6844127eed034ef3c2913b6d17308683f262db4262afca28a485a58c42edd7a",
+        "wait_seconds": 2.4569851364940405,
+        "probes": 11
+      },
+      "expected_version_checked_inside_wait_and_response": true,
+      "failure_not_ready": true,
+      "serialized_status_omission_not_ready": 6
+    },
+    "calls": 5,
+    "max_helper_seconds": 2.8629574570804834,
+    "source": "MARKED_AUTHORED_MECHANICAL_FIXTURES",
+    "inference": false
+  },
+  "unresolved_job_receipts": [],
+  "cleanup_remaining": []
+}
