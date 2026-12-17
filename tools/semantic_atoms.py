@@ -42,7 +42,11 @@ def run(action, payload):
             from perception.integrated_runtime import requested_id
 
             if not requested_id(config).startswith(
-                ("executed-profile-v16:", "executed-profile-v17:")
+                (
+                    "executed-profile-v16:",
+                    "executed-profile-v17:",
+                    "executed-profile-v18:",
+                )
             ):
                 raise
             result = dict(
@@ -55,7 +59,9 @@ def run(action, payload):
 
         version16 = result.get("contract") == "native-answers-v16" or str(
             result.get("profile_id", "")
-        ).startswith(("executed-profile-v16:", "executed-profile-v17:"))
+        ).startswith(
+            ("executed-profile-v16:", "executed-profile-v17:", "executed-profile-v18:")
+        )
         if not version16:
             return json.dumps(result, ensure_ascii=False)
         text = encoded(result)

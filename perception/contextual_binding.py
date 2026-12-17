@@ -73,6 +73,7 @@ def reference(pipeline, message, doc, token, best, original):
     blocked = scope[4:] != ("DIRECT", "UNQUOTED") or bool(
         re.search(r"\b(another|different|not the same)\b", token.sent.text, re.I)
     )
+    scope_blocked = blocked
     rows = pipeline.rows(message.message_id)
     exact = [
         r for r in rows if r["components"] == [[token.idx, token.idx + len(token.text)]]
@@ -81,6 +82,8 @@ def reference(pipeline, message, doc, token, best, original):
     versions = {message.message_id: pipeline.version(message.message_id)}
     candidates = []
     rejected = []
+    admission18 = getattr(pipeline, "contracts18", False)
+    ancestry_complete = True
     messages = pipeline.space.query(
         [
             "Message",
@@ -122,7 +125,11 @@ def reference(pipeline, message, doc, token, best, original):
         ):
             continue
         versions[m[1]] = version
-        for r in prior_rows:
+        for r in (
+            sorted(prior_rows, key=lambda r: (r["components"], r["id"]))
+            if admission18
+            else prior_rows
+        ):
             if r["head"] is None:
                 continue
             t = prior_doc[r["head"]]
@@ -141,7 +148,28 @@ def reference(pipeline, message, doc, token, best, original):
                 if token.lower_ in {"it", "its"}
                 else "Plur" in t.morph.get("Number")
             )
-            if not subject or not compatible:
+            if admission18:
+                from .contextual_admission import subject as coordinated_subject
+
+                subject, complete = coordinated_subject(t, token.lower_)
+                ancestry_complete &= complete
+                if not complete:
+                    blocked = True
+                if not subject or not compatible:
+                    if t.pos_ in {"PROPN", "NOUN"}:
+                        rejected.append(
+                            dict(
+                                occurrence=r["id"],
+                                source_version=version,
+                                reason="ANCESTRY_INCOMPLETE"
+                                if not complete
+                                else "NOT_SUBJECT"
+                                if not subject
+                                else "INCOMPATIBLE_REFERENCE_CLASS",
+                            )
+                        )
+                    continue
+            elif not subject or not compatible:
                 continue
             if m[5][: t.idx].count('"') % 2:
                 rejected.append(
@@ -154,7 +182,8 @@ def reference(pipeline, message, doc, token, best, original):
                 continue
             candidates.append((r, m[1], version))
     candidates = list({r[0]["id"]: r for r in candidates}.values())
-    over_bound = len(candidates) > 16
+    eligible_total = len(candidates)
+    over_bound = eligible_total > 16
     candidates = candidates[-16:]
     selected, reason = None, "AMBIGUOUS_OR_UNSUPPORTED"
     bindings = pipeline.space.query(
@@ -223,6 +252,10 @@ def reference(pipeline, message, doc, token, best, original):
         dependency_versions = sorted(
             set(dependency_versions) | {c[2] for c in candidates}
         )
+        if admission18:
+            dependency_versions = sorted(
+                set(dependency_versions) | set(versions.values())
+            )
         detail["dependencies"] = dependency_versions
         detail.update(
             contract="contextual-revision-v17",
@@ -244,6 +277,46 @@ def reference(pipeline, message, doc, token, best, original):
             retrieval_scope="Same authenticated source/context; earlier observed non-pronominal compatible subjects",
             conflict=False,
             support_paths=[],
+        )
+    if admission18:
+        from .contextual_admission import CONTRACT as ADMISSION, EXTRACTION_POLICY
+
+        scan_complete = len(messages) < 257 and ancestry_complete
+        exclusion_total = len(rejected) + (eligible_total if scope_blocked else 0)
+        if scope_blocked:
+            rejected.extend(
+                dict(
+                    occurrence=c[0]["id"],
+                    source_version=c[2],
+                    reason="REFERENCE_SCOPE_BLOCKED",
+                )
+                for c in candidates
+            )
+            detail["eligible"] = []
+            detail["retrieved"] = rejected[-16:]
+        else:
+            detail["eligible"] = detail["candidates"]
+            detail["retrieved"] = [
+                dict(occurrence=c[0]["id"], source_version=c[2], reason="ELIGIBLE")
+                for c in candidates
+            ] + rejected[-16:]
+        count = 0 if scope_blocked else eligible_total
+        overflow = over_bound and not scope_blocked
+        detail.update(
+            admission_contract=ADMISSION,
+            extraction_policy=EXTRACTION_POLICY,
+            scan_complete=scan_complete,
+            admission_overflow=overflow,
+            eligible_count=count if scan_complete else None,
+            eligible_lower_bound=count,
+            admission_complete=scan_complete and not overflow,
+            reference_scope_blocked=scope_blocked,
+            semantic_coverage="UNESTABLISHED",
+            source_scan_bound=256,
+            ancestry_bound=32,
+            scan_source_versions=sorted(set(versions.values())),
+            exclusion_count=exclusion_total,
+            excluded_audit_complete=exclusion_total <= 16,
         )
     proposal = [
         "Proposal",

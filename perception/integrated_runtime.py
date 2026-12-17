@@ -42,7 +42,9 @@ def requested_id(config):
     for artifact in data["artifacts"].values():
         artifact.pop("path")
     return identity(
-        "executed-profile-v17"
+        "executed-profile-v18"
+        if data.get("schema_version") == 6
+        else "executed-profile-v17"
         if data.get("schema_version") == 5
         else "executed-profile-v16"
         if data.get("schema_version") == 4
@@ -353,6 +355,12 @@ def tool(config, action, options, deadline):
                 coherent = final_observation["coherent"] and signature(
                     records
                 ) == signature(final_rows)
+                final_versions = {r["id"]: r["source_version"] for r in final_rows}
+                coherent = coherent and all(
+                    v["source_version"] == final_versions.get(v["job_id"])
+                    for v in values
+                    if v["status"] == "done"
+                )
                 matches = final_observation["profile_matches"] and all(
                     v["profile_id"] == profile["id"]
                     for v in values

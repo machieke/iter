@@ -248,7 +248,7 @@ class Workflow:
         self.decisions.append(decision)
         if (
             self.errors
-            or self.elapsed >= self.time_budget
+            or self.elapsed >= self.time_budget - 5.0
             or (
                 decision["page_cost_known"]
                 and decision["minimum_remaining"] > remaining
@@ -454,7 +454,7 @@ class Lifecycle:
             self.finished
             or self.errors
             or left == 1
-            or self.elapsed >= self.time_budget
+            or self.elapsed >= self.time_budget - 5.0
             or (decision["page_cost_known"] and decision["minimum_remaining"] > left)
         ):
             action, options = "send", {}

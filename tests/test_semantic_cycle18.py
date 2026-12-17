@@ -33,6 +33,16 @@ def test_sql_done_native_pending_waits_without_holding_owner_lock(tmp_path):
                 ["Proposal", "cv", "CONTEXT_VERSION", "c", [], "ACTIVE_INPUT"],
                 ["Active", "cv"],
                 ["Active", "profile"],
+                ["Proposal", "v", "EVIDENCE_VERSION", "m", "origin", "ACTIVE_INPUT"],
+                ["Active", "v"],
+                [
+                    "Proposal",
+                    "sp",
+                    "SOURCE_PROFILE",
+                    "m",
+                    ["v", "profile"],
+                    "OPERATIONAL_NOT_SUPPORT",
+                ],
                 work,
             ],
         )
@@ -177,3 +187,73 @@ def test_final_send_reservation_and_pending_fresh_snapshot_are_explicit():
     assert d.terminal(True)["status"] == "INCOMPLETE"
     with pytest.raises(ValueError, match="evaluation labels"):
         Lifecycle([dict(input={}, query={}, expected=[])])
+
+
+def test_pinned_parser_exposed_long_inventories_and_scope_boundaries():
+    from perception.contextual_admission import subject
+    from perception.registration_lattice import RegistrationLattice
+    from experiments.semantic.cycle17_fixtures import make_case
+
+    parser = RegistrationLattice("high-recall", 512)
+    for variant in [False, True]:
+        case = make_case("original-withdrawal", variant)
+        row = case["messages"][0]
+        msg = Message(
+            row["id"],
+            "fixture",
+            "alice",
+            row["timestamp"],
+            row["text"],
+            case["context"],
+        )
+        doc, rows, _, _ = parser.extract(msg)
+        names = [t for t in doc if t.pos_ == "PROPN"]
+        assert len(names) == 17
+        assert all(subject(t, "she") == (True, True) for t in names)
+        assert all(
+            any(r["components"] == [[t.idx, t.idx + len(t.text)]] for r in rows)
+            for t in names
+        )
+        assert not subject(
+            next(t for t in doc if t.text in {"engine", "motor"}), "she"
+        )[0]
+
+
+def test_ancestry_cycle_and_declared_depth_are_incomplete():
+    from types import SimpleNamespace
+    from perception.contextual_admission import subject, ANCESTRY_LIMIT
+
+    doc = SimpleNamespace(text="a " * (ANCESTRY_LIMIT + 3))
+    nodes = [
+        SimpleNamespace(
+            i=i,
+            idx=i * 2,
+            text="a",
+            dep_="conj",
+            pos_="PROPN",
+            ent_type_="PERSON",
+            doc=doc,
+            sent=SimpleNamespace(start=0),
+        )
+        for i in range(ANCESTRY_LIMIT + 2)
+    ]
+    for i, t in enumerate(nodes):
+        t.head = nodes[min(i + 1, len(nodes) - 1)]
+    nodes[-1].dep_ = "nsubj"
+    assert subject(nodes[0], "she") == (False, False)
+    assert subject(nodes[1], "she") == (True, True)
+    nodes[1].head = nodes[0]
+    assert subject(nodes[0], "she") == (False, False)
+
+
+def test_final_send_time_is_reserved_without_claiming_completion():
+    flow = Workflow(
+        [dict(action="jobs"), dict(action="answers"), dict(action="send")],
+        dict(conversation_id="c"),
+        "m",
+    )
+    flow.elapsed = 236
+    _, action, args = flow.next()
+    terminal = json.loads(args["content"])
+    assert action == "send" and terminal["final"]
+    assert terminal["status"] == "INCOMPLETE" and terminal["mandatory_remaining"] == 3

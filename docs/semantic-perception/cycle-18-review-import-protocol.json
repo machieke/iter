@@ -1,0 +1,24 @@
+{
+  "locked_utc": "2026-12-17T11:38:22.375200+00:00",
+  "labels_inspected": false,
+  "importer": "perception.annotation_review.validate_collection(reviewed=True)",
+  "scorers": [
+    "evaluate_native",
+    "evaluate_graph"
+  ],
+  "source_sha256": "b5364f563b9249b0b18a998f72e869e5c7f409daea90f08af00a3455e188172c",
+  "packet_sha256": "6e2299cc0726e573840c8f2054cbc6660366cd6a4922f4f8020575b7374ac670",
+  "entrypoint": ".semantic/cycle-15/annotation-pilot/REVIEW_GUIDE.md",
+  "requirements": [
+    "Preserve source IDs, Unicode spans, hashes, versions and original splits",
+    "Review only immutable visible prefixes; earlier judgments cannot use future clarification",
+    "Keep every blind human first pass with independence provenance; two independent reviews for final",
+    "Preserve uncertainty masks, alternatives and ambiguity-preserving adjudication",
+    "Exact native source/prefix mapping; missing structured projections count as projection loss",
+    "Final labels remain sealed; no tuning or calibration fitting"
+  ],
+  "mechanical_fixtures": "Existing explicitly authored tests/test_semantic_cycle14.py only; never count as reviews",
+  "output_overwrite": false,
+  "independent_graph_quality": "BLOCKED_ANNOTATION",
+  "calibration": "BLOCKED_ANNOTATION"
+}

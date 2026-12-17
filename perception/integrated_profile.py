@@ -125,9 +125,14 @@ def load_profile(config):
             raise ValueError("CONFIGURATION: integer bound required")
     location = config_path(config, "integrated_profile").resolve()
     requested = json.loads(location.read_text())
-    cycle17 = requested.get("schema_version") == 5 and str(
+    cycle18 = requested.get("schema_version") == 6 and str(
         requested.get("name", "")
-    ).startswith("cycle17-")
+    ).startswith("cycle18-")
+    cycle17 = (
+        cycle18
+        or requested.get("schema_version") == 5
+        and str(requested.get("name", "")).startswith("cycle17-")
+    )
     cycle16 = (
         cycle17
         or requested.get("schema_version") == 4
@@ -148,9 +153,12 @@ def load_profile(config):
                 "shared_arguments",
                 "contextual_references",
             }
-            | ({"revision"} if cycle17 else set()),
+            | ({"revision"} if cycle17 else set())
+            | ({"admission"} if cycle18 else set()),
         )
         c = requested["contracts"]
+        if cycle18 and c["admission"] != "coordinated-referents-v18":
+            raise ValueError("CONFIGURATION: unknown contextual admission contract")
         if cycle17 and c["revision"] != "contextual-revision-v17":
             raise ValueError("CONFIGURATION: unknown contextual revision contract")
         if (
@@ -288,7 +296,9 @@ def load_profile(config):
     for key, entry in effective["artifacts"].items():
         entry.pop("path")
     profile_id = identity(
-        "executed-profile-v17"
+        "executed-profile-v18"
+        if cycle18
+        else "executed-profile-v17"
         if cycle17
         else "executed-profile-v16"
         if cycle16

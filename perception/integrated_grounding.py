@@ -13,6 +13,9 @@ class IntegratedPipeline(JointPipeline):
         self.contracts17 = (self.contracts16 or {}).get(
             "revision"
         ) == "contextual-revision-v17"
+        self.contracts18 = (self.contracts16 or {}).get(
+            "admission"
+        ) == "coordinated-referents-v18"
         self._role_view = None
         self.role_scorer = None
         self._role_frames = {}
@@ -90,6 +93,14 @@ class IntegratedPipeline(JointPipeline):
         return atoms, remove
 
     def prepare_operation(self, message, work, budget):
+        ticket = self._prepare_integrated_operation(message, work, budget)
+        if self.contracts18:
+            from .contextual_admission import inventory_arrival
+
+            ticket = inventory_arrival(self, message, ticket)
+        return ticket
+
+    def _prepare_integrated_operation(self, message, work, budget):
         if self.contracts17 and work[3] == "revise-context":
             from .contextual_revision import prepare
 

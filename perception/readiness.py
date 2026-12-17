@@ -105,6 +105,31 @@ def observe(store, space, context, profile, options):
                 limit=257,
             ),
             dict(pattern=["Active", profile["id"]], template=None, limit=1),
+            dict(
+                pattern=[
+                    ",",
+                    ["Message", V("m"), context, V("a"), V("t"), V("x"), V("q")],
+                    [
+                        "Proposal",
+                        V("v"),
+                        "EVIDENCE_VERSION",
+                        V("m"),
+                        V("cause"),
+                        "ACTIVE_INPUT",
+                    ],
+                    ["Active", V("v")],
+                    [
+                        "Proposal",
+                        V("p"),
+                        "SOURCE_PROFILE",
+                        V("m"),
+                        [V("v"), V("profile")],
+                        "OPERATIONAL_NOT_SUPPORT",
+                    ],
+                ],
+                template=[V("m"), V("v"), V("profile")],
+                limit=257,
+            ),
         ]
     )
     pending = native[1]
@@ -112,17 +137,38 @@ def observe(store, space, context, profile, options):
         pending = [p for p in pending if p[0] == options["message_id"]]
     after = sql_rows(store, context, options.get("message_id"))
     coherent = signature(rows) == signature(after) and len(native[0]) == 1
+    native_sources = {}
+    for mid, version, executed in native[3]:
+        native_sources.setdefault(mid, []).append((version, executed))
+    for row in after:
+        sources = native_sources.get(row["id"], [])
+        row["source_version"] = sources[0][0] if len(sources) == 1 else None
+        row["executed_profile"] = sources[0][1] if len(sources) == 1 else None
+    matches = bool(native[2]) and all(
+        row["executed_profile"] == profile["id"]
+        for row in after
+        if row["status"] == "done"
+    )
     receipt = classify(
         after,
         pending,
-        omitted=max(0, len(after) - 256) + int(len(native[1]) >= 257),
+        omitted=max(0, len(after) - 256)
+        + int(len(native[1]) >= 257)
+        + int(len(native[3]) >= 257),
         coherent=coherent,
-        profile_matches=bool(native[2]),
+        profile_matches=matches,
         required_message=options.get("required_message"),
+        expected_versions=options.get("expected_versions"),
     )
     receipt.update(
         state_revision=identity(
-            CONTRACT, context, native[0], signature(after), pending, profile["id"]
+            CONTRACT,
+            context,
+            native[0],
+            signature(after),
+            pending,
+            native[3],
+            profile["id"],
         ),
         context_revision=native[0],
         profile_id=profile["id"],

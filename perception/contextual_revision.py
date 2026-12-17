@@ -215,6 +215,16 @@ def clarification(pipeline, message):
     ):
         return [], [], []
     binding = base["binding"]
+    if getattr(pipeline, "contracts18", False):
+        current = [
+            d
+            for p, d in records(pipeline.space, BINDING)
+            if d["occurrence"] == oid and p[1] in alive
+        ]
+        if len(current) != 1:
+            # Never authorize against an obsolete or pending inventory.
+            return [], [], []
+        binding = current[0]
     candidates = [
         occurrences[c]
         for c in binding["eligible"]
