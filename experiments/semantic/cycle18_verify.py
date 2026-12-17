@@ -292,6 +292,25 @@ def assets(output):
     out = Path(output).resolve()
     out.mkdir(parents=True, exist_ok=False)
     profiles = {a: load_profile(configuration(out, a)) for a in ["R18", "S17", "S18"]}
+    environment = json.loads(
+        Path("docs/semantic-perception/cycle-18-environment-lock.json").read_text()
+    )
+    for package, version in environment["packages"].items():
+        assert importlib.metadata.version(package) == version, package
+    for name, digest in environment["parser_files_sha256"].items():
+        assert sha(Path(environment["parser_root"]) / name) == digest, name
+    assert (
+        subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=RUNTIME, text=True
+        ).strip()
+        == environment["native_runtime"]["revision"]
+    )
+    assert (
+        subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=RUNTIME, text=True
+        )
+        == environment["native_runtime"]["status"]
+    )
     model_root = profiles["R18"]["paths"]["encoder"]
     lock = json.loads((model_root / "asset-lock.json").read_text())
     files = {}
@@ -371,6 +390,11 @@ np.savez(sys.argv[3],scores=z@m.weight,attachment=z@m.attach_weight)
                 version=importlib.metadata.version("en-core-web-sm"),
             ),
             fits=0,
+            environment_lock_sha256=sha(
+                "docs/semantic-perception/cycle-18-environment-lock.json"
+            ),
+            parser_files_verified=len(environment["parser_files_sha256"]),
+            native_runtime_verified=True,
             installation="Reused pinned installed environment/assets; not independent installation",
         ),
     )

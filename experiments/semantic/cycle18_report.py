@@ -297,11 +297,32 @@ def parity():
     atom_equal = (
         semantic(aa) == semantic(bb) if aa is not None and bb is not None else None
     )
+    main_pairs = []
+    for pair in range(6):
+        folders = [ROOT / f"acceptance-pair-{pair}-{arm}" for arm in ["R17", "R18"]]
+        results = [read(p / "results.json", {}) for p in folders]
+        comparable = all(
+            r.get("delivery_fidelity")
+            and (r.get("native_check") or {}).get("correct")
+            and (r.get("delivered_check") or {}).get("correct")
+            for r in results
+        )
+        views = [read(p / "consumer-current.json") for p in folders]
+        main_pairs.append(
+            dict(
+                pair=pair,
+                comparable=comparable,
+                exact_native_delivered_view_equal=(views[0] == views[1])
+                if comparable
+                else None,
+            )
+        )
     return dict(
         comparable=len(set(ar) & set(br)),
         expected=47,
         view_differences=differences,
         semantic_atoms_equal=atom_equal,
+        main_pairs=main_pairs,
         exclusions=["Delta transaction hashes", "OPERATION_COST operational timing"],
     )
 
