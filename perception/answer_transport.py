@@ -99,6 +99,7 @@ def _scope(options):
         "mode",
         "cursor",
         "verify",
+        "page_cost",
     }
     if set(options) - allowed:
         raise ValueError("ANSWER_SCOPE: unknown option")
@@ -547,19 +548,55 @@ def page(space, options):
         if offset > len(document):
             return dict(contract=CONTRACT, status="INVALID_CURSOR", complete=False)
 
-        def envelope(end):
-            return dict(
+        def envelope(end, position=offset, cost=None):
+            value = dict(
                 contract=CONTRACT,
                 status="PAGE",
                 snapshot=snap,
-                offset=offset,
+                offset=position,
                 total_chars=len(document),
-                fragment=document[offset:end],
+                fragment=document[position:end],
                 next_cursor=f"{snap}:{end}" if end < len(document) else None,
                 verification_cursor=f"{snap}:{end}" if end == len(document) else None,
                 complete=end == len(document),
                 current_at_read=True,
             )
+            if cost is not None:
+                value["page_cost"] = cost
+            return value
+
+        if options.get("page_cost"):
+            # The fixed four-digit reservation makes subsequent segmentation
+            # identical without guessing payload/5000 or caching native state.
+            placeholder = dict(version=18, remaining=9999, bounded=True, verification=1)
+            positions = []
+            position = offset
+            for _ in range(64):
+                lo, hi = position, min(len(document), position + MAX_CHARS)
+                while lo < hi:
+                    mid = (lo + hi + 1) // 2
+                    if len(encoded(envelope(mid, position, placeholder))) <= MAX_CHARS:
+                        lo = mid
+                    else:
+                        hi = mid - 1
+                if lo == position and position < len(document):
+                    return dict(
+                        contract=CONTRACT, status="OVERSIZED_ENVELOPE", complete=False
+                    )
+                positions.append(lo)
+                position = lo
+                if position == len(document):
+                    break
+            bounded = position == len(document)
+            cost = dict(
+                version=18,
+                remaining=len(positions) - 1 if bounded else None,
+                bounded=bounded,
+                verification=1,
+            )
+            result = envelope(positions[0], cost=cost)
+            assert len(encoded(result)) <= MAX_CHARS
+            return result
 
         lo, hi = offset, min(len(document), offset + MAX_CHARS)
         while lo < hi:
@@ -589,6 +626,8 @@ class AnswerConsumer:
         self.characters = 0
         self.next_cursor = None
         self.verification_cursor = None
+        self.pages_remaining = None
+        self.semantic_complete = False
 
     def accept(self, text):
         self.calls += 1
@@ -609,6 +648,7 @@ class AnswerConsumer:
             ):
                 raise ValueError("Unmatched freshness receipt")
             self.current = True
+            self.semantic_complete = value.get("semantic_complete", True)
             return "CURRENT"
         if value.get("status") != "PAGE" or value.get("contract") != CONTRACT:
             raise ValueError("Incomplete/error tool response")
@@ -620,6 +660,21 @@ class AnswerConsumer:
             raise ValueError("Changed snapshot length")
         self.snapshot = value["snapshot"]
         self.total = value["total_chars"]
+        cost = value.get("page_cost")
+        if cost is not None:
+            if cost.get("version") != 18 or cost.get("verification") != 1:
+                raise ValueError("Unknown page-cost contract")
+            remaining = cost.get("remaining")
+            if cost.get("bounded") and (
+                type(remaining) is not int or remaining < 0 or remaining > 63
+            ):
+                raise ValueError("Invalid page-cost bound")
+            if (
+                self.pages_remaining is not None
+                and remaining != self.pages_remaining - 1
+            ):
+                raise ValueError("Changed remaining page count")
+            self.pages_remaining = remaining if cost.get("bounded") else None
         fragment = value["fragment"]
         self.fragments.append(fragment)
         self.offset += len(fragment)

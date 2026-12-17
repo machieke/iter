@@ -1,0 +1,36 @@
+{
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 6442450944,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "start": {
+    "start_utc": "2026-12-17T11:16:03.977672+00:00",
+    "start_epoch": 1797506163.9776723,
+    "baseline": "dd64bfd911abd0a980b080f712ff104167f90775",
+    "head": "dd64bfd911abd0a980b080f712ff104167f90775",
+    "status": "?? iter-cycle-18-codex-instructions.md\n",
+    "output_root": "/data/iter-cycle18-20261217",
+    "free_disk_bytes": 405036613632,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "neural_deadline_epoch": 1797520563.9776723,
+  "numerical_deadline_epoch": 1797534963.9776723,
+  "verification_reserve_seconds": 1200,
+  "scope": "Registered experiment processes; static editing/reporting separately unmetered; zero fits or paid compute"
+}

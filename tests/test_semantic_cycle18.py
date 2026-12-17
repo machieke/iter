@@ -1,0 +1,179 @@
+"""Protocol and admission risks introduced by Cycle 18; authored controls only."""
+
+import json
+import threading
+import time
+
+import pytest
+from perception.answer_transport import AnswerConsumer, encoded
+from perception.answer_workflow import Delivery, Lifecycle, Workflow
+from perception.atomspace import AtomSpace
+from perception.contracts import Message
+from perception.integrated_profile import load_profile, publish_profile
+from perception.readiness import classify, wait
+from perception.storage import SQLiteStore
+from experiments.semantic.cycle14_oracles import serialize
+from experiments.semantic.cycle14_runtime import RUNTIME
+from experiments.semantic.cycle18_common import configuration
+
+
+def test_sql_done_native_pending_waits_without_holding_owner_lock(tmp_path):
+    store = SQLiteStore(tmp_path / "queue.sqlite3")
+    msg = Message("m", "fixture", "author", "0", "She repaired the pump.", "c")
+    store.enqueue(msg)
+    with store.connection:
+        store.connection.execute("UPDATE jobs SET status='done'")
+    work = ["Work", "o", "v", "revise-context", "contract", 0]
+    with AtomSpace(tmp_path / "native", RUNTIME) as space:
+        space.apply(
+            "fixture",
+            [
+                ["Message", "m", "c", "author", "0", msg.content, 0],
+                ["Occurrence", "o", "m", [[0, 3]], "She", ["PRON"]],
+                ["Proposal", "cv", "CONTEXT_VERSION", "c", [], "ACTIVE_INPUT"],
+                ["Active", "cv"],
+                ["Active", "profile"],
+                work,
+            ],
+        )
+
+        def finish():
+            time.sleep(0.12)
+            space.apply("finish-revision", [], [work])
+
+        t = threading.Thread(target=finish)
+        t.start()
+        began = time.monotonic()
+        rows, pending, receipt = wait(
+            store,
+            space,
+            "c",
+            dict(id="profile"),
+            dict(wait_seconds=1, required_message="m"),
+            began + 4,
+        )
+        t.join()
+        assert receipt["ready"] and not pending and receipt["probes"] >= 2
+        assert 0.12 <= time.monotonic() - began < 2
+        assert rows[0]["status"] == "done"
+        with store.connection:
+            store.connection.execute("UPDATE jobs SET status='failed'")
+        assert (
+            wait(
+                store,
+                space,
+                "c",
+                dict(id="profile"),
+                dict(wait_seconds=3),
+                time.monotonic() + 4,
+            )[2]["status"]
+            == "FAILED"
+        )
+    store.close()
+
+
+def test_readiness_omission_failure_cancellation_and_version_controls():
+    jobs = [
+        dict(job_id="new", status="done", source_version="v2"),
+        dict(job_id="old", status="cancelled", source_version="v1"),
+    ]
+    assert classify(jobs, [], required_message="new")["ready"]
+    assert not classify(jobs, [], required_message="old")["ready"]
+    assert not classify(jobs, [], omitted=1)["ready"]
+    assert not classify(jobs, [], coherent=False)["ready"]
+    assert not classify(jobs, [], expected_versions={"new": "v1"})["ready"]
+    assert not classify(jobs, [], profile_matches=False)["ready"]
+    jobs[0]["status"] = "failed"
+    assert classify(jobs, [])["status"] == "FAILED"
+
+
+def test_actual_escaped_pages_report_exact_cost_and_restart_rejects_cursor(tmp_path):
+    profile = load_profile(configuration(tmp_path))
+    words = [f'participant{i}é😀\\"~0' for i in range(40)]
+    text = "repair " + " ".join(words)
+    msg = Message("m", "fixture", "author", "0", text, "c")
+    labels = dict(
+        events=[
+            dict(
+                trigger=[0, 6],
+                arguments=[
+                    dict(head=[text.index(w), text.index(w) + len(w)], role="ARG0")
+                    for w in words
+                ],
+            )
+        ]
+    )
+    with AtomSpace(tmp_path / "native", RUNTIME) as space:
+        publish_profile(space, profile)
+        serialize(space, msg, labels)
+        before = space.atoms()
+        reader = AnswerConsumer()
+        pages = []
+        options = dict(conversation_id="c", page_cost=True)
+        for _ in range(64):
+            page = space.answer_page(options)
+            pages.append(page)
+            assert len(encoded(page)) <= 5000
+            reader.accept(encoded(page))
+            if reader.current:
+                break
+            options.update(
+                cursor=reader.verification_cursor
+                if reader.done
+                else reader.next_cursor,
+                verify=reader.done,
+            )
+        assert reader.current and len(pages) > 3
+        assert [p["page_cost"]["remaining"] for p in pages[:-1]] == list(
+            reversed(range(len(pages) - 1))
+        )
+        assert space.atoms() == before
+        cursor = reader.verification_cursor
+    with AtomSpace(tmp_path / "native", RUNTIME) as space:
+        assert (
+            space.answer_page(
+                dict(conversation_id="c", cursor=cursor, verify=True, page_cost=True)
+            )["status"]
+            == "STALE_CURSOR"
+        )
+
+
+def test_final_send_reservation_and_pending_fresh_snapshot_are_explicit():
+    workflow = Workflow(
+        [dict(action="jobs", wait=True), dict(action="answers"), dict(action="send")],
+        dict(conversation_id="c"),
+        "m",
+        call_cap=2,
+    )
+    call, _, _ = workflow.next()
+    value = dict(
+        result=dict(
+            jobs=[dict(job_id="m", status="running")],
+            readiness=dict(
+                contract="semantic-readiness-v18", ready=False, status="INCOMPLETE"
+            ),
+        )
+    )
+    workflow.receive(
+        dict(
+            messages=[
+                dict(role="tool", tool_call_id=call["id"], content=json.dumps(value))
+            ]
+        ),
+        1,
+    )
+    _, name, args = workflow.next()
+    terminal = json.loads(args["content"])
+    assert (
+        name == "send"
+        and terminal["final"]
+        and terminal["status"] == "INCOMPLETE"
+        and terminal["mandatory_remaining"] == 2
+    )
+    assert terminal["resume"]["revalidation_required"]
+    d = Delivery(dict(conversation_id="c"), "m")
+    d.reader.current = True
+    d.reader.semantic_complete = False
+    assert d.terminal(True)["status"] == "INCOMPLETE"
+    with pytest.raises(ValueError, match="evaluation labels"):
+        Lifecycle([dict(input={}, query={}, expected=[])])

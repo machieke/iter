@@ -188,7 +188,10 @@ def tool(config, action, options, deadline):
         )
     read = NativeReadback(space)
     page = {}
-    if action in {"refine", "cancel"} and requested_id(config) != profile["id"]:
+    readiness18 = os.getenv("ITER_RUNTIME_V18") == "1"
+    if (
+        action in {"refine", "cancel"} or readiness18 and action in {"jobs", "answers"}
+    ) and requested_id(config) != profile["id"]:
         return dict(
             status="UNAVAILABLE_CONFIGURATION",
             reason="Requested profile differs from executed native profile",
@@ -200,7 +203,7 @@ def tool(config, action, options, deadline):
         try:
             # Opt-in common consumer barrier: only requested-context jobs, with
             # all polling charged inside the tool's existing deadline.
-            if action == "jobs" and options.get("wait_seconds"):
+            if not readiness18 and action == "jobs" and options.get("wait_seconds"):
                 until = min(
                     deadline - 1.0,
                     time.monotonic()
@@ -227,12 +230,20 @@ def tool(config, action, options, deadline):
                     seconds=time.monotonic() - wait_started,
                     polls=polls,
                 )
-            records = store.connection.execute(
-                "SELECT m.id,m.payload,j.status,j.error FROM messages m JOIN jobs j ON m.id=j.message_id WHERE m.conversation=? ORDER BY m.seq LIMIT 256",
-                (context,),
-            ).fetchall()
-            if options.get("message_id"):
-                records = [r for r in records if r["id"] == options["message_id"]]
+            if readiness18:
+                from .readiness import wait as wait_ready
+
+                records, pending_revision, readiness = wait_ready(
+                    store, space, context, profile, options, deadline
+                )
+                trace(config, phase="readiness_wait_v18", action=action, **readiness)
+            else:
+                records = store.connection.execute(
+                    "SELECT m.id,m.payload,j.status,j.error FROM messages m JOIN jobs j ON m.id=j.message_id WHERE m.conversation=? ORDER BY m.seq LIMIT 256",
+                    (context,),
+                ).fetchall()
+                if options.get("message_id"):
+                    records = [r for r in records if r["id"] == options["message_id"]]
             if not records:
                 raise ValueError("No queued message in requested context")
             if action == "cancel":
@@ -333,6 +344,62 @@ def tool(config, action, options, deadline):
                 ]
                 if pending_revision:
                     result.update(status="PENDING_REVISION", semantic_complete=False)
+            if readiness18:
+                from .readiness import classify, observe, signature
+
+                final_rows, pending_revision, final_observation = observe(
+                    store, space, context, profile, options
+                )
+                coherent = final_observation["coherent"] and signature(
+                    records
+                ) == signature(final_rows)
+                matches = final_observation["profile_matches"] and all(
+                    v["profile_id"] == profile["id"]
+                    for v in values
+                    if v["status"] == "done"
+                )
+                ready = classify(
+                    values,
+                    pending_revision,
+                    omitted=final_observation["omitted"],
+                    coherent=coherent,
+                    profile_matches=matches,
+                    required_message=options.get("required_message"),
+                    expected_versions=options.get("expected_versions"),
+                )
+                ready.update(
+                    state_revision=final_observation["state_revision"],
+                    context_revision=final_observation["context_revision"],
+                    profile_id=profile["id"],
+                    wait_seconds=readiness["wait_seconds"],
+                    probes=readiness["probes"] + 1,
+                )
+                result.update(
+                    readiness=ready,
+                    semantic_complete=ready["ready"] and action != "cancel",
+                    pending_revisions=[
+                        dict(message=mid, occurrence=work[1], revision=work[5])
+                        for mid, work in pending_revision
+                    ],
+                )
+                # Versioned readiness responses keep every bounded job identity,
+                # active source/profile and error. Historical profile records
+                # remain in the explicitly bounded top-level source_profiles.
+                result["jobs"] = [
+                    {
+                        k: v[k]
+                        for k in (
+                            "job_id",
+                            "status",
+                            "source_version",
+                            "profile_id",
+                            "error",
+                        )
+                    }
+                    for v in values
+                ]
+                if not ready["ready"]:
+                    result["status"] = ready["status"]
         finally:
             store.close()
     elif action == "status":
@@ -344,7 +411,33 @@ def tool(config, action, options, deadline):
             profile["effective"].get("contracts", {}).get("answers")
             == "native-answers-v16"
         ):
-            return space.answer_page(dict(options, conversation_id=context))
+            before_ready = None
+            if readiness18 and options.get("verify"):
+                from .readiness import observe
+
+                store = SQLiteStore(config_path(config, "database"), timeout=0.1)
+                try:
+                    _, _, before_ready = observe(store, space, context, profile, {})
+                finally:
+                    store.close()
+            result = space.answer_page(dict(options, conversation_id=context))
+            if readiness18 and result.get("status") == "CURRENT":
+                from .readiness import observe
+
+                store = SQLiteStore(config_path(config, "database"), timeout=0.1)
+                try:
+                    _, _, ready = observe(store, space, context, profile, {})
+                finally:
+                    store.close()
+                coherent = (
+                    before_ready is not None
+                    and before_ready["state_revision"] == ready["state_revision"]
+                )
+                result.update(
+                    semantic_complete=ready["ready"] and coherent,
+                    readiness_revision=ready["state_revision"],
+                )
+            return result
         from .native_answers import answers
 
         result = answers(space, context)
@@ -422,6 +515,14 @@ def tool(config, action, options, deadline):
         ):
             result["jobs"].pop()
             result["jobs_omitted"] += 1
+        if result["jobs_omitted"] and "readiness" in result:
+            result["readiness"].update(
+                ready=False,
+                semantic_complete=False,
+                omitted=result["jobs_omitted"],
+                status="INCOMPLETE",
+            )
+            result.update(semantic_complete=False, status="INCOMPLETE")
     return response
 
 
