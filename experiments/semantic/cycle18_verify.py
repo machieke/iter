@@ -297,6 +297,11 @@ def assets(output):
     )
     for package, version in environment["packages"].items():
         assert importlib.metadata.version(package) == version, package
+    helper = environment["system_helper_python"]
+    assert (
+        subprocess.check_output([helper["command"], "--version"], text=True).strip()
+        == helper["version"]
+    )
     for name, digest in environment["parser_files_sha256"].items():
         assert sha(Path(environment["parser_root"]) / name) == digest, name
     assert (
