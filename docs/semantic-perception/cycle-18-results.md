@@ -1,6 +1,6 @@
 # Cycle 18 results
 
-The frozen experiment completes **6/6 R18 core runs** and **1/2 S18 lifecycle journeys**. Gates: **4 pass, 4 fail, 2 blocked**. R18 is not qualified under the conjunctive runtime rule. The retained runtime is R17/R2. S18 remains ineligible; the selected v16 reference-composition semantics remain the baseline. S17 is not promoted. Defaults and permanent identity promotion remain off.
+The frozen experiment completes **6/6 R18 core runs** and **1/2 S18 lifecycle journeys**. Gates: **5 pass, 4 fail, 1 blocked**. R18 is not qualified under the conjunctive runtime rule. The retained runtime is R17/R2. S18 remains ineligible; the selected v16 reference-composition semantics remain the baseline. S17 is not promoted. Defaults and permanent identity promotion remain off.
 
 Freeze: `c168f167c8e229e222ea2f87c477fd0002346336`. R17 is the exact nominated R2 runtime `7a644b41992754ddc765b4db7782cd72fb43cf43` with the original frozen consumer/harness. R18 production variant 2 is pinned separately at `ed1c46c3548ff64415d3875f3815d503f4a4cb5b`; it preserves the v16 semantic profile. S17 control and S18 use the common new production consumer. No encoder/parser/model, fitting, role-vocabulary or global-selection changes were made.
 

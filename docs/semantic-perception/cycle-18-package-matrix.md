@@ -10,7 +10,7 @@ Engineering delivery and research qualification are separate. A completed bounde
 | WP04 existing independent-review pilot | Mechanical import path verified; zero genuine reviews | Import protocol and annotation blocker |
 | Actual-main acceptance | All planned cells retained with attempt validity and separate delivery outcomes | Main results and costs |
 | Fresh verification | Full suite passing tests: 403; outcomes remain explicit | Validation and resource ledger |
-| Publication | BLOCKED_PUBLICATION | Publication receipt, manifest and reproduction guide |
+| Publication | PASS | Publication receipt, manifest and reproduction guide |
 
 | Gate | Outcome | Assessment |
 |---|---|---|
@@ -23,9 +23,9 @@ Engineering delivery and research qualification are separate. A completed bounde
 | G7 — Two of two contextual journeys | FAIL | S18 completes 1/2 required lifecycle journeys. |
 | G8 — Regression and reproduction | PASS | Fresh full suite, 48/54 component controls, model/parser hashes, fresh/evicted inference, native parity and fault/replay checks. |
 | G9 — Independent evidence BLOCKED_ANNOTATION if unavailable | BLOCKED_ANNOTATION | Zero independently reviewed messages and zero reviewed sequences; marked mechanical fixtures are not reviews. |
-| G10 — Publication integrity | BLOCKED_PUBLICATION | Frozen hashes, retained attempts, resource/cleanup accounting, artifact manifest and matching local/Git/API publication receipt. |
+| G10 — Publication integrity | PASS | Frozen hashes, retained attempts, resource/cleanup accounting, artifact manifest and matching local/Git/API publication receipt. |
 
-Counts: 4 passing, 4 failed, 2 blocked gates. R18 qualification: `False`. S18 qualification: `False`. Retained semantics: selected v16 reference-composition. Defaults and permanent promotion remain off.
+Counts: 5 passing, 4 failed, 1 blocked gates. R18 qualification: `False`. S18 qualification: `False`. Retained semantics: selected v16 reference-composition. Defaults and permanent promotion remain off.
 
 The combined exposed withdrawal timeout and frozen S18 clarification failure remain native worker failures even though narrower recovery controls pass. The latter preserves five completed prefixes, one failed checkpoint and eighteen unexecuted checkpoints. Honest INCOMPLETE messages remain delivery failures. Missing new S18 metadata in S17 is distinct from incorrect candidate sets or source versions. A fresh checkout with shared installed assets is not an independent installation.
 
