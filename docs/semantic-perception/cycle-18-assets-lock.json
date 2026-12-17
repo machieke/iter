@@ -1,0 +1,285 @@
+{
+  "profiles": {
+    "R18": {
+      "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "effective": {
+        "schema_version": 4,
+        "name": "cycle16-reference-composition",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": true,
+          "contextual_references": true
+        }
+      }
+    },
+    "S17": {
+      "id": "executed-profile-v17:358a9f0311906ee985b92e092ee32e97aedf55c30d3b980332f209550288ab16",
+      "effective": {
+        "schema_version": 5,
+        "name": "cycle17-contextual-revision",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": true,
+          "contextual_references": true,
+          "revision": "contextual-revision-v17"
+        }
+      }
+    },
+    "S18": {
+      "id": "executed-profile-v18:e839c190fa593cea40674ccbf1adf026d4e8b64d2f211b4268eed7526f5968b3",
+      "effective": {
+        "schema_version": 6,
+        "name": "cycle18-coordinated-referents",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": true,
+          "contextual_references": true,
+          "revision": "contextual-revision-v17",
+          "admission": "coordinated-referents-v18",
+          "admission_revision": 2
+        }
+      }
+    },
+    "R17": {
+      "id": "executed-profile-v16:8c38a6f1466ca61e22d9414bf52c54be78ca5e0c15129f6aca38f27b82092196",
+      "effective": {
+        "schema_version": 4,
+        "name": "cycle16-reference-composition",
+        "pipeline": {
+          "selection": "high-recall",
+          "span_budget": 512,
+          "selector": "greedy",
+          "selected_budget": 64,
+          "selection_factor": 0.25,
+          "composition": "joint",
+          "identity_policy": "selected",
+          "antecedent_limit": 16,
+          "relation_policy": "global",
+          "neighborhood_budget": 256,
+          "neighborhood_fanout": 16,
+          "policy": "fifo",
+          "feedback": true,
+          "use_priors": false,
+          "predicate_features": "linear"
+        },
+        "role_local": {
+          "selector": "syntax",
+          "budget": 64,
+          "scorer": "frozen",
+          "assignment": "joint"
+        },
+        "encoder": {
+          "max_tokens": 512,
+          "overlap": 64,
+          "width": 1024,
+          "layer": "24",
+          "pooling": "mean-prefix",
+          "model": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "normalization": "l2-after-pooling",
+          "precision": "float32",
+          "transform_id": "original",
+          "token_cache_bytes": 134217728,
+          "max_source_tokens": 8192
+        },
+        "artifacts": {
+          "selector": {
+            "sha256": "c9a42fa984dabc54db9a998daf863e989d4f4946aee209abfbb061becf30bf81"
+          },
+          "predicate": {
+            "sha256": "f2b16d78b3c868304e9b805f73bfdf5091a8f4486dfd2ca381c49091461d1345"
+          },
+          "encoder": {
+            "sha256": "1645c568d2f09eaebe3ba617f7e0ce204286eb8f3894378f165137dddc138ee5"
+          }
+        },
+        "contracts": {
+          "roles": "frame-roles-v16",
+          "answers": "native-answers-v16",
+          "binding": "composition-binding-v16",
+          "shared_arguments": true,
+          "contextual_references": true
+        }
+      }
+    }
+  },
+  "encoder_files": {
+    "config.json": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+    "pytorch_model.bin": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    "tokenizer.json": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "tokenizer_config.json": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+  },
+  "parser": {
+    "package": "en-core-web-sm",
+    "version": "3.8.0"
+  },
+  "raw_score_controls": {
+    "features_sha256": "e1c31805b1d3f4143d0cc2b2e4336e96ea3c1d694c5ae444c1d863731aa2bec8",
+    "model_sha256": "0060af10e940c4d53f3d194d366a1aa9dad2b2cc843b9631437a8fe83a28ef55",
+    "tolerance": 1e-10
+  },
+  "padding_tolerance": 1e-05,
+  "unchanged_modules": {
+    "perception/role_evidence.py": "ccbc133ca9ea0dd329c9d2446144518ac12be0649d5406a320925a56cf9ee098",
+    "perception/role_decisions.py": "330e6fda994d61dd0eae9803ab69800898a0b9b1b9fe5957a7b24d6386a96673",
+    "perception/semantic_selection.py": "24a6644ab0bfdf75be01a3c06304ca162ca19a4eb86f681354d19c4babd82f71",
+    "perception/identity_ranking.py": "e45be3f89ec2ebbb349dae57b08e7fab2d9d3b3498c5906089d42582a9f6c8e5",
+    "perception/relation_evidence.py": "6a32b30112a71f3f0fada2c0a9469d6693fd949eefff134c26591e837f30e8e3",
+    "perception/lazy_encoder.py": "2dee0c9d1427d99615974f0ef958a61e40e24d50e2ddb09c7e2c08c4cbc2b81a",
+    "perception/registration_lattice.py": "62f04efd967d6274214c858c8af6812e8a61bc76162740d274097bb75604580c",
+    "perception/atom_lattice.py": "f696461a8431527827e5b482a4dc47838fbd696e9f0875d8191f19873e930045"
+  },
+  "installed_environment": "Reused .venv-semantic and pinned assets; no independent installation"
+}

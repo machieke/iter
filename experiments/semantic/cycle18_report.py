@@ -161,6 +161,19 @@ def worker(path):
             inventories.append(
                 dict(
                     occurrence=expected["occurrence"],
+                    expected_inventory=want,
+                    actual_inventory=have,
+                    expected_order=expected.get("eligible_order"),
+                    expected_versions=expected["versions"],
+                    actual_versions=retrieved,
+                    exclusions=[
+                        r
+                        for r in actual.get("retrieved", [])
+                        if r.get("reason") != "ELIGIBLE"
+                    ],
+                    exclusion_count=actual.get("exclusion_count"),
+                    eligible_lower_bound=actual.get("eligible_lower_bound"),
+                    scan_source_versions=actual.get("scan_source_versions"),
                     exact_set=set(want) == set(have),
                     order=(have == expected["eligible_order"])
                     if "eligible_order" in expected
@@ -171,7 +184,11 @@ def worker(path):
                         retrieved.get(o) == expected["versions"].get(o) for o in have
                     ),
                     accepted_match=actual.get("antecedent") == expected["accepted"],
+                    accepted=actual.get("antecedent"),
+                    expected_accepted=expected["accepted"],
                     conflict_match=actual.get("conflict") == expected["conflict"],
+                    conflict=actual.get("conflict"),
+                    expected_conflict=expected["conflict"],
                     admission_complete=actual.get("admission_complete"),
                     expected_complete=expected["admission_complete"],
                     eligible_count=actual.get("eligible_count"),
