@@ -178,6 +178,24 @@ def controls(output):
     assert check(row["native"], row["expected"], row["alternatives"])["correct"]
     result = mutations(row["native"], row["expected"], row["alternatives"])
     assert all(r["rejected"] for r in result)
+    # Re-score retained native outputs; this starts no native service or inference.
+    from .cycle8_corpus import sha
+
+    case = next(
+        c
+        for c in json.loads(
+            Path("docs/semantic-perception/cycle-18-fixture-lock.json").read_text()
+        )["development"]
+        if c["name"] == "dev-inventory"
+    )
+    expected = {r["id"]: r for r in case["messages"]}
+    source = ROOT / "diagnostic-6-inventory-recovery/checkpoints.json"
+    rescored = []
+    for saved in json.loads(source.read_text()):
+        spec = expected[saved["input"]]
+        outcome = check(saved["view"], spec["expected"], spec["alternatives"])
+        assert outcome["correct"]
+        rescored.append(dict(input=saved["input"], outcome=outcome))
     from . import cycle16_verify as old
 
     old.negative_controls(out / "legacy")
@@ -186,6 +204,10 @@ def controls(output):
         dict(
             status="PASS",
             new_controls=result,
+            retained_native_views_rescored=rescored,
+            retained_view_sha256=sha(source),
+            evaluator_sha256=sha("experiments/semantic/cycle18_check.py"),
+            no_new_native_diagnostic=True,
             legacy=json.loads((out / "legacy/results.json").read_text()),
         ),
     )
