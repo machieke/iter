@@ -27,7 +27,7 @@ TMPDIR=/data/NEW-ROOT/tmp .venv-semantic/bin/python -m experiments.semantic.cycl
 TMPDIR=/data/NEW-ROOT/tmp .venv-semantic/bin/python -m experiments.semantic.cycle18_packages --phase verification
 ```
 
-These commands supervise each child themselves. The worker driver runs both new-variant arms, the S17 exposed comparator, R17/R18/S17 legacy controls, and the 54-source component regression. Final S18 development, exposed and legacy results and the 48-source development component comparison are retained from development under identical production/profile/fixture/evaluator bytes. The reuse record identifies exact agreement and exposure.
+These commands supervise each child themselves. The worker driver runs the final S17 development control, both new-variant arms, the two original S17 exposed cohorts, R17/R18/S17 legacy controls, and the 54-source component regression. Final S18 development, exposed and legacy results and the 48-source development component comparison are retained from development under identical production/profile/fixture/evaluator bytes. The reuse record identifies exact agreement and exposure. The first combined exposed S18 run failed after 37 correct checkpoints; preserve that failure. Its first thirty checkpoints supply the original development cohort, and a separate thirty-prefix variant run repeats seven observed prefixes and supplies the remaining twenty-three. These are sixty distinct checkpoints, not sixty-seven.
 
 The main driver executes exactly fourteen runs in the locked counterbalanced order. Individual entry points are `cycle18_agent --root OUTPUT --profile R18|S18 --scenario ordinary|correction|journey-recovery|journey-concurrent`; correction also uses `--warm`. R17 uses unchanged `cycle17_agent --profile R` from its detached checkout. All use real `iter.metta !(main)`, four CPUs 4–7, two owned busy processes and deterministic local transport. Startup, admitted warmup, helpers, waits, reconstruction, verification, final send and clean exit count toward 240 charged seconds. Core/journey limits are 16/24 calls, five seconds per helper and 5,000 characters per serialized answer envelope. OS caches and external host load are uncontrolled. This is an engineering workflow test, not autonomous LLM planning or general language-quality validation.
 
@@ -39,6 +39,7 @@ After all experiment processes have stopped, regenerate numerical reports and re
 
 ```sh
 .venv-semantic/bin/python -m experiments.semantic.cycle18_report
+.venv-semantic/bin/python -m experiments.semantic.report_cycle18_comparisons
 .venv-semantic/bin/python -m experiments.semantic.report_cycle18_resources
 ```
 
