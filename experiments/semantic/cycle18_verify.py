@@ -171,10 +171,11 @@ def inventory(output):
 def controls(output):
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
-    rows = json.loads((ROOT / "development-new-S18/results.json").read_text())[
+    rows = json.loads((ROOT / "development-new-S18-repair/results.json").read_text())[
         "records"
     ]
     row = next(r for r in rows if r["case"] == "dev-nested:prefix-1")
+    assert check(row["native"], row["expected"], row["alternatives"])["correct"]
     result = mutations(row["native"], row["expected"], row["alternatives"])
     assert all(r["rejected"] for r in result)
     from . import cycle16_verify as old

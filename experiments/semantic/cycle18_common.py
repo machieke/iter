@@ -39,6 +39,8 @@ def source_hashes():
         Path("utils.py"),
         Path("utils.metta"),
         Path("iter.metta"),
+        Path("transformations/semantic.py"),
+        Path("tools/send.py"),
     ]
     return {str(p): sha(p) for p in paths}
 
