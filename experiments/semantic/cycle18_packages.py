@@ -6,6 +6,7 @@ from .cycle18_accept import execute, verify_r17
 
 
 WORKERS = [
+    ("acceptance-development-S17", "S17", "development"),
     ("acceptance-new-S17", "S17", "acceptance"),
     ("acceptance-new-S18", "S18", "acceptance"),
     ("acceptance-exposed-development-S17", "S17", "exposed-development"),
