@@ -1,0 +1,78 @@
+{
+  "root": "/data/iter-cycle19-20261221",
+  "start_utc": "2026-12-21T22:49:10.704337+00:00",
+  "inference_deadline_utc": "2026-12-22T02:49:10.704337+00:00",
+  "normal_inference_cutoff_utc": "2026-12-22T02:29:10.704337+00:00",
+  "numerical_deadline_utc": "2026-12-22T06:49:10.704337+00:00",
+  "limits": {
+    "primary_inference_hours": 4,
+    "cache_numerical_hours": 8,
+    "aggregate_rss_bytes": 17179869184,
+    "new_artifact_bytes": 6442450944,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_sampling_gap_seconds": 5,
+    "inference_threads": 2,
+    "api_budget_usd": 0,
+    "paid_gpu_budget_usd": 0
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "main_cpu_set": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "main_load_processes": 2,
+  "diagnostics": [
+    {
+      "slot": 1,
+      "name": "baseline-fresh-withdrawal",
+      "purpose": "Exact old variant original-withdrawal sequence through target withdrawal in clean native state."
+    },
+    {
+      "slot": 2,
+      "name": "baseline-accumulated-withdrawal",
+      "purpose": "Exact first 38 old combined-history prefixes through target withdrawal, preserving scheduled restarts."
+    },
+    {
+      "slot": 3,
+      "name": "reference-contract-faults",
+      "purpose": "Current role/local coexistence, conflicts, missing/stale/same-version changes and guarded uncertain publication."
+    },
+    {
+      "slot": 4,
+      "name": "admission-ordering",
+      "purpose": "Bounded actual-channel intake before tool, immutable payload acknowledgement and readiness separation."
+    },
+    {
+      "slot": 5,
+      "name": "withdrawal-repair",
+      "purpose": "If tracing justifies repair, verify same pre-withdrawal transaction with preserved deadlines and evidence; otherwise unused."
+    },
+    {
+      "slot": 6,
+      "name": "justified-follow-up",
+      "purpose": "One predeclared targeted follow-up after earlier diagnostic evidence; otherwise unused."
+    }
+  ],
+  "diagnostic_timeout_seconds": 900,
+  "runtime_candidates": 2,
+  "main_rehearsals": [
+    "journey-concurrent",
+    "journey-local"
+  ],
+  "main_acceptance_runs": 15,
+  "history_confirmations": 2,
+  "history_package_seconds": 1800,
+  "checkpoint_seconds": 180,
+  "selection": "Functional qualification within unchanged budgets; performance separate. R19 requires valid comparisons and all integrity gates applicable to changed shared runtime."
+}
