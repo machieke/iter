@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import time
+import subprocess
 from pathlib import Path
 
 
@@ -12,7 +13,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True)
     parser.add_argument("--accumulated", action="store_true")
+    parser.add_argument("--paired", action="store_true")
     args = parser.parse_args()
+    if args.paired:
+        root = Path(args.output).resolve()
+        root.mkdir(exist_ok=False)
+        statuses = []
+        for name in ["fresh", "accumulated"]:
+            command = [
+                sys.executable,
+                str(Path(__file__).resolve()),
+                "--output",
+                str(root / name),
+            ]
+            if name == "accumulated":
+                command.append("--accumulated")
+            statuses.append(subprocess.run(command).returncode)
+        (root / "paired-outcomes.json").write_text(json.dumps(statuses) + "\n")
+        raise SystemExit(any(statuses))
     # This observer is invoked by absolute path with the old checkout as cwd.
     # All production/evaluator imports and worker subprocesses use that checkout.
     sys.path.insert(0, os.getcwd())
