@@ -125,9 +125,14 @@ def load_profile(config):
             raise ValueError("CONFIGURATION: integer bound required")
     location = config_path(config, "integrated_profile").resolve()
     requested = json.loads(location.read_text())
-    cycle18 = requested.get("schema_version") == 6 and str(
+    cycle19 = requested.get("schema_version") == 7 and str(
         requested.get("name", "")
-    ).startswith("cycle18-")
+    ).startswith("cycle19-")
+    cycle18 = (
+        cycle19
+        or requested.get("schema_version") == 6
+        and str(requested.get("name", "")).startswith("cycle18-")
+    )
     cycle17 = (
         cycle18
         or requested.get("schema_version") == 5
@@ -154,9 +159,12 @@ def load_profile(config):
                 "contextual_references",
             }
             | ({"revision"} if cycle17 else set())
-            | ({"admission", "admission_revision"} if cycle18 else set()),
+            | ({"admission", "admission_revision"} if cycle18 else set())
+            | ({"reference"} if cycle19 else set()),
         )
         c = requested["contracts"]
+        if cycle19 and c["reference"] != "native-reference-v19":
+            raise ValueError("CONFIGURATION: unknown native reference contract")
         if cycle18 and (
             c["admission"] != "coordinated-referents-v18"
             or c["admission_revision"] != 2
@@ -299,7 +307,9 @@ def load_profile(config):
     for key, entry in effective["artifacts"].items():
         entry.pop("path")
     profile_id = identity(
-        "executed-profile-v18"
+        "executed-profile-v19"
+        if cycle19
+        else "executed-profile-v18"
         if cycle18
         else "executed-profile-v17"
         if cycle17

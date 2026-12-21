@@ -6,6 +6,7 @@ Unknown future page sizes remain unknown; a reservation never implies readiness.
 """
 
 import json
+import os
 from .answer_transport import AnswerConsumer
 
 
@@ -25,21 +26,47 @@ class Delivery:
         self.last_readiness = None
         self.pending = None
         self.failure = None
+        self.expected_admission = None
 
     def progress(self, text):
         value = json.loads(response_json(text)).get("result", {})
         self.jobs = {j["job_id"]: j["status"] for j in value.get("jobs", [])}
         r = value.get("readiness", {})
         self.last_readiness = r
+        admission = value.get("admission", {})
         self.failure = (
-            "Missing or incompatible readiness receipt"
+            "Admission acknowledgement mismatch"
+            if admission.get("status") == "ADMISSION_MISMATCH"
+            else "Missing or incompatible readiness receipt"
             if r.get("contract") != "semantic-readiness-v18"
             else r.get("status")
             if r.get("status") in {"FAILED", "UNAVAILABLE_PROFILE"}
             else None
         )
+        admission_ok = True
+        if os.getenv("ITER_RUNTIME_V19") == "1" and self.target is not None:
+            admission_ok = bool(
+                admission.get("contract") == "channel-admission-v19"
+                and admission.get("admitted")
+                and admission.get("message") == self.target
+            )
+            if self.expected_admission is not None:
+                admission_ok = (
+                    admission_ok
+                    and admission.get("fingerprint") == self.expected_admission
+                )
+            target = next(
+                (j for j in value.get("jobs", []) if j["job_id"] == self.target), {}
+            )
+            if target.get("status") == "done":
+                admission_ok = admission_ok and target.get(
+                    "source_version"
+                ) == admission.get("source_version")
+            if admission.get("admitted") and not admission_ok:
+                self.failure = "Admission acknowledgement mismatch"
         self.ready = bool(
-            r.get("contract") == "semantic-readiness-v18"
+            admission_ok
+            and r.get("contract") == "semantic-readiness-v18"
             and r.get("ready")
             and self.jobs.get(self.target) == "done"
             and not value.get("jobs_omitted")
@@ -231,6 +258,8 @@ class Workflow:
             continuation=continuation,
             readiness=readiness,
         )
+        if os.getenv("ITER_RUNTIME_V19") == "1" and action in {"jobs", "refine"}:
+            options["admission_channel"] = self.channel
         self.issued.append(call)
         if action == "send":
             value = self.delivery.terminal(
@@ -349,6 +378,12 @@ class Lifecycle:
         self.on_ingress, self.on_delivery = on_ingress, on_delivery
         self.restart, self.reject_stale = restart, reject_stale
         self.delivery = Delivery(self.query, stages[self.phase]["input"]["message_id"])
+        if os.getenv("ITER_RUNTIME_V19") == "1":
+            from .admission import expected
+
+            self.delivery.expected_admission = expected(
+                stages[self.phase]["input"], self.channel
+            )
         self.issued, self.deliveries, self.errors, self.decisions = [], [], [], []
         self.seen = set()
         self.first_query = self.finished = self.restart_requested = self.did_restart = (
@@ -383,6 +418,13 @@ class Lifecycle:
             self.stages[self.phase]["input"]["message_id"],
             max(0, 1 - self.total_retries),
         )
+
+        if os.getenv("ITER_RUNTIME_V19") == "1":
+            from .admission import expected
+
+            self.delivery.expected_admission = expected(
+                self.stages[self.phase]["input"], self.channel
+            )
 
     def receive(self, payload, elapsed):
         self.elapsed = elapsed
@@ -491,6 +533,13 @@ class Lifecycle:
                 )
                 if self.old_cursor and self.phase == len(self.stages) - 1
                 else self.delivery.answer_options()
+            )
+        if os.getenv("ITER_RUNTIME_V19") == "1" and action == "jobs":
+            from .admission import expected
+
+            options["admission_channel"] = self.channel
+            options["expected_admission"] = expected(
+                self.stages[self.phase]["input"], self.channel
             )
         call = dict(
             id="call-" + str(len(self.issued)),

@@ -339,18 +339,49 @@ def prepare(pipeline, message, work, budget):
         )
     elif len(choices) == 1 and detail["admission_complete"]:
         antecedent = next(iter(choices))
-        refs = pipeline.space.query(
-            ["Reference", antecedent, V("r"), "ROLE_HEAD_ONLY", V("m")], V("r"), 17
-        )
-        if len(set(refs)) != 1:
-            raise ValueError("REVISION_REFERENCE: ambiguous antecedent native identity")
-        participant = refs[0]
-        detail.update(
-            participant=participant,
-            antecedent=antecedent,
-            status="SUPPORTED_CONTEXTUAL_REFERENCE",
-            reason="AUTHORIZED_REMAINING_JUSTIFICATIONS",
-        )
+        if getattr(pipeline, "contracts19", False):
+            from .native_reference import resolve, public
+
+            candidate = pipeline.space.query(
+                ["Occurrence", antecedent, V("m"), V("s"), V("t"), V("k")], limit=2
+            )
+            version = (
+                pipeline.version(candidate[0][2]) if len(candidate) == 1 else "MISSING"
+            )
+            resolution = resolve(pipeline, antecedent, version, message)
+            pipeline._reference_guards.extend(resolution["guards"])
+            detail["reference_contract"] = "native-reference-v19"
+            detail["reference_resolution"] = public(resolution)
+            detail["dependencies"] = sorted(
+                set(detail["dependencies"]) | set(resolution["dependencies"])
+            )
+            participant = resolution["referent"] or detail["original_participant"]
+            detail.update(
+                participant=participant,
+                antecedent=antecedent if resolution["referent"] else None,
+                status="SUPPORTED_CONTEXTUAL_REFERENCE"
+                if resolution["referent"]
+                else "UNRESOLVED_REFERENCE",
+                reason="AUTHORIZED_REMAINING_JUSTIFICATIONS"
+                if resolution["referent"]
+                else "NATIVE_REFERENCE_" + resolution["status"],
+                conflict=resolution["status"] == "CONFLICT",
+            )
+        else:
+            refs = pipeline.space.query(
+                ["Reference", antecedent, V("r"), "ROLE_HEAD_ONLY", V("m")], V("r"), 17
+            )
+            if len(set(refs)) != 1:
+                raise ValueError(
+                    "REVISION_REFERENCE: ambiguous antecedent native identity"
+                )
+            participant = refs[0]
+            detail.update(
+                participant=participant,
+                antecedent=antecedent,
+                status="SUPPORTED_CONTEXTUAL_REFERENCE",
+                reason="AUTHORIZED_REMAINING_JUSTIFICATIONS",
+            )
     elif len(choices) > 1:
         participant = detail["original_participant"]
         detail.update(
@@ -438,7 +469,12 @@ def prepare(pipeline, message, work, budget):
         )
         supporting = (
             paths
-            if len(choices) == 1 and detail["admission_complete"] and not blocked
+            if len(choices) == 1
+            and detail["admission_complete"]
+            and not blocked
+            and (
+                not getattr(pipeline, "contracts19", False) or detail.get("antecedent")
+            )
             else [(None, dict(dependencies=detail["dependencies"]))]
         )
         for path, data in supporting:
@@ -459,7 +495,17 @@ def prepare(pipeline, message, work, budget):
                         CONTRACT,
                     ],
                     ["Active", eid],
-                    *[["DependsOn", eid, v] for v in data["dependencies"]],
+                    *[
+                        ["DependsOn", eid, v]
+                        for v in sorted(
+                            set(data["dependencies"])
+                            | set(
+                                detail.get("reference_resolution", {}).get(
+                                    "dependencies", []
+                                )
+                            )
+                        )
+                    ],
                 ]
             )
     # Do not remove and add the same Active atom: native deltas add before remove.

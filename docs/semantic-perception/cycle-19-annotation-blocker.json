@@ -1,0 +1,42 @@
+{
+  "status": "BLOCKED_ANNOTATION",
+  "reviewed_messages": 0,
+  "reviewed_sequences": 0,
+  "actual_pilot": {
+    "groups": 30,
+    "standalone_messages": 20,
+    "sequences": 10,
+    "visible_turns": 168
+  },
+  "availability": {
+    ".semantic/cycle-14/annotation/blind-packet.jsonl": {
+      "available": true,
+      "sha256": "6e2299cc0726e573840c8f2054cbc6660366cd6a4922f4f8020575b7374ac670"
+    },
+    ".semantic/cycle-15/annotation-pilot/review-form.jsonl": {
+      "available": true,
+      "sha256": "11f447f4c5c63fa0bbbc9f4752ffc104b165d0b9301cc758c87811795fbb3527"
+    },
+    ".semantic/cycle-15/annotation-pilot/REVIEW_GUIDE.md": {
+      "available": true,
+      "sha256": "8eed32c37797a769b97efadee12050718d58c597fc2f72b7d2a4561516bf2dad"
+    },
+    ".semantic/cycle-15/annotation-pilot-coordinator-v2.zip": {
+      "available": true,
+      "sha256": "04add0503602c4ba31ac857c5734320419fdf5e90bd74c48087d1388cda70835"
+    },
+    ".semantic/cycle-15/annotation-pilot/review-provenance-template.json": {
+      "available": true,
+      "sha256": "3ff74f867890b09475dd42b6ac48c52bac023c23ea09a3faea87f80d6fbaa1dc"
+    },
+    ".semantic/cycle-15/annotation-pilot/adjudication-template.json": {
+      "available": true,
+      "sha256": "7c79725d1005349d1b7420514d1b4f65db433fddbcd066c76e9256e826d2b418"
+    }
+  },
+  "review_records_in_existing_form": 0,
+  "additional_reviewed_files": [],
+  "no_new_packet": true,
+  "no_reviewer_contact": true,
+  "mechanical_protocol": "Reused unchanged Cycle18 protocol evidence; final full-suite tests cover unchanged importer. No extra mechanical package."
+}

@@ -165,6 +165,15 @@
                      (change-state! &base_temporary_message ((user (step "[NO ADDITIONAL USER INPUT. CONTINUE THE CURRENT USER TASK.]")))))))
          (change-state! &history_checkpoint (size-atom (get-state &experience))) ;as we want not to loose user input even when exception
          (LLMLoop ()) ;the inner while True, sets &INOPS &response &message &tool_calls
+         ;; One opt-in normal channel intake closes submission during LLMLoop.
+         (let $path (semantic_handoff (get-state &message))
+              (if (empty-string $path) _
+                  (let $event (receive_channel $path (DYNAMIC_TIMEOUT))
+                       (if (empty-string $event) _
+                           (progn (tui_incoming $event)
+                                  (push! &experience (user (step $event)))
+                                  (save_experience)
+                                  (change-state! &history_checkpoint (size-atom (get-state &experience))))))))
          (push! &experience (assistant (if (KEEP_REASONING_IN_EPISODE)
                                            (get-state &message)
                                            (strip_reasoning (get-state &message)))))

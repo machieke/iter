@@ -760,6 +760,8 @@ class AtomPipeline:
                 "CONTEXTUAL_BINDING_V17",
                 "CONTEXTUAL_JUSTIFICATION_V17",
                 "CONTEXTUAL_CAPACITY_V17",
+                "REFERENCE_PROJECTION_V19",
+                "REFERENCE_EPOCH_V19",
             }
         }
         pending, seen = [evidence], set()

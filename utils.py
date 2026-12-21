@@ -40,12 +40,23 @@ def dynamic_worker():
             parameters = inspect.signature(module.run).parameters.values()
             result = {"description": str(module.DESCRIPTION), "parameters": [parameter.name for parameter in parameters]}
         else:
-            result = getattr(module, function)(*payload.get("args", []), **payload.get("kwargs", {}))
+            atomic_metadata = None
+            if (os.getenv("ITER_RUNTIME_V19") == "1" and function == "receive"
+                    and path.parent.name == "channels" and hasattr(module, "receive_with_metadata")):
+                result, atomic_metadata = module.receive_with_metadata()
+                if not isinstance(atomic_metadata, dict) or set(atomic_metadata) - {"source_id", "message_id", "timestamp", "conversation_id", "provenance"}:
+                    raise ValueError("Invalid atomic channel provenance metadata")
+            else:
+                result = getattr(module, function)(*payload.get("args", []), **payload.get("kwargs", {}))
             if function == "receive" and path.parent.name == "channels" and result:
                 from perception.integration import capture
                 # Optional trusted channel adapter metadata, never parsed from source text.
-                metadata = {}
-                if os.getenv("ITER_SEMANTIC_CONFIG") and hasattr(module, "perception_metadata"):
+                metadata = atomic_metadata or {}
+                if atomic_metadata is None and os.getenv("ITER_RUNTIME_V19") == "1" and hasattr(module, "perception_metadata"):
+                    # Legacy metadata may reread mutable channel state. Preserve
+                    # the original message but do not attribute an unbound identity.
+                    print("Semantic channel provenance requires receive_with_metadata in runtime v19", file=sys.stderr)
+                elif atomic_metadata is None and os.getenv("ITER_SEMANTIC_CONFIG") and hasattr(module, "perception_metadata"):
                     try:
                         metadata = module.perception_metadata()
                         if not isinstance(metadata, dict) or set(metadata) - {"source_id", "message_id", "timestamp", "conversation_id", "provenance"}:
@@ -210,3 +221,13 @@ def ui_input():
 def ui_skip_channel(stem):
     """'yes' if the channel must be skipped to avoid a competing stdin reader."""
     return "yes" if tui.terminal_ui_active() and str(stem) == "terminal" else "no"
+
+
+def semantic_handoff(message):
+    if os.getenv("ITER_RUNTIME_V19") != "1":
+        return ""
+    from perception.admission import handoff
+    try:
+        return handoff(message)
+    except (ValueError, KeyError, TypeError, OSError):
+        return ""  # Normal tool readiness still reports absent/mismatched admission.

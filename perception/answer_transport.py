@@ -214,6 +214,31 @@ def native_view(space, scope):
             V("v"),
         )
     )
+    active_dependencies = set(active_versions)
+    if effective.get("contracts", {}).get("reference") == "native-reference-v19":
+        # Interpretation epochs are operational dependencies, never observations.
+        epochs = _query(
+            space,
+            [
+                ",",
+                message_pattern,
+                ["Occurrence", V("o"), V("m"), V("parts"), V("text"), V("kinds")],
+                [
+                    "Proposal",
+                    V("e"),
+                    "REFERENCE_EPOCH_V19",
+                    V("o"),
+                    V("data"),
+                    "OPERATIONAL_NOT_SUPPORT",
+                ],
+                ["Active", V("e")],
+            ],
+            [V("e"), V("data")],
+        )
+        for eid, raw in epochs:
+            data = json.loads(raw)
+            if data["profile"] == profile and data["source_version"] in active_versions:
+                active_dependencies.add(eid)
     for p in proposals:
         if p[2] == "EVENT_ROLE_CONTRACT_V16":
             item = json.loads(p[4])
@@ -227,7 +252,7 @@ def native_view(space, scope):
             item = json.loads(p[4])
             if (
                 p[1] in active_proposals
-                and all(v in active_versions for v in item["dependencies"])
+                and all(v in active_dependencies for v in item["dependencies"])
             ) or scope["mode"] != "current":
                 contextual[item["occurrence"]].append(item)
         elif p[2] == "EVENT_FRAME":

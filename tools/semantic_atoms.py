@@ -46,6 +46,7 @@ def run(action, payload):
                     "executed-profile-v16:",
                     "executed-profile-v17:",
                     "executed-profile-v18:",
+                    "executed-profile-v19:",
                 )
             ):
                 raise
@@ -60,7 +61,12 @@ def run(action, payload):
         version16 = result.get("contract") == "native-answers-v16" or str(
             result.get("profile_id", "")
         ).startswith(
-            ("executed-profile-v16:", "executed-profile-v17:", "executed-profile-v18:")
+            (
+                "executed-profile-v16:",
+                "executed-profile-v17:",
+                "executed-profile-v18:",
+                "executed-profile-v19:",
+            )
         )
         if not version16:
             return json.dumps(result, ensure_ascii=False)

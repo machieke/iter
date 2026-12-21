@@ -16,6 +16,10 @@ class IntegratedPipeline(JointPipeline):
         self.contracts18 = (self.contracts16 or {}).get(
             "admission"
         ) == "coordinated-referents-v18"
+        self.contracts19 = (self.contracts16 or {}).get(
+            "reference"
+        ) == "native-reference-v19"
+        self._reference_guards = []
         self._role_view = None
         self.role_scorer = None
         self._role_frames = {}
@@ -93,7 +97,16 @@ class IntegratedPipeline(JointPipeline):
         return atoms, remove
 
     def prepare_operation(self, message, work, budget):
-        ticket = self._prepare_integrated_operation(message, work, budget)
+        self._reference_guards = []
+        try:
+            ticket = self._prepare_integrated_operation(message, work, budget)
+            ticket["require"].extend(self._reference_guards)
+        finally:
+            self._reference_guards = []
+        if self.contracts19:
+            from .native_reference import projection_ticket
+
+            ticket = projection_ticket(self, message, ticket)
         if self.contracts18:
             import json
             from .contextual_admission import inventory_arrival

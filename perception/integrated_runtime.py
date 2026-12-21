@@ -42,7 +42,9 @@ def requested_id(config):
     for artifact in data["artifacts"].values():
         artifact.pop("path")
     return identity(
-        "executed-profile-v18"
+        "executed-profile-v19"
+        if data.get("schema_version") == 7
+        else "executed-profile-v18"
         if data.get("schema_version") == 6
         else "executed-profile-v17"
         if data.get("schema_version") == 5
@@ -140,6 +142,12 @@ def enqueue(config, message):
             profile_id=requested_id(config),
             semantic_complete=False,
         )
+        if os.getenv("ITER_RUNTIME_V19") == "1":
+            from .admission import receipt
+
+            result["admission"] = receipt(
+                store, message.message_id, message.conversation_id, requested_id(config)
+            )
         trace(config, phase="ingress", **result)
         return result
     finally:
@@ -188,6 +196,41 @@ def tool(config, action, options, deadline):
             reason="No executed native profile",
             semantic_complete=False,
         )
+    admission = None
+    if (
+        os.getenv("ITER_RUNTIME_V19") == "1"
+        and action in {"jobs", "refine"}
+        and options.get("required_message")
+    ):
+        from .admission import receipt
+
+        store = SQLiteStore(config_path(config, "database"), timeout=0.1)
+        try:
+            admission = receipt(
+                store,
+                options["required_message"],
+                context,
+                profile["id"],
+                options.get("expected_admission"),
+            )
+        finally:
+            store.close()
+        trace(config, phase="admission_readback", **admission)
+        if not admission["admitted"]:
+            return dict(
+                profile_id=profile["id"],
+                result=dict(
+                    status=admission["status"],
+                    admission=admission,
+                    jobs=[],
+                    semantic_complete=False,
+                    readiness=dict(
+                        contract="semantic-readiness-v18",
+                        status=admission["status"],
+                        ready=False,
+                    ),
+                ),
+            )
     read = NativeReadback(space)
     page = {}
     readiness18 = os.getenv("ITER_RUNTIME_V18") == "1"
@@ -499,6 +542,8 @@ def tool(config, action, options, deadline):
             total=total,
             next_offset=offset + len(result) if offset + len(result) < total else None,
         )
+    if admission is not None and isinstance(result, dict):
+        result["admission"] = admission
     trace(
         config,
         phase="tool_return",

@@ -207,31 +207,51 @@ def reference(pipeline, message, doc, token, best, original):
     dependency_versions = [versions[message.message_id]]
     ref = original
     links = []
+    native_resolution = None
     if selected:
         antecedent, mid, version = selected
         dependency_versions.append(version)
-        references = pipeline.space.query(
-            ["Reference", antecedent["id"], V("r"), "ROLE_HEAD_ONLY", mid],
-            V("r"),
-            limit=17,
-        )
-        ref = (
-            references[0]
-            if len(set(references)) == 1
-            else identity("local-referent", antecedent["id"])
-        )
-        links.append(
-            [
-                "Referent",
-                ref,
-                message.conversation_id,
-                antecedent["id"],
-                "PROVISIONAL_NIL",
-            ]
-        )
-        links.append(
-            ["Reference", antecedent["id"], ref, "CONTEXTUAL_ANTECEDENT_V16", mid]
-        )
+        if getattr(pipeline, "contracts19", False):
+            from .native_reference import resolve
+
+            native_resolution = resolve(pipeline, antecedent["id"], version, message)
+            pipeline._reference_guards.extend(native_resolution["guards"])
+            dependency_versions.extend(native_resolution["dependencies"])
+            if native_resolution["referent"] is None:
+                selected = None
+                reason = "NATIVE_REFERENCE_" + native_resolution["status"]
+            else:
+                ref = native_resolution["referent"]
+        else:
+            references = pipeline.space.query(
+                ["Reference", antecedent["id"], V("r"), "ROLE_HEAD_ONLY", mid],
+                V("r"),
+                limit=17,
+            )
+            ref = (
+                references[0]
+                if len(set(references)) == 1
+                else identity("local-referent", antecedent["id"])
+            )
+        if selected:
+            links.extend(
+                [
+                    [
+                        "Referent",
+                        ref,
+                        message.conversation_id,
+                        antecedent["id"],
+                        "PROVISIONAL_NIL",
+                    ],
+                    [
+                        "Reference",
+                        antecedent["id"],
+                        ref,
+                        "CONTEXTUAL_ANTECEDENT_V16",
+                        mid,
+                    ],
+                ]
+            )
     detail = dict(
         contract=CONTRACT,
         occurrence=oid,
@@ -321,6 +341,14 @@ def reference(pipeline, message, doc, token, best, original):
             scan_source_versions=sorted(set(versions.values())),
             exclusion_count=exclusion_total,
             excluded_audit_complete=exclusion_total <= 16,
+        )
+    if native_resolution is not None:
+        from .native_reference import public
+
+        detail["reference_contract"] = "native-reference-v19"
+        detail["reference_resolution"] = public(native_resolution)
+        detail["conflict"] = (
+            detail.get("conflict", False) or native_resolution["status"] == "CONFLICT"
         )
     proposal = [
         "Proposal",

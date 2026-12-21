@@ -1,0 +1,114 @@
+{
+  "target_transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+  "baseline_comparisons": {
+    "fresh": {
+      "trace_sha256": "0b89af1de7756b21cf40f952a25e85781b93f6c7b2d3d47f4678951b9b8eb7f1",
+      "operations": 9244,
+      "errors": [],
+      "target": [
+        {
+          "phase": "request",
+          "started": 10504962.11835744,
+          "seconds": 0.0017195194959640503,
+          "operation": "validate",
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        },
+        {
+          "phase": "request",
+          "started": 10504962.12557248,
+          "seconds": 0.0020972080528736115,
+          "operation": "apply",
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        },
+        {
+          "phase": "apply_total",
+          "started": 10504962.117558545,
+          "seconds": 0.010645139962434769,
+          "operation": null,
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        }
+      ],
+      "slowest": {
+        "phase": "request",
+        "started": 10504962.009885617,
+        "seconds": 0.0798609796911478,
+        "operation": "query",
+        "transaction": null,
+        "add": 0,
+        "remove": 0,
+        "error": null
+      }
+    },
+    "accumulated": {
+      "trace_sha256": "e8be9b96ba3ce3f13bf11b8a47ca3c07630a5fa4f61158702046ac2127e73661",
+      "operations": 45911,
+      "errors": [],
+      "target": [
+        {
+          "phase": "request",
+          "started": 10505131.959904186,
+          "seconds": 0.0018300488591194153,
+          "operation": "validate",
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        },
+        {
+          "phase": "request",
+          "started": 10505131.973522792,
+          "seconds": 0.0017934925854206085,
+          "operation": "apply",
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        },
+        {
+          "phase": "apply_total",
+          "started": 10505131.958324203,
+          "seconds": 0.017461052164435387,
+          "operation": null,
+          "transaction": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+          "add": 10,
+          "remove": 13,
+          "error": null
+        }
+      ],
+      "slowest": {
+        "phase": "request",
+        "started": 10505129.973400068,
+        "seconds": 0.6403740532696247,
+        "operation": "query",
+        "transaction": null,
+        "add": 0,
+        "remove": 0,
+        "error": null
+      }
+    }
+  },
+  "historical_journal": {
+    "sha256": "c71d6199c59c97a14cb8d7d7d41bbad191affaeb867ab51b6ce18f2624d8b2ec",
+    "records": 3835,
+    "target": [
+      {
+        "sequence": 3835,
+        "checksum": "dd112267373fa5262793da0ac4fa52e1b888f9298835cd40919b42f65d25f723",
+        "add": 10,
+        "remove": 13
+      }
+    ]
+  },
+  "conclusion": "Timeout not reproduced; no withdrawal optimization justified. Historical durable intent does not prove acknowledged commit.",
+  "original_cancel_client_deadline_seconds": 3,
+  "original_checkpoint_seconds": 180
+}
