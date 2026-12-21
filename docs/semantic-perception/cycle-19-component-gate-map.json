@@ -1,0 +1,48 @@
+{
+  "shared_runtime": {
+    "files": [
+      "iter.metta",
+      "utils.py",
+      "perception/admission.py",
+      "perception/answer_workflow.py",
+      "perception/integrated_runtime.py",
+      "tools/semantic_atoms.py"
+    ],
+    "gates": [
+      "G3",
+      "G4",
+      "G8",
+      "G10"
+    ],
+    "comparison_validity": "All six runtime pairs required"
+  },
+  "shared_native": {
+    "files": [
+      "perception/atom_pipeline.py",
+      "perception/answer_transport.py"
+    ],
+    "gates": [
+      "G2",
+      "G7",
+      "G8"
+    ],
+    "scope": "New operational dependency types and profile-gated answer readback. No withdrawal timeout/dependency optimization; conservatively require both full confirmations."
+  },
+  "S19": {
+    "files": [
+      "perception/native_reference.py",
+      "perception/contextual_binding.py",
+      "perception/contextual_revision.py",
+      "perception/integrated_grounding.py",
+      "perception/integrated_profile.py"
+    ],
+    "gates": [
+      "G1",
+      "G2",
+      "G5",
+      "G6",
+      "G7",
+      "G8"
+    ]
+  }
+}
