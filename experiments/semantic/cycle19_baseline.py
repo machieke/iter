@@ -38,7 +38,11 @@ def main():
                 started=began,
                 seconds=time.monotonic() - began,
                 operation=request.get("op"),
-                transaction=request.get("id") if kind == "request" else a[0],
+                transaction=request.get("id")
+                if kind == "request"
+                else a[0]
+                if a
+                else kw.get("delta_id"),
                 add=len(request.get("add", []))
                 if kind == "request"
                 else len(a[1])
