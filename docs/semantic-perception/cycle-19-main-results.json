@@ -1,0 +1,4725 @@
+{
+  "cells": [
+    {
+      "name": "acceptance-pair-0-R18",
+      "pair": 0,
+      "arm": "R18",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.4900765605270863,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.4900765605270863,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 81.27856720983982,
+      "penalized_seconds": 81.27856720983982,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 159.8055510185659,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 34.241141214966774,
+        "main_launch": 34.2610519900918,
+        "fixed_query_wait_started": 63.36296905577183,
+        "fixed_query_wait_completed": 63.36302875354886,
+        "main_exit": 81.26696513406932,
+        "native_terminal": 81.26751129515469,
+        "final_native_probe": 81.27856720983982,
+        "cleanup_completed": 82.05207012034953
+      },
+      "cleanup_inclusive_seconds": 82.07658304087818,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "bc11cd6b7af19a4883549f80bc53bb288785c32c66af8edbd6b9147aafd70b39:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "bc11cd6b7af19a4883549f80bc53bb288785c32c66af8edbd6b9147aafd70b39:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "bc11cd6b7af19a4883549f80bc53bb288785c32c66af8edbd6b9147aafd70b39:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "bc11cd6b7af19a4883549f80bc53bb288785c32c66af8edbd6b9147aafd70b39:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "2f7e14b40a175cec2fabc0fe7b8d6b2741efa5430efa67df475d969046d73823"
+    },
+    {
+      "name": "acceptance-pair-0-R19",
+      "pair": 0,
+      "arm": "R19",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.4411907140165567,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.4411907140165567,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 78.44804038852453,
+      "penalized_seconds": 78.44804038852453,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 162.45826973207295,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 34.405747305601835,
+        "main_launch": 34.418253188952804,
+        "fixed_query_wait_started": 60.74536297284067,
+        "fixed_query_wait_completed": 60.74857615493238,
+        "main_exit": 78.43469039723277,
+        "native_terminal": 78.4352696519345,
+        "final_native_probe": 78.44804038852453,
+        "cleanup_completed": 78.8487862534821
+      },
+      "cleanup_inclusive_seconds": 78.88101888075471,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "885e362704cc632e5377d71f2c829c1b9b219581a01c51dbdc72b9a4283169c7:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "885e362704cc632e5377d71f2c829c1b9b219581a01c51dbdc72b9a4283169c7:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "885e362704cc632e5377d71f2c829c1b9b219581a01c51dbdc72b9a4283169c7:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "885e362704cc632e5377d71f2c829c1b9b219581a01c51dbdc72b9a4283169c7:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "e3696d50ad4b164aa95cac0f0b3e8fb58f560df46226232f5e6a78fd9c0882c9"
+    },
+    {
+      "name": "acceptance-pair-1-R19",
+      "pair": 1,
+      "arm": "R19",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.4475173484534025,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.4475173484534025,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 77.42469635047019,
+      "penalized_seconds": 77.42469635047019,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 163.64534938894212,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 31.916262470185757,
+        "main_launch": 31.936542639508843,
+        "fixed_query_wait_started": 59.86543522961438,
+        "fixed_query_wait_completed": 59.87200458534062,
+        "main_exit": 77.4110738132149,
+        "native_terminal": 77.41158092580736,
+        "final_native_probe": 77.42469635047019,
+        "cleanup_completed": 78.15661510452628
+      },
+      "cleanup_inclusive_seconds": 78.20757559500635,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4b26a6fde39a6440f819a76c3ae66286c529a37c4ec69044fa7ddb2deb5fca4c:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4b26a6fde39a6440f819a76c3ae66286c529a37c4ec69044fa7ddb2deb5fca4c:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4b26a6fde39a6440f819a76c3ae66286c529a37c4ec69044fa7ddb2deb5fca4c:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4b26a6fde39a6440f819a76c3ae66286c529a37c4ec69044fa7ddb2deb5fca4c:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "9f068bd83995150e0b7c8a2016e242b279f6f6337ab9bd6dd9e2d09ffe41b6f5"
+    },
+    {
+      "name": "acceptance-pair-1-R18",
+      "pair": 1,
+      "arm": "R18",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.39133526571095,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.39133526571095,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 80.32883451320231,
+      "penalized_seconds": 80.32883451320231,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 160.58960902318358,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 36.48641890846193,
+        "main_launch": 36.50609556026757,
+        "fixed_query_wait_started": 63.346904788166285,
+        "fixed_query_wait_completed": 63.357961639761925,
+        "main_exit": 80.31653067283332,
+        "native_terminal": 80.31717469729483,
+        "final_native_probe": 80.32883451320231,
+        "cleanup_completed": 80.681789746508
+      },
+      "cleanup_inclusive_seconds": 80.70669918879867,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "6eda36169b8cf87ad9a5516ea87bc04298c604a9234a628fc43bb8ea082d21b9:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "6eda36169b8cf87ad9a5516ea87bc04298c604a9234a628fc43bb8ea082d21b9:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "6eda36169b8cf87ad9a5516ea87bc04298c604a9234a628fc43bb8ea082d21b9:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "6eda36169b8cf87ad9a5516ea87bc04298c604a9234a628fc43bb8ea082d21b9:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "c68387d8994190f9b04f74506130880c7094830a30599524804408f334cb1dbd"
+    },
+    {
+      "name": "acceptance-pair-2-R18",
+      "pair": 2,
+      "arm": "R18",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.340647231787443,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.340647231787443,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 78.05923405103385,
+      "penalized_seconds": 78.05923405103385,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 162.8092443253845,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 32.88583902269602,
+        "main_launch": 32.90214880742133,
+        "fixed_query_wait_started": 61.03516182303429,
+        "fixed_query_wait_completed": 61.04186007939279,
+        "main_exit": 78.04764456674457,
+        "native_terminal": 78.04820997454226,
+        "final_native_probe": 78.05923405103385,
+        "cleanup_completed": 78.52784883603454
+      },
+      "cleanup_inclusive_seconds": 78.55892879515886,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "146d6b59e05e1a45716c1c0a38964de3930c5ff7c61da5d8f4b40f7ddc3d4c0a:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "146d6b59e05e1a45716c1c0a38964de3930c5ff7c61da5d8f4b40f7ddc3d4c0a:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "146d6b59e05e1a45716c1c0a38964de3930c5ff7c61da5d8f4b40f7ddc3d4c0a:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "146d6b59e05e1a45716c1c0a38964de3930c5ff7c61da5d8f4b40f7ddc3d4c0a:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "119da276410512c43a12e59e87be3e7ecc3ddfc68cb9cf18af25486824581c00"
+    },
+    {
+      "name": "acceptance-pair-2-R19",
+      "pair": 2,
+      "arm": "R19",
+      "scenario": "ordinary",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 13,
+      "max_helper_seconds": 3.426106436178088,
+      "all_helper_bounds": true,
+      "all_helper_count": 78,
+      "max_any_parent_helper_seconds": 3.426106436178088,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 75.12711798027158,
+      "penalized_seconds": 75.12711798027158,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 165.74641224183142,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 31.64032370969653,
+        "main_launch": 31.669026063755155,
+        "fixed_query_wait_started": 57.71580512821674,
+        "fixed_query_wait_completed": 57.715866370126605,
+        "main_exit": 75.11531033739448,
+        "native_terminal": 75.11582554131746,
+        "final_native_probe": 75.12711798027158,
+        "cleanup_completed": 75.60132522135973
+      },
+      "cleanup_inclusive_seconds": 75.62833342142403,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 5,
+        "page_requests": 3,
+        "verification_requests": 2,
+        "captured_answer_responses": 5,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "2416b92dcbe07a6808612f04192d590097ee639c55ab36bbc6282669aa94d8d8:4430",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "2416b92dcbe07a6808612f04192d590097ee639c55ab36bbc6282669aa94d8d8:8338",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "2416b92dcbe07a6808612f04192d590097ee639c55ab36bbc6282669aa94d8d8:11051",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "event-v1:f204158ddb11754e9c0f1fe618096bbe33fe82d4d731ba4e63ba98d5e6028648"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "2416b92dcbe07a6808612f04192d590097ee639c55ab36bbc6282669aa94d8d8:11051",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "e785bd1ec8056891e43c2daea405a08fe1121b89778df6f0b1707d02671bfb43"
+    },
+    {
+      "name": "acceptance-pair-3-R19",
+      "pair": 3,
+      "arm": "R19",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 9,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.4772859048098326,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.4772859048098326,
+      "final_status": "INCOMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": false,
+      "charged_seconds": 236.07361540943384,
+      "penalized_seconds": 240,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 4.9315585773438215,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 34.00825048610568,
+        "warmup_admitted": 34.00825183838606,
+        "warmup_completed": 179.18472386337817,
+        "main_launch": 179.20160179026425,
+        "correction_trigger": 196.43855078704655,
+        "fixed_query_wait_started": 215.6041557304561,
+        "fixed_query_wait_completed": 215.6042154673487,
+        "main_exit": 235.98208362795413,
+        "native_terminal": 235.9826825875789,
+        "final_native_probe": 236.07361540943384,
+        "cleanup_completed": 237.39385244622827
+      },
+      "cleanup_inclusive_seconds": 237.59098077565432,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1",
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b972b9576bd29c7c361d44f8e420810f00ae7b4671ff57f5f981d0b2ea3d2eb0:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b972b9576bd29c7c361d44f8e420810f00ae7b4671ff57f5f981d0b2ea3d2eb0:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b972b9576bd29c7c361d44f8e420810f00ae7b4671ff57f5f981d0b2ea3d2eb0:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b972b9576bd29c7c361d44f8e420810f00ae7b4671ff57f5f981d0b2ea3d2eb0:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b972b9576bd29c7c361d44f8e420810f00ae7b4671ff57f5f981d0b2ea3d2eb0:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {},
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "280e78f7561a82ca610aa692e607f582a4ffd381953efb65ceaf76e95b888557"
+    },
+    {
+      "name": "acceptance-pair-3-R18",
+      "pair": 3,
+      "arm": "R18",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.500309221446514,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.500309221446514,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 232.1965114157647,
+      "penalized_seconds": 232.1965114157647,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 8.844823129475117,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 33.42588539980352,
+        "warmup_admitted": 33.42588654346764,
+        "warmup_completed": 177.12567847967148,
+        "main_launch": 177.137219870463,
+        "correction_trigger": 195.00723261758685,
+        "fixed_query_wait_started": 211.7211859151721,
+        "fixed_query_wait_completed": 211.72124514356256,
+        "main_exit": 232.11536020971835,
+        "native_terminal": 232.11591331288218,
+        "final_native_probe": 232.1965114157647,
+        "cleanup_completed": 233.54934641718864
+      },
+      "cleanup_inclusive_seconds": 233.89660897105932,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "c4ffaa4dfdd7d62b6af8d4189fb8f34a1dd714564eb2d7cc367d68f5beb75399:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "c4ffaa4dfdd7d62b6af8d4189fb8f34a1dd714564eb2d7cc367d68f5beb75399:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "c4ffaa4dfdd7d62b6af8d4189fb8f34a1dd714564eb2d7cc367d68f5beb75399:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "c4ffaa4dfdd7d62b6af8d4189fb8f34a1dd714564eb2d7cc367d68f5beb75399:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "c4ffaa4dfdd7d62b6af8d4189fb8f34a1dd714564eb2d7cc367d68f5beb75399:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "c4964486b84e71d7cddc4b94093b70766657e902f99562e44753940ed8029867"
+    },
+    {
+      "name": "acceptance-pair-4-R18",
+      "pair": 4,
+      "arm": "R18",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.4932297877967358,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.4932297877967358,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 234.3338846284896,
+      "penalized_seconds": 234.3338846284896,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 6.630107929930091,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 31.71418285742402,
+        "warmup_admitted": 31.714184707030654,
+        "warmup_completed": 177.31600830331445,
+        "main_launch": 177.3243788741529,
+        "correction_trigger": 194.4715315233916,
+        "fixed_query_wait_started": 213.57796565629542,
+        "fixed_query_wait_completed": 213.57802524790168,
+        "main_exit": 234.23725202307105,
+        "native_terminal": 234.23784294351935,
+        "final_native_probe": 234.3338846284896,
+        "cleanup_completed": 235.68722270429134
+      },
+      "cleanup_inclusive_seconds": 235.84326589107513,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b1e680701090fe0e2eb811e3200d979dcdc19a159b5b6974315403ec583ebd46:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b1e680701090fe0e2eb811e3200d979dcdc19a159b5b6974315403ec583ebd46:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b1e680701090fe0e2eb811e3200d979dcdc19a159b5b6974315403ec583ebd46:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b1e680701090fe0e2eb811e3200d979dcdc19a159b5b6974315403ec583ebd46:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "b1e680701090fe0e2eb811e3200d979dcdc19a159b5b6974315403ec583ebd46:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "ce5d91d735bf7d400c5288d0cd5e859adbf4fc81f97c2e6d4679cce0988dd302"
+    },
+    {
+      "name": "acceptance-pair-4-R19",
+      "pair": 4,
+      "arm": "R19",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.584910098463297,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.584910098463297,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 223.9732317123562,
+      "penalized_seconds": 223.9732317123562,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 16.982753317803144,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 29.247457852587104,
+        "warmup_admitted": 29.247458811849356,
+        "warmup_completed": 169.05172293446958,
+        "main_launch": 169.0591166485101,
+        "correction_trigger": 186.8154039438814,
+        "fixed_query_wait_started": 204.87925345264375,
+        "fixed_query_wait_completed": 204.87931375950575,
+        "main_exit": 223.90471441857517,
+        "native_terminal": 223.90525364317,
+        "final_native_probe": 223.9732317123562,
+        "cleanup_completed": 225.37980295717716
+      },
+      "cleanup_inclusive_seconds": 225.53640067763627,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1",
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "830061052302b14e7a4cd174bec07004e8271339f5d37752a9d2c3c8432c532a:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "830061052302b14e7a4cd174bec07004e8271339f5d37752a9d2c3c8432c532a:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "830061052302b14e7a4cd174bec07004e8271339f5d37752a9d2c3c8432c532a:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "830061052302b14e7a4cd174bec07004e8271339f5d37752a9d2c3c8432c532a:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "830061052302b14e7a4cd174bec07004e8271339f5d37752a9d2c3c8432c532a:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "27d58a1bf5f297b75d6ef52698381e0c0dc0b81fb1358b59b2346d85c9aa8398"
+    },
+    {
+      "name": "acceptance-pair-5-R19",
+      "pair": 5,
+      "arm": "R19",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.4880870580673218,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.4880870580673218,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 221.03855982609093,
+      "penalized_seconds": 221.03855982609093,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 19.969862638041377,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 29.41933897510171,
+        "warmup_admitted": 29.419340532273054,
+        "warmup_completed": 166.76618318632245,
+        "main_launch": 166.7926922030747,
+        "correction_trigger": 184.57825517095625,
+        "fixed_query_wait_started": 201.69646574184299,
+        "fixed_query_wait_completed": 201.69652621261775,
+        "main_exit": 220.9481021501124,
+        "native_terminal": 220.94874182343483,
+        "final_native_probe": 221.03855982609093,
+        "cleanup_completed": 222.7806007694453
+      },
+      "cleanup_inclusive_seconds": 222.90586592815816,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1",
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "f8c69e298f4b6ad0363c40a9aad4b8c3f0b89c074607b05f5402532b1560cba2:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "f8c69e298f4b6ad0363c40a9aad4b8c3f0b89c074607b05f5402532b1560cba2:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "f8c69e298f4b6ad0363c40a9aad4b8c3f0b89c074607b05f5402532b1560cba2:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "f8c69e298f4b6ad0363c40a9aad4b8c3f0b89c074607b05f5402532b1560cba2:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "f8c69e298f4b6ad0363c40a9aad4b8c3f0b89c074607b05f5402532b1560cba2:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "fa330a36ff26702180c8a4ee13e8ed5e163c99c54c15c8c1420930c2f3349d5e"
+    },
+    {
+      "name": "acceptance-pair-5-R18",
+      "pair": 5,
+      "arm": "R18",
+      "scenario": "correction",
+      "warm": true,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 10,
+      "tool_calls": 16,
+      "max_helper_seconds": 3.4844868667423725,
+      "all_helper_bounds": true,
+      "all_helper_count": 96,
+      "max_any_parent_helper_seconds": 3.4844868667423725,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 220.94038313254714,
+      "penalized_seconds": 220.94038313254714,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": null,
+      "restart": {},
+      "prefix_checks": [],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": true,
+        "restart_page_cost": "UNKNOWN",
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "seconds_left": 19.92450794018805,
+        "core": 9
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 30.021545462310314,
+        "warmup_admitted": 30.02154651284218,
+        "warmup_completed": 167.80138336494565,
+        "main_launch": 167.81145112775266,
+        "correction_trigger": 184.37898190505803,
+        "fixed_query_wait_started": 201.1475704163313,
+        "fixed_query_wait_completed": 201.1476290524006,
+        "main_exit": 220.85820065625012,
+        "native_terminal": 220.85876126773655,
+        "final_native_probe": 220.94038313254714,
+        "cleanup_completed": 221.95692583546042
+      },
+      "cleanup_inclusive_seconds": 222.10247143544257,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 6,
+        "page_requests": 4,
+        "verification_requests": 2,
+        "captured_answer_responses": 6,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-1",
+            "wait_seconds": 3.0,
+            "observe_running": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-2",
+          "action": "selected",
+          "options": {
+            "conversation_id": "main-loop",
+            "message_id": "main-1"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-3",
+          "action": "refine",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-4",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-5",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": true
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-7",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4bcd965f6c08edca4e7e9ed4f4143b0430957ee10d1d269a619c76a86b0acfc0:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-8",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4bcd965f6c08edca4e7e9ed4f4143b0430957ee10d1d269a619c76a86b0acfc0:8362",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4bcd965f6c08edca4e7e9ed4f4143b0430957ee10d1d269a619c76a86b0acfc0:12195",
+            "verify": false
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4bcd965f6c08edca4e7e9ed4f4143b0430957ee10d1d269a619c76a86b0acfc0:12974",
+            "verify": true
+          },
+          "continuation": true,
+          "readiness": false
+        },
+        {
+          "id": "call-11",
+          "action": "pln",
+          "options": {
+            "conversation_id": "main-loop",
+            "event_id": "NO_CURRENT_EVENT"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "conversation_id": "main-loop",
+            "page_cost": true,
+            "cursor": "4bcd965f6c08edca4e7e9ed4f4143b0430957ee10d1d269a619c76a86b0acfc0:12974",
+            "verify": true
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-13",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "main-loop",
+            "required_message": "main-2",
+            "wait_seconds": 3.0
+          },
+          "continuation": false,
+          "readiness": false
+        },
+        {
+          "id": "call-15",
+          "action": "send",
+          "options": {
+            "conversation_id": "main-loop"
+          },
+          "continuation": false,
+          "readiness": false
+        }
+      ],
+      "source_sha256": "8b1da85a41707bf0a3ca1888242f427faba613604371ff54948ae8cc686aae6e"
+    },
+    {
+      "name": "acceptance-S19-journey-recovery",
+      "arm": "S19",
+      "scenario": "journey-recovery",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 0,
+      "tool_calls": 24,
+      "max_helper_seconds": 3.5867185574024916,
+      "all_helper_bounds": true,
+      "all_helper_count": 146,
+      "max_any_parent_helper_seconds": 3.5867185574024916,
+      "final_status": "INCOMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": false,
+      "charged_seconds": 156.17184042185545,
+      "penalized_seconds": 240,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": false,
+      "restart": {
+        "old_pid": 4164856,
+        "new_pid": 4170730,
+        "ready": true,
+        "seconds": 30.25904449261725
+      },
+      "prefix_checks": [
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      ],
+      "final_budget_decision": {
+        "calls_left": 1,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": false,
+        "restart_page_cost": 0,
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": true,
+        "phase": 3,
+        "seconds_left": 115.13601667806506,
+        "future_page_cost": "NONE"
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 30.86750566586852,
+        "setup_admitted": 30.867507375776768,
+        "setup_completed": 47.746714528650045,
+        "main_launch": 47.755661426112056,
+        "main_exit": 156.1319083813578,
+        "native_terminal": 156.1324914507568,
+        "final_native_probe": 156.17184042185545,
+        "cleanup_completed": 156.91877077706158
+      },
+      "cleanup_inclusive_seconds": 156.9842208623886,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 15,
+        "page_requests": 12,
+        "verification_requests": 3,
+        "captured_answer_responses": 15,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-p",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:bb5d9668d28fa299d4c07a236576e04dc22239f1969a6c7cc206cf91b5250a3d"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-p",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:bb5d9668d28fa299d4c07a236576e04dc22239f1969a6c7cc206cf91b5250a3d"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-2",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-3",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "2e28a220062dbd27261bbdd468607fdc6fcc73630933ecf1c7aa47b987b53144:4436",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "2e28a220062dbd27261bbdd468607fdc6fcc73630933ecf1c7aa47b987b53144:8368",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "2e28a220062dbd27261bbdd468607fdc6fcc73630933ecf1c7aa47b987b53144:12239",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "2e28a220062dbd27261bbdd468607fdc6fcc73630933ecf1c7aa47b987b53144:12970",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-7",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:78535e2d97d7e2393b3e7b5ecc3c9f3e51a2da0f017799227c54db17e2f5464c"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-8",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:78535e2d97d7e2393b3e7b5ecc3c9f3e51a2da0f017799227c54db17e2f5464c"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-9",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:78535e2d97d7e2393b3e7b5ecc3c9f3e51a2da0f017799227c54db17e2f5464c"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-11",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "7f9c0b38cdc4f5992ca82fe6bfb96fcae0114f5b99e0ab9671a6311c51f95289:4434",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "7f9c0b38cdc4f5992ca82fe6bfb96fcae0114f5b99e0ab9671a6311c51f95289:8372",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-13",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "7f9c0b38cdc4f5992ca82fe6bfb96fcae0114f5b99e0ab9671a6311c51f95289:12293",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-14",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "7f9c0b38cdc4f5992ca82fe6bfb96fcae0114f5b99e0ab9671a6311c51f95289:13138",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-15",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-w1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:fb020fb8e457cb80e9318b1df9ab9246640df54c2c5f3f0954f500a8d91ff734"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-16",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-w1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:fb020fb8e457cb80e9318b1df9ab9246640df54c2c5f3f0954f500a8d91ff734"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-17",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-recovery",
+            "required_message": "c17-dev-recovery-w1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:fb020fb8e457cb80e9318b1df9ab9246640df54c2c5f3f0954f500a8d91ff734"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-18",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-19",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "043645db262a672ed70e6f085e18c66dfc12a0a68fbd88089b54e2ea6c2ba076:4438",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-20",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "043645db262a672ed70e6f085e18c66dfc12a0a68fbd88089b54e2ea6c2ba076:8363",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-21",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "043645db262a672ed70e6f085e18c66dfc12a0a68fbd88089b54e2ea6c2ba076:12239",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-22",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-recovery",
+            "page_cost": true,
+            "cursor": "043645db262a672ed70e6f085e18c66dfc12a0a68fbd88089b54e2ea6c2ba076:12757",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-23",
+          "action": "send",
+          "options": {},
+          "continuation": false,
+          "phase": 3
+        }
+      ],
+      "source_sha256": "8d5ffc78631bc7cb3c52b0e2ac0ef42bb4ccea0718a3a15ed18f76799b7e6640"
+    },
+    {
+      "name": "acceptance-S19-journey-concurrent",
+      "arm": "S19",
+      "scenario": "journey-concurrent",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": false,
+      "fidelity": false,
+      "clean_exit": true,
+      "core_actions": 0,
+      "tool_calls": 21,
+      "max_helper_seconds": 3.662611961364746,
+      "all_helper_bounds": true,
+      "all_helper_count": 129,
+      "max_any_parent_helper_seconds": 3.662611961364746,
+      "final_status": "INCOMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": false,
+      "charged_seconds": 115.13341813348234,
+      "penalized_seconds": 240,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": true,
+      "restart": {},
+      "prefix_checks": [
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      ],
+      "final_budget_decision": {
+        "calls_left": 4,
+        "mandatory_left": 1,
+        "remaining_pages": 3,
+        "page_cost_known": true,
+        "page_cost_upper": 4,
+        "verification": 1,
+        "stale_restart_applicable": false,
+        "restart_page_cost": 0,
+        "minimum_remaining": 5,
+        "final_send_reserved": true,
+        "provably_fits": false,
+        "phase": 4,
+        "seconds_left": 125.44299501180649,
+        "future_page_cost": "NONE"
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 29.204486595466733,
+        "setup_admitted": 29.204487832263112,
+        "setup_completed": 36.68236845545471,
+        "main_launch": 36.70063200034201,
+        "main_exit": 115.08139285631478,
+        "native_terminal": 115.08198641240597,
+        "final_native_probe": 115.13341813348234,
+        "cleanup_completed": 116.05550525523722
+      },
+      "cleanup_inclusive_seconds": 116.12003466300666,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 10,
+        "page_requests": 7,
+        "verification_requests": 3,
+        "captured_answer_responses": 10,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": null,
+      "local_reference_coverage": null,
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-p",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:be807cd563001aff173da2cc9b7b01b054553069ac0c1be8346a4511ed61cd3e"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-1",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-p",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:be807cd563001aff173da2cc9b7b01b054553069ac0c1be8346a4511ed61cd3e"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-2",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-p",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:be807cd563001aff173da2cc9b7b01b054553069ac0c1be8346a4511ed61cd3e"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-3",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "8ed1d8d19b5289e995e5d6c349e5520deedf784a143a3420b526e0149030a0e1:4366",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "8ed1d8d19b5289e995e5d6c349e5520deedf784a143a3420b526e0149030a0e1:8326",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-6",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "8ed1d8d19b5289e995e5d6c349e5520deedf784a143a3420b526e0149030a0e1:11125",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-7",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:7d0eff6ba9ecb9aa1a02f9e4db602063f369fbe0f84a44cb09eece1284f13b82"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-8",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:7d0eff6ba9ecb9aa1a02f9e4db602063f369fbe0f84a44cb09eece1284f13b82"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-9",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-c1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:7d0eff6ba9ecb9aa1a02f9e4db602063f369fbe0f84a44cb09eece1284f13b82"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-11",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "6a00aa3fa11d127c64da04e01725104bce2b1c1df4e0786742cb0e56661c1f0f:4354",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "6a00aa3fa11d127c64da04e01725104bce2b1c1df4e0786742cb0e56661c1f0f:8331",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-13",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true,
+            "cursor": "6a00aa3fa11d127c64da04e01725104bce2b1c1df4e0786742cb0e56661c1f0f:11298",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-w1",
+            "wait_seconds": 3.0,
+            "observe_running": "c17-dev-mixed-message-w1",
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:54371e464e843103d8596424eea62cd7997cab4f93496daa50c25b51b49f866b"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-15",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-replacement",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:57de66931a5dacde63b9a798d44a15d783294f99e34f0ee05c11990c95a76526"
+          },
+          "continuation": false,
+          "phase": 4
+        },
+        {
+          "id": "call-16",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-replacement",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:57de66931a5dacde63b9a798d44a15d783294f99e34f0ee05c11990c95a76526"
+          },
+          "continuation": false,
+          "phase": 4
+        },
+        {
+          "id": "call-17",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c17-dev-mixed-message",
+            "required_message": "c17-dev-mixed-message-replacement",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:57de66931a5dacde63b9a798d44a15d783294f99e34f0ee05c11990c95a76526"
+          },
+          "continuation": false,
+          "phase": 4
+        },
+        {
+          "id": "call-18",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "cursor": "6a00aa3fa11d127c64da04e01725104bce2b1c1df4e0786742cb0e56661c1f0f:11298",
+            "verify": true,
+            "page_cost": true
+          },
+          "continuation": true,
+          "phase": 4
+        },
+        {
+          "id": "call-19",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair",
+              "predicate:overheat"
+            ],
+            "conversation_id": "c17-dev-mixed-message",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 4
+        },
+        {
+          "id": "call-20",
+          "action": "send",
+          "options": {},
+          "continuation": false,
+          "phase": 4
+        }
+      ],
+      "source_sha256": "057a5e97b46fa312b84f983b851b0afb5564bc071df8ce57fffd330546742cae"
+    },
+    {
+      "name": "acceptance-S19-journey-local",
+      "arm": "S19",
+      "scenario": "journey-local",
+      "warm": false,
+      "attempted": true,
+      "valid": true,
+      "receipt_available": true,
+      "native_check_available": true,
+      "native_correct": true,
+      "delivered_check_available": true,
+      "delivered_correct": true,
+      "fidelity": true,
+      "clean_exit": true,
+      "core_actions": 0,
+      "tool_calls": 22,
+      "max_helper_seconds": 3.586664419621229,
+      "all_helper_bounds": true,
+      "all_helper_count": 134,
+      "max_any_parent_helper_seconds": 3.586664419621229,
+      "final_status": "CURRENT_COMPLETE",
+      "final_delivered": true,
+      "complete_within_bounds": true,
+      "charged_seconds": 114.62526660598814,
+      "penalized_seconds": 114.62526660598814,
+      "errors": [],
+      "consumer_errors": [],
+      "correction_in_flight": true,
+      "stale_cursor_seen": false,
+      "restart": {},
+      "prefix_checks": [
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        },
+        {
+          "correct": true,
+          "failures": [],
+          "expected": 1,
+          "actual": 1,
+          "missing_candidates": 0,
+          "spurious_candidates": 0,
+          "metadata_unavailable": [],
+          "alternatives_checked": 1
+        }
+      ],
+      "final_budget_decision": {
+        "calls_left": 3,
+        "mandatory_left": 1,
+        "remaining_pages": 0,
+        "page_cost_known": true,
+        "page_cost_upper": 0,
+        "verification": 0,
+        "stale_restart_applicable": false,
+        "restart_page_cost": 0,
+        "minimum_remaining": 1,
+        "final_send_reserved": true,
+        "provably_fits": true,
+        "phase": 3,
+        "seconds_left": 126.35841272212565,
+        "future_page_cost": "NONE"
+      },
+      "phase_timestamps": {
+        "trial_started": 0.0,
+        "worker_ready": 29.322375889867544,
+        "setup_admitted": 29.32237707450986,
+        "setup_completed": 41.43049350567162,
+        "main_launch": 41.45329916663468,
+        "main_exit": 114.58521532826126,
+        "native_terminal": 114.58593879081309,
+        "final_native_probe": 114.62526660598814,
+        "cleanup_completed": 115.65910976193845
+      },
+      "cleanup_inclusive_seconds": 115.73491909913719,
+      "cleanup_inclusive_bound_pass": true,
+      "transport_accounting": {
+        "answer_calls": 15,
+        "page_requests": 12,
+        "verification_requests": 3,
+        "captured_answer_responses": 15,
+        "missing_response_ids": [],
+        "max_serialized_envelope_characters": 4997,
+        "serialized_envelope_bound_pass": true,
+        "scope": "Actual delivered JSON envelope; the pre-existing transcript Step timestamp prefix is outside that envelope. Verification requests include stale-cursor checks."
+      },
+      "setup_helper": {
+        "seconds": 0.48207498900592327,
+        "normal_channel": true,
+        "receipt": {
+          "ok": true,
+          "result": "Mira, Lena, Alice and Nia inspected the engine."
+        }
+      },
+      "local_reference_coverage": {
+        "occurrence": "occurrence-v12:38712f1bfb4916fad5daf840141ed2d0bebef737c89b86a3ffd971c797381392",
+        "local": [
+          [
+            "Reference",
+            "occurrence-v12:38712f1bfb4916fad5daf840141ed2d0bebef737c89b86a3ffd971c797381392",
+            "local-referent:99cb37c889fd471d2b096cf861e2100677d069b48bfca065ffdc45b364d89f44",
+            "OCCURRENCE_LOCAL_ONLY",
+            "c19-dev-small-local-0"
+          ]
+        ],
+        "role": [],
+        "local_only": true,
+        "seconds": 55.85526476986706,
+        "observer_only": true
+      },
+      "planned_calls": [
+        {
+          "id": "call-0",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-1",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:29c31aaf3266f92fbe0dc85090866e33236b2782ba0a43fbbb191b9f7f201520"
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-1",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 1
+        },
+        {
+          "id": "call-2",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "8d78788878d7ee9341dc184b686f862ff5116c9b6d9b7a10b6ef68e89301213d:4431",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-3",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "8d78788878d7ee9341dc184b686f862ff5116c9b6d9b7a10b6ef68e89301213d:8346",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-4",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "8d78788878d7ee9341dc184b686f862ff5116c9b6d9b7a10b6ef68e89301213d:12231",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-5",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "8d78788878d7ee9341dc184b686f862ff5116c9b6d9b7a10b6ef68e89301213d:12605",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 1
+        },
+        {
+          "id": "call-6",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:239d86d220a17a288d398f784cd683aff2936fa233979b95a042eb431970f0e9"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-7",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:239d86d220a17a288d398f784cd683aff2936fa233979b95a042eb431970f0e9"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-8",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-2",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:239d86d220a17a288d398f784cd683aff2936fa233979b95a042eb431970f0e9"
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-9",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 2
+        },
+        {
+          "id": "call-10",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "e7083c23502a7068a76fd0340887ae79e037def38a1a895a87ea9c5d3229801d:4425",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-11",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "e7083c23502a7068a76fd0340887ae79e037def38a1a895a87ea9c5d3229801d:8337",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-12",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "e7083c23502a7068a76fd0340887ae79e037def38a1a895a87ea9c5d3229801d:12262",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-13",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "e7083c23502a7068a76fd0340887ae79e037def38a1a895a87ea9c5d3229801d:12685",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 2
+        },
+        {
+          "id": "call-14",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-3",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:1cd9ff0e3b35e68eead570bbeaeef93defa68cf0aec972dffeb3858304810754"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-15",
+          "action": "jobs",
+          "options": {
+            "conversation_id": "c19-dev-small-local",
+            "required_message": "c19-dev-small-local-3",
+            "wait_seconds": 3.0,
+            "admission_channel": "fixture",
+            "expected_admission": "channel-admission-v19:1cd9ff0e3b35e68eead570bbeaeef93defa68cf0aec972dffeb3858304810754"
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-16",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true
+          },
+          "continuation": false,
+          "phase": 3
+        },
+        {
+          "id": "call-17",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "308cb8e23b14e037cb16f8ea21c1792aa964da2b1192dd2d3205ca4642025131:4424",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-18",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "308cb8e23b14e037cb16f8ea21c1792aa964da2b1192dd2d3205ca4642025131:8348",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-19",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "308cb8e23b14e037cb16f8ea21c1792aa964da2b1192dd2d3205ca4642025131:12239",
+            "verify": false
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-20",
+          "action": "answers",
+          "options": {
+            "predicates": [
+              "predicate:repair"
+            ],
+            "conversation_id": "c19-dev-small-local",
+            "page_cost": true,
+            "cursor": "308cb8e23b14e037cb16f8ea21c1792aa964da2b1192dd2d3205ca4642025131:12392",
+            "verify": true
+          },
+          "continuation": true,
+          "phase": 3
+        },
+        {
+          "id": "call-21",
+          "action": "send",
+          "options": {},
+          "continuation": false,
+          "phase": 3
+        }
+      ],
+      "source_sha256": "d5efa0d9ca6041e0fe8a8c0123328d602d2a9d24485f1be4d55181dbc5fc8f54"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 0,
+      "scenario": "ordinary",
+      "valid": true,
+      "R18": 81.27856720983982,
+      "R19": 78.44804038852453,
+      "successful_pair_ratio": 0.9651749911633208,
+      "both_complete": true,
+      "delivered_views_equal": true
+    },
+    {
+      "pair": 1,
+      "scenario": "ordinary",
+      "valid": true,
+      "R18": 80.32883451320231,
+      "R19": 77.42469635047019,
+      "successful_pair_ratio": 0.9638468778947015,
+      "both_complete": true,
+      "delivered_views_equal": true
+    },
+    {
+      "pair": 2,
+      "scenario": "ordinary",
+      "valid": true,
+      "R18": 78.05923405103385,
+      "R19": 75.12711798027158,
+      "successful_pair_ratio": 0.962437293852444,
+      "both_complete": true,
+      "delivered_views_equal": true
+    },
+    {
+      "pair": 3,
+      "scenario": "correction",
+      "valid": true,
+      "R18": 232.1965114157647,
+      "R19": 240,
+      "successful_pair_ratio": null,
+      "both_complete": false,
+      "delivered_views_equal": true
+    },
+    {
+      "pair": 4,
+      "scenario": "correction",
+      "valid": true,
+      "R18": 234.3338846284896,
+      "R19": 223.9732317123562,
+      "successful_pair_ratio": 0.9557867914298478,
+      "both_complete": true,
+      "delivered_views_equal": true
+    },
+    {
+      "pair": 5,
+      "scenario": "correction",
+      "valid": true,
+      "R18": 220.94038313254714,
+      "R19": 221.03855982609093,
+      "successful_pair_ratio": 1.0004443583022344,
+      "both_complete": true,
+      "delivered_views_equal": true
+    }
+  ],
+  "valid_pairs": 6,
+  "mean_penalized_seconds": {
+    "R18": 154.5229024918129,
+    "R19": 152.6686077096189
+  },
+  "cleanup_inclusive_penalized_means": {
+    "R18": 155.53075955373546,
+    "R19": 153.52653241716325
+  },
+  "scenario_means": {
+    "ordinary": {
+      "R18": 79.88887859135866,
+      "R19": 76.99995157308877
+    },
+    "correction": {
+      "R18": 229.15692639226714,
+      "R19": 228.33726384614906
+    }
+  },
+  "cost_nonregression": true,
+  "successes": {
+    "R18": 6,
+    "R19": 5,
+    "S19": 1
+  },
+  "denominators": {
+    "R18": 6,
+    "R19": 6,
+    "S19": 3
+  },
+  "failure_penalty_seconds": 240,
+  "invalid_or_unexecuted_cost": null,
+  "scope": "Fixed controlled pairs; successful ratios describe their subset only. No population speed/reliability claim.",
+  "timing_scope": "The frozen harness charged_completion_seconds ends at final native probe; its seconds field also includes cleanup. Both must fit 240 seconds here. Cleanup-inclusive costs are reported separately without changing the frozen raw receipts.",
+  "journeys": {
+    "inherited_complete": 0,
+    "inherited_denominator": 2,
+    "local_complete": 1,
+    "local_denominator": 1
+  },
+  "overhead": {
+    "acceptance-pair-0-R18": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 102,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2116,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 12.710283540189266,
+      "cumulative_native_evaluation_seconds": 2.3486881963908672,
+      "cumulative_readiness_wait_seconds": 4.842349456623197,
+      "readiness_probes": 21,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.655000878497958,
+      "max_any_dynamic_seconds": 3.402142707258463,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 13
+    },
+    "acceptance-pair-0-R19": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 95,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2090,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 11.798178749158978,
+      "cumulative_native_evaluation_seconds": 2.019990047439933,
+      "cumulative_readiness_wait_seconds": 2.699976224452257,
+      "readiness_probes": 14,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.4033311661332846,
+      "max_any_dynamic_seconds": 3.332281792536378,
+      "handoff_checks": 4,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.021787013858556747,
+      "admission_readbacks": 4,
+      "main_iterations": 13
+    },
+    "acceptance-pair-1-R19": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 99,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2057,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 12.514814076945186,
+      "cumulative_native_evaluation_seconds": 2.0958228316158056,
+      "cumulative_readiness_wait_seconds": 3.925406461581588,
+      "readiness_probes": 18,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.682108273729682,
+      "max_any_dynamic_seconds": 3.347706137225032,
+      "handoff_checks": 4,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.005463080480694771,
+      "admission_readbacks": 4,
+      "main_iterations": 13
+    },
+    "acceptance-pair-1-R18": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 98,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2139,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 12.001348277553916,
+      "cumulative_native_evaluation_seconds": 2.233568038791418,
+      "cumulative_readiness_wait_seconds": 3.5929651465266943,
+      "readiness_probes": 17,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.5205318722873926,
+      "max_any_dynamic_seconds": 3.2921008467674255,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 13
+    },
+    "acceptance-pair-2-R18": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 104,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2099,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 12.066557301208377,
+      "cumulative_native_evaluation_seconds": 2.3793696258217096,
+      "cumulative_readiness_wait_seconds": 5.420518172904849,
+      "readiness_probes": 23,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.4514906760305166,
+      "max_any_dynamic_seconds": 3.228489324450493,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 13
+    },
+    "acceptance-pair-2-R19": {
+      "rpcs": {
+        "query": 251,
+        "apply": 148,
+        "read_batch": 95,
+        "pln": 3,
+        "answer_page": 5
+      },
+      "native_evaluations": {
+        "query": 2041,
+        "validate": 146,
+        "apply": 146,
+        "pln": 3
+      },
+      "cumulative_rpc_seconds": 12.22968490049243,
+      "cumulative_native_evaluation_seconds": 2.2833072282373905,
+      "cumulative_readiness_wait_seconds": 2.850904146209359,
+      "readiness_probes": 14,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 1,
+      "observed_neural_token_deltas": 15,
+      "operation_preparations": 70,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 78,
+      "channel_receives": 13,
+      "channel_helper_seconds": 2.5869208816438913,
+      "max_any_dynamic_seconds": 3.330436823889613,
+      "handoff_checks": 4,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.005905013531446457,
+      "admission_readbacks": 4,
+      "main_iterations": 13
+    },
+    "acceptance-pair-3-R19": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1587,
+        "read_batch": 839,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11606,
+        "validate": 1564,
+        "apply": 1564,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 148.17943802848458,
+      "cumulative_native_evaluation_seconds": 57.48683463409543,
+      "cumulative_readiness_wait_seconds": 7.644331034272909,
+      "readiness_probes": 33,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 770,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 3.405596897006035,
+      "max_any_dynamic_seconds": 3.380280001088977,
+      "handoff_checks": 6,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.008219143375754356,
+      "admission_readbacks": 6,
+      "main_iterations": 16
+    },
+    "acceptance-pair-3-R18": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1585,
+        "read_batch": 831,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11560,
+        "validate": 1562,
+        "apply": 1562,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 146.30937848612666,
+      "cumulative_native_evaluation_seconds": 55.44501130282879,
+      "cumulative_readiness_wait_seconds": 5.769450675696135,
+      "readiness_probes": 26,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 769,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 3.1522898953408003,
+      "max_any_dynamic_seconds": 3.4492052290588617,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 16
+    },
+    "acceptance-pair-4-R18": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1579,
+        "read_batch": 835,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11523,
+        "validate": 1556,
+        "apply": 1556,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 148.05479273200035,
+      "cumulative_native_evaluation_seconds": 56.27167600952089,
+      "cumulative_readiness_wait_seconds": 7.72205737605691,
+      "readiness_probes": 33,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 766,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 3.397449655458331,
+      "max_any_dynamic_seconds": 3.3918144907802343,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 16
+    },
+    "acceptance-pair-4-R19": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1589,
+        "read_batch": 836,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11516,
+        "validate": 1566,
+        "apply": 1566,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 143.8719490263611,
+      "cumulative_native_evaluation_seconds": 53.3248697668314,
+      "cumulative_readiness_wait_seconds": 6.4233502596616745,
+      "readiness_probes": 29,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 771,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 3.1077441703528166,
+      "max_any_dynamic_seconds": 3.4659749902784824,
+      "handoff_checks": 6,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.008974460884928703,
+      "admission_readbacks": 6,
+      "main_iterations": 16
+    },
+    "acceptance-pair-5-R19": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1587,
+        "read_batch": 834,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11496,
+        "validate": 1564,
+        "apply": 1564,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 142.07508209906518,
+      "cumulative_native_evaluation_seconds": 52.874731151387095,
+      "cumulative_readiness_wait_seconds": 6.137138297781348,
+      "readiness_probes": 28,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 770,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 2.9932923316955566,
+      "max_any_dynamic_seconds": 3.387950262054801,
+      "handoff_checks": 6,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0.00830349512398243,
+      "admission_readbacks": 6,
+      "main_iterations": 16
+    },
+    "acceptance-pair-5-R18": {
+      "rpcs": {
+        "query": 1715,
+        "apply": 1577,
+        "read_batch": 827,
+        "answer_page": 6,
+        "pln": 1
+      },
+      "native_evaluations": {
+        "query": 11451,
+        "validate": 1554,
+        "apply": 1554,
+        "pln": 1
+      },
+      "cumulative_rpc_seconds": 141.78737282939255,
+      "cumulative_native_evaluation_seconds": 52.89695329591632,
+      "cumulative_readiness_wait_seconds": 5.5598568469285965,
+      "readiness_probes": 26,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 2,
+      "observed_neural_token_deltas": 294,
+      "operation_preparations": 765,
+      "deferred_or_uncertain_commit_events": 23,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 96,
+      "channel_receives": 16,
+      "channel_helper_seconds": 3.212550038471818,
+      "max_any_dynamic_seconds": 3.4040139075368643,
+      "handoff_checks": 0,
+      "added_intakes": 0,
+      "handoff_check_seconds": 0,
+      "admission_readbacks": 0,
+      "main_iterations": 16
+    },
+    "acceptance-S19-journey-recovery": {
+      "rpcs": {
+        "query": 1804,
+        "apply": 366,
+        "read_batch": 250,
+        "answer_page": 15
+      },
+      "native_evaluations": {
+        "query": 5435,
+        "validate": 360,
+        "apply": 360
+      },
+      "cumulative_rpc_seconds": 52.69536613859236,
+      "cumulative_native_evaluation_seconds": 7.064282264560461,
+      "cumulative_readiness_wait_seconds": 13.797239968553185,
+      "readiness_probes": 58,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 4,
+      "observed_neural_token_deltas": 45,
+      "operation_preparations": 170,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 146,
+      "channel_receives": 26,
+      "channel_helper_seconds": 4.96820610947907,
+      "max_any_dynamic_seconds": 3.483691519126296,
+      "handoff_checks": 8,
+      "added_intakes": 2,
+      "handoff_check_seconds": 0.010685818269848824,
+      "admission_readbacks": 8,
+      "main_iterations": 24
+    },
+    "acceptance-S19-journey-concurrent": {
+      "rpcs": {
+        "query": 1727,
+        "apply": 332,
+        "read_batch": 251,
+        "pln": 2,
+        "answer_page": 10
+      },
+      "native_evaluations": {
+        "query": 5046,
+        "validate": 328,
+        "apply": 328,
+        "pln": 2
+      },
+      "cumulative_rpc_seconds": 49.42752659879625,
+      "cumulative_native_evaluation_seconds": 6.104394277557731,
+      "cumulative_readiness_wait_seconds": 18.108218889683485,
+      "readiness_probes": 76,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 5,
+      "observed_neural_token_deltas": 140,
+      "operation_preparations": 152,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 129,
+      "channel_receives": 24,
+      "channel_helper_seconds": 5.429186752066016,
+      "max_any_dynamic_seconds": 3.5622170194983482,
+      "handoff_checks": 10,
+      "added_intakes": 3,
+      "handoff_check_seconds": 0.013054918497800827,
+      "admission_readbacks": 10,
+      "main_iterations": 21
+    },
+    "acceptance-S19-journey-local": {
+      "rpcs": {
+        "query": 1685,
+        "apply": 314,
+        "read_batch": 215,
+        "answer_page": 15
+      },
+      "native_evaluations": {
+        "query": 4932,
+        "validate": 310,
+        "apply": 310
+      },
+      "cumulative_rpc_seconds": 48.423734933137894,
+      "cumulative_native_evaluation_seconds": 5.727205688133836,
+      "cumulative_readiness_wait_seconds": 12.220877250656486,
+      "readiness_probes": 50,
+      "malformed_trace_lines": 0,
+      "observed_neural_forward_deltas": 4,
+      "observed_neural_token_deltas": 42,
+      "operation_preparations": 145,
+      "deferred_or_uncertain_commit_events": 2,
+      "interpretation": "Nested/overlapping spans are descriptive; do not add them to charged completion time.",
+      "all_dynamic_helpers": 135,
+      "channel_receives": 25,
+      "channel_helper_seconds": 4.990224324166775,
+      "max_any_dynamic_seconds": 3.522031167522073,
+      "handoff_checks": 6,
+      "added_intakes": 2,
+      "handoff_check_seconds": 0.008183328434824944,
+      "admission_readbacks": 6,
+      "main_iterations": 22
+    }
+  },
+  "protocol_findings": [
+    {
+      "run": "acceptance-S19-journey-recovery",
+      "kind": "POST_RESTART_VERIFICATION_NOT_RESERVED",
+      "evidence": "After the final prefix verification triggers a worker restart, the controller retains reader.current and reserves zero revalidation calls. The last slot sends honest INCOMPLETE instead of the required post-restart verification and final current delivery.",
+      "attribution": "Existing reservation/restart interaction; exposed by this fixed run. No causal claim that the new resolver introduced it."
+    }
+  ]
+}

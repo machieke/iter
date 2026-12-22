@@ -1,0 +1,266 @@
+{
+  "history-confirmation-1": {
+    "recorded_checkpoints": 57,
+    "old_failure_boundary": [
+      {
+        "absolute_checkpoint": 37,
+        "available": true,
+        "correct": true,
+        "current_answer_count": 1,
+        "pending_revisions": [],
+        "semantic_complete": true,
+        "delivered_fidelity": true
+      },
+      {
+        "absolute_checkpoint": 38,
+        "available": true,
+        "correct": true,
+        "current_answer_count": 0,
+        "pending_revisions": [],
+        "semantic_complete": true,
+        "delivered_fidelity": true
+      },
+      {
+        "absolute_checkpoint": 39,
+        "available": true,
+        "correct": true,
+        "current_answer_count": 0,
+        "pending_revisions": [],
+        "semantic_complete": true,
+        "delivered_fidelity": true
+      }
+    ],
+    "same_message_unrelated_support": [
+      {
+        "case": "dev-mixed-message",
+        "available_prefixes": [
+          true,
+          true,
+          true
+        ],
+        "unrelated_support_ids_by_prefix": [
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ],
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ],
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ]
+        ],
+        "preserved": true
+      },
+      {
+        "case": "variant-mixed-message",
+        "available_prefixes": [
+          true,
+          true,
+          true
+        ],
+        "unrelated_support_ids_by_prefix": [
+          [
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0"
+          ],
+          [
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0"
+          ],
+          [
+            "evidence:92d08931bb4497c5f6bff27a04e46ec628d36a17e6165b5f4aa6ff32fac1b4f0"
+          ]
+        ],
+        "preserved": true
+      }
+    ],
+    "revision_work_added": 31,
+    "revision_work_removed": 31,
+    "revision_work_remaining_in_journal_replay": 0,
+    "scheduled_restarts": [
+      {
+        "case": "dev-recovery:prefix-3",
+        "old_pid": 4182692,
+        "new_pid": 4186153,
+        "seconds": 23.191583646461368,
+        "semantic_equal": true
+      },
+      {
+        "case": "dev-repeat-restart:prefix-3",
+        "old_pid": 4186153,
+        "new_pid": 9971,
+        "seconds": 24.036392033100128,
+        "semantic_equal": true
+      },
+      {
+        "case": "variant-recovery:prefix-3",
+        "old_pid": 9971,
+        "new_pid": 15553,
+        "seconds": 24.318203223869205,
+        "semantic_equal": true
+      }
+    ],
+    "journal_sha256": "93792ab4bbdb8d52fc5b7bb24b050ff82ce2efeff8c89b6f13d36fab9be798dc",
+    "native_errors": [
+      {
+        "phase": "native_rpc",
+        "job_id": "c17-variant-repeat-restart-c1",
+        "method": "query",
+        "error": "TimeoutError",
+        "seconds": 0.0011995155364274979,
+        "request_id": "3b5a181893b94c15a59b468eb82aa050",
+        "callsite": [
+          "atom_service.py:request:93",
+          "atom_service.py:query:111",
+          "contextual_revision.py:records:20",
+          "contextual_revision.py:base_for:78",
+          "contextual_revision.py:schedule:102"
+        ],
+        "query_head": "Proposal"
+      }
+    ],
+    "worker_log_sha256": "0ab04358a017c7f8e2fb8544e439bf37eeaafe33c9067a056086ed91bc45cf8c",
+    "cancellation_cleanup_timeout": true,
+    "cancellation_cleanup_limit_seconds": 3,
+    "uncertain_acknowledgement_reconciliation": [],
+    "cancellation_timeout_scope": "Existing aggregate cleanup deadline. A failing read near that deadline does not prove that the individual query is slow; no causal withdrawal repair is claimed.",
+    "scope": "Retained checkpoint native views plus durable journal intents; a journal intent alone is not an acknowledgement. Final native/readiness/fidelity receipts provide the completion checks."
+  },
+  "history-confirmation-2": {
+    "recorded_checkpoints": 37,
+    "old_failure_boundary": [
+      {
+        "absolute_checkpoint": 37,
+        "available": true,
+        "correct": true,
+        "current_answer_count": 1,
+        "pending_revisions": [],
+        "semantic_complete": true,
+        "delivered_fidelity": true
+      },
+      {
+        "absolute_checkpoint": 38,
+        "available": false,
+        "correct": null,
+        "current_answer_count": null,
+        "pending_revisions": null,
+        "semantic_complete": null,
+        "delivered_fidelity": null
+      },
+      {
+        "absolute_checkpoint": 39,
+        "available": false,
+        "correct": null,
+        "current_answer_count": null,
+        "pending_revisions": null,
+        "semantic_complete": null,
+        "delivered_fidelity": null
+      }
+    ],
+    "same_message_unrelated_support": [
+      {
+        "case": "dev-mixed-message",
+        "available_prefixes": [
+          true,
+          true,
+          true
+        ],
+        "unrelated_support_ids_by_prefix": [
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ],
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ],
+          [
+            "evidence:9cc3ddd837001de5f9b03492278ba9ffb00498b8ed97de220e8880c742cc924f"
+          ]
+        ],
+        "preserved": true
+      },
+      {
+        "case": "variant-mixed-message",
+        "available_prefixes": [
+          false,
+          false,
+          false
+        ],
+        "unrelated_support_ids_by_prefix": [
+          [],
+          [],
+          []
+        ],
+        "preserved": null
+      }
+    ],
+    "revision_work_added": 20,
+    "revision_work_removed": 20,
+    "revision_work_remaining_in_journal_replay": 0,
+    "scheduled_restarts": [
+      {
+        "case": "dev-recovery:prefix-3",
+        "old_pid": 34377,
+        "new_pid": 37255,
+        "seconds": 26.118318317458034,
+        "semantic_equal": true
+      },
+      {
+        "case": "dev-repeat-restart:prefix-3",
+        "old_pid": 37255,
+        "new_pid": 53585,
+        "seconds": 24.00324415229261,
+        "semantic_equal": true
+      },
+      {
+        "case": "variant-recovery:prefix-3",
+        "old_pid": 53585,
+        "new_pid": 58209,
+        "seconds": 25.44823224656284,
+        "semantic_equal": true
+      }
+    ],
+    "journal_sha256": "d9149a29655ffdf468982d5aa92385b25468c906227702a3add6e9c9a1384db4",
+    "native_errors": [
+      {
+        "phase": "native_rpc",
+        "job_id": "c17-variant-original-withdrawal-p",
+        "method": "apply",
+        "error": "TimeoutError",
+        "seconds": 0.02027595043182373,
+        "request_id": "6bd13f6aa4e84a2e912d274181ab529d",
+        "callsite": [
+          "atom_service.py:request:93",
+          "atom_service.py:apply:127",
+          "lazy_grounding.py:invalidate:436",
+          "joint_grounding.py:invalidate:249",
+          "integrated_runtime.py:run_worker:898"
+        ],
+        "query_head": null
+      }
+    ],
+    "worker_log_sha256": "72542999cc4e99ae92b80c6c01f74efe6fbe6b4367abbdd548287f89d99e4fa5",
+    "cancellation_cleanup_timeout": true,
+    "cancellation_cleanup_limit_seconds": 3,
+    "uncertain_acknowledgement_reconciliation": [
+      {
+        "request_id": "6bd13f6aa4e84a2e912d274181ab529d",
+        "transaction_id": "invalidate-source:ba34755762da47e3fcd2ee63ef9c18244261416348050c114e38909fd9ecbc8e",
+        "delta_hash": "delta:284f57eb85beb9b5a79c0d638f282f0601f3c0a70ec8b0b54562bc1ba599154d",
+        "journal_sequence": 3835,
+        "journal_checksum": "d7e1884baa30850581863b57aca991fe28c9e434d7b1070a7e7d6074cbf90a43",
+        "added_atoms": 10,
+        "removed_atoms": 37,
+        "source_guards": [
+          [
+            "Active",
+            "source-version:272d7a47ef4309052639716f60439f195d249adcb47e9e258129a897cfdf78a6"
+          ]
+        ],
+        "native_commit_readback_succeeded": true,
+        "outcome": "NATIVE_COMMITTED_CLIENT_ACK_LOST_WORKFLOW_FAILED",
+        "proof": "Journal events and records have one-to-one ordered correspondence. The same request has a native apply, Delta query and native_server success event; the pinned handler emits that event only after apply returns, which requires matching Delta readback. No write was retried.",
+        "native_trace_sha256": "8422bea1ad56547fe96e81f3e5ef848ad6e38e6c55f05f03deac4aaed959f17b"
+      }
+    ],
+    "cancellation_timeout_scope": "Existing aggregate cleanup deadline. A failing read near that deadline does not prove that the individual query is slow; no causal withdrawal repair is claimed.",
+    "scope": "Retained checkpoint native views plus durable journal intents; a journal intent alone is not an acknowledgement. Final native/readiness/fidelity receipts provide the completion checks."
+  }
+}

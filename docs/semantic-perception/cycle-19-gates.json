@@ -1,0 +1,52 @@
+{
+  "gates": {
+    "G1": {
+      "status": "FAIL",
+      "meaning": "Shared native reference outcomes, guards and complete reference cohorts"
+    },
+    "G2": {
+      "status": "FAIL",
+      "meaning": "Recovery/evidence integrity including accumulated history"
+    },
+    "G3": {
+      "status": "FAIL",
+      "meaning": "Durable admission, coherent readiness, bounded transport, reservation and truthful receipt controls"
+    },
+    "G4": {
+      "status": "FAIL",
+      "meaning": "Six of six core completions and six valid runtime pairs"
+    },
+    "G5": {
+      "status": "FAIL",
+      "meaning": "Two inherited journeys and one separately measured local-only journey"
+    },
+    "G6": {
+      "status": "FAIL",
+      "meaning": "Complete S19 worker cohorts and fully accounted S18 control attempts"
+    },
+    "G7": {
+      "status": "FAIL",
+      "meaning": "Two original-order 60-prefix confirmations without resets"
+    },
+    "G8": {
+      "status": "PASS",
+      "meaning": "Fresh full suite, 48/54 component controls and pinned numerical/native verification"
+    },
+    "G9": {
+      "status": "BLOCKED_ANNOTATION",
+      "meaning": "Zero independently reviewed messages or sequences; existing pilot unchanged"
+    },
+    "G10": {
+      "status": "PENDING_PUBLICATION",
+      "meaning": "Reports, manifests, clean tree and matching Git/API publication"
+    }
+  },
+  "research_runtime_qualified": false,
+  "research_semantics_qualified": false,
+  "independent_validation": false,
+  "defaults_enabled": false,
+  "historical_cycle18_cost_gate": "FAIL",
+  "cost_is_not_new_gate": true,
+  "selected_research_runtime": "R17/R2",
+  "selected_semantic_fallback": "v16 reference-composition"
+}

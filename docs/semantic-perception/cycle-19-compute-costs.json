@@ -1,0 +1,1449 @@
+{
+  "acceptance-S19-journey-concurrent": {
+    "trace_directories": [
+      "acceptance-S19-journey-concurrent"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1727,
+      "apply": 332,
+      "read_batch": 251,
+      "pln": 2,
+      "answer_page": 10
+    },
+    "native_evaluations": {
+      "query": 5046,
+      "validate": 328,
+      "apply": 328,
+      "pln": 2
+    },
+    "cumulative_rpc_seconds": 49.42752659879625,
+    "cumulative_native_evaluation_seconds": 6.104394277557731,
+    "cumulative_readiness_wait_seconds": 18.108218889683485,
+    "readiness_probes": 76,
+    "observed_neural_forward_deltas": 5,
+    "observed_neural_token_deltas": 140,
+    "operation_preparations": 152,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-S19-journey-local": {
+    "trace_directories": [
+      "acceptance-S19-journey-local"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1685,
+      "apply": 314,
+      "read_batch": 215,
+      "answer_page": 15
+    },
+    "native_evaluations": {
+      "query": 4932,
+      "validate": 310,
+      "apply": 310
+    },
+    "cumulative_rpc_seconds": 48.423734933137894,
+    "cumulative_native_evaluation_seconds": 5.727205688133836,
+    "cumulative_readiness_wait_seconds": 12.220877250656486,
+    "readiness_probes": 50,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 42,
+    "operation_preparations": 145,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-S19-journey-recovery": {
+    "trace_directories": [
+      "acceptance-S19-journey-recovery"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1804,
+      "apply": 366,
+      "read_batch": 250,
+      "answer_page": 15
+    },
+    "native_evaluations": {
+      "query": 5435,
+      "validate": 360,
+      "apply": 360
+    },
+    "cumulative_rpc_seconds": 52.69536613859236,
+    "cumulative_native_evaluation_seconds": 7.064282264560461,
+    "cumulative_readiness_wait_seconds": 13.797239968553185,
+    "readiness_probes": 58,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 45,
+    "operation_preparations": 170,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-development-S19": {
+    "trace_directories": [
+      "acceptance-development-S19/sequence-00",
+      "acceptance-development-S19/sequence-01",
+      "acceptance-development-S19/sequence-02",
+      "acceptance-development-S19/sequence-03",
+      "acceptance-development-S19/sequence-04",
+      "acceptance-development-S19/sequence-05"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 7911,
+      "apply": 3908,
+      "read_batch": 2042,
+      "answer_page": 93
+    },
+    "native_evaluations": {
+      "query": 35039,
+      "validate": 3858,
+      "apply": 3858
+    },
+    "cumulative_rpc_seconds": 301.4048649147153,
+    "cumulative_native_evaluation_seconds": 49.43206676468253,
+    "cumulative_readiness_wait_seconds": 0.6027382053434849,
+    "readiness_probes": 24,
+    "observed_neural_forward_deltas": 21,
+    "observed_neural_token_deltas": 326,
+    "operation_preparations": 1872,
+    "deferred_or_uncertain_commit_events": 41,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-legacy-S19": {
+    "trace_directories": [
+      "acceptance-legacy-S19/sequence-00",
+      "acceptance-legacy-S19/sequence-01",
+      "acceptance-legacy-S19/sequence-02",
+      "acceptance-legacy-S19/sequence-03",
+      "acceptance-legacy-S19/sequence-04",
+      "acceptance-legacy-S19/sequence-05",
+      "acceptance-legacy-S19/sequence-06",
+      "acceptance-legacy-S19/sequence-07",
+      "acceptance-legacy-S19/sequence-08",
+      "acceptance-legacy-S19/sequence-09",
+      "acceptance-legacy-S19/sequence-10",
+      "acceptance-legacy-S19/sequence-11",
+      "acceptance-legacy-S19/sequence-12",
+      "acceptance-legacy-S19/sequence-13",
+      "acceptance-legacy-S19/sequence-14",
+      "acceptance-legacy-S19/sequence-15",
+      "acceptance-legacy-S19/sequence-16",
+      "acceptance-legacy-S19/sequence-17",
+      "acceptance-legacy-S19/sequence-18",
+      "acceptance-legacy-S19/sequence-19",
+      "acceptance-legacy-S19/sequence-20",
+      "acceptance-legacy-S19/sequence-21",
+      "acceptance-legacy-S19/sequence-22",
+      "acceptance-legacy-S19/sequence-23",
+      "acceptance-legacy-S19/sequence-24",
+      "acceptance-legacy-S19/sequence-25",
+      "acceptance-legacy-S19/sequence-26",
+      "acceptance-legacy-S19/sequence-27",
+      "acceptance-legacy-S19/sequence-28",
+      "acceptance-legacy-S19/sequence-29",
+      "acceptance-legacy-S19/sequence-30",
+      "acceptance-legacy-S19/sequence-31",
+      "acceptance-legacy-S19/sequence-32",
+      "acceptance-legacy-S19/sequence-33",
+      "acceptance-legacy-S19/sequence-34",
+      "acceptance-legacy-S19/sequence-35"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 8916,
+      "apply": 4199,
+      "read_batch": 2220,
+      "answer_page": 170,
+      "pln": 7
+    },
+    "native_evaluations": {
+      "query": 52698,
+      "validate": 4162,
+      "apply": 4162,
+      "pln": 7
+    },
+    "cumulative_rpc_seconds": 314.84038516134024,
+    "cumulative_native_evaluation_seconds": 50.928548231720924,
+    "cumulative_readiness_wait_seconds": 1.1089346464723349,
+    "readiness_probes": 47,
+    "observed_neural_forward_deltas": 47,
+    "observed_neural_token_deltas": 502,
+    "operation_preparations": 1948,
+    "deferred_or_uncertain_commit_events": 34,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-0-R18": {
+    "trace_directories": [
+      "acceptance-pair-0-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 102,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2116,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 12.710283540189266,
+    "cumulative_native_evaluation_seconds": 2.3486881963908672,
+    "cumulative_readiness_wait_seconds": 4.842349456623197,
+    "readiness_probes": 21,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-0-R19": {
+    "trace_directories": [
+      "acceptance-pair-0-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 95,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2090,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 11.798178749158978,
+    "cumulative_native_evaluation_seconds": 2.019990047439933,
+    "cumulative_readiness_wait_seconds": 2.699976224452257,
+    "readiness_probes": 14,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-1-R18": {
+    "trace_directories": [
+      "acceptance-pair-1-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 98,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2139,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 12.001348277553916,
+    "cumulative_native_evaluation_seconds": 2.233568038791418,
+    "cumulative_readiness_wait_seconds": 3.5929651465266943,
+    "readiness_probes": 17,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-1-R19": {
+    "trace_directories": [
+      "acceptance-pair-1-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 99,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2057,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 12.514814076945186,
+    "cumulative_native_evaluation_seconds": 2.0958228316158056,
+    "cumulative_readiness_wait_seconds": 3.925406461581588,
+    "readiness_probes": 18,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-2-R18": {
+    "trace_directories": [
+      "acceptance-pair-2-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 104,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2099,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 12.066557301208377,
+    "cumulative_native_evaluation_seconds": 2.3793696258217096,
+    "cumulative_readiness_wait_seconds": 5.420518172904849,
+    "readiness_probes": 23,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-2-R19": {
+    "trace_directories": [
+      "acceptance-pair-2-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 251,
+      "apply": 148,
+      "read_batch": 95,
+      "pln": 3,
+      "answer_page": 5
+    },
+    "native_evaluations": {
+      "query": 2041,
+      "validate": 146,
+      "apply": 146,
+      "pln": 3
+    },
+    "cumulative_rpc_seconds": 12.22968490049243,
+    "cumulative_native_evaluation_seconds": 2.2833072282373905,
+    "cumulative_readiness_wait_seconds": 2.850904146209359,
+    "readiness_probes": 14,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 15,
+    "operation_preparations": 70,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-3-R18": {
+    "trace_directories": [
+      "acceptance-pair-3-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1585,
+      "read_batch": 831,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11560,
+      "validate": 1562,
+      "apply": 1562,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 146.30937848612666,
+    "cumulative_native_evaluation_seconds": 55.44501130282879,
+    "cumulative_readiness_wait_seconds": 5.769450675696135,
+    "readiness_probes": 26,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 769,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-3-R19": {
+    "trace_directories": [
+      "acceptance-pair-3-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1587,
+      "read_batch": 839,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11606,
+      "validate": 1564,
+      "apply": 1564,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 148.17943802848458,
+    "cumulative_native_evaluation_seconds": 57.48683463409543,
+    "cumulative_readiness_wait_seconds": 7.644331034272909,
+    "readiness_probes": 33,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 770,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-4-R18": {
+    "trace_directories": [
+      "acceptance-pair-4-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1579,
+      "read_batch": 835,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11523,
+      "validate": 1556,
+      "apply": 1556,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 148.05479273200035,
+    "cumulative_native_evaluation_seconds": 56.27167600952089,
+    "cumulative_readiness_wait_seconds": 7.72205737605691,
+    "readiness_probes": 33,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 766,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-4-R19": {
+    "trace_directories": [
+      "acceptance-pair-4-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1589,
+      "read_batch": 836,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11516,
+      "validate": 1566,
+      "apply": 1566,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 143.8719490263611,
+    "cumulative_native_evaluation_seconds": 53.3248697668314,
+    "cumulative_readiness_wait_seconds": 6.4233502596616745,
+    "readiness_probes": 29,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 771,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-5-R18": {
+    "trace_directories": [
+      "acceptance-pair-5-R18"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1577,
+      "read_batch": 827,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11451,
+      "validate": 1554,
+      "apply": 1554,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 141.78737282939255,
+    "cumulative_native_evaluation_seconds": 52.89695329591632,
+    "cumulative_readiness_wait_seconds": 5.5598568469285965,
+    "readiness_probes": 26,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 765,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-pair-5-R19": {
+    "trace_directories": [
+      "acceptance-pair-5-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1715,
+      "apply": 1587,
+      "read_batch": 834,
+      "answer_page": 6,
+      "pln": 1
+    },
+    "native_evaluations": {
+      "query": 11496,
+      "validate": 1564,
+      "apply": 1564,
+      "pln": 1
+    },
+    "cumulative_rpc_seconds": 142.07508209906518,
+    "cumulative_native_evaluation_seconds": 52.874731151387095,
+    "cumulative_readiness_wait_seconds": 6.137138297781348,
+    "readiness_probes": 28,
+    "observed_neural_forward_deltas": 2,
+    "observed_neural_token_deltas": 294,
+    "operation_preparations": 770,
+    "deferred_or_uncertain_commit_events": 23,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-reference_development-S18": {
+    "trace_directories": [
+      "acceptance-reference_development-S18/sequence-00",
+      "acceptance-reference_development-S18/sequence-01"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 6729,
+      "apply": 1050,
+      "read_batch": 540,
+      "answer_page": 15
+    },
+    "native_evaluations": {
+      "query": 20399,
+      "validate": 1036,
+      "apply": 1036
+    },
+    "cumulative_rpc_seconds": 155.6858343668282,
+    "cumulative_native_evaluation_seconds": 20.058961611241102,
+    "cumulative_readiness_wait_seconds": 0.0690695084631443,
+    "readiness_probes": 4,
+    "observed_neural_forward_deltas": 6,
+    "observed_neural_token_deltas": 97,
+    "operation_preparations": 506,
+    "deferred_or_uncertain_commit_events": 12,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-reference_development-S19": {
+    "trace_directories": [
+      "acceptance-reference_development-S19/sequence-00",
+      "acceptance-reference_development-S19/sequence-01"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 2549,
+      "apply": 1168,
+      "read_batch": 612,
+      "answer_page": 36
+    },
+    "native_evaluations": {
+      "query": 10822,
+      "validate": 1152,
+      "apply": 1152
+    },
+    "cumulative_rpc_seconds": 96.02679567039013,
+    "cumulative_native_evaluation_seconds": 15.134783877059817,
+    "cumulative_readiness_wait_seconds": 0.24616560339927673,
+    "readiness_probes": 8,
+    "observed_neural_forward_deltas": 8,
+    "observed_neural_token_deltas": 115,
+    "operation_preparations": 556,
+    "deferred_or_uncertain_commit_events": 12,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-reference_variants-S18": {
+    "trace_directories": [
+      "acceptance-reference_variants-S18/sequence-00",
+      "acceptance-reference_variants-S18/sequence-01"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 4415,
+      "apply": 1109,
+      "read_batch": 576,
+      "answer_page": 25
+    },
+    "native_evaluations": {
+      "query": 15321,
+      "validate": 1094,
+      "apply": 1094
+    },
+    "cumulative_rpc_seconds": 120.99493121728301,
+    "cumulative_native_evaluation_seconds": 16.17600080370903,
+    "cumulative_readiness_wait_seconds": 0.12541845440864563,
+    "readiness_probes": 6,
+    "observed_neural_forward_deltas": 7,
+    "observed_neural_token_deltas": 107,
+    "operation_preparations": 531,
+    "deferred_or_uncertain_commit_events": 12,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-reference_variants-S19": {
+    "trace_directories": [
+      "acceptance-reference_variants-S19/sequence-00",
+      "acceptance-reference_variants-S19/sequence-01"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 2571,
+      "apply": 1168,
+      "read_batch": 612,
+      "answer_page": 36
+    },
+    "native_evaluations": {
+      "query": 10837,
+      "validate": 1152,
+      "apply": 1152
+    },
+    "cumulative_rpc_seconds": 90.996168108657,
+    "cumulative_native_evaluation_seconds": 15.28640366718173,
+    "cumulative_readiness_wait_seconds": 0.19787424430251122,
+    "readiness_probes": 8,
+    "observed_neural_forward_deltas": 8,
+    "observed_neural_token_deltas": 116,
+    "operation_preparations": 556,
+    "deferred_or_uncertain_commit_events": 12,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-variants-S18": {
+    "trace_directories": [
+      "acceptance-variants-S18/sequence-00",
+      "acceptance-variants-S18/sequence-01",
+      "acceptance-variants-S18/sequence-02",
+      "acceptance-variants-S18/sequence-03",
+      "acceptance-variants-S18/sequence-04",
+      "acceptance-variants-S18/sequence-05"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 9233,
+      "apply": 3971,
+      "read_batch": 2070,
+      "answer_page": 89
+    },
+    "native_evaluations": {
+      "query": 39411,
+      "validate": 3920,
+      "apply": 3920
+    },
+    "cumulative_rpc_seconds": 323.1715855654329,
+    "cumulative_native_evaluation_seconds": 48.00394852273166,
+    "cumulative_readiness_wait_seconds": 0.5203682910650969,
+    "readiness_probes": 23,
+    "observed_neural_forward_deltas": 21,
+    "observed_neural_token_deltas": 339,
+    "operation_preparations": 1904,
+    "deferred_or_uncertain_commit_events": 42,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "acceptance-variants-S19": {
+    "trace_directories": [
+      "acceptance-variants-S19/sequence-00",
+      "acceptance-variants-S19/sequence-01",
+      "acceptance-variants-S19/sequence-02",
+      "acceptance-variants-S19/sequence-03",
+      "acceptance-variants-S19/sequence-04",
+      "acceptance-variants-S19/sequence-05"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 8116,
+      "apply": 3973,
+      "read_batch": 2075,
+      "answer_page": 95
+    },
+    "native_evaluations": {
+      "query": 35241,
+      "validate": 3922,
+      "apply": 3922
+    },
+    "cumulative_rpc_seconds": 296.6838630326092,
+    "cumulative_native_evaluation_seconds": 48.62104695662856,
+    "cumulative_readiness_wait_seconds": 0.5366319064050913,
+    "readiness_probes": 24,
+    "observed_neural_forward_deltas": 21,
+    "observed_neural_token_deltas": 339,
+    "operation_preparations": 1904,
+    "deferred_or_uncertain_commit_events": 42,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "components-development": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": 48,
+    "separate_reported_tokens": 850,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "components-regression": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": 54,
+    "separate_reported_tokens": 957,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "development-C18-S19": {
+    "trace_directories": [
+      "development-C18-S19/sequence-00",
+      "development-C18-S19/sequence-01",
+      "development-C18-S19/sequence-02",
+      "development-C18-S19/sequence-03",
+      "development-C18-S19/sequence-04",
+      "development-C18-S19/sequence-05"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 7918,
+      "apply": 3908,
+      "read_batch": 2042,
+      "answer_page": 93
+    },
+    "native_evaluations": {
+      "query": 35623,
+      "validate": 3858,
+      "apply": 3858
+    },
+    "cumulative_rpc_seconds": 327.46880071237683,
+    "cumulative_native_evaluation_seconds": 54.311775512993336,
+    "cumulative_readiness_wait_seconds": 0.5727822054177523,
+    "readiness_probes": 24,
+    "observed_neural_forward_deltas": 21,
+    "observed_neural_token_deltas": 326,
+    "operation_preparations": 1872,
+    "deferred_or_uncertain_commit_events": 41,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "development-reference-S19": {
+    "trace_directories": [
+      "development-reference-S19/sequence-00"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1645,
+      "apply": 854,
+      "read_batch": 443,
+      "answer_page": 17
+    },
+    "native_evaluations": {
+      "query": 7551,
+      "validate": 842,
+      "apply": 842
+    },
+    "cumulative_rpc_seconds": 75.17954133078456,
+    "cumulative_native_evaluation_seconds": 13.747454708442092,
+    "cumulative_readiness_wait_seconds": 0.13855833373963833,
+    "readiness_probes": 4,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 73,
+    "operation_preparations": 411,
+    "deferred_or_uncertain_commit_events": 10,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "development-reference-S19-readback": {
+    "trace_directories": [
+      "development-reference-S19-readback/sequence-00"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1645,
+      "apply": 854,
+      "read_batch": 443,
+      "answer_page": 19
+    },
+    "native_evaluations": {
+      "query": 7658,
+      "validate": 842,
+      "apply": 842
+    },
+    "cumulative_rpc_seconds": 76.99795467965305,
+    "cumulative_native_evaluation_seconds": 14.025254435837269,
+    "cumulative_readiness_wait_seconds": 0.12212848663330078,
+    "readiness_probes": 4,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 73,
+    "operation_preparations": 411,
+    "deferred_or_uncertain_commit_events": 10,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "development-small-local-S19": {
+    "trace_directories": [
+      "development-small-local-S19/sequence-00"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 905,
+      "apply": 314,
+      "read_batch": 169,
+      "answer_page": 17
+    },
+    "native_evaluations": {
+      "query": 3745,
+      "validate": 310,
+      "apply": 310
+    },
+    "cumulative_rpc_seconds": 31.89247677847743,
+    "cumulative_native_evaluation_seconds": 4.616670424118638,
+    "cumulative_readiness_wait_seconds": 0.10272404178977013,
+    "readiness_probes": 4,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 42,
+    "operation_preparations": 145,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-1-baseline-fresh-withdrawal": {
+    "trace_directories": [
+      "diagnostic-1-baseline-fresh-withdrawal"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1,
+      "apply": 1
+    },
+    "native_evaluations": {
+      "query": 270,
+      "validate": 1,
+      "apply": 1
+    },
+    "cumulative_rpc_seconds": 0.022800780832767487,
+    "cumulative_native_evaluation_seconds": 0.24705955758690834,
+    "cumulative_readiness_wait_seconds": 0.0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-2-baseline-accumulated-withdrawal": {
+    "trace_directories": [
+      "diagnostic-2-baseline-accumulated-withdrawal"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1,
+      "apply": 1
+    },
+    "native_evaluations": {
+      "query": 232,
+      "validate": 1,
+      "apply": 1
+    },
+    "cumulative_rpc_seconds": 0.0264512337744236,
+    "cumulative_native_evaluation_seconds": 0.20917799323797226,
+    "cumulative_readiness_wait_seconds": 0.0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-3-reference-contract-faults": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-4-admission-ordering": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-5-paired-baseline-withdrawal": {
+    "trace_directories": [
+      "diagnostic-5-paired-baseline-withdrawal/accumulated",
+      "diagnostic-5-paired-baseline-withdrawal/fresh"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 9892,
+      "apply": 4801,
+      "read_batch": 2540,
+      "answer_page": 159,
+      "pln": 2
+    },
+    "native_evaluations": {
+      "query": 40884,
+      "validate": 4734,
+      "apply": 4734,
+      "pln": 2
+    },
+    "cumulative_rpc_seconds": 118.3472440764308,
+    "cumulative_native_evaluation_seconds": 44.12324219197035,
+    "cumulative_readiness_wait_seconds": 0.3248832393437624,
+    "readiness_probes": 42,
+    "observed_neural_forward_deltas": 25,
+    "observed_neural_token_deltas": 367,
+    "operation_preparations": 2269,
+    "deferred_or_uncertain_commit_events": 40,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "diagnostic-6-reference-capacity-follow-up": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "fresh-full-suite": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "history-confirmation-1": {
+    "trace_directories": [
+      "history-confirmation-1/sequence-00"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 15124,
+      "apply": 5248,
+      "read_batch": 2808,
+      "answer_page": 213,
+      "pln": 4
+    },
+    "native_evaluations": {
+      "query": 50612,
+      "validate": 5176,
+      "apply": 5176,
+      "pln": 4
+    },
+    "cumulative_rpc_seconds": 604.5571568589658,
+    "cumulative_native_evaluation_seconds": 159.40165216475725,
+    "cumulative_readiness_wait_seconds": 1.5811856556683779,
+    "readiness_probes": 57,
+    "observed_neural_forward_deltas": 26,
+    "observed_neural_token_deltas": 349,
+    "operation_preparations": 2457,
+    "deferred_or_uncertain_commit_events": 35,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "history-confirmation-2": {
+    "trace_directories": [
+      "history-confirmation-2/sequence-00"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 10394,
+      "apply": 3891,
+      "read_batch": 2067,
+      "answer_page": 142,
+      "pln": 2
+    },
+    "native_evaluations": {
+      "query": 36381,
+      "validate": 3835,
+      "apply": 3835,
+      "pln": 2
+    },
+    "cumulative_rpc_seconds": 398.25472056493163,
+    "cumulative_native_evaluation_seconds": 88.84721365757287,
+    "cumulative_readiness_wait_seconds": 0.8848574869334698,
+    "readiness_probes": 37,
+    "observed_neural_forward_deltas": 20,
+    "observed_neural_token_deltas": 285,
+    "operation_preparations": 1832,
+    "deferred_or_uncertain_commit_events": 30,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "pinned-assets-and-raw-scores": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "rehearsal-concurrent": {
+    "trace_directories": [
+      "rehearsal-concurrent"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 1896,
+      "apply": 332,
+      "read_batch": 251,
+      "pln": 2,
+      "answer_page": 14
+    },
+    "native_evaluations": {
+      "query": 5549,
+      "validate": 328,
+      "apply": 328,
+      "pln": 2
+    },
+    "cumulative_rpc_seconds": 59.19985345378518,
+    "cumulative_native_evaluation_seconds": 8.468933818861842,
+    "cumulative_readiness_wait_seconds": 18.18097633123398,
+    "readiness_probes": 75,
+    "observed_neural_forward_deltas": 5,
+    "observed_neural_token_deltas": 140,
+    "operation_preparations": 152,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "rehearsal-local": {
+    "trace_directories": [
+      "rehearsal-local"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 2508,
+      "apply": 854,
+      "read_batch": 497,
+      "answer_page": 13
+    },
+    "native_evaluations": {
+      "query": 8969,
+      "validate": 842,
+      "apply": 842
+    },
+    "cumulative_rpc_seconds": 93.52469913475215,
+    "cumulative_native_evaluation_seconds": 15.217138404026628,
+    "cumulative_readiness_wait_seconds": 13.746119480580091,
+    "readiness_probes": 58,
+    "observed_neural_forward_deltas": 4,
+    "observed_neural_token_deltas": 73,
+    "operation_preparations": 411,
+    "deferred_or_uncertain_commit_events": 10,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "reporting-compute-accounting": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "reporting-final-reconciliation": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "reporting-main-reconciliation": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "targeted-adapter-follow-up": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "targeted-regression": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "unit-candidate-1": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "verification-faults-S19": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": 3,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "verification-neural-S19": {
+    "trace_directories": [],
+    "trace_available": false,
+    "rpcs": {},
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 0,
+    "cumulative_native_evaluation_seconds": 0,
+    "cumulative_readiness_wait_seconds": 0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 0,
+    "observed_neural_token_deltas": 0,
+    "operation_preparations": 0,
+    "deferred_or_uncertain_commit_events": 0,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": 6,
+    "separate_reported_tokens": 120,
+    "separate_fresh_offline_forwards": null,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "verification-parity-R19": {
+    "trace_directories": [
+      "verification-parity-R19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 183,
+      "apply": 146,
+      "read_batch": 72
+    },
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 8.405078645795584,
+    "cumulative_native_evaluation_seconds": 0.0,
+    "cumulative_readiness_wait_seconds": 0.0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 14,
+    "operation_preparations": 69,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": 1,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  },
+  "verification-parity-S19": {
+    "trace_directories": [
+      "verification-parity-S19"
+    ],
+    "trace_available": true,
+    "rpcs": {
+      "query": 272,
+      "apply": 146,
+      "read_batch": 72
+    },
+    "native_evaluations": {},
+    "cumulative_rpc_seconds": 10.295742932707071,
+    "cumulative_native_evaluation_seconds": 0.0,
+    "cumulative_readiness_wait_seconds": 0.0,
+    "readiness_probes": 0,
+    "observed_neural_forward_deltas": 1,
+    "observed_neural_token_deltas": 14,
+    "operation_preparations": 69,
+    "deferred_or_uncertain_commit_events": 2,
+    "malformed_trace_lines": 0,
+    "separate_reported_forwards": null,
+    "separate_reported_tokens": null,
+    "separate_fresh_offline_forwards": 1,
+    "accounting": "Operation-preparation counters are observed deltas, including failed preparations. Standalone/component/offline counters are separate and must not be blindly added. Untraced test/native work has unavailable detailed counts, not asserted zero cost; its supervised wall/CPU/RSS remain included."
+  }
+}
