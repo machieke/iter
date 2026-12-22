@@ -11,7 +11,7 @@
 | G7 | FAIL | Two original-order 60-prefix confirmations without resets |
 | G8 | PASS | Fresh full suite, 48/54 component controls and pinned numerical/native verification |
 | G9 | BLOCKED_ANNOTATION | Zero independently reviewed messages or sequences; existing pilot unchanged |
-| G10 | PENDING_PUBLICATION | Reports, manifests, clean tree and matching Git/API publication |
+| G10 | PASS | Reports, manifests, clean tree and matching Git/API publication |
 
 Research runtime qualified: False. Research semantics qualified: False. Independent validation remains blocked. Functional qualification and historical cost qualification are distinct.
 

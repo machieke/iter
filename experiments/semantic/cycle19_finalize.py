@@ -35,9 +35,7 @@ def suite_summary():
         and totals["tests"] > 0
         and totals["failures"] == totals["errors"] == 0
         else "FAIL",
-        checkout_revision=subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT / "fresh", text=True
-        ).strip(),
+        checkout_revision=receipt["revision"],
         junit_sha256=sha(path) if path.exists() else None,
         supervisor=receipt,
         installation="Fresh detached source checkout; reused pinned installed assets",
